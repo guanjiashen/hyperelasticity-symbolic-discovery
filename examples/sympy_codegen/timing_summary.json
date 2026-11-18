@@ -1,0 +1,568 @@
+{
+  "schema": "sympy_generated_material_timing_v1",
+  "scope": "Initial-interval deployment cost; same nine fresh balanced trials",
+  "constitutive_model": {
+    "energy": "a*(I1**2-9)-b*(I1/I2**3-1/9)",
+    "parameters_mpa": {
+      "a": 0.01679225654297866,
+      "b": 1.1407400035997406
+    },
+    "nonconstant_energy_terms": 2,
+    "model_sha256": "a9bf4daf7c2a48df589668d4d0b18afa560112d2c101ae708d1e204c04929946",
+    "bulk_modulus_mpa": 33.20945143009221,
+    "common_wave_speed_shear_parameter_mpa": 0.37050559756755735,
+    "wave_speed_control_note": "Shared timing control; NN energies retain their own learned gradients and intrinsic moduli"
+  },
+  "environment": {
+    "cpu": "Intel(R) Core(TM) Ultra 5 235",
+    "platform": "WSL2/Linux",
+    "precision": "double precision",
+    "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "compiler_optimization": "-O3",
+    "threads": 8,
+    "domains": 1,
+    "OMP_PROC_BIND": "true",
+    "OMP_PLACES": "cores",
+    "sympy_version_used": "1.14.0"
+  },
+  "controls": {
+    "elements": 2962,
+    "element_type": "six-node prismatic solid",
+    "dt_s": 1e-07,
+    "stop_s": 0.02,
+    "cycles_per_run": 200002,
+    "positive_cycle_printed_samples_per_run": 200,
+    "mass_scaling": false,
+    "original_nodal_stability_check_retained": true,
+    "loading_ramp": "Original 65 mm / 0.1800 s displacement-control ramp",
+    "shared_undeformed_zero_history_restart": true,
+    "round_orders": [
+      [
+        "NN8",
+        "NN4x2",
+        "SR"
+      ],
+      [
+        "NN4x2",
+        "SR",
+        "NN8"
+      ],
+      [
+        "SR",
+        "NN8",
+        "NN4x2"
+      ]
+    ],
+    "source_implementation": "SymPy-generated sr_gradient inserted unchanged into a common USER01 callback; no forward energy or Hessian computed during the Engine gradient call",
+    "adapter_scope": "Times target the common callback and generated gradient, rather than the separate generated-adapter model guards"
+  },
+  "architectures": {
+    "NN8": [
+      2,
+      8,
+      1
+    ],
+    "NN4x2": [
+      2,
+      4,
+      4,
+      1
+    ]
+  },
+  "neural_parameters": {
+    "NN8": 33,
+    "NN4x2": 37
+  },
+  "source_hashes": {
+    "generator_sha256_used_for_timing_build": "9c4a3c76c1bcb56000c2b4903ad7a39a0b06cc2c1e9e2671a6dc73eed9a85bf4",
+    "published_generator_sha256": "ceda25768181bc244eaaf8a5e9b6f1807d7d69c15c2d8f18a8f8f997f9148d20",
+    "generated_fortran_sha256_used": "c26182adb385228a05f14ebe01fb8fdaab8f27beb421416fc49009100c27951c",
+    "published_generator_reproduces_identical_fortran": true,
+    "published_regenerated_fortran_sha256": "c26182adb385228a05f14ebe01fb8fdaab8f27beb421416fc49009100c27951c",
+    "config_sha256": "60c8228827c44330f35342afb017248530579d7eeaffa3b7be43335cd4a521cb",
+    "complete_callback_sources_sha256": {
+      "NN8": "069dc5a6de8a3799cb2315ebe5df1df8afd185ddf074abfc2d593caf885e8912",
+      "NN4x2": "2a53b39e508f1ede7ff429142210330906277db198f2366d1c1523e15c753995",
+      "SR": "5938e96a9fb3a3e73805b66bc108618910600b870468d80e7eb10859eb5c047f"
+    },
+    "engine_input_sha256": "0a75b687738c84136578494954475974733a994fdf35ed4189491c66d1f09783",
+    "zero_time_restart_sha256": "871dd2392c3614919a2dd5721a83c4c607dbb32984a00ed1913ca4abde4caddc",
+    "solver_executable_sha256": "01370e02c37d13a61e585ab0ec9864a217dec44ad83c86132bd6412912378b60"
+  },
+  "runs": [
+    {
+      "cycles": 200002,
+      "sampled_steps": 200,
+      "sampled_dt_s_range": [
+        1e-07,
+        1e-07
+      ],
+      "max_abs_printed_energy_error_percent": 2.0,
+      "normal_termination": true,
+      "element_cpu_user_s": 475.1,
+      "element_wall_s": 57.36,
+      "threads": 8,
+      "domains": 1,
+      "no_added_mass_in_printed_states": true,
+      "engine_wall_s": 93.83,
+      "engine_resol_cpu_user_s": 770.5,
+      "engine_resol_wall_s": 93.81,
+      "trial": 1,
+      "position": 1,
+      "model": "NN8"
+    },
+    {
+      "cycles": 200002,
+      "sampled_steps": 200,
+      "sampled_dt_s_range": [
+        1e-07,
+        1e-07
+      ],
+      "max_abs_printed_energy_error_percent": 2.1,
+      "normal_termination": true,
+      "element_cpu_user_s": 500.9,
+      "element_wall_s": 61.39,
+      "threads": 8,
+      "domains": 1,
+      "no_added_mass_in_printed_states": true,
+      "engine_wall_s": 99.16,
+      "engine_resol_cpu_user_s": 809.1,
+      "engine_resol_wall_s": 99.15,
+      "trial": 1,
+      "position": 2,
+      "model": "NN4x2"
+    },
+    {
+      "cycles": 200002,
+      "sampled_steps": 200,
+      "sampled_dt_s_range": [
+        1e-07,
+        1e-07
+      ],
+      "max_abs_printed_energy_error_percent": 2.0,
+      "normal_termination": true,
+      "element_cpu_user_s": 425.2,
+      "element_wall_s": 52.33,
+      "threads": 8,
+      "domains": 1,
+      "no_added_mass_in_printed_states": true,
+      "engine_wall_s": 87.25,
+      "engine_resol_cpu_user_s": 713.8,
+      "engine_resol_wall_s": 87.23,
+      "trial": 1,
+      "position": 3,
+      "model": "SR"
+    },
+    {
+      "cycles": 200002,
+      "sampled_steps": 200,
+      "sampled_dt_s_range": [
+        1e-07,
+        1e-07
+      ],
+      "max_abs_printed_energy_error_percent": 2.1,
+      "normal_termination": true,
+      "element_cpu_user_s": 504.6,
+      "element_wall_s": 61.68,
+      "threads": 8,
+      "domains": 1,
+      "no_added_mass_in_printed_states": true,
+      "engine_wall_s": 98.43,
+      "engine_resol_cpu_user_s": 805.6,
+      "engine_resol_wall_s": 98.41,
+      "trial": 2,
+      "position": 1,
+      "model": "NN4x2"
+    },
+    {
+      "cycles": 200002,
+      "sampled_steps": 200,
+      "sampled_dt_s_range": [
+        1e-07,
+        1e-07
+      ],
+      "max_abs_printed_energy_error_percent": 2.0,
+      "normal_termination": true,
+      "element_cpu_user_s": 439.1,
+      "element_wall_s": 53.51,
+      "threads": 8,
+      "domains": 1,
+      "no_added_mass_in_printed_states": true,
+      "engine_wall_s": 92.38,
+      "engine_resol_cpu_user_s": 757.9,
+      "engine_resol_wall_s": 92.37,
+      "trial": 2,
+      "position": 2,
+      "model": "SR"
+    },
+    {
+      "cycles": 200002,
+      "sampled_steps": 200,
+      "sampled_dt_s_range": [
+        1e-07,
+        1e-07
+      ],
+      "max_abs_printed_energy_error_percent": 2.0,
+      "normal_termination": true,
+      "element_cpu_user_s": 460.9,
+      "element_wall_s": 56.22,
+      "threads": 8,
+      "domains": 1,
+      "no_added_mass_in_printed_states": true,
+      "engine_wall_s": 92.21,
+      "engine_resol_cpu_user_s": 759.4,
+      "engine_resol_wall_s": 92.19,
+      "trial": 2,
+      "position": 3,
+      "model": "NN8"
+    },
+    {
+      "cycles": 200002,
+      "sampled_steps": 200,
+      "sampled_dt_s_range": [
+        1e-07,
+        1e-07
+      ],
+      "max_abs_printed_energy_error_percent": 2.0,
+      "normal_termination": true,
+      "element_cpu_user_s": 437.6,
+      "element_wall_s": 52.4,
+      "threads": 8,
+      "domains": 1,
+      "no_added_mass_in_printed_states": true,
+      "engine_wall_s": 88.72,
+      "engine_resol_cpu_user_s": 732.1,
+      "engine_resol_wall_s": 88.71,
+      "trial": 3,
+      "position": 1,
+      "model": "SR"
+    },
+    {
+      "cycles": 200002,
+      "sampled_steps": 200,
+      "sampled_dt_s_range": [
+        1e-07,
+        1e-07
+      ],
+      "max_abs_printed_energy_error_percent": 2.0,
+      "normal_termination": true,
+      "element_cpu_user_s": 462.1,
+      "element_wall_s": 55.7,
+      "threads": 8,
+      "domains": 1,
+      "no_added_mass_in_printed_states": true,
+      "engine_wall_s": 88.76,
+      "engine_resol_cpu_user_s": 737.6,
+      "engine_resol_wall_s": 88.75,
+      "trial": 3,
+      "position": 2,
+      "model": "NN8"
+    },
+    {
+      "cycles": 200002,
+      "sampled_steps": 200,
+      "sampled_dt_s_range": [
+        1e-07,
+        1e-07
+      ],
+      "max_abs_printed_energy_error_percent": 2.1,
+      "normal_termination": true,
+      "element_cpu_user_s": 488.2,
+      "element_wall_s": 59.44,
+      "threads": 8,
+      "domains": 1,
+      "no_added_mass_in_printed_states": true,
+      "engine_wall_s": 93.2,
+      "engine_resol_cpu_user_s": 769.1,
+      "engine_resol_wall_s": 93.18,
+      "trial": 3,
+      "position": 3,
+      "model": "NN4x2"
+    }
+  ],
+  "median_min_max_and_reductions": {
+    "element_wall_s": {
+      "NN8": {
+        "median": 56.22,
+        "min": 55.7,
+        "max": 57.36,
+        "values": [
+          57.36,
+          56.22,
+          55.7
+        ]
+      },
+      "NN4x2": {
+        "median": 61.39,
+        "min": 59.44,
+        "max": 61.68,
+        "values": [
+          61.39,
+          61.68,
+          59.44
+        ]
+      },
+      "SR": {
+        "median": 52.4,
+        "min": 52.33,
+        "max": 53.51,
+        "values": [
+          52.33,
+          53.51,
+          52.4
+        ]
+      },
+      "SR_time_reduction_percent": {
+        "NN8": 6.794734969761651,
+        "NN4x2": 14.64407884020199
+      }
+    },
+    "element_cpu_user_s": {
+      "NN8": {
+        "median": 462.1,
+        "min": 460.9,
+        "max": 475.1,
+        "values": [
+          475.1,
+          460.9,
+          462.1
+        ]
+      },
+      "NN4x2": {
+        "median": 500.9,
+        "min": 488.2,
+        "max": 504.6,
+        "values": [
+          500.9,
+          504.6,
+          488.2
+        ]
+      },
+      "SR": {
+        "median": 437.6,
+        "min": 425.2,
+        "max": 439.1,
+        "values": [
+          425.2,
+          439.1,
+          437.6
+        ]
+      },
+      "SR_time_reduction_percent": {
+        "NN8": 5.301882709370265,
+        "NN4x2": 12.63725294469953
+      }
+    },
+    "engine_wall_s": {
+      "NN8": {
+        "median": 92.21,
+        "min": 88.76,
+        "max": 93.83,
+        "values": [
+          93.83,
+          92.21,
+          88.76
+        ]
+      },
+      "NN4x2": {
+        "median": 98.43,
+        "min": 93.2,
+        "max": 99.16,
+        "values": [
+          99.16,
+          98.43,
+          93.2
+        ]
+      },
+      "SR": {
+        "median": 88.72,
+        "min": 87.25,
+        "max": 92.38,
+        "values": [
+          87.25,
+          92.38,
+          88.72
+        ]
+      },
+      "SR_time_reduction_percent": {
+        "NN8": 3.7848389545602323,
+        "NN4x2": 9.864878593924619
+      }
+    },
+    "engine_resol_cpu_user_s": {
+      "NN8": {
+        "median": 759.4,
+        "min": 737.6,
+        "max": 770.5,
+        "values": [
+          770.5,
+          759.4,
+          737.6
+        ]
+      },
+      "NN4x2": {
+        "median": 805.6,
+        "min": 769.1,
+        "max": 809.1,
+        "values": [
+          809.1,
+          805.6,
+          769.1
+        ]
+      },
+      "SR": {
+        "median": 732.1,
+        "min": 713.8,
+        "max": 757.9,
+        "values": [
+          713.8,
+          757.9,
+          732.1
+        ]
+      },
+      "SR_time_reduction_percent": {
+        "NN8": 3.5949433763497463,
+        "NN4x2": 9.123634558093341
+      }
+    }
+  },
+  "supplementary_mean_sample_sd": {
+    "element_wall_s": {
+      "NN8": {
+        "n": 3,
+        "mean": 56.42666666666667,
+        "sample_standard_deviation": 0.849077931248558
+      },
+      "NN4x2": {
+        "n": 3,
+        "mean": 60.836666666666666,
+        "sample_standard_deviation": 1.2182090679901116
+      },
+      "SR": {
+        "n": 3,
+        "mean": 52.74666666666666,
+        "sample_standard_deviation": 0.6619919435562135
+      }
+    },
+    "element_cpu_user_s": {
+      "NN8": {
+        "n": 3,
+        "mean": 466.03333333333336,
+        "sample_standard_deviation": 7.874854496010296
+      },
+      "NN4x2": {
+        "n": 3,
+        "mean": 497.9,
+        "sample_standard_deviation": 8.601744009211167
+      },
+      "SR": {
+        "n": 3,
+        "mean": 433.9666666666667,
+        "sample_standard_deviation": 7.6291109136867075
+      }
+    },
+    "engine_wall_s": {
+      "NN8": {
+        "n": 3,
+        "mean": 91.6,
+        "sample_standard_deviation": 2.589459403041488
+      },
+      "NN4x2": {
+        "n": 3,
+        "mean": 96.93,
+        "sample_standard_deviation": 3.250830663076745
+      },
+      "SR": {
+        "n": 3,
+        "mean": 89.45,
+        "sample_standard_deviation": 2.641760776451946
+      }
+    },
+    "engine_resol_cpu_user_s": {
+      "NN8": {
+        "n": 3,
+        "mean": 755.8333333333334,
+        "sample_standard_deviation": 16.737482885228975
+      },
+      "NN4x2": {
+        "n": 3,
+        "mean": 794.6,
+        "sample_standard_deviation": 22.15287791687572
+      },
+      "SR": {
+        "n": 3,
+        "mean": 734.6,
+        "sample_standard_deviation": 22.15603755187286
+      }
+    }
+  },
+  "numerical_validation": {
+    "NN8": {
+      "architecture": [
+        2,
+        8,
+        1
+      ],
+      "points": 516,
+      "checkpoint_matches_export": true,
+      "compiled_vs_autograd_max_abs_difference": 3.552713678800501e-15,
+      "intrinsic_mu0_from_own_energy_mpa": 0.37580115087512933,
+      "concurrent_calls_identical": true
+    },
+    "NN4x2": {
+      "architecture": [
+        2,
+        4,
+        4,
+        1
+      ],
+      "points": 516,
+      "checkpoint_matches_export": true,
+      "compiled_vs_autograd_max_abs_difference": 1.5987211554602254e-14,
+      "intrinsic_mu0_from_own_energy_mpa": 0.36517706421759,
+      "concurrent_calls_identical": true
+    },
+    "SR": {
+      "points": 1024,
+      "generated_vs_independent_and_generic_max_abs_difference": 2.220446049250313e-16,
+      "concurrent_calls_identical": true,
+      "intrinsic_mu0_from_own_energy_mpa": 0.37050559756755735
+    },
+    "shared_callback_identical_except_derivative_call": true
+  },
+  "solver_audit": {
+    "nine_identical_engine_decks": true,
+    "per_trial_input_hashes_verified": true,
+    "equal_cycles_and_sampled_steps": true,
+    "all_nine_runs_terminate_normally": true,
+    "no_printed_added_mass": true,
+    "maximum_absolute_printed_energy_error_percent": 2.1,
+    "per_model_repeats_have_identical_printed_response": true,
+    "generated_vs_previous_hand_specialized_response": {
+      "reference": "Earlier hand-specialized implementation of the same two-term energy",
+      "printed_states": 200,
+      "printed_columns_identical": true,
+      "max_scaled_difference_energy_mass_columns": 0.0,
+      "scope": "Initial 0.0200 s; same energy, controls and zero-time restart. No timing samples reused."
+    }
+  },
+  "timer_definitions": {
+    "element_force": "Solver element-force phase including material evaluation, kinematics and force integration; not a material-only timer",
+    "engine_wall": "Solver CURRENT ENGINE total elapsed time, checked against stdout and runtime summary",
+    "engine_cpu_user": "Solver RESOL subtotal accumulated across eight threads",
+    "excluded": [
+      "Starter",
+      "training",
+      "discovery",
+      "code generation",
+      "compilation",
+      "preprocessing",
+      "postprocessing"
+    ]
+  },
+  "limitations": [
+    "Three trials on one machine; no claim of a universal speed ratio",
+    "The 0.0200 s interval does not establish full-ramp neural robustness or accuracy",
+    "The complete 0.1800 s structural predictions are not rerun in this timing experiment"
+  ]
+}

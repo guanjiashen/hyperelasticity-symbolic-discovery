@@ -6,8 +6,8 @@
   },
   {
     "path": ".gitignore",
-    "bytes": 156,
-    "sha256": "cac322042b518f9a04813d8d675e12010ac0eef587e4f794827af745e2554814"
+    "bytes": 176,
+    "sha256": "f9fbb8a48d55330af706aaa73b075778d62578c67143ad33b6deb735a78b214f"
   },
   {
     "path": "LICENSES/CANN-MIT.txt",
@@ -26,13 +26,13 @@
   },
   {
     "path": "README.md",
-    "bytes": 3389,
-    "sha256": "84d294ed7cc523bfb5a48300a93132f758eb111d26007eebe9b1d7f891ed4751"
+    "bytes": 4807,
+    "sha256": "11015b7c1e58a3e231360bc3b0cbdff20eddb09fc35cb7212794ad7b893201b9"
   },
   {
     "path": "VERIFICATION.md",
-    "bytes": 2118,
-    "sha256": "1114b6c34b646c9d538ed620a95e574bd9be062da780737591a1995062282374"
+    "bytes": 3945,
+    "sha256": "66b3a5cde00148f418ca09780dbd1676a770bd828f874d9911c484a782488ede"
   },
   {
     "path": "data/README.md",
@@ -410,9 +410,34 @@
     "sha256": "ea13c5c1fb8632cfe6ecf93aa0c39273e612d55cf895e10a3bdd73cade82cce8"
   },
   {
+    "path": "examples/sympy_codegen/README.md",
+    "bytes": 3275,
+    "sha256": "ca1be66cdf42c652dd22c1c5a7b6b161397e62c88a567819407fb985cd2184cd"
+  },
+  {
+    "path": "examples/sympy_codegen/general_energy.json",
+    "bytes": 364,
+    "sha256": "5f691d0eb97bb54b5a0846c7da42e90e625d11b8077748e915bf09a6695d7e41"
+  },
+  {
+    "path": "examples/sympy_codegen/timing_summary.json",
+    "bytes": 15122,
+    "sha256": "db93997ce1eac1a43a3565beaa2970cbb5bb70dbbe5250613374a361cd4fcbb3"
+  },
+  {
+    "path": "examples/sympy_codegen/two_term_laurent.json",
+    "bytes": 301,
+    "sha256": "363bcb86bfc4c228b12adb5792b9c7f9e68f5ce5a48d6dffd0b6656bd772b271"
+  },
+  {
+    "path": "examples/sympy_codegen/validation_summary.json",
+    "bytes": 11420,
+    "sha256": "b48d76f9b3d50ea1d0b18f786b80f362643ca97c5be933f6a857f9f6c7ba29be"
+  },
+  {
     "path": "requirements.txt",
-    "bytes": 61,
-    "sha256": "7541083e1601518c15dfa59903b655edc864b462ac350b8f41d48349941a707d"
+    "bytes": 68,
+    "sha256": "a59cd2e8c5f053dd33c43cc903fbcb6e37e90b34a62ed8c07f1f64591cce499a"
   },
   {
     "path": "scripts/extract_meunier_fig12a.py",
@@ -666,8 +691,8 @@
   },
   {
     "path": "src/openradioss/README.md",
-    "bytes": 5472,
-    "sha256": "5f41b94e07a97a570dcaaf2bd3a92b84b448166f6276ebd779061ef15f0b0054"
+    "bytes": 9993,
+    "sha256": "a71e6213bd93b199f5d89c6e01e596f5d05d1daaa76b113ca03b3082db6c5a4d"
   },
   {
     "path": "src/openradioss/examples/nn_openradioss_config.json",
@@ -685,9 +710,14 @@
     "sha256": "adcdc714a74356210735d110eb9b16ce9fba271d325bbaa60e4cf340d915bc42"
   },
   {
+    "path": "src/openradioss/sympy_codegen.py",
+    "bytes": 23869,
+    "sha256": "ceda25768181bc244eaaf8a5e9b6f1807d7d69c15c2d8f18a8f8f997f9148d20"
+  },
+  {
     "path": "src/openradioss/userlib/README.md",
-    "bytes": 3379,
-    "sha256": "3c5e45a9064007c62c83b19f2c08a1ad5432ece3f3a7a904cba5463381a9df35"
+    "bytes": 3966,
+    "sha256": "78aef2f3d86ede1687a7d0325a81da242fbe1cc4f5b9104762607301de6b1a9b"
   },
   {
     "path": "src/openradioss/userlib/build.sh",
@@ -703,5 +733,15 @@
     "path": "src/openradioss/userlib/luser01.f90",
     "bytes": 7115,
     "sha256": "7dfe897ea0456af3f81f70a179c897e131fec20a69705651543b097447d13884"
+  },
+  {
+    "path": "tests/README.md",
+    "bytes": 1565,
+    "sha256": "3f14320c1b67517c0221524a2495e95d49e910b3660a1201a1523fcfc33fc091"
+  },
+  {
+    "path": "tests/test_sympy_codegen.py",
+    "bytes": 10565,
+    "sha256": "8b85a3a0629b1304dc5f8eb728800d614f051240b52bd43967f5540a7c828803"
   }
 ]

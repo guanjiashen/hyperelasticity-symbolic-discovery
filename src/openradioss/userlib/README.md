@@ -5,6 +5,15 @@ equation through `/MAT/USER01` without modifying Starter or Engine sources. The
 Starter routine can still read legacy hand-entered LAW291 coefficients, and it
 also supports NN_invariant `PACKAGE` and `TRAIN` cards.
 
+This directory is the retained coefficient/exponent-table backend. For an
+automatically differentiated, CSE-optimized **generated-model** backend, run
+`src/openradioss/sympy_codegen.py --openradioss` from the repository root.
+That command writes separate model-specific Starter and Engine sources into
+the requested output directory; it does not overwrite these table routines.
+Its generated `material.flat` metadata and fresh Starter restart must be
+used with the matching `libraduser_sympy.so` for both solver stages. See
+`src/openradioss/README.md` and `examples/sympy_codegen/README.md`.
+
 The implementation targets solid elements with `Ismstr=0`, as used by the
 O-Ring example. Thermal expansion is not included by the USER01 interface.
 
@@ -20,7 +29,7 @@ case is `exec/cases/O-Ring_USER291_2026`.
 Create a flat OpenRadioss package from an NN_invariant material package:
 
 ```bash
-python3 tools/nn_invariant/export_openradioss.py export-openradioss \
+python3 src/openradioss/export_openradioss.py export-openradioss \
   --config /path/to/material_package.json \
   --output exec/cases/O-Ring_USER291_2026/nn_material.flat \
   --nu 0.499828708839903
@@ -82,7 +91,7 @@ At most 20 terms fit in the 80-entry `UPARAM` budget.
 ## Training options relevant to the material card
 
 The JSON given to a `TRAIN` card is the workflow config documented in
-`tools/nn_invariant/README.md`.  The options added with the latest
+`src/openradioss/README.md`.  The options added with the latest
 NN_invariant snapshot are:
 
 - `train.hidden_layers`: list of hidden-layer widths, e.g. `[16, 16, 8]`

@@ -1,0 +1,10 @@
+{
+  "energy": "0.2*(I1-3)+0.08*(sqrt(I2)-sqrt(3))+0.1*(exp(0.1*(I1-3))-1)+0.04*log(I2/3)+0.02/(I1+I2)",
+  "bulk_kappa": 33.209451430092209,
+  "poisson_ratio": 0.495,
+  "validation_domain": {
+    "I1": [3.0, 10.0],
+    "I2": [3.0, 20.0]
+  },
+  "description": "Demonstration of supported non-polynomial operators; not a calibrated material or a paper prediction."
+}

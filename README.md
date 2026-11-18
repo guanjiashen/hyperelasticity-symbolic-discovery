@@ -10,14 +10,16 @@ are not yet certified as a fully portable, end-to-end reproducibility release.
 ## Contents
 
 - `src`: neural training, symbolic regression and pruning in `nn_invariant`,
-  plus the OpenRadioss exporter and USER01 library in `openradioss`.
+  plus the OpenRadioss exporter, SymPy code generator and USER01 library in
+  `openradioss`.
 - `data`: experimental inputs and provenance, with frozen plotting tables
   under `figure_data`.
 - `examples`: perforated-plate and Meunier ball-impact inputs, meshes and
   results, plus the single-thread audit under `material_point`.
-  The canonical Meunier network and symbolic package are stored in
-  `examples/figure10_cann_csr/nn_cache/output`; duplicate model copies have
-  been removed.
+  The archived Meunier network and original five-term symbolic package are
+  stored in `examples/figure10_cann_csr/nn_cache/output`. The newer two-term
+  energy and general-function code-generation examples are in
+  `examples/sympy_codegen`.
 - `scripts`: figure plotting and historical data-collection scripts.
 - `LICENSES`: upstream license notices and their scope.
 - `MANIFEST.json`: file sizes and SHA256 checksums of tracked assets.
@@ -56,6 +58,29 @@ It writes `material_point_rerun.json` alongside the original audit results.
 Timing ratios depend on hardware and Python numerical backends.
 PySR initializes a Julia environment; stochastic rediscovery does not
 guarantee an identical expression to the frozen model.
+
+## Symbolic constitutive code generation
+
+`src/openradioss/sympy_codegen.py` converts a fixed invariant strain-energy
+expression into double-precision Fortran and C kernels. SymPy differentiates
+the energy and removes common subexpressions before source generation.
+Energy, gradient and optional Hessian routines are separate, so an explicit
+stress update evaluates only the gradient. Supported expressions include
+constant powers, general division, square roots, exponentials and natural
+logarithms, as well as polynomial and Laurent terms.
+
+The OpenRadioss adapter generates matching Starter/Engine sources and a
+build script using the existing user-library SDK. Model identifiers link
+the compiled formula to its metadata and restart. Changing a supported
+energy requires regeneration and compilation, without hand-written
+derivatives. The existing coefficient/exponent table backend remains
+available for compatible models and independent checks.
+
+See `src/openradioss/README.md` for generation and build commands,
+`examples/sympy_codegen/` for model inputs and validation results, and
+`tests/README.md` for native C/Fortran verification. No Python or SymPy is
+called inside the compiled Engine stress update. Domain sampling checks
+numerical evaluability; it does not establish global material stability.
 
 OpenRadioss is obtained separately from https://github.com/OpenRadioss/OpenRadioss.
 Its license is preserved under `LICENSES/`. This does not assign the same
