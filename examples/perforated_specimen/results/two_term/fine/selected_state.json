@@ -1,0 +1,16 @@
+{
+  "target_force_N": 20.0,
+  "selected_animation_index": 57,
+  "selected_animation_time_s": 0.14,
+  "history_sample_time_s": 0.14,
+  "moving_grip_reaction_N": 19.881401494611445,
+  "uniform_top_displacement_mm": 57.32103604649858,
+  "reaction_source": "local slope d(EXTERNAL WORK)/d(grip displacement)",
+  "force_range_N": [
+    0.03877786342173477,
+    22.744785296076472
+  ],
+  "internal_energy": 582.0652,
+  "kinetic_energy": 0.170364,
+  "kinetic_internal_energy_ratio_percent": 0.029268886028575494
+}

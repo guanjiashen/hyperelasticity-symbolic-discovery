@@ -320,20 +320,14 @@ end subroutine lecmuser01
 
 
 def _openradioss(output: Path, metadata: dict[str, Any], gradient: str) -> None:
-    template = Path(__file__).resolve().parent / "userlib" / "luser01.f90"
+    template = Path(__file__).resolve().parent / "templates" / "luser01.f90.in"
     source = template.read_text(encoding="utf-8")
-    old = "call eval_invariant_poly_derivatives(uparam, nterms, i1bar, i2bar, w1, w2)"
-    source = _replace_once(source, old, "call sr_gradient(i1bar, i2bar, w1, w2)")
     first, second = metadata["restart_model_id_words"]
-    guard = f'''  ! Model identifier is checked once per callback, before material points.
-  if (nuparam < 80) error stop 'SymPy USER01: incompatible restart parameter count'
+    guard = f"""if (nuparam < 80) error stop 'SymPy USER01: incompatible restart parameter count'
   if (nint(uparam(1)) /= 3 .or. uparam(78) /= {first}.0d0 .or. &
-      uparam(79) /= {second}.0d0) error stop 'SymPy USER01: incompatible restart/model'
-
-'''
-    source = _replace_once(source, "  if (nint(uparam(1)) /= 2) then", guard + "  if (nint(uparam(1)) /= 3) then")
-    # The generic derivative helper remains as an unused reference in the
-    # template; only sr_gradient is called for generated models.
+      uparam(79) /= {second}.0d0) error stop 'SymPy USER01: incompatible restart/model'"""
+    source = _replace_once(source, "@MODEL_GUARD@", guard)
+    source = _replace_once(source, "@GRADIENT_CALL@", "call sr_gradient(i1bar, i2bar, w1, w2)")
     (output / "luser01.f90").write_text(source + "\n" + gradient, encoding="utf-8", newline="\n")
     (output / "lecmuser01.f90").write_text(_starter(metadata["model_sha256"], gradient), encoding="utf-8", newline="\n")
     domain = metadata["sampled_validation"]["domain"]
@@ -349,8 +343,15 @@ ROOT="${OPENRADIOSS_ROOT:?Set OPENRADIOSS_ROOT to the OpenRadioss source/build t
 export RAD_USERLIB_SDK_PATH="$ROOT/tools/userlib/userlib_sdk/userlib_sdk"
 export RAD_USERLIB_ARCH="linux64_gfortran"
 cd "$(dirname "${BASH_SOURCE[0]}")"
+BUILD_LOG="$(mktemp)"
+trap 'rm -f "$BUILD_LOG"' EXIT
 "$RAD_USERLIB_SDK_PATH/$RAD_USERLIB_ARCH/build_userlib.bash" \\
-  starter="lecmuser01.f90" engine="luser01.f90" outfile="libraduser_sympy.so" -free
+  starter="lecmuser01.f90" engine="luser01.f90" outfile="libraduser_sympy.so" -free 2>&1 | tee "$BUILD_LOG"
+# Some SDK versions still link a stub library after a compiler error.
+if grep -Eq '(^|[[:space:]])([Ff]atal )?[Ee]rror:|undefined reference to' "$BUILD_LOG"; then
+  rm -f libraduser_sympy.so
+  exit 1
+fi
 test -s libraduser_sympy.so
 '''
     (output / "build.sh").write_text(build, encoding="ascii", newline="\n")

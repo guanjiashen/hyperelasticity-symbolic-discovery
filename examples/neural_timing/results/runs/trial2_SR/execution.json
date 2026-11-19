@@ -1,0 +1,21 @@
+{
+  "cycles": 200002,
+  "sampled_steps": 200,
+  "sampled_dt_s_range": [
+    1e-07,
+    1e-07
+  ],
+  "max_abs_printed_energy_error_percent": 2.0,
+  "normal_termination": true,
+  "element_cpu_user_s": 402.0,
+  "element_wall_s": 50.56,
+  "threads": 8,
+  "domains": 1,
+  "no_added_mass_in_printed_states": true,
+  "engine_wall_s": 83.08,
+  "engine_resol_cpu_user_s": 659.5,
+  "engine_resol_wall_s": 83.06,
+  "model": "SR",
+  "trial": 2,
+  "position": 2
+}

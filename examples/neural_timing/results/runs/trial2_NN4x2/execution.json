@@ -1,0 +1,21 @@
+{
+  "cycles": 200002,
+  "sampled_steps": 200,
+  "sampled_dt_s_range": [
+    1e-07,
+    1e-07
+  ],
+  "max_abs_printed_energy_error_percent": 2.1,
+  "normal_termination": true,
+  "element_cpu_user_s": 479.5,
+  "element_wall_s": 60.17,
+  "threads": 8,
+  "domains": 1,
+  "no_added_mass_in_printed_states": true,
+  "engine_wall_s": 92.87,
+  "engine_resol_cpu_user_s": 737.2,
+  "engine_resol_wall_s": 92.86,
+  "model": "NN4x2",
+  "trial": 2,
+  "position": 1
+}

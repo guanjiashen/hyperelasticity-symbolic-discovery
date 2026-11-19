@@ -1,0 +1,21 @@
+{
+  "cycles": 200002,
+  "sampled_steps": 200,
+  "sampled_dt_s_range": [
+    1e-07,
+    1e-07
+  ],
+  "max_abs_printed_energy_error_percent": 2.0,
+  "normal_termination": true,
+  "element_cpu_user_s": 446.7,
+  "element_wall_s": 55.84,
+  "threads": 8,
+  "domains": 1,
+  "no_added_mass_in_printed_states": true,
+  "engine_wall_s": 88.24,
+  "engine_resol_cpu_user_s": 700.5,
+  "engine_resol_wall_s": 88.22,
+  "model": "NN8",
+  "trial": 3,
+  "position": 2
+}

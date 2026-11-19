@@ -1,0 +1,361 @@
+{
+  "mesh": "fine",
+  "results": [
+    {
+      "source": "AB_FINE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 3.109,
+        "contact_forces": 1.179,
+        "element_forces": 507.0,
+        "kinematic_conditions": 1.568,
+        "integration": 4.771,
+        "io": 2.298,
+        "t0": 1.081,
+        "assembling": 52.21,
+        "resol": 576.4,
+        "other_within_resol_by_difference": 3.183999999999969,
+        "engine": 576.51,
+        "outside_resol_by_difference": 0.11000000000001364
+      },
+      "cpu_user_s": {
+        "contact_sorting": 12.24,
+        "contact_forces": 4.881,
+        "element_forces": 2028.0,
+        "kinematic_conditions": 6.298,
+        "integration": 18.84,
+        "io": 5.108,
+        "t0": 3.798,
+        "assembling": 207.3,
+        "resol": 2299.0,
+        "other_within_resol_by_difference": 12.534999999999854
+      },
+      "engine_ms_per_cycle": 14.412029398530073,
+      "element_wall_ms_per_cycle": 12.674366281685916,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8389160419630448,
+      "normal_termination": true,
+      "model": "AB",
+      "mesh": "fine",
+      "trial": 1,
+      "engine_wall_s": 576.51,
+      "element_wall_s": 507.0,
+      "element_cpu_user_s": 2028.0
+    },
+    {
+      "source": "SR_FINE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 3.147,
+        "contact_forces": 1.177,
+        "element_forces": 510.7,
+        "kinematic_conditions": 1.614,
+        "integration": 4.821,
+        "io": 2.343,
+        "t0": 1.081,
+        "assembling": 52.72,
+        "resol": 581.0,
+        "other_within_resol_by_difference": 3.397000000000048,
+        "engine": 581.05,
+        "outside_resol_by_difference": 0.049999999999954525
+      },
+      "cpu_user_s": {
+        "contact_sorting": 12.51,
+        "contact_forces": 4.447,
+        "element_forces": 2042.0,
+        "kinematic_conditions": 6.308,
+        "integration": 18.87,
+        "io": 5.489,
+        "t0": 3.861,
+        "assembling": 210.1,
+        "resol": 2317.0,
+        "other_within_resol_by_difference": 13.414999999999964
+      },
+      "engine_ms_per_cycle": 14.525523723813809,
+      "element_wall_ms_per_cycle": 12.766861656917154,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8201124708630325,
+      "normal_termination": true,
+      "model": "SR",
+      "mesh": "fine",
+      "trial": 1,
+      "engine_wall_s": 581.05,
+      "element_wall_s": 510.7,
+      "element_cpu_user_s": 2042.0
+    },
+    {
+      "source": "SR_FINE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 3.162,
+        "contact_forces": 1.156,
+        "element_forces": 508.7,
+        "kinematic_conditions": 1.527,
+        "integration": 4.745,
+        "io": 2.261,
+        "t0": 1.034,
+        "assembling": 51.29,
+        "resol": 577.1,
+        "other_within_resol_by_difference": 3.2250000000000227,
+        "engine": 577.21,
+        "outside_resol_by_difference": 0.11000000000001364
+      },
+      "cpu_user_s": {
+        "contact_sorting": 12.47,
+        "contact_forces": 4.558,
+        "element_forces": 2035.0,
+        "kinematic_conditions": 6.099,
+        "integration": 18.72,
+        "io": 5.116,
+        "t0": 3.56,
+        "assembling": 203.8,
+        "resol": 2302.0,
+        "other_within_resol_by_difference": 12.677000000000135
+      },
+      "engine_ms_per_cycle": 14.429528523573822,
+      "element_wall_ms_per_cycle": 12.71686415679216,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8201124708630325,
+      "normal_termination": true,
+      "model": "SR",
+      "mesh": "fine",
+      "trial": 2,
+      "engine_wall_s": 577.21,
+      "element_wall_s": 508.7,
+      "element_cpu_user_s": 2035.0
+    },
+    {
+      "source": "AB_FINE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 3.158,
+        "contact_forces": 1.175,
+        "element_forces": 508.6,
+        "kinematic_conditions": 1.633,
+        "integration": 4.901,
+        "io": 2.298,
+        "t0": 1.068,
+        "assembling": 52.41,
+        "resol": 578.5,
+        "other_within_resol_by_difference": 3.256999999999948,
+        "engine": 578.61,
+        "outside_resol_by_difference": 0.11000000000001364
+      },
+      "cpu_user_s": {
+        "contact_sorting": 12.18,
+        "contact_forces": 4.723,
+        "element_forces": 2033.0,
+        "kinematic_conditions": 6.648,
+        "integration": 19.66,
+        "io": 5.183,
+        "t0": 4.141,
+        "assembling": 208.4,
+        "resol": 2307.0,
+        "other_within_resol_by_difference": 13.065000000000055
+      },
+      "engine_ms_per_cycle": 14.464526773661317,
+      "element_wall_ms_per_cycle": 12.71436428178591,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8389160419630448,
+      "normal_termination": true,
+      "model": "AB",
+      "mesh": "fine",
+      "trial": 2,
+      "engine_wall_s": 578.61,
+      "element_wall_s": 508.6,
+      "element_cpu_user_s": 2033.0
+    },
+    {
+      "source": "AB_FINE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 3.109,
+        "contact_forces": 1.181,
+        "element_forces": 507.2,
+        "kinematic_conditions": 1.598,
+        "integration": 4.844,
+        "io": 2.301,
+        "t0": 1.073,
+        "assembling": 51.8,
+        "resol": 576.4,
+        "other_within_resol_by_difference": 3.2939999999999827,
+        "engine": 576.52,
+        "outside_resol_by_difference": 0.12000000000000455
+      },
+      "cpu_user_s": {
+        "contact_sorting": 12.76,
+        "contact_forces": 4.46,
+        "element_forces": 2028.0,
+        "kinematic_conditions": 6.359,
+        "integration": 19.26,
+        "io": 5.11,
+        "t0": 3.705,
+        "assembling": 206.8,
+        "resol": 2299.0,
+        "other_within_resol_by_difference": 12.545999999999822
+      },
+      "engine_ms_per_cycle": 14.412279386030699,
+      "element_wall_ms_per_cycle": 12.679366031698414,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8389160419630448,
+      "normal_termination": true,
+      "model": "AB",
+      "mesh": "fine",
+      "trial": 3,
+      "engine_wall_s": 576.52,
+      "element_wall_s": 507.2,
+      "element_cpu_user_s": 2028.0
+    },
+    {
+      "source": "SR_FINE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 3.09,
+        "contact_forces": 1.141,
+        "element_forces": 507.7,
+        "kinematic_conditions": 1.512,
+        "integration": 4.676,
+        "io": 2.259,
+        "t0": 1.019,
+        "assembling": 49.52,
+        "resol": 574.2,
+        "other_within_resol_by_difference": 3.2830000000000155,
+        "engine": 574.25,
+        "outside_resol_by_difference": 0.049999999999954525
+      },
+      "cpu_user_s": {
+        "contact_sorting": 12.21,
+        "contact_forces": 4.827,
+        "element_forces": 2030.0,
+        "kinematic_conditions": 6.328,
+        "integration": 18.47,
+        "io": 5.165,
+        "t0": 3.623,
+        "assembling": 196.9,
+        "resol": 2290.0,
+        "other_within_resol_by_difference": 12.476999999999862
+      },
+      "engine_ms_per_cycle": 14.355532223388831,
+      "element_wall_ms_per_cycle": 12.691865406729663,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8201124708630325,
+      "normal_termination": true,
+      "model": "SR",
+      "mesh": "fine",
+      "trial": 3,
+      "engine_wall_s": 574.25,
+      "element_wall_s": 507.7,
+      "element_cpu_user_s": 2030.0
+    }
+  ],
+  "summary": {
+    "engine_wall_s": {
+      "AB": {
+        "median": 576.52,
+        "min": 576.51,
+        "max": 578.61,
+        "values": [
+          576.51,
+          578.61,
+          576.52
+        ]
+      },
+      "SR": {
+        "median": 577.21,
+        "min": 574.25,
+        "max": 581.05,
+        "values": [
+          581.05,
+          577.21,
+          574.25
+        ]
+      },
+      "SR_time_reduction_percent": -0.11968361895511315
+    },
+    "element_wall_s": {
+      "AB": {
+        "median": 507.2,
+        "min": 507.0,
+        "max": 508.6,
+        "values": [
+          507.0,
+          508.6,
+          507.2
+        ]
+      },
+      "SR": {
+        "median": 508.7,
+        "min": 507.7,
+        "max": 510.7,
+        "values": [
+          510.7,
+          508.7,
+          507.7
+        ]
+      },
+      "SR_time_reduction_percent": -0.29574132492113936
+    },
+    "element_cpu_user_s": {
+      "AB": {
+        "median": 2028.0,
+        "min": 2028.0,
+        "max": 2033.0,
+        "values": [
+          2028.0,
+          2033.0,
+          2028.0
+        ]
+      },
+      "SR": {
+        "median": 2035.0,
+        "min": 2030.0,
+        "max": 2042.0,
+        "values": [
+          2042.0,
+          2035.0,
+          2030.0
+        ]
+      },
+      "SR_time_reduction_percent": -0.34516765285996787
+    }
+  },
+  "implementation": "SymPy-generated multi-material USER01 libraries",
+  "trials": 3,
+  "dt_s": 2.5e-08
+}

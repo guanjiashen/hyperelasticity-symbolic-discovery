@@ -1,0 +1,104 @@
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenRadioss Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenRadioss Software                                               **
+** COPYRIGHT (C) 1986-2026 Altair Engineering, Inc.                   **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: SR_FINE_SCALED  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     4
+ 19/11/2026
+     ANIMATION FILE: SR_FINE_SCALEDA001 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA002 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA003 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA004 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA005 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA006 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA007 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA008 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA009 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA010 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA011 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA012 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA013 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA014 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA015 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA016 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA017 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA018 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA019 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA020 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA021 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA022 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA023 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA024 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA025 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA026 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA027 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA028 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA029 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA030 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA031 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA032 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA033 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA034 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA035 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA036 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA037 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA038 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA039 WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA040 WRITTEN
+     RESTART FILES: SR_FINE_SCALED_0001_[0001-0001].rst WRITTEN
+     ANIMATION FILE: SR_FINE_SCALEDA041 WRITTEN
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  CONTSORT  CONTFOR   ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .1221E+02 .4827E+01 .2030E+04 .6328E+01 .1847E+02 .5165E+01 .3623E+01 .1969E+03 .2290E+04
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .1221E+02     0.53 % 
+ CONTACT FORCES..............: .4827E+01     0.21 % 
+ ELEMENT FORCES..............: .2030E+04    88.65 % 
+ KINEMATIC COND..............: .6328E+01     0.28 % 
+ INTEGRATION.................: .1847E+02     0.81 % 
+ ASSEMBLING..................: .1969E+03     8.60 % 
+ OTHERS (including I/O)......: .2114E+02     0.92 % 
+ TOTAL.......................: .2290E+04   100.00 % 
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:      315 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:      315 MB
+ MINIMUM MEMORY PER PROCESSOR...............:      315 MB
+ AVERAGE MEMORY PER PROCESSOR...............:      315 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:        480 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:        423 MB
+ RESTART FILE SIZE .........................:         56 MB
+  
+ ELAPSED TIME     =        574.25 s
+                          0:09:34
+  
+     NORMAL TERMINATION      
+     TOTAL NUMBER OF CYCLES  :   40002

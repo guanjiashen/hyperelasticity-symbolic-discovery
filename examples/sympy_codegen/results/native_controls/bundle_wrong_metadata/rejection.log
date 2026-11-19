@@ -1,0 +1,46 @@
+ERROR STOP Generated SymPy USER01: invalid input or model mismatch
+
+Error termination. Backtrace:
+#0  0x74fbc0023e59 in ???
+#1  0x74fbc0024a71 in ???
+#2  0x74fbc002610b in ???
+#3  0x74fbb421a7a6 in ???
+#4  0x74fbb424537e in ???
+#5  0xb7c0f6 in ???
+#6  0xa7be1e in ???
+#7  0xb84fb4 in ???
+#8  0x1001d45 in ???
+#9  0x108a9fd in ???
+#10  0x470887 in ???
+#11  0x74fbbfc2a1c9 in __libc_start_call_main
+	at ../sysdeps/nptl/libc_start_call_main.h:58
+#12  0x74fbbfc2a28a in __libc_start_main_impl
+	at ../csu/libc-start.c:360
+#13  0x470b14 in ???
+#14  0xffffffffffffffff in ???
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                        OpenRadioss Starter                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenRadioss Software                                               **
+** COPYRIGHT (C) 1986-2026 Altair Engineering, Inc.                   **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+Two-piece dimpled golf ball / fixed V-grooved plate - AB
+ .. UNITS SYSTEM                                                                         
+ .. CONTROL VARIABLES                                                                    
+ .. STARTER RUNNING ON    1 THREAD
+ .. MATERIALS                                                                            

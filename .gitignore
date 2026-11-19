@@ -11,3 +11,7 @@ __pycache__/
 *.aux
 *.synctex.gz
 # JSON configurations, model packages and scientific result metadata are tracked.
+# Retain the native solver evidence included with the published results.
+!examples/**/results/**/*.out
+!examples/**/results/**/*.log
+!examples/**/generated/**/build.log

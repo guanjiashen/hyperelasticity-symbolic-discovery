@@ -1,0 +1,43 @@
+{
+  "case": "perforated",
+  "model": "five_term",
+  "mesh": "fine",
+  "name": "FIG10_CANN_CSR",
+  "work": "/home/guanjs/codex_runs/sympy_full_fe_20261119/perforated/five_term/fine",
+  "archive": "/mnt/c/Users/14278/Desktop/\u4e2a\u4eba\u8d44\u6599/work/Hyperelasticity-SR-new/simulation/sympy_full_fe_20261119/perforated/five_term/fine",
+  "library": "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/five_term/libraduser_sympy.so",
+  "threads": 4,
+  "cpus": "10-13",
+  "end_time_s": 0.18,
+  "model_sha256": "48429c2effb0793be8dd57a5c33b06d94b7853f2150c0de3e6ae433b21cb0b94",
+  "reference_shear_mpa": 0.3332051982952398,
+  "bulk_mpa": 33.20945143009221,
+  "migration_source": "65c940d93d2885595ca9e5a4c2fd23525b1f494cca3e45f2c5d75517c63d83c7",
+  "geometry_bc_unchanged_sha256": "37ea813553f4e0172b1371bfba48402ed80a41375b6953eebfede15c7e918c86",
+  "started_utc": "2026-11-19T13:19:49Z",
+  "library_sha256": "2203e4790c99182e452298dd1a5f13e30cb7da0f857fd48a3452fe94cf62291f",
+  "engine_sha256": "01370e02c37d13a61e585ab0ec9864a217dec44ad83c86132bd6412912378b60",
+  "normal_termination": true,
+  "starter_command": [
+    "taskset",
+    "-c",
+    "10-13",
+    "/home/guanjs/OpenRadioss-latest-20251211/exec/starter_linux64_gf",
+    "-dylib",
+    "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/five_term/libraduser_sympy.so",
+    "-i",
+    "FIG10_CANN_CSR_0000.rad"
+  ],
+  "starter_elapsed_s": 0.5882592560000006,
+  "engine_command": [
+    "taskset",
+    "-c",
+    "10-13",
+    "/home/guanjs/OpenRadioss-latest-20251211/exec/engine_linux64_gf",
+    "-dylib",
+    "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/five_term/libraduser_sympy.so",
+    "-i",
+    "FIG10_CANN_CSR_0001.rad"
+  ],
+  "engine_elapsed_s": 4493.538920244
+}

@@ -1,0 +1,181 @@
+{
+  "architecture": [
+    2,
+    4,
+    4,
+    1
+  ],
+  "parameters": 37,
+  "train_settings": {
+    "train_mode": "stress",
+    "hidden_neurons": 4,
+    "hidden_layers": [
+      4,
+      4
+    ],
+    "activation": "softplus",
+    "optimizer": "lbfgs",
+    "learning_rate": 0.2,
+    "epochs": 400,
+    "print_every": 20,
+    "lbfgs_max_iter": 30,
+    "lbfgs_history_size": 50,
+    "random_seed": 42
+  },
+  "training_precision": "float32, matching the original training protocol; deployment is float64",
+  "best_validation_outer_iteration": 14,
+  "best_validation_stress_mse_MPa2": 3.802186083134984e-05,
+  "training_wall_s_excluded_from_fe_timing": 4.322262636000005,
+  "NN4x2": {
+    "splits": {
+      "train": {
+        "mse_MPa2": 0.00011048459043283196
+      },
+      "val": {
+        "mse_MPa2": 3.802186083134984e-05
+      },
+      "test": {
+        "mse_MPa2": 0.00013813721375299792
+      },
+      "all": {
+        "mse_MPa2": 0.00010285563056389404
+      }
+    },
+    "modes": {
+      "UT": {
+        "samples": 17,
+        "rmse_MPa": 0.0062583270482718945
+      },
+      "PS": {
+        "samples": 17,
+        "rmse_MPa": 0.013037462718784809
+      },
+      "ET": {
+        "samples": 13,
+        "rmse_MPa": 0.009918122552335262
+      }
+    },
+    "overall_rmse_MPa": 0.010141776495589432,
+    "initial_shear_modulus_MPa": 0.36517709493637085
+  },
+  "NN8_reference": {
+    "splits": {
+      "train": {
+        "mse_MPa2": 0.00013859016631144068
+      },
+      "val": {
+        "mse_MPa2": 5.047995603035815e-05
+      },
+      "test": {
+        "mse_MPa2": 0.00010028448605226004
+      },
+      "all": {
+        "mse_MPa2": 0.00011706696309278065
+      }
+    },
+    "modes": {
+      "UT": {
+        "samples": 17,
+        "rmse_MPa": 0.011113199405372143
+      },
+      "PS": {
+        "samples": 17,
+        "rmse_MPa": 0.011582464911043644
+      },
+      "ET": {
+        "samples": 13,
+        "rmse_MPa": 0.009290124289691448
+      }
+    },
+    "overall_rmse_MPa": 0.010819748739373084,
+    "initial_shear_modulus_MPa": 0.3758010268211365
+  },
+  "datasets_sha256": {
+    "UT": "311b0328a1aa963814604bc67405ee6b0b9f7e73f11236cc1c5f6239add8a507",
+    "PS": "d926b72184a28a074744a8646380df447e596d39d1a657c3037a164f84415c71",
+    "ET": "74703baf9a191d42a805e95bb1384b35fa241218dff04c06105667dafc83ef31"
+  },
+  "split_indices": {
+    "UT": {
+      "train": [
+        8,
+        13,
+        2,
+        9,
+        16,
+        4,
+        7,
+        10,
+        12,
+        3,
+        6
+      ],
+      "val": [
+        5,
+        11,
+        15
+      ],
+      "test": [
+        0,
+        1,
+        14
+      ]
+    },
+    "PS": {
+      "train": [
+        8,
+        13,
+        2,
+        9,
+        16,
+        4,
+        7,
+        10,
+        12,
+        3,
+        6
+      ],
+      "val": [
+        5,
+        11,
+        15
+      ],
+      "test": [
+        0,
+        1,
+        14
+      ]
+    },
+    "ET": {
+      "train": [
+        5,
+        2,
+        1,
+        12,
+        4,
+        7,
+        10,
+        3,
+        6
+      ],
+      "val": [
+        11,
+        0
+      ],
+      "test": [
+        9,
+        8
+      ]
+    }
+  },
+  "source_sha256": {
+    "release/hyperelasticity-symbolic-discovery/src/nn_invariant/solver/network_invariant.py": "75f52ed20ced58ddccf3a97ba49cee902c7c89fd6df24fc6089f2e91f91fad84",
+    "release/hyperelasticity-symbolic-discovery/src/nn_invariant/solver/stress_invariant.py": "8570c09b302a59f6369a198a7594fb981f74614b27dc66226b30f95b60116b81",
+    "release/hyperelasticity-symbolic-discovery/src/nn_invariant/solver/train_validate.py": "5eeeec594e468054440d6dbbb251e3a6523242c37e13d26983b84db48a74aa81",
+    "release/hyperelasticity-symbolic-discovery/src/nn_invariant/preprocess/prepare_mode_dataset_invariant.py": "1702cf870bac41c403a46d779ca9a25545d8625d0174fe02d61bf502259f3e4f",
+    "release/hyperelasticity-symbolic-discovery/src/nn_invariant/preprocess/tools.py": "f5449b71810c26811a945d3c4b5e64f982bfa28e25c07da02db575cc7c087f4f",
+    "release/hyperelasticity-symbolic-discovery/src/nn_invariant/postprocess/loss_function.py": "e949d8faad9bcb1e593bceeaae4185d488cc3357c9e5bbded71b0f8d0e9ce44a"
+  },
+  "checkpoint_sha256": "0c4e8c48fd27a97e752f821a8b2d8530acfad556cf078bd3a224abb79ad903df",
+  "note": "Existing SR is kept fixed; it was not rediscovered from the supplemental NN."
+}

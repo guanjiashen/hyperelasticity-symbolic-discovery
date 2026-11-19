@@ -1,0 +1,50 @@
+Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+ERROR STOP Generated bundle: restart/model mismatch
+
+Error termination. Backtrace:
+#0  0x7cbb85e23e59 in ???
+#1  0x7cbb85e24a71 in ???
+#2  0x7cbb85e2610b in ???
+#3  0x7cbb7e0278f7 in ???
+#4  0x7cbb7e00d2cf in ???
+#5  0x5d8bc2866de6 in ???
+#6  0x5d8bc27de6d5 in ???
+#7  0x5d8bc1ae7b1e in ???
+#8  0x5d8bc18062bd in ???
+#9  0x5d8bc1e17847 in ???
+#10  0x7cbb86503976 in ???
+#11  0x5d8bc1e2a23a in ???
+#12  0x5d8bc1e53eb7 in ???
+#13  0x5d8bc1e025d6 in ???
+#14  0x5d8bc1dfce50 in ???
+#15  0x5d8bc145cff0 in ???
+#16  0x7cbb85a2a1c9 in __libc_start_call_main
+	at ../sysdeps/nptl/libc_start_call_main.h:58
+#17  0x7cbb85a2a28a in __libc_start_main_impl
+	at ../csu/libc-start.c:360
+#18  0x5d8bc145d214 in ???
+#19  0xffffffffffffffff in ???
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenRadioss Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenRadioss Software                                               **
+** COPYRIGHT (C) 1986-2026 Altair Engineering, Inc.                   **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: SR_COARSE_SCALED  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     1
+ 19/11/2026

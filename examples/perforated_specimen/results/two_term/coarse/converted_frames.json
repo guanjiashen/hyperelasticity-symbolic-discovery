@@ -1,0 +1,20 @@
+{
+  "54": {
+    "animation": "FIG10_CANN_CSRA054",
+    "vtk": "neighbor_A054.vtk",
+    "time_s": 0.1325,
+    "animation_sha256": "8b12db30d6666056a424fe88679ed6fa2359383db46ff54628b7cd0a66fba05a"
+  },
+  "55": {
+    "animation": "FIG10_CANN_CSRA055",
+    "vtk": "selected_state.vtk",
+    "time_s": 0.135,
+    "animation_sha256": "aeaf12b99c9333632fe29b594dda227ac3603e25f60ee1420e55ca7595869119"
+  },
+  "56": {
+    "animation": "FIG10_CANN_CSRA056",
+    "vtk": "neighbor_A056.vtk",
+    "time_s": 0.1375,
+    "animation_sha256": "f4dc8f9baddaca8c1519c554807450af4bfa64e3c0e4b3363da4f149355d63e9"
+  }
+}

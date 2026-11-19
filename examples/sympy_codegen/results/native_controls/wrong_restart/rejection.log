@@ -1,0 +1,49 @@
+ERROR STOP SymPy USER01: incompatible restart/model
+
+Error termination. Backtrace:
+#0  0x73f8b3023e59 in ???
+#1  0x73f8b3024a71 in ???
+#2  0x73f8b302610b in ???
+#3  0x73f8ab2281db in ???
+#4  0x73f8ab20d29f in ???
+#5  0x619bf19fbde6 in ???
+#6  0x619bf19736d5 in ???
+#7  0x619bf0c9e651 in ???
+#8  0x619bf099d6a3 in ???
+#9  0x619bf0fac847 in ???
+#10  0x73f8b36ee976 in ???
+#11  0x619bf0fbf23a in ???
+#12  0x619bf0fe8eb7 in ???
+#13  0x619bf0f975d6 in ???
+#14  0x619bf0f91e50 in ???
+#15  0x619bf05f1ff0 in ???
+#16  0x73f8b2c2a1c9 in __libc_start_call_main
+	at ../sysdeps/nptl/libc_start_call_main.h:58
+#17  0x73f8b2c2a28a in __libc_start_main_impl
+	at ../csu/libc-start.c:360
+#18  0x619bf05f2214 in ???
+#19  0xffffffffffffffff in ???
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenRadioss Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenRadioss Software                                               **
+** COPYRIGHT (C) 1986-2026 Altair Engineering, Inc.                   **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: CASE  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     1
+ 19/11/2026

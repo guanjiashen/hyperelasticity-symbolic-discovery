@@ -1,0 +1,4300 @@
+ AB_FINE_SCALED_0000.out
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                        OpenRadioss Starter                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenRadioss Software                                               **
+** COPYRIGHT (C) 1986-2026 Altair Engineering, Inc.                   **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+  
+ COMPUTATION HARDWARE DESCRIPTION
+  
+ HOSTNAME     CPU TYPE, FREQUENCY AND MEMORY
+ eit123   Intel(R) Core(TM) Ultra 5 235 (x86_64), 3379 MHz,  15716 MB RAM,   4096 MB swap
+  
+ STACKSIZE  . . . . . . . . . . . . . . . . . . . . 8 MB
+ THREAD STACKSIZE . . . . . . . . . . . . . . . . . 400 mB
+ 
+************************************************************************
+
+
+************************************************************************
+* INPUT READING PROCESS
+************************************************************************
+
+ -NO SYNTAX ERROR DETECTED DURING INPUT READING PROCESS
+
+
+
+
+************************************************************************
+
+
+
+    UNIT SYSTEMS DEFINITION     
+    -----------------------     
+
+                                                          MASS                LENGTH              TIME
+    WORK UNIT SYSTEM . . . . . . ( Mg , mm , s   ) 1.0000000000000E+03 1.0000000000000E-03 1.0000000000000E+00
+    INPUT UNIT SYSTEM  . . . . . ( Mg , mm , s   ) 1.0000000000000E+03 1.0000000000000E-03 1.0000000000000E+00
+Two-piece dimpled golf ball / fixed V-grooved plate - AB
+
+
+    CONTROL  PARAMETERS                                                                  
+    -------------------                                                                  
+
+    IPRI  : PRINTOUT FLAG . . . . . . . . . . . . . . . .         0
+    INVERS: MANUAL VERSION OF THIS INPUT DECK . . . . . .      2026
+    NSUBS:   NUMBER OF SUBSETS. . . . . . . . . . . . . .         1
+    NPART:   NUMBER OF PARTS. . . . . . . . . . . . . . .         3
+    NUMMAT: NUMBER OF MATERIALS . . . . . . . . . . . . .         3
+    NUMGEO: NUMBER OF PROPERTY SETS . . . . . . . . . . .         2
+    NUMNOD: NUMBER OF NODAL POINTS. . . . . . . . . . . .     25985
+    NUMSKW: NUMBER OF SKEW REFERENCE FRAMES . . . . . . .         0
+    NUMBCS: NUMBER OF BOUNDARY CONDITIONS . . . . . . . .         1
+    NUMFRAM: NUMBER OF REFERENCE FRAMES . . . . . . . . .         0
+    NUMELQ: NUMBER OF 2D QUAD ELEMENTS. . . . . . . . . .         0
+    NUMELT3 : NUMBER OF 2D TRIA ELEMENTS. . . . . . . . .         0
+    NUMELS: NUMBER OF 3D SOLID ELEMENTS . . . . . . . . .    104296
+    NUMELC: NUMBER OF 3D SHELL ELEMENTS (4-NODES) . . . .         0
+    NUMELT: NUMBER OF 3D TRUSS ELEMENTS . . . . . . . . .         0
+    NUMELP: NUMBER OF 3D BEAM  ELEMENTS . . . . . . . . .         0
+    NUMELR: NUMBER OF 3D SPRING ELEMENTS. . . . . . . . .         0
+    NUMELTG: NUMBER OF 3D SHELL ELEMENTS (3-NODES). . . .      8160
+    NUMELX: NUMBER OF MULTIPURPOSE ELEMENTS . . . . . . .         0
+    NUMELIG3D: NUMBER OF ISO-GEOMETRIC ELEMENTS . . . . .         0
+    NUMSPH : NUMBER OF SMOOTH PARTICLES (SPH CELLS) . . .         0
+    NSPHBCS: NUMBER OF SPH SYMMETRY CONDITIONS. . . . . .         0
+    NSPHIO : NUMBER OF SPH INLET/OUTLET CONDITIONS. . . .         0
+
+    NFUNCT: NUMBER OF USER'S FUNCTIONS . . . . . . . . .          0
+    NGRAV:  NUMBER OF GRAVITY LOADS . . . . . . . . . . .         0
+    NFUNC2D:  NUMBER OF USER 2D FUNCTIONS . . . . . . . .         0
+    NINIGRV:NUMBER OF INITIAL GRAVITY LOADS . . . . . . .         0
+    NCONLD: NUMBER OF CONCENTRATED LOADS. . . . . . . . .         0
+    NINVEL: NUMBER OF INITIAL VELOCITIES. . . . . . . . .         1
+    NPRELD: NUMBER OF PRESSURE LOADS. . . . . . . . . . .         0
+    NINIMAP1D: NUMBER OF INITIAL 1D MAPPING.. . . . . . .         0
+    NINIMAP2D: NUMBER OF INITIAL 2D MAPPING.. . . . . . .         0
+    NUMBER OF ACCELEROMETERS. . . . . . . . . . . . . . .         0
+    NUMBER OF SENSORS . . . . . . . . . . . . . . . . . .         0
+    NUMBER OF GAUGES. . . . . . . . . . . . . . . . . . .         0
+    NINTER: NUMBER OF INTERFACES. . . . . . . . . . . . .         1
+    NRWALL: NUMBER OF RIGID WALLS . . . . . . . . . . . .         0
+    NRBODY: NUMBER OF RIGID BODIES. . . . . . . . . . . .         0
+    NFXBODY: NUMBER OF FLEXIBLE BODIES. . . . . . . . . .         0
+    NCONX : NUMBER OF RIGID LINKS TO MADYMO BODIES. . . .         0
+    NODMAS: NUMBER OF ADDED NODAL MASSES. . . . . . . . .         0
+    NIMPDISP: NUMBER OF IMPOSED DISPLACEMENTS . . . . . .         0
+    NIMPVEL: NUMBER OF IMPOSED VELOCITIES . . . . . . . .         0
+    NIMPACC: NUMBER OF IMPOSED ACCELERATIONS . . . . . .          0
+    NRIVET: NUMBER OF RIVETS OR SPOT WELDS. . . . . . . .         0
+    NSECT : NUMBER OF SECTIONS SAVED (TIME HISTORY PLOTS)         0
+    NJOINT: NUMBER OF JOINTS. . . . . . . . . . . . . . .         0
+    NACTIV: NUMBER OF ELEMENT DEACTIVATION GROUPS . . . .         0
+    NDAMP:  NUMBER OF RAYLEIGH DAMPING GROUPS . . . . . .         0
+    NGJOINT: NUMBER OF GEAR TYPE JOINTS . . . . . . . . .         0
+    NUMMPC: NUMBER OF MULTI-POINT CONSTRAINTS . . . . . .         0
+    NR2RLNK: NUMBER OF EXTERNAL COUPLING LINKS . . . . .          0
+    NSUBDOM: NUMBER OF SUBDOMAINS . . . . . .. . . . . .          0
+    NVOLU:  NUMBER OF MONITORED VOLUMES . . . . . . . . .         0
+    NEIG:   NUMBER OF EIGEN AND STATIC MODES PROBLEMS . .         0
+    NBEM:   NUMBER OF BEM SOLVED PROBLEMS . . . . . . . .         0
+    NRBE2:  NUMBER OF RBE2 RIGID ELEMENTS . . . . . . . .         0
+    NRBE3:  NUMBER OF RBE3 CONSTRAINT ELEMENTS  . . . . .         0
+    INITIAL STRESS FILE =
+                                          FLAG ISIGI. . .         0
+
+
+    N2D3D : ANALYSIS TYPE: 0=3D,1=AXISYM,2=PLANE STRAIN .         0
+
+
+    ANALYSIS OPTIONS
+    ----------------
+
+    INTEG8 : 8 GAUSS POINT CONDENSED INTEGRATION . . . . .         0
+    IPARITH: PARALLEL ARITHMETIC FLAG (2 OFF, 1 0N). . . .         1
+    IUSERW : GENERAL USER WINDOW FLAG. . . . . . . . . . .         0
+    ISOLID : DEFAULT BRICK FORMULATION FLAG. . . . . . . .         1
+    ITET4  : DEFAULT TETRA4 FORMULATION FLAG . . . . . . .      1000
+    ITET10 : DEFAULT TETRA10 FORMULATION FLAG. . . . . . .      1000
+    ISMSTR : DEFAULT BRICK SMALL STRAIN FLAG . . . . . . .         0
+    ICPRE  : DEFAULT SOLID CONSTANT PRESSURE FLAG. . . . .         0
+    ISHELL : DEFAULT SHELL FORMULATION FLAG. . . . . . . .         1
+    ISST   : DEFAULT SHELL SMALL STRAIN FLAG . . . . . . .         0
+    ITHK   : DEFAULT SHELL THICKNESS VARIATION FLAG. . . .         0
+    IPLA   : DEFAULT PLANE STRESS PLASTICITY FLAG. . . . .         0
+    ISTR   : DEFAULT SHELL STRAIN COMPUTATION FLAG . . . .         1
+    ISHEA  : DEFAULT SHELL SHEAR COMPUTATION FLAG. . . . .         0
+    INSH   : SHELL INERTIA FLAG. . . . . . . . . . . . . .         0
+    ISH3N  : DEFAULT 3 NODE SHELL FORMULATION FLAG . . . .         2
+    NPTS   : SHELL PROPERTIES DEFAULT NUMBER OF           
+             INTEGRATION POINTS OR LAYERS. . . . . . . . .        -1
+    IFRAME : DEFAULT SOLID FRAME FORMULATION FLAG . . . .          1
+    IOFFSET: DEFAULT SHELL OFFSET FLAG. . . . . . . . . .          0
+    ICONTROL:DEFAULT SOLID DISTORTION CONTROL FLAG. . . .          1
+    ISHFRAM: LOCAL SHELL FRAME DEFINITION. . . . . . . . .         0
+
+
+    LAGRANGE MULTIPLIER OPTIONS
+    ---------------------------
+    LAGM_TOL:CONVERGENCE CRITERION. . . . . . . . . . . . 1.0000000000000E-11
+
+
+    NODAL MASS DISTRIBUTION FLAG . . . . . . . . .         0
+
+
+    SPEED PARAMETERS  
+    ----------------  
+
+    STARTER RUNNING ON. . . . . . . . . . . . . . . . . .         4 THREADS             
+    NUMBER OF SPMD DOMAINS. . . . . . . . . . . . . . . .         1
+    NUMBER OF THREADS PER DOMAIN. . . . . . . . . . . . .         4
+    ARCHITECTURE OPTIMIZATION . . . . . . . . . . . . . .        18, linux64             
+    SIZE OF ELEMENT BUFFER. . . . . . . . . . . . . . . .       128
+ 
+     INFO : OMP_NUM_THREADS SET, DEFAULT SETTING IGNORED
+  
+
+
+    EXTERNAL LIBRARY FOR USERS CODE INTERFACE  
+    -----------------------------------------  
+
+    LIBRARY NAME  . . . . . . . . . . . . . . . . . . . . /home/guanjs/codex_runs/sympy_full_fe_20261119/generated/golf_AB/libraduser_sympy.so
+    RADIOSS USERS CODE INTERFACE VERSION  . . . . . . . .2102011231
+
+
+    MATERIAL LAWS
+    -------------
+    NUMBER OF MATERIALS. . . . . . . . . =         3
+
+
+ USER01: generated SymPy invariant energy
+ Model SHA256: 5b29b1c544255e0e588cf27e7890da46023694b47b191f879833cb59e4b634c1
+ Initial shear modulus:   14.409186759296404
+ Bulk modulus:   1436.1156136765403
+
+
+     AB_core                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+     MATERIAL NUMBER . . . . . . . . . . . .=         1
+     USER MATERIAL LAW . . . . . . . . . . .=         1
+
+ USER01: generated SymPy invariant energy
+ Model SHA256: 19010a06154f4f8bfc86b1233ee6763abbd8b2205600c0cc3d1c5239235481ea
+ Initial shear modulus:   50.000000000000000
+ Bulk modulus:   483.33333333333343
+
+
+     AB_cover                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+     MATERIAL NUMBER . . . . . . . . . . . .=         2
+     USER MATERIAL LAW . . . . . . . . . . .=         1
+
+     Fixed_rigid_contact_surface
+        MATERIAL NUMBER . . . . . . . . . . . .=         3
+        MATERIAL LAW. . . . . . . . . . . . . .=         0
+
+       VOID MATERIAL                         
+       -------------                         
+
+
+     INITIAL DENSITY . . . . . . . . . . . .=  0.000000000000    
+     YOUNG MODULUS . . . . . . . . . . . . .=  0.000000000000    
+     POISSON'S RATIO . . . . . . . . . . . .=  0.000000000000    
+
+
+
+         PROPERTY SETS
+         -------------
+
+
+Nearly_incompressible_tetrahedra        
+     STANDARD SOLID PROPERTY SET
+     PROPERTY SET NUMBER . . . . . . . . . .=         1
+     SOLID FORMULATION FLAG. . . . . . . . .=        24
+     SMALL STRAIN FLAG . . . . . . . . . . .=         4
+     IALE FLAG (0:LAGRANGE,1:ALE,2:EULER). .=         0
+     SOLID STRESS PLASTICITY FLAG. . . . . .=         2
+     COROTATIONAL SYSTEM FLAG. . . . . . . .=         2
+     TETRA4 FORMULATION FLAG. . . . .  . . .=      1000
+     TETRA10 FORMULATION FLAG . . . .  . . .=      1000
+     CONSTANT PRESSURE FLAG. . . . . . . . .=         0
+     CONSTANT STRESS FLAG. . . . . . . . . .=         0
+     HOURGLASS NUMERICAL DAMPING . . . . . .= 0.1000000000000    
+     DEFAULT VALUE FOR QUADRATIC BULK. . . . 
+          VISCOSITY (QA) WILL BE USED. . . .=  1.100000000000    
+     EXCEPT IN CASE LAW 70 QA = 0.     
+     DEFAULT VALUE FOR LINEAR BULK . . . . . 
+          VISCOSITY (QB) WILL BE USED . . . = 5.0000000000000E-02
+     EXCEPT IN CASE LAW 70  QB = 0.     
+     HOURGLASS VISCOSITY . . . . . . . . . .=  0.000000000000    
+     NUMERICAL NAVIER STOKES VISCO. LAMBDA .=  0.000000000000    
+     NUMERICAL NAVIER STOKES VISCOSITY MU. .=  0.000000000000    
+     BRICK MINIMUM TIME STEP................=  0.000000000000    
+     POST PROCESSING STRAIN FLAG . . . . . .=         1
+     SOLID DISTORTION CONTROL FLAG . . . . .=         1
+
+     NUMBER OF INTEGRATION POINTS. .  . .  .=         1
+
+Rigid_plate_surface_support             
+     ISOTROPIC SHELL PROPERTY SET
+     PROPERTY SET NUMBER . . . . . . . . . .=         3
+     NUMBER OF INTEGRATION POINTS. . . . . .=         5
+     POST PROCESSING STRAIN FLAG . . . . . .=         1
+     SHELL THICKNESS . . . . . . . . . . . .=  5.000000000000    
+     SMALL STRAIN FLAG . . . . . . . . . . .=         1
+     SHELL FORMULATION FLAG. . . . . . . . .=         1
+     3NODE SHELL FORMULATION FLAG. . . . . .=         2
+     SHELL HOURGLASS MEMBRANE DAMPING. . . .= 1.0000000000000E-02
+     SHELL HOURGLASS FLEXURAL DAMPING. . . .= 1.0000000000000E-02
+     SHELL HOURGLASS ROTATIONAL DAMPING. . .= 1.0000000000000E-02
+     SHELL MEMBRANE DAMPING. . . . . . . . .=  0.000000000000    
+     SHEAR AREA REDUCTION FACTOR . . . . . .= 0.8333333333333    
+     ELEMENT DELETION PARAMETER. . . . . . .= 0.9999990000000    
+      > 0.0 : FRACTION OF FAILED THICKNESS   
+      < 0.0 : FRACTION OF FAILED INTG. POINTS
+     SHEAR FORMULATION FLAG. . . . . . . . .=         0
+     THICKNESS VARIATION FLAG. . . . . . . .=         0
+     PLASTICITY FORMULATION FLAG . . . . . .=         0
+     SHELL OFFSET POSITION FLAG . . . . . . =         0
+
+
+
+
+       PARTS
+       -----
+
+
+
+PART:         1,Spherical_core
+----
+     PROPERTY    :         1 (TYPE 14),Nearly_incompressible_tetrahedra
+     MATERIAL    :         1 (LAW  99),AB_core
+     SUBSET      :         0
+     FRAMEWORK   :         LAGRANGE
+
+PART:         2,Dimpled_cover
+----
+     PROPERTY    :         1 (TYPE 14),Nearly_incompressible_tetrahedra
+     MATERIAL    :         2 (LAW  99),AB_cover
+     SUBSET      :         0
+     FRAMEWORK   :         LAGRANGE
+
+PART:         3,Rigid_steel_grooved_face
+----
+     PROPERTY    :         3 (TYPE 01),Rigid_plate_surface_support
+     MATERIAL    :         3 (LAW  00),Fixed_rigid_contact_surface
+     SUBSET      :         0
+     FRAMEWORK   :         LAGRANGE
+     VIRT. THICKN:         0.000000000000    
+
+
+       HIERARCHICAL SUBSET ORGANIZATION
+       --------------------------------
+
+
+  
+  
+ SUBSET:         0,GLOBAL MODEL                                                                                                     
+ ~~~~~~
+  |
+  |________Part(s):         1,Spherical_core                          
+                            2,Dimpled_cover                           
+                            3,Rigid_steel_grooved_face                
+
+     BOUNDARY CONDITIONS                                                                 
+     -------------------                                                                 
+       NODE  TRANS. ROTAT.         SKEW
+
+  
+ SPMD IS CHECKING FOR ELEMENT DELETION IN : 
+ AB_FINE_SCALED_0001.rad                                                                                      
+ 
+ DOMAIN DECOMPOSITION USING MULTILEVEL KWAY
+ ------------------------------------------
+ DOMAIN DECOMPOSITION OPTIMIZED FOR PARALLEL ARITHMETIC ON
+ DOMAIN DECOMPOSITION : OPTIMIZED FOR BROADWELL PROCESSOR
+** INFO: SIMPLIFIED DOMAIN DECOMPOSITION
+
+    INTERFACES               
+  --------------             
+
+
+
+   INTERFACE NUMBER :         1 Dimple_cover_to_V_grooves
+
+WARNING ID :    614
+** WARNING IN INTERFACE DEFINITION
+DESCRIPTION :  
+   -- INTERFACE ID: 1
+   -- INTERFACE TITLE: Dimple_cover_to_V_grooves
+   IBAG FLAG SET WHEN NO MONITORED VOLUME IS DEFINED.
+   IBAG FLAG SET TO ZERO
+
+
+    TYPE==7   PARALLEL/AUTO IMPACTING           
+
+
+    BOUND. COND. DELETED AFTER IMPACT . . . . . IN X DIR       0
+       SECONDARY NODE  (1:YES 0:NO)                Y DIR       0
+                                                   Z DIR       0
+    CONSTANT STIFFNESS. . . . . . . . . . . . .   1000.000000000    
+    VARIABLE GAP FLAG . . . . . . . . . . . . .             1000
+    MINIMUM GAP . . . . . . . . . . . . . . . .  5.0000000000000E-02
+    %MESHSIZE TAKEN INTO ACCOUNT FOR            
+    CALCULATION OF MAXIMUM GAP(IGAP = 3). . . .   0.000000000000    
+    FLAGREMNODE : NOT CONSIDER NEIGHBORING      
+    NODES IN CASE OF ELEMENT SIZE < GAP VALUE .                1
+    DE-ACTIVATION FLAG IF CONFLICT W/ TYPE2 . .                3
+    START TIME. . . . . . . . . . . . . . . . .   0.000000000000    
+    STOP TIME . . . . . . . . . . . . . . . . .  1.0000000000000E+30
+    BUCKET FACTOR . . . . . . . . . . . . . . .  0.2000000000000    
+    DE-ACTIVATION OF INITIAL PENETRATIONS . . .             1000
+    MAXIMUM INITIAL PENETRATION FACTOR. . . . .   0.000000000000    
+    CRITICAL DAMPING FACTOR . . . . . . . . . .  1.0000000000000E-20
+    FRICTION CRITICAL DAMPING FACTOR. . . . . .  1.0000000000000E-20
+    QUADRATIC DAMPING FLAG. . . . . . . . . . .                0
+    FORMULATION LEVEL . . . . . . . . . . . . .                0
+    MEAN POSSIBLE NUMBER OF IMPACT/NODE . . . .                4
+
+    DELETION FLAG ON FAILURE OF MAIN ELEMENT (1:YES-ALL/2:YES-ANY) :  1000
+
+    FRICTION FORMULATION: TOTAL (VISCOUS) FORMULATION
+    FRICTION FILTERING FLAG. . . . . . . . .          0
+    FILTERING FACTOR . . . . . . . . . . . .   0.000000000000    
+
+    FRICTION MODEL 0 (Coulomb Law) :
+      FRICTION COEFFICIENT . . . . . . . . .   0.000000000000    
+
+      SECONDARY SURFACE INPUT BY NODES
+      MAIN SURFACE INPUT BY SEGMENTS
+
+
+ INTERFACE NUMBER. . . . . . . . . . . . . .         1
+ INTERFACE TYPE. . . . . . . . . . . . . . .     7
+
+
+WARNING ID :     94
+** WARNING IN INTERFACE GAP
+DESCRIPTION :  
+   -- INTERFACE ID: 1
+   -- INTERFACE TITLE: Dimple_cover_to_V_grooves
+   INPUT GAPmin 5.0000000000000E-02 > (MINIMUM MAIN ELEMENT EDGE LENGTH) / 2
+   FOR SELF CONTACT, ARTIFICIAL STIFFENING CAN OCCUR IF AN ELEMENT IS COMPRESSED
+   TO PREVENT THIS WARNING, DEFINE GAPmin < 5.0000000000000E-02
+  POSSIBLE IMPACT NUMBER:          82  (<=           1 *NSN)
+ 
+ --------------------------------------
+ NEW DOMAIN DECOMPOSITION FOR OPTIMIZATION
+ --------------------------------------
+ 
+ DOMAIN DECOMPOSITION USING MULTILEVEL KWAY
+ ------------------------------------------
+ DOMAIN DECOMPOSITION OPTIMIZED FOR PARALLEL ARITHMETIC ON
+ DOMAIN DECOMPOSITION : OPTIMIZED FOR BROADWELL PROCESSOR
+** INFO: SIMPLIFIED DOMAIN DECOMPOSITION
+
+    INTERFACES               
+  --------------             
+
+
+
+   INTERFACE NUMBER :         1 Dimple_cover_to_V_grooves
+
+WARNING ID :    614
+** WARNING IN INTERFACE DEFINITION
+DESCRIPTION :  
+   -- INTERFACE ID: 1
+   -- INTERFACE TITLE: Dimple_cover_to_V_grooves
+   IBAG FLAG SET WHEN NO MONITORED VOLUME IS DEFINED.
+   IBAG FLAG SET TO ZERO
+
+
+    TYPE==7   PARALLEL/AUTO IMPACTING           
+
+
+    BOUND. COND. DELETED AFTER IMPACT . . . . . IN X DIR       0
+       SECONDARY NODE  (1:YES 0:NO)                Y DIR       0
+                                                   Z DIR       0
+    CONSTANT STIFFNESS. . . . . . . . . . . . .   1000.000000000    
+    VARIABLE GAP FLAG . . . . . . . . . . . . .             1000
+    MINIMUM GAP . . . . . . . . . . . . . . . .  5.0000000000000E-02
+    %MESHSIZE TAKEN INTO ACCOUNT FOR            
+    CALCULATION OF MAXIMUM GAP(IGAP = 3). . . .   0.000000000000    
+    FLAGREMNODE : NOT CONSIDER NEIGHBORING      
+    NODES IN CASE OF ELEMENT SIZE < GAP VALUE .                1
+    DE-ACTIVATION FLAG IF CONFLICT W/ TYPE2 . .                3
+    START TIME. . . . . . . . . . . . . . . . .   0.000000000000    
+    STOP TIME . . . . . . . . . . . . . . . . .  1.0000000000000E+30
+    BUCKET FACTOR . . . . . . . . . . . . . . .  0.2000000000000    
+    DE-ACTIVATION OF INITIAL PENETRATIONS . . .             1000
+    MAXIMUM INITIAL PENETRATION FACTOR. . . . .   0.000000000000    
+    CRITICAL DAMPING FACTOR . . . . . . . . . .  1.0000000000000E-20
+    FRICTION CRITICAL DAMPING FACTOR. . . . . .  1.0000000000000E-20
+    QUADRATIC DAMPING FLAG. . . . . . . . . . .                0
+    FORMULATION LEVEL . . . . . . . . . . . . .                0
+    MEAN POSSIBLE NUMBER OF IMPACT/NODE . . . .                4
+
+    DELETION FLAG ON FAILURE OF MAIN ELEMENT (1:YES-ALL/2:YES-ANY) :  1000
+
+    FRICTION FORMULATION: TOTAL (VISCOUS) FORMULATION
+    FRICTION FILTERING FLAG. . . . . . . . .          0
+    FILTERING FACTOR . . . . . . . . . . . .   0.000000000000    
+
+    FRICTION MODEL 0 (Coulomb Law) :
+      FRICTION COEFFICIENT . . . . . . . . .   0.000000000000    
+
+      SECONDARY SURFACE INPUT BY NODES
+      MAIN SURFACE INPUT BY SEGMENTS
+
+
+ INTERFACE NUMBER. . . . . . . . . . . . . .         1
+ INTERFACE TYPE. . . . . . . . . . . . . . .     7
+
+
+WARNING ID :     94
+** WARNING IN INTERFACE GAP
+DESCRIPTION :  
+   -- INTERFACE ID: 1
+   -- INTERFACE TITLE: Dimple_cover_to_V_grooves
+   INPUT GAPmin 5.0000000000000E-02 > (MINIMUM MAIN ELEMENT EDGE LENGTH) / 2
+   FOR SELF CONTACT, ARTIFICIAL STIFFENING CAN OCCUR IF AN ELEMENT IS COMPRESSED
+   TO PREVENT THIS WARNING, DEFINE GAPmin < 5.0000000000000E-02
+  POSSIBLE IMPACT NUMBER:          82  (<=           1 *NSN)
+
+
+
+ BRICK GROUP         1 VECTORIZATION CODE =    0
+ BRICK GROUP         2 VECTORIZATION CODE =    0
+ BRICK GROUP         3 VECTORIZATION CODE =    0
+ BRICK GROUP         4 VECTORIZATION CODE =    0
+ BRICK GROUP         5 VECTORIZATION CODE =    0
+ BRICK GROUP         6 VECTORIZATION CODE =    0
+ BRICK GROUP         7 VECTORIZATION CODE =    0
+ BRICK GROUP         8 VECTORIZATION CODE =    0
+ BRICK GROUP         9 VECTORIZATION CODE =    0
+ BRICK GROUP        10 VECTORIZATION CODE =    0
+ BRICK GROUP        11 VECTORIZATION CODE =    0
+ BRICK GROUP        12 VECTORIZATION CODE =    0
+ BRICK GROUP        13 VECTORIZATION CODE =    0
+ BRICK GROUP        14 VECTORIZATION CODE =    0
+ BRICK GROUP        15 VECTORIZATION CODE =    0
+ BRICK GROUP        16 VECTORIZATION CODE =    0
+ BRICK GROUP        17 VECTORIZATION CODE =    0
+ BRICK GROUP        18 VECTORIZATION CODE =    0
+ BRICK GROUP        19 VECTORIZATION CODE =    0
+ BRICK GROUP        20 VECTORIZATION CODE =    0
+ BRICK GROUP        21 VECTORIZATION CODE =    0
+ BRICK GROUP        22 VECTORIZATION CODE =    0
+ BRICK GROUP        23 VECTORIZATION CODE =    0
+ BRICK GROUP        24 VECTORIZATION CODE =    0
+ BRICK GROUP        25 VECTORIZATION CODE =    0
+ BRICK GROUP        26 VECTORIZATION CODE =    0
+ BRICK GROUP        27 VECTORIZATION CODE =    0
+ BRICK GROUP        28 VECTORIZATION CODE =    0
+ BRICK GROUP        29 VECTORIZATION CODE =    0
+ BRICK GROUP        30 VECTORIZATION CODE =    0
+ BRICK GROUP        31 VECTORIZATION CODE =    0
+ BRICK GROUP        32 VECTORIZATION CODE =    0
+ BRICK GROUP        33 VECTORIZATION CODE =    0
+ BRICK GROUP        34 VECTORIZATION CODE =    0
+ BRICK GROUP        35 VECTORIZATION CODE =    0
+ BRICK GROUP        36 VECTORIZATION CODE =    0
+ BRICK GROUP        37 VECTORIZATION CODE =    0
+ BRICK GROUP        38 VECTORIZATION CODE =    0
+ BRICK GROUP        39 VECTORIZATION CODE =    0
+ BRICK GROUP        40 VECTORIZATION CODE =    0
+ BRICK GROUP        41 VECTORIZATION CODE =    0
+ BRICK GROUP        42 VECTORIZATION CODE =    0
+ BRICK GROUP        43 VECTORIZATION CODE =    0
+ BRICK GROUP        44 VECTORIZATION CODE =    0
+ BRICK GROUP        45 VECTORIZATION CODE =    0
+ BRICK GROUP        46 VECTORIZATION CODE =    0
+ BRICK GROUP        47 VECTORIZATION CODE =    0
+ BRICK GROUP        48 VECTORIZATION CODE =    0
+ BRICK GROUP        49 VECTORIZATION CODE =    0
+ BRICK GROUP        50 VECTORIZATION CODE =    0
+ BRICK GROUP        51 VECTORIZATION CODE =    0
+ BRICK GROUP        52 VECTORIZATION CODE =    0
+ BRICK GROUP        53 VECTORIZATION CODE =    0
+ BRICK GROUP        54 VECTORIZATION CODE =    0
+ BRICK GROUP        55 VECTORIZATION CODE =    0
+ BRICK GROUP        56 VECTORIZATION CODE =    0
+ BRICK GROUP        57 VECTORIZATION CODE =    0
+ BRICK GROUP        58 VECTORIZATION CODE =    0
+ BRICK GROUP        59 VECTORIZATION CODE =    0
+ BRICK GROUP        60 VECTORIZATION CODE =    0
+ BRICK GROUP        61 VECTORIZATION CODE =    0
+ BRICK GROUP        62 VECTORIZATION CODE =    0
+ BRICK GROUP        63 VECTORIZATION CODE =    0
+ BRICK GROUP        64 VECTORIZATION CODE =    0
+ BRICK GROUP        65 VECTORIZATION CODE =    0
+ BRICK GROUP        66 VECTORIZATION CODE =    0
+ BRICK GROUP        67 VECTORIZATION CODE =    0
+ BRICK GROUP        68 VECTORIZATION CODE =    0
+ BRICK GROUP        69 VECTORIZATION CODE =    0
+ BRICK GROUP        70 VECTORIZATION CODE =    0
+ BRICK GROUP        71 VECTORIZATION CODE =    0
+ BRICK GROUP        72 VECTORIZATION CODE =    0
+ BRICK GROUP        73 VECTORIZATION CODE =    0
+ BRICK GROUP        74 VECTORIZATION CODE =    0
+ BRICK GROUP        75 VECTORIZATION CODE =    0
+ BRICK GROUP        76 VECTORIZATION CODE =    0
+ BRICK GROUP        77 VECTORIZATION CODE =    0
+ BRICK GROUP        78 VECTORIZATION CODE =    0
+ BRICK GROUP        79 VECTORIZATION CODE =    0
+ BRICK GROUP        80 VECTORIZATION CODE =    0
+ BRICK GROUP        81 VECTORIZATION CODE =    0
+ BRICK GROUP        82 VECTORIZATION CODE =    0
+ BRICK GROUP        83 VECTORIZATION CODE =    0
+ BRICK GROUP        84 VECTORIZATION CODE =    0
+ BRICK GROUP        85 VECTORIZATION CODE =    0
+ BRICK GROUP        86 VECTORIZATION CODE =    0
+ BRICK GROUP        87 VECTORIZATION CODE =    0
+ BRICK GROUP        88 VECTORIZATION CODE =    0
+ BRICK GROUP        89 VECTORIZATION CODE =    0
+ BRICK GROUP        90 VECTORIZATION CODE =    0
+ BRICK GROUP        91 VECTORIZATION CODE =    0
+ BRICK GROUP        92 VECTORIZATION CODE =    0
+ BRICK GROUP        93 VECTORIZATION CODE =    0
+ BRICK GROUP        94 VECTORIZATION CODE =    0
+ BRICK GROUP        95 VECTORIZATION CODE =    0
+ BRICK GROUP        96 VECTORIZATION CODE =    0
+ BRICK GROUP        97 VECTORIZATION CODE =    0
+ BRICK GROUP        98 VECTORIZATION CODE =    0
+ BRICK GROUP        99 VECTORIZATION CODE =    0
+ BRICK GROUP       100 VECTORIZATION CODE =    0
+ BRICK GROUP       101 VECTORIZATION CODE =    0
+ BRICK GROUP       102 VECTORIZATION CODE =    0
+ BRICK GROUP       103 VECTORIZATION CODE =    0
+ BRICK GROUP       104 VECTORIZATION CODE =    0
+ BRICK GROUP       105 VECTORIZATION CODE =    0
+ BRICK GROUP       106 VECTORIZATION CODE =    0
+ BRICK GROUP       107 VECTORIZATION CODE =    0
+ BRICK GROUP       108 VECTORIZATION CODE =    0
+ BRICK GROUP       109 VECTORIZATION CODE =    0
+ BRICK GROUP       110 VECTORIZATION CODE =    0
+ BRICK GROUP       111 VECTORIZATION CODE =    0
+ BRICK GROUP       112 VECTORIZATION CODE =    0
+ BRICK GROUP       113 VECTORIZATION CODE =    0
+ BRICK GROUP       114 VECTORIZATION CODE =    0
+ BRICK GROUP       115 VECTORIZATION CODE =    0
+ BRICK GROUP       116 VECTORIZATION CODE =    0
+ BRICK GROUP       117 VECTORIZATION CODE =    0
+ BRICK GROUP       118 VECTORIZATION CODE =    0
+ BRICK GROUP       119 VECTORIZATION CODE =    0
+ BRICK GROUP       120 VECTORIZATION CODE =    0
+ BRICK GROUP       121 VECTORIZATION CODE =    0
+ BRICK GROUP       122 VECTORIZATION CODE =    0
+ BRICK GROUP       123 VECTORIZATION CODE =    0
+ BRICK GROUP       124 VECTORIZATION CODE =    0
+ BRICK GROUP       125 VECTORIZATION CODE =    0
+ BRICK GROUP       126 VECTORIZATION CODE =    0
+ BRICK GROUP       127 VECTORIZATION CODE =    0
+ BRICK GROUP       128 VECTORIZATION CODE =    0
+ BRICK GROUP       129 VECTORIZATION CODE =    0
+ BRICK GROUP       130 VECTORIZATION CODE =    0
+ BRICK GROUP       131 VECTORIZATION CODE =    0
+ BRICK GROUP       132 VECTORIZATION CODE =    0
+ BRICK GROUP       133 VECTORIZATION CODE =    0
+ BRICK GROUP       134 VECTORIZATION CODE =    0
+ BRICK GROUP       135 VECTORIZATION CODE =    0
+ BRICK GROUP       136 VECTORIZATION CODE =    0
+ BRICK GROUP       137 VECTORIZATION CODE =    0
+ BRICK GROUP       138 VECTORIZATION CODE =    0
+ BRICK GROUP       139 VECTORIZATION CODE =    0
+ BRICK GROUP       140 VECTORIZATION CODE =    0
+ BRICK GROUP       141 VECTORIZATION CODE =    0
+ BRICK GROUP       142 VECTORIZATION CODE =    0
+ BRICK GROUP       143 VECTORIZATION CODE =    0
+ BRICK GROUP       144 VECTORIZATION CODE =    0
+ BRICK GROUP       145 VECTORIZATION CODE =    0
+ BRICK GROUP       146 VECTORIZATION CODE =    0
+ BRICK GROUP       147 VECTORIZATION CODE =    0
+ BRICK GROUP       148 VECTORIZATION CODE =    0
+ BRICK GROUP       149 VECTORIZATION CODE =    0
+ BRICK GROUP       150 VECTORIZATION CODE =    0
+ BRICK GROUP       151 VECTORIZATION CODE =    0
+ BRICK GROUP       152 VECTORIZATION CODE =    0
+ BRICK GROUP       153 VECTORIZATION CODE =    0
+ BRICK GROUP       154 VECTORIZATION CODE =    0
+ BRICK GROUP       155 VECTORIZATION CODE =    0
+ BRICK GROUP       156 VECTORIZATION CODE =    0
+ BRICK GROUP       157 VECTORIZATION CODE =    0
+ BRICK GROUP       158 VECTORIZATION CODE =    0
+ BRICK GROUP       159 VECTORIZATION CODE =    0
+ BRICK GROUP       160 VECTORIZATION CODE =    0
+ BRICK GROUP       161 VECTORIZATION CODE =    0
+ BRICK GROUP       162 VECTORIZATION CODE =    0
+ BRICK GROUP       163 VECTORIZATION CODE =    0
+ BRICK GROUP       164 VECTORIZATION CODE =    0
+ BRICK GROUP       165 VECTORIZATION CODE =    0
+ BRICK GROUP       166 VECTORIZATION CODE =    0
+ BRICK GROUP       167 VECTORIZATION CODE =    0
+ BRICK GROUP       168 VECTORIZATION CODE =    0
+ BRICK GROUP       169 VECTORIZATION CODE =    0
+ BRICK GROUP       170 VECTORIZATION CODE =    0
+ BRICK GROUP       171 VECTORIZATION CODE =    0
+ BRICK GROUP       172 VECTORIZATION CODE =    0
+ BRICK GROUP       173 VECTORIZATION CODE =    0
+ BRICK GROUP       174 VECTORIZATION CODE =    0
+ BRICK GROUP       175 VECTORIZATION CODE =    0
+ BRICK GROUP       176 VECTORIZATION CODE =    0
+ BRICK GROUP       177 VECTORIZATION CODE =    0
+ BRICK GROUP       178 VECTORIZATION CODE =    0
+ BRICK GROUP       179 VECTORIZATION CODE =    0
+ BRICK GROUP       180 VECTORIZATION CODE =    0
+ BRICK GROUP       181 VECTORIZATION CODE =    0
+ BRICK GROUP       182 VECTORIZATION CODE =    0
+ BRICK GROUP       183 VECTORIZATION CODE =    0
+ BRICK GROUP       184 VECTORIZATION CODE =    0
+ BRICK GROUP       185 VECTORIZATION CODE =    0
+ BRICK GROUP       186 VECTORIZATION CODE =    0
+ BRICK GROUP       187 VECTORIZATION CODE =    0
+ BRICK GROUP       188 VECTORIZATION CODE =    0
+ BRICK GROUP       189 VECTORIZATION CODE =    0
+ BRICK GROUP       190 VECTORIZATION CODE =    0
+ BRICK GROUP       191 VECTORIZATION CODE =    0
+ BRICK GROUP       192 VECTORIZATION CODE =    0
+ BRICK GROUP       193 VECTORIZATION CODE =    0
+ BRICK GROUP       194 VECTORIZATION CODE =    0
+ BRICK GROUP       195 VECTORIZATION CODE =    0
+ BRICK GROUP       196 VECTORIZATION CODE =    0
+ BRICK GROUP       197 VECTORIZATION CODE =    0
+ BRICK GROUP       198 VECTORIZATION CODE =    0
+ BRICK GROUP       199 VECTORIZATION CODE =    0
+ BRICK GROUP       200 VECTORIZATION CODE =    0
+ BRICK GROUP       201 VECTORIZATION CODE =    0
+ BRICK GROUP       202 VECTORIZATION CODE =    0
+ BRICK GROUP       203 VECTORIZATION CODE =    0
+ BRICK GROUP       204 VECTORIZATION CODE =    0
+ BRICK GROUP       205 VECTORIZATION CODE =    0
+ BRICK GROUP       206 VECTORIZATION CODE =    0
+ BRICK GROUP       207 VECTORIZATION CODE =    0
+ BRICK GROUP       208 VECTORIZATION CODE =    0
+ BRICK GROUP       209 VECTORIZATION CODE =    0
+ BRICK GROUP       210 VECTORIZATION CODE =    0
+ BRICK GROUP       211 VECTORIZATION CODE =    0
+ BRICK GROUP       212 VECTORIZATION CODE =    0
+ BRICK GROUP       213 VECTORIZATION CODE =    0
+ BRICK GROUP       214 VECTORIZATION CODE =    0
+ BRICK GROUP       215 VECTORIZATION CODE =    0
+ BRICK GROUP       216 VECTORIZATION CODE =    0
+ BRICK GROUP       217 VECTORIZATION CODE =    0
+ BRICK GROUP       218 VECTORIZATION CODE =    0
+ BRICK GROUP       219 VECTORIZATION CODE =    0
+ BRICK GROUP       220 VECTORIZATION CODE =    0
+ BRICK GROUP       221 VECTORIZATION CODE =    0
+ BRICK GROUP       222 VECTORIZATION CODE =    0
+ BRICK GROUP       223 VECTORIZATION CODE =    0
+ BRICK GROUP       224 VECTORIZATION CODE =    0
+ BRICK GROUP       225 VECTORIZATION CODE =    0
+ BRICK GROUP       226 VECTORIZATION CODE =    0
+ BRICK GROUP       227 VECTORIZATION CODE =    0
+ BRICK GROUP       228 VECTORIZATION CODE =    0
+ BRICK GROUP       229 VECTORIZATION CODE =    0
+ BRICK GROUP       230 VECTORIZATION CODE =    0
+ BRICK GROUP       231 VECTORIZATION CODE =    0
+ BRICK GROUP       232 VECTORIZATION CODE =    0
+ BRICK GROUP       233 VECTORIZATION CODE =    0
+ BRICK GROUP       234 VECTORIZATION CODE =    0
+ BRICK GROUP       235 VECTORIZATION CODE =    0
+ BRICK GROUP       236 VECTORIZATION CODE =    0
+ BRICK GROUP       237 VECTORIZATION CODE =    0
+ BRICK GROUP       238 VECTORIZATION CODE =    0
+ BRICK GROUP       239 VECTORIZATION CODE =    0
+ BRICK GROUP       240 VECTORIZATION CODE =    0
+ BRICK GROUP       241 VECTORIZATION CODE =    0
+ BRICK GROUP       242 VECTORIZATION CODE =    0
+ BRICK GROUP       243 VECTORIZATION CODE =    0
+ BRICK GROUP       244 VECTORIZATION CODE =    0
+ BRICK GROUP       245 VECTORIZATION CODE =    0
+ BRICK GROUP       246 VECTORIZATION CODE =    0
+ BRICK GROUP       247 VECTORIZATION CODE =    0
+ BRICK GROUP       248 VECTORIZATION CODE =    0
+ BRICK GROUP       249 VECTORIZATION CODE =    0
+ BRICK GROUP       250 VECTORIZATION CODE =    0
+ BRICK GROUP       251 VECTORIZATION CODE =    0
+ BRICK GROUP       252 VECTORIZATION CODE =    0
+ BRICK GROUP       253 VECTORIZATION CODE =    0
+ BRICK GROUP       254 VECTORIZATION CODE =    0
+ BRICK GROUP       255 VECTORIZATION CODE =    0
+ BRICK GROUP       256 VECTORIZATION CODE =    0
+ BRICK GROUP       257 VECTORIZATION CODE =    0
+ BRICK GROUP       258 VECTORIZATION CODE =    0
+ BRICK GROUP       259 VECTORIZATION CODE =    0
+ BRICK GROUP       260 VECTORIZATION CODE =    0
+ BRICK GROUP       261 VECTORIZATION CODE =    0
+ BRICK GROUP       262 VECTORIZATION CODE =    0
+ BRICK GROUP       263 VECTORIZATION CODE =    0
+ BRICK GROUP       264 VECTORIZATION CODE =    0
+ BRICK GROUP       265 VECTORIZATION CODE =    0
+ BRICK GROUP       266 VECTORIZATION CODE =    0
+ BRICK GROUP       267 VECTORIZATION CODE =    0
+ BRICK GROUP       268 VECTORIZATION CODE =    0
+ BRICK GROUP       269 VECTORIZATION CODE =    0
+ BRICK GROUP       270 VECTORIZATION CODE =    0
+ BRICK GROUP       271 VECTORIZATION CODE =    0
+ BRICK GROUP       272 VECTORIZATION CODE =    0
+ BRICK GROUP       273 VECTORIZATION CODE =    0
+ BRICK GROUP       274 VECTORIZATION CODE =    0
+ BRICK GROUP       275 VECTORIZATION CODE =    0
+ BRICK GROUP       276 VECTORIZATION CODE =    0
+ BRICK GROUP       277 VECTORIZATION CODE =    0
+ BRICK GROUP       278 VECTORIZATION CODE =    0
+ BRICK GROUP       279 VECTORIZATION CODE =    0
+ BRICK GROUP       280 VECTORIZATION CODE =    0
+ BRICK GROUP       281 VECTORIZATION CODE =    0
+ BRICK GROUP       282 VECTORIZATION CODE =    0
+ BRICK GROUP       283 VECTORIZATION CODE =    0
+ BRICK GROUP       284 VECTORIZATION CODE =    0
+ BRICK GROUP       285 VECTORIZATION CODE =    0
+ BRICK GROUP       286 VECTORIZATION CODE =    0
+ BRICK GROUP       287 VECTORIZATION CODE =    0
+ BRICK GROUP       288 VECTORIZATION CODE =    0
+ BRICK GROUP       289 VECTORIZATION CODE =    0
+ BRICK GROUP       290 VECTORIZATION CODE =    0
+ BRICK GROUP       291 VECTORIZATION CODE =    0
+ BRICK GROUP       292 VECTORIZATION CODE =    0
+ BRICK GROUP       293 VECTORIZATION CODE =    0
+ BRICK GROUP       294 VECTORIZATION CODE =    0
+ BRICK GROUP       295 VECTORIZATION CODE =    0
+ BRICK GROUP       296 VECTORIZATION CODE =    0
+ BRICK GROUP       297 VECTORIZATION CODE =    0
+ BRICK GROUP       298 VECTORIZATION CODE =    0
+ BRICK GROUP       299 VECTORIZATION CODE =    0
+ BRICK GROUP       300 VECTORIZATION CODE =    0
+ BRICK GROUP       301 VECTORIZATION CODE =    0
+ BRICK GROUP       302 VECTORIZATION CODE =    0
+ BRICK GROUP       303 VECTORIZATION CODE =    0
+ BRICK GROUP       304 VECTORIZATION CODE =    0
+ BRICK GROUP       305 VECTORIZATION CODE =    0
+ BRICK GROUP       306 VECTORIZATION CODE =    0
+ BRICK GROUP       307 VECTORIZATION CODE =    0
+ BRICK GROUP       308 VECTORIZATION CODE =    0
+ BRICK GROUP       309 VECTORIZATION CODE =    0
+ BRICK GROUP       310 VECTORIZATION CODE =    0
+ BRICK GROUP       311 VECTORIZATION CODE =    0
+ BRICK GROUP       312 VECTORIZATION CODE =    0
+ BRICK GROUP       313 VECTORIZATION CODE =    0
+ BRICK GROUP       314 VECTORIZATION CODE =    0
+ BRICK GROUP       315 VECTORIZATION CODE =    0
+ BRICK GROUP       316 VECTORIZATION CODE =    0
+ BRICK GROUP       317 VECTORIZATION CODE =    0
+ BRICK GROUP       318 VECTORIZATION CODE =    0
+ BRICK GROUP       319 VECTORIZATION CODE =    0
+ BRICK GROUP       320 VECTORIZATION CODE =    0
+ BRICK GROUP       321 VECTORIZATION CODE =    0
+ BRICK GROUP       322 VECTORIZATION CODE =    0
+ BRICK GROUP       323 VECTORIZATION CODE =    0
+ BRICK GROUP       324 VECTORIZATION CODE =    0
+ BRICK GROUP       325 VECTORIZATION CODE =    0
+ BRICK GROUP       326 VECTORIZATION CODE =    0
+ BRICK GROUP       327 VECTORIZATION CODE =    0
+ BRICK GROUP       328 VECTORIZATION CODE =    0
+ BRICK GROUP       329 VECTORIZATION CODE =    0
+ BRICK GROUP       330 VECTORIZATION CODE =    0
+ BRICK GROUP       331 VECTORIZATION CODE =    0
+ BRICK GROUP       332 VECTORIZATION CODE =    0
+ BRICK GROUP       333 VECTORIZATION CODE =    0
+ BRICK GROUP       334 VECTORIZATION CODE =    0
+ BRICK GROUP       335 VECTORIZATION CODE =    0
+ BRICK GROUP       336 VECTORIZATION CODE =    0
+ BRICK GROUP       337 VECTORIZATION CODE =    0
+ BRICK GROUP       338 VECTORIZATION CODE =    0
+ BRICK GROUP       339 VECTORIZATION CODE =    0
+ BRICK GROUP       340 VECTORIZATION CODE =    0
+ BRICK GROUP       341 VECTORIZATION CODE =    0
+ BRICK GROUP       342 VECTORIZATION CODE =    0
+ BRICK GROUP       343 VECTORIZATION CODE =    0
+ BRICK GROUP       344 VECTORIZATION CODE =    0
+ BRICK GROUP       345 VECTORIZATION CODE =    0
+ BRICK GROUP       346 VECTORIZATION CODE =    0
+ BRICK GROUP       347 VECTORIZATION CODE =    0
+ BRICK GROUP       348 VECTORIZATION CODE =    0
+ BRICK GROUP       349 VECTORIZATION CODE =    0
+ BRICK GROUP       350 VECTORIZATION CODE =    0
+ BRICK GROUP       351 VECTORIZATION CODE =    0
+ BRICK GROUP       352 VECTORIZATION CODE =    0
+ BRICK GROUP       353 VECTORIZATION CODE =    0
+ BRICK GROUP       354 VECTORIZATION CODE =    0
+ BRICK GROUP       355 VECTORIZATION CODE =    0
+ BRICK GROUP       356 VECTORIZATION CODE =    0
+ BRICK GROUP       357 VECTORIZATION CODE =    0
+ BRICK GROUP       358 VECTORIZATION CODE =    0
+ BRICK GROUP       359 VECTORIZATION CODE =    0
+ BRICK GROUP       360 VECTORIZATION CODE =    0
+ BRICK GROUP       361 VECTORIZATION CODE =    0
+ BRICK GROUP       362 VECTORIZATION CODE =    0
+ BRICK GROUP       363 VECTORIZATION CODE =    0
+ BRICK GROUP       364 VECTORIZATION CODE =    0
+ BRICK GROUP       365 VECTORIZATION CODE =    0
+ BRICK GROUP       366 VECTORIZATION CODE =    0
+ BRICK GROUP       367 VECTORIZATION CODE =    0
+ BRICK GROUP       368 VECTORIZATION CODE =    0
+ BRICK GROUP       369 VECTORIZATION CODE =    0
+ BRICK GROUP       370 VECTORIZATION CODE =    0
+ BRICK GROUP       371 VECTORIZATION CODE =    0
+ BRICK GROUP       372 VECTORIZATION CODE =    0
+ BRICK GROUP       373 VECTORIZATION CODE =    0
+ BRICK GROUP       374 VECTORIZATION CODE =    0
+ BRICK GROUP       375 VECTORIZATION CODE =    0
+ BRICK GROUP       376 VECTORIZATION CODE =    0
+ BRICK GROUP       377 VECTORIZATION CODE =    0
+ BRICK GROUP       378 VECTORIZATION CODE =    0
+ BRICK GROUP       379 VECTORIZATION CODE =    0
+ BRICK GROUP       380 VECTORIZATION CODE =    0
+ BRICK GROUP       381 VECTORIZATION CODE =    0
+ BRICK GROUP       382 VECTORIZATION CODE =    0
+ BRICK GROUP       383 VECTORIZATION CODE =    0
+ BRICK GROUP       384 VECTORIZATION CODE =    0
+ BRICK GROUP       385 VECTORIZATION CODE =    0
+ BRICK GROUP       386 VECTORIZATION CODE =    0
+ BRICK GROUP       387 VECTORIZATION CODE =    0
+ BRICK GROUP       388 VECTORIZATION CODE =    0
+ BRICK GROUP       389 VECTORIZATION CODE =    0
+ BRICK GROUP       390 VECTORIZATION CODE =    0
+ BRICK GROUP       391 VECTORIZATION CODE =    0
+ BRICK GROUP       392 VECTORIZATION CODE =    0
+ BRICK GROUP       393 VECTORIZATION CODE =    0
+ BRICK GROUP       394 VECTORIZATION CODE =    0
+ BRICK GROUP       395 VECTORIZATION CODE =    0
+ BRICK GROUP       396 VECTORIZATION CODE =    0
+ BRICK GROUP       397 VECTORIZATION CODE =    0
+ BRICK GROUP       398 VECTORIZATION CODE =    0
+ BRICK GROUP       399 VECTORIZATION CODE =    0
+ BRICK GROUP       400 VECTORIZATION CODE =    0
+ BRICK GROUP       401 VECTORIZATION CODE =    0
+ BRICK GROUP       402 VECTORIZATION CODE =    0
+ BRICK GROUP       403 VECTORIZATION CODE =    0
+ BRICK GROUP       404 VECTORIZATION CODE =    0
+ BRICK GROUP       405 VECTORIZATION CODE =    0
+ BRICK GROUP       406 VECTORIZATION CODE =    0
+ BRICK GROUP       407 VECTORIZATION CODE =    0
+ BRICK GROUP       408 VECTORIZATION CODE =    0
+ BRICK GROUP       409 VECTORIZATION CODE =    0
+ BRICK GROUP       410 VECTORIZATION CODE =    0
+ BRICK GROUP       411 VECTORIZATION CODE =    0
+ BRICK GROUP       412 VECTORIZATION CODE =    0
+ BRICK GROUP       413 VECTORIZATION CODE =    0
+ BRICK GROUP       414 VECTORIZATION CODE =    0
+ BRICK GROUP       415 VECTORIZATION CODE =    0
+ BRICK GROUP       416 VECTORIZATION CODE =    0
+ BRICK GROUP       417 VECTORIZATION CODE =    0
+ BRICK GROUP       418 VECTORIZATION CODE =    0
+ BRICK GROUP       419 VECTORIZATION CODE =    0
+ BRICK GROUP       420 VECTORIZATION CODE =    0
+ BRICK GROUP       421 VECTORIZATION CODE =    0
+ BRICK GROUP       422 VECTORIZATION CODE =    0
+ BRICK GROUP       423 VECTORIZATION CODE =    0
+ BRICK GROUP       424 VECTORIZATION CODE =    0
+ BRICK GROUP       425 VECTORIZATION CODE =    0
+ BRICK GROUP       426 VECTORIZATION CODE =    0
+ BRICK GROUP       427 VECTORIZATION CODE =    0
+ BRICK GROUP       428 VECTORIZATION CODE =    0
+ BRICK GROUP       429 VECTORIZATION CODE =    0
+ BRICK GROUP       430 VECTORIZATION CODE =    0
+ BRICK GROUP       431 VECTORIZATION CODE =    0
+ BRICK GROUP       432 VECTORIZATION CODE =    0
+ BRICK GROUP       433 VECTORIZATION CODE =    0
+ BRICK GROUP       434 VECTORIZATION CODE =    0
+ BRICK GROUP       435 VECTORIZATION CODE =    0
+ BRICK GROUP       436 VECTORIZATION CODE =    0
+ BRICK GROUP       437 VECTORIZATION CODE =    0
+ BRICK GROUP       438 VECTORIZATION CODE =    0
+ BRICK GROUP       439 VECTORIZATION CODE =    0
+ BRICK GROUP       440 VECTORIZATION CODE =    0
+ BRICK GROUP       441 VECTORIZATION CODE =    0
+ BRICK GROUP       442 VECTORIZATION CODE =    0
+ BRICK GROUP       443 VECTORIZATION CODE =    0
+ BRICK GROUP       444 VECTORIZATION CODE =    0
+ BRICK GROUP       445 VECTORIZATION CODE =    0
+ BRICK GROUP       446 VECTORIZATION CODE =    0
+ BRICK GROUP       447 VECTORIZATION CODE =    0
+ BRICK GROUP       448 VECTORIZATION CODE =    0
+ BRICK GROUP       449 VECTORIZATION CODE =    0
+ BRICK GROUP       450 VECTORIZATION CODE =    0
+ BRICK GROUP       451 VECTORIZATION CODE =    0
+ BRICK GROUP       452 VECTORIZATION CODE =    0
+ BRICK GROUP       453 VECTORIZATION CODE =    0
+ BRICK GROUP       454 VECTORIZATION CODE =    0
+ BRICK GROUP       455 VECTORIZATION CODE =    0
+ BRICK GROUP       456 VECTORIZATION CODE =    0
+ BRICK GROUP       457 VECTORIZATION CODE =    0
+ BRICK GROUP       458 VECTORIZATION CODE =    0
+ BRICK GROUP       459 VECTORIZATION CODE =    0
+ BRICK GROUP       460 VECTORIZATION CODE =    0
+ BRICK GROUP       461 VECTORIZATION CODE =    0
+ BRICK GROUP       462 VECTORIZATION CODE =    0
+ BRICK GROUP       463 VECTORIZATION CODE =    0
+ BRICK GROUP       464 VECTORIZATION CODE =    0
+ BRICK GROUP       465 VECTORIZATION CODE =    0
+ BRICK GROUP       466 VECTORIZATION CODE =    0
+ BRICK GROUP       467 VECTORIZATION CODE =    0
+ BRICK GROUP       468 VECTORIZATION CODE =    0
+ BRICK GROUP       469 VECTORIZATION CODE =    0
+ BRICK GROUP       470 VECTORIZATION CODE =    0
+ BRICK GROUP       471 VECTORIZATION CODE =    0
+ BRICK GROUP       472 VECTORIZATION CODE =    0
+ BRICK GROUP       473 VECTORIZATION CODE =    0
+ BRICK GROUP       474 VECTORIZATION CODE =    0
+ BRICK GROUP       475 VECTORIZATION CODE =    0
+ BRICK GROUP       476 VECTORIZATION CODE =    0
+ BRICK GROUP       477 VECTORIZATION CODE =    0
+ BRICK GROUP       478 VECTORIZATION CODE =    0
+ BRICK GROUP       479 VECTORIZATION CODE =    0
+ BRICK GROUP       480 VECTORIZATION CODE =    0
+ BRICK GROUP       481 VECTORIZATION CODE =    0
+ BRICK GROUP       482 VECTORIZATION CODE =    0
+ BRICK GROUP       483 VECTORIZATION CODE =    0
+ BRICK GROUP       484 VECTORIZATION CODE =    0
+ BRICK GROUP       485 VECTORIZATION CODE =    0
+ BRICK GROUP       486 VECTORIZATION CODE =    0
+ BRICK GROUP       487 VECTORIZATION CODE =    0
+ BRICK GROUP       488 VECTORIZATION CODE =    0
+ BRICK GROUP       489 VECTORIZATION CODE =    0
+ BRICK GROUP       490 VECTORIZATION CODE =    0
+ BRICK GROUP       491 VECTORIZATION CODE =    0
+ BRICK GROUP       492 VECTORIZATION CODE =    0
+ BRICK GROUP       493 VECTORIZATION CODE =    0
+ BRICK GROUP       494 VECTORIZATION CODE =    0
+ BRICK GROUP       495 VECTORIZATION CODE =    0
+ BRICK GROUP       496 VECTORIZATION CODE =    0
+ BRICK GROUP       497 VECTORIZATION CODE =    0
+ BRICK GROUP       498 VECTORIZATION CODE =    0
+ BRICK GROUP       499 VECTORIZATION CODE =    0
+ BRICK GROUP       500 VECTORIZATION CODE =    0
+ BRICK GROUP       501 VECTORIZATION CODE =    0
+ BRICK GROUP       502 VECTORIZATION CODE =    0
+ BRICK GROUP       503 VECTORIZATION CODE =    0
+ BRICK GROUP       504 VECTORIZATION CODE =    0
+ BRICK GROUP       505 VECTORIZATION CODE =    0
+ BRICK GROUP       506 VECTORIZATION CODE =    0
+ BRICK GROUP       507 VECTORIZATION CODE =    0
+ BRICK GROUP       508 VECTORIZATION CODE =    0
+ BRICK GROUP       509 VECTORIZATION CODE =    0
+ BRICK GROUP       510 VECTORIZATION CODE =    0
+ BRICK GROUP       511 VECTORIZATION CODE =    0
+ BRICK GROUP       512 VECTORIZATION CODE =    0
+ BRICK GROUP       513 VECTORIZATION CODE =    0
+ BRICK GROUP       514 VECTORIZATION CODE =    0
+ BRICK GROUP       515 VECTORIZATION CODE =    0
+ BRICK GROUP       516 VECTORIZATION CODE =    0
+ BRICK GROUP       517 VECTORIZATION CODE =    0
+ BRICK GROUP       518 VECTORIZATION CODE =    0
+ BRICK GROUP       519 VECTORIZATION CODE =    0
+ BRICK GROUP       520 VECTORIZATION CODE =    0
+ BRICK GROUP       521 VECTORIZATION CODE =    0
+ BRICK GROUP       522 VECTORIZATION CODE =    0
+ BRICK GROUP       523 VECTORIZATION CODE =    0
+ BRICK GROUP       524 VECTORIZATION CODE =    0
+ BRICK GROUP       525 VECTORIZATION CODE =    0
+ BRICK GROUP       526 VECTORIZATION CODE =    0
+ BRICK GROUP       527 VECTORIZATION CODE =    0
+ BRICK GROUP       528 VECTORIZATION CODE =    0
+ BRICK GROUP       529 VECTORIZATION CODE =    0
+ BRICK GROUP       530 VECTORIZATION CODE =    0
+ BRICK GROUP       531 VECTORIZATION CODE =    0
+ BRICK GROUP       532 VECTORIZATION CODE =    0
+ BRICK GROUP       533 VECTORIZATION CODE =    0
+ BRICK GROUP       534 VECTORIZATION CODE =    0
+ BRICK GROUP       535 VECTORIZATION CODE =    0
+ BRICK GROUP       536 VECTORIZATION CODE =    0
+ BRICK GROUP       537 VECTORIZATION CODE =    0
+ BRICK GROUP       538 VECTORIZATION CODE =    0
+ BRICK GROUP       539 VECTORIZATION CODE =    0
+ BRICK GROUP       540 VECTORIZATION CODE =    0
+ BRICK GROUP       541 VECTORIZATION CODE =    0
+ BRICK GROUP       542 VECTORIZATION CODE =    0
+ BRICK GROUP       543 VECTORIZATION CODE =    0
+ BRICK GROUP       544 VECTORIZATION CODE =    0
+ BRICK GROUP       545 VECTORIZATION CODE =    0
+ BRICK GROUP       546 VECTORIZATION CODE =    0
+ BRICK GROUP       547 VECTORIZATION CODE =    0
+ BRICK GROUP       548 VECTORIZATION CODE =    0
+ BRICK GROUP       549 VECTORIZATION CODE =    0
+ BRICK GROUP       550 VECTORIZATION CODE =    0
+ BRICK GROUP       551 VECTORIZATION CODE =    0
+ BRICK GROUP       552 VECTORIZATION CODE =    0
+ BRICK GROUP       553 VECTORIZATION CODE =    0
+ BRICK GROUP       554 VECTORIZATION CODE =    0
+ BRICK GROUP       555 VECTORIZATION CODE =    0
+ BRICK GROUP       556 VECTORIZATION CODE =    0
+ BRICK GROUP       557 VECTORIZATION CODE =    0
+ BRICK GROUP       558 VECTORIZATION CODE =    0
+ BRICK GROUP       559 VECTORIZATION CODE =    0
+ BRICK GROUP       560 VECTORIZATION CODE =    0
+ BRICK GROUP       561 VECTORIZATION CODE =    0
+ BRICK GROUP       562 VECTORIZATION CODE =    0
+ BRICK GROUP       563 VECTORIZATION CODE =    0
+ BRICK GROUP       564 VECTORIZATION CODE =    0
+ BRICK GROUP       565 VECTORIZATION CODE =    0
+ BRICK GROUP       566 VECTORIZATION CODE =    0
+ BRICK GROUP       567 VECTORIZATION CODE =    0
+ BRICK GROUP       568 VECTORIZATION CODE =    0
+ BRICK GROUP       569 VECTORIZATION CODE =    0
+ BRICK GROUP       570 VECTORIZATION CODE =    0
+ BRICK GROUP       571 VECTORIZATION CODE =    0
+ BRICK GROUP       572 VECTORIZATION CODE =    0
+ BRICK GROUP       573 VECTORIZATION CODE =    0
+ BRICK GROUP       574 VECTORIZATION CODE =    0
+ BRICK GROUP       575 VECTORIZATION CODE =    0
+ BRICK GROUP       576 VECTORIZATION CODE =    0
+ BRICK GROUP       577 VECTORIZATION CODE =    0
+ BRICK GROUP       578 VECTORIZATION CODE =    0
+ BRICK GROUP       579 VECTORIZATION CODE =    0
+ BRICK GROUP       580 VECTORIZATION CODE =    0
+ BRICK GROUP       581 VECTORIZATION CODE =    0
+ BRICK GROUP       582 VECTORIZATION CODE =    0
+ BRICK GROUP       583 VECTORIZATION CODE =    0
+ BRICK GROUP       584 VECTORIZATION CODE =    0
+ BRICK GROUP       585 VECTORIZATION CODE =    0
+ BRICK GROUP       586 VECTORIZATION CODE =    0
+ BRICK GROUP       587 VECTORIZATION CODE =    0
+ BRICK GROUP       588 VECTORIZATION CODE =    0
+ BRICK GROUP       589 VECTORIZATION CODE =    0
+ BRICK GROUP       590 VECTORIZATION CODE =    0
+ BRICK GROUP       591 VECTORIZATION CODE =    0
+ BRICK GROUP       592 VECTORIZATION CODE =    0
+ BRICK GROUP       593 VECTORIZATION CODE =    0
+ BRICK GROUP       594 VECTORIZATION CODE =    0
+ BRICK GROUP       595 VECTORIZATION CODE =    0
+ BRICK GROUP       596 VECTORIZATION CODE =    0
+ BRICK GROUP       597 VECTORIZATION CODE =    0
+ BRICK GROUP       598 VECTORIZATION CODE =    0
+ BRICK GROUP       599 VECTORIZATION CODE =    0
+ BRICK GROUP       600 VECTORIZATION CODE =    0
+ BRICK GROUP       601 VECTORIZATION CODE =    0
+ BRICK GROUP       602 VECTORIZATION CODE =    0
+ BRICK GROUP       603 VECTORIZATION CODE =    0
+ BRICK GROUP       604 VECTORIZATION CODE =    0
+ BRICK GROUP       605 VECTORIZATION CODE =    0
+ BRICK GROUP       606 VECTORIZATION CODE =    0
+ BRICK GROUP       607 VECTORIZATION CODE =    0
+ BRICK GROUP       608 VECTORIZATION CODE =    0
+ BRICK GROUP       609 VECTORIZATION CODE =    0
+ BRICK GROUP       610 VECTORIZATION CODE =    0
+ BRICK GROUP       611 VECTORIZATION CODE =    0
+ BRICK GROUP       612 VECTORIZATION CODE =    0
+ BRICK GROUP       613 VECTORIZATION CODE =    0
+ BRICK GROUP       614 VECTORIZATION CODE =    0
+ BRICK GROUP       615 VECTORIZATION CODE =    0
+ BRICK GROUP       616 VECTORIZATION CODE =    0
+ BRICK GROUP       617 VECTORIZATION CODE =    0
+ BRICK GROUP       618 VECTORIZATION CODE =    0
+ BRICK GROUP       619 VECTORIZATION CODE =    0
+ BRICK GROUP       620 VECTORIZATION CODE =    0
+ BRICK GROUP       621 VECTORIZATION CODE =    0
+ BRICK GROUP       622 VECTORIZATION CODE =    0
+ BRICK GROUP       623 VECTORIZATION CODE =    0
+ BRICK GROUP       624 VECTORIZATION CODE =    0
+ BRICK GROUP       625 VECTORIZATION CODE =    0
+ BRICK GROUP       626 VECTORIZATION CODE =    0
+ BRICK GROUP       627 VECTORIZATION CODE =    0
+ BRICK GROUP       628 VECTORIZATION CODE =    0
+ BRICK GROUP       629 VECTORIZATION CODE =    0
+ BRICK GROUP       630 VECTORIZATION CODE =    0
+ BRICK GROUP       631 VECTORIZATION CODE =    0
+ BRICK GROUP       632 VECTORIZATION CODE =    0
+ BRICK GROUP       633 VECTORIZATION CODE =    0
+ BRICK GROUP       634 VECTORIZATION CODE =    0
+ BRICK GROUP       635 VECTORIZATION CODE =    0
+ BRICK GROUP       636 VECTORIZATION CODE =    0
+ BRICK GROUP       637 VECTORIZATION CODE =    0
+ BRICK GROUP       638 VECTORIZATION CODE =    0
+ BRICK GROUP       639 VECTORIZATION CODE =    0
+ BRICK GROUP       640 VECTORIZATION CODE =    0
+ BRICK GROUP       641 VECTORIZATION CODE =    0
+ BRICK GROUP       642 VECTORIZATION CODE =    0
+ BRICK GROUP       643 VECTORIZATION CODE =    0
+ BRICK GROUP       644 VECTORIZATION CODE =    0
+ BRICK GROUP       645 VECTORIZATION CODE =    0
+ BRICK GROUP       646 VECTORIZATION CODE =    0
+ BRICK GROUP       647 VECTORIZATION CODE =    0
+ BRICK GROUP       648 VECTORIZATION CODE =    0
+ BRICK GROUP       649 VECTORIZATION CODE =    0
+ BRICK GROUP       650 VECTORIZATION CODE =    0
+ BRICK GROUP       651 VECTORIZATION CODE =    0
+ BRICK GROUP       652 VECTORIZATION CODE =    0
+ BRICK GROUP       653 VECTORIZATION CODE =    0
+ BRICK GROUP       654 VECTORIZATION CODE =    0
+ BRICK GROUP       655 VECTORIZATION CODE =    0
+ BRICK GROUP       656 VECTORIZATION CODE =    0
+ BRICK GROUP       657 VECTORIZATION CODE =    0
+ BRICK GROUP       658 VECTORIZATION CODE =    0
+ BRICK GROUP       659 VECTORIZATION CODE =    0
+ BRICK GROUP       660 VECTORIZATION CODE =    0
+ BRICK GROUP       661 VECTORIZATION CODE =    0
+ BRICK GROUP       662 VECTORIZATION CODE =    0
+ BRICK GROUP       663 VECTORIZATION CODE =    0
+ BRICK GROUP       664 VECTORIZATION CODE =    0
+ BRICK GROUP       665 VECTORIZATION CODE =    0
+ BRICK GROUP       666 VECTORIZATION CODE =    0
+ BRICK GROUP       667 VECTORIZATION CODE =    0
+ BRICK GROUP       668 VECTORIZATION CODE =    0
+ BRICK GROUP       669 VECTORIZATION CODE =    0
+ BRICK GROUP       670 VECTORIZATION CODE =    0
+ BRICK GROUP       671 VECTORIZATION CODE =    0
+ BRICK GROUP       672 VECTORIZATION CODE =    0
+ BRICK GROUP       673 VECTORIZATION CODE =    0
+ BRICK GROUP       674 VECTORIZATION CODE =    0
+ BRICK GROUP       675 VECTORIZATION CODE =    0
+ BRICK GROUP       676 VECTORIZATION CODE =    0
+ BRICK GROUP       677 VECTORIZATION CODE =    0
+ BRICK GROUP       678 VECTORIZATION CODE =    0
+ BRICK GROUP       679 VECTORIZATION CODE =    0
+ BRICK GROUP       680 VECTORIZATION CODE =    0
+ BRICK GROUP       681 VECTORIZATION CODE =    0
+ BRICK GROUP       682 VECTORIZATION CODE =    0
+ BRICK GROUP       683 VECTORIZATION CODE =    0
+ BRICK GROUP       684 VECTORIZATION CODE =    0
+ BRICK GROUP       685 VECTORIZATION CODE =    0
+ BRICK GROUP       686 VECTORIZATION CODE =    0
+ BRICK GROUP       687 VECTORIZATION CODE =    0
+ BRICK GROUP       688 VECTORIZATION CODE =    0
+ BRICK GROUP       689 VECTORIZATION CODE =    0
+ BRICK GROUP       690 VECTORIZATION CODE =    0
+ BRICK GROUP       691 VECTORIZATION CODE =    0
+ BRICK GROUP       692 VECTORIZATION CODE =    0
+ BRICK GROUP       693 VECTORIZATION CODE =    0
+ BRICK GROUP       694 VECTORIZATION CODE =    0
+ BRICK GROUP       695 VECTORIZATION CODE =    0
+ BRICK GROUP       696 VECTORIZATION CODE =    0
+ BRICK GROUP       697 VECTORIZATION CODE =    0
+ BRICK GROUP       698 VECTORIZATION CODE =    0
+ BRICK GROUP       699 VECTORIZATION CODE =    0
+ BRICK GROUP       700 VECTORIZATION CODE =    0
+ BRICK GROUP       701 VECTORIZATION CODE =    0
+ BRICK GROUP       702 VECTORIZATION CODE =    0
+ BRICK GROUP       703 VECTORIZATION CODE =    0
+ BRICK GROUP       704 VECTORIZATION CODE =    0
+ BRICK GROUP       705 VECTORIZATION CODE =    0
+ BRICK GROUP       706 VECTORIZATION CODE =    0
+ BRICK GROUP       707 VECTORIZATION CODE =    0
+ BRICK GROUP       708 VECTORIZATION CODE =    0
+ BRICK GROUP       709 VECTORIZATION CODE =    0
+ BRICK GROUP       710 VECTORIZATION CODE =    0
+ BRICK GROUP       711 VECTORIZATION CODE =    0
+ BRICK GROUP       712 VECTORIZATION CODE =    0
+ BRICK GROUP       713 VECTORIZATION CODE =    0
+ BRICK GROUP       714 VECTORIZATION CODE =    0
+ BRICK GROUP       715 VECTORIZATION CODE =    0
+ BRICK GROUP       716 VECTORIZATION CODE =    0
+ BRICK GROUP       717 VECTORIZATION CODE =    0
+ BRICK GROUP       718 VECTORIZATION CODE =    0
+ BRICK GROUP       719 VECTORIZATION CODE =    0
+ BRICK GROUP       720 VECTORIZATION CODE =    0
+ BRICK GROUP       721 VECTORIZATION CODE =    0
+ BRICK GROUP       722 VECTORIZATION CODE =    0
+ BRICK GROUP       723 VECTORIZATION CODE =    0
+ BRICK GROUP       724 VECTORIZATION CODE =    0
+ BRICK GROUP       725 VECTORIZATION CODE =    0
+ BRICK GROUP       726 VECTORIZATION CODE =    0
+ BRICK GROUP       727 VECTORIZATION CODE =    0
+ BRICK GROUP       728 VECTORIZATION CODE =    0
+ BRICK GROUP       729 VECTORIZATION CODE =    0
+ BRICK GROUP       730 VECTORIZATION CODE =    0
+ BRICK GROUP       731 VECTORIZATION CODE =    0
+ BRICK GROUP       732 VECTORIZATION CODE =    0
+ BRICK GROUP       733 VECTORIZATION CODE =    0
+ BRICK GROUP       734 VECTORIZATION CODE =    0
+ BRICK GROUP       735 VECTORIZATION CODE =    0
+ BRICK GROUP       736 VECTORIZATION CODE =    0
+ BRICK GROUP       737 VECTORIZATION CODE =    0
+ BRICK GROUP       738 VECTORIZATION CODE =    0
+ BRICK GROUP       739 VECTORIZATION CODE =    0
+ BRICK GROUP       740 VECTORIZATION CODE =    0
+ BRICK GROUP       741 VECTORIZATION CODE =    0
+ BRICK GROUP       742 VECTORIZATION CODE =    0
+ BRICK GROUP       743 VECTORIZATION CODE =    0
+ BRICK GROUP       744 VECTORIZATION CODE =    0
+ BRICK GROUP       745 VECTORIZATION CODE =    0
+ BRICK GROUP       746 VECTORIZATION CODE =    0
+ BRICK GROUP       747 VECTORIZATION CODE =    0
+ BRICK GROUP       748 VECTORIZATION CODE =    0
+ BRICK GROUP       749 VECTORIZATION CODE =    0
+ BRICK GROUP       750 VECTORIZATION CODE =    0
+ BRICK GROUP       751 VECTORIZATION CODE =    0
+ BRICK GROUP       752 VECTORIZATION CODE =    0
+ BRICK GROUP       753 VECTORIZATION CODE =    0
+ BRICK GROUP       754 VECTORIZATION CODE =    0
+ BRICK GROUP       755 VECTORIZATION CODE =    0
+ BRICK GROUP       756 VECTORIZATION CODE =    0
+ BRICK GROUP       757 VECTORIZATION CODE =    0
+ BRICK GROUP       758 VECTORIZATION CODE =    0
+ BRICK GROUP       759 VECTORIZATION CODE =    0
+ BRICK GROUP       760 VECTORIZATION CODE =    0
+ BRICK GROUP       761 VECTORIZATION CODE =    0
+ BRICK GROUP       762 VECTORIZATION CODE =    0
+ BRICK GROUP       763 VECTORIZATION CODE =    0
+ BRICK GROUP       764 VECTORIZATION CODE =    0
+ BRICK GROUP       765 VECTORIZATION CODE =    0
+ BRICK GROUP       766 VECTORIZATION CODE =    0
+ BRICK GROUP       767 VECTORIZATION CODE =    0
+ BRICK GROUP       768 VECTORIZATION CODE =    0
+ BRICK GROUP       769 VECTORIZATION CODE =    0
+ BRICK GROUP       770 VECTORIZATION CODE =    0
+ BRICK GROUP       771 VECTORIZATION CODE =    0
+ BRICK GROUP       772 VECTORIZATION CODE =    0
+ BRICK GROUP       773 VECTORIZATION CODE =    0
+ BRICK GROUP       774 VECTORIZATION CODE =    0
+ BRICK GROUP       775 VECTORIZATION CODE =    0
+ BRICK GROUP       776 VECTORIZATION CODE =    0
+ BRICK GROUP       777 VECTORIZATION CODE =    0
+ BRICK GROUP       778 VECTORIZATION CODE =    0
+ BRICK GROUP       779 VECTORIZATION CODE =    0
+ BRICK GROUP       780 VECTORIZATION CODE =    0
+ BRICK GROUP       781 VECTORIZATION CODE =    0
+ BRICK GROUP       782 VECTORIZATION CODE =    0
+ BRICK GROUP       783 VECTORIZATION CODE =    0
+ BRICK GROUP       784 VECTORIZATION CODE =    0
+ BRICK GROUP       785 VECTORIZATION CODE =    0
+ BRICK GROUP       786 VECTORIZATION CODE =    0
+ BRICK GROUP       787 VECTORIZATION CODE =    0
+ BRICK GROUP       788 VECTORIZATION CODE =    0
+ BRICK GROUP       789 VECTORIZATION CODE =    0
+ BRICK GROUP       790 VECTORIZATION CODE =    0
+ BRICK GROUP       791 VECTORIZATION CODE =    0
+ BRICK GROUP       792 VECTORIZATION CODE =    0
+ BRICK GROUP       793 VECTORIZATION CODE =    0
+ BRICK GROUP       794 VECTORIZATION CODE =    0
+ BRICK GROUP       795 VECTORIZATION CODE =    0
+ BRICK GROUP       796 VECTORIZATION CODE =    0
+ BRICK GROUP       797 VECTORIZATION CODE =    0
+ BRICK GROUP       798 VECTORIZATION CODE =    0
+ BRICK GROUP       799 VECTORIZATION CODE =    0
+ BRICK GROUP       800 VECTORIZATION CODE =    0
+ BRICK GROUP       801 VECTORIZATION CODE =    0
+ BRICK GROUP       802 VECTORIZATION CODE =    0
+ BRICK GROUP       803 VECTORIZATION CODE =    0
+ BRICK GROUP       804 VECTORIZATION CODE =    0
+ BRICK GROUP       805 VECTORIZATION CODE =    0
+ BRICK GROUP       806 VECTORIZATION CODE =    0
+ BRICK GROUP       807 VECTORIZATION CODE =    0
+ BRICK GROUP       808 VECTORIZATION CODE =    0
+ BRICK GROUP       809 VECTORIZATION CODE =    0
+ BRICK GROUP       810 VECTORIZATION CODE =    0
+ BRICK GROUP       811 VECTORIZATION CODE =    0
+ BRICK GROUP       812 VECTORIZATION CODE =    0
+ BRICK GROUP       813 VECTORIZATION CODE =    0
+ BRICK GROUP       814 VECTORIZATION CODE =    0
+ BRICK GROUP       815 VECTORIZATION CODE =    0
+
+
+PART MASS & INERTIA
+-------------------
+
+
+PART :          1, Spherical_core
+            Mass             Ixx             Iyy             Izz             Ixy             Iyz             Izx
+  3.38531631E-05  5.08563250E-03  5.08461139E-03  5.08549528E-03 -3.51671905E-08 -3.40465530E-08  1.72054282E-07
+               X               Y               Z     Kin. Energy              Vx              Vy              Vz
+  8.48303899E-06  1.62003043E-05  2.14435069E+01  7.61104948E+04  0.00000000E+00  8.17207069E+03 -6.65561747E+04
+
+PART :          2, Dimpled_cover
+            Mass             Ixx             Iyy             Izz             Ixy             Iyz             Izx
+  1.20768369E-05  3.32795439E-03  3.32799143E-03  3.32790108E-03  4.32007739E-09 -1.54234940E-08 -1.95473671E-08
+               X               Y               Z     Kin. Energy              Vx              Vy              Vz
+  4.51813568E-04 -3.14559343E-04  2.14435943E+01  2.71517916E+04  0.00000000E+00  8.17207069E+03 -6.65561747E+04
+
+PART :          3, Rigid_steel_grooved_face
+            Mass             Ixx             Iyy             Izz             Ixy             Iyz             Izx
+  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00
+               X               Y               Z     Kin. Energy              Vx              Vy              Vz
+  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00
+
+
+PART ELEMENT/MATERIAL PARAMETER REVIEW:
+-----------------------
+
+Part id,name:         1 Spherical_core         Mat type:  99 Elm type: TETRA4                 
+----
+  Isolid  Ismstr   Icpre  Iframe    IHKT Itetra4 Itetra10 IMATVIS ICONTROL
+       1       4       0       1       0       0       0       0       1
+--      qa        qb   lamda_v      mu_v         h        dn
+    1.1000    0.0500    0.0000    0.0000    0.0000    0.0000
+
+Part id,name:         2 Dimpled_cover          Mat type:  99 Elm type: TETRA4                 
+----
+  Isolid  Ismstr   Icpre  Iframe    IHKT Itetra4 Itetra10 IMATVIS ICONTROL
+       1       4       0       1       0       0       0       0       1
+--      qa        qb   lamda_v      mu_v         h        dn
+    1.1000    0.0500    0.0000    0.0000    0.0000    0.0000
+
+Part id,name:         3 Rigid_steel_grooved_   Mat type: VOID Elm type: SHELL-3nodes           
+----
+   Ish3n  Ismstr   Idril     NPT    ITHK   IPLAS    IPOS
+       2       1       2       5       0       0       0
+--      hm        hf        hr        dm        dn
+    0.0000    0.0000    0.0000    0.0000    0.0000
+
+
+
+     TOTAL MASS AND MASS CENTER
+     --------------------------
+                     MASS                    X                    Y                    Z
+
+      4.5929999999995E-05  1.2505239415334E-04 -7.0769656551815E-05   21.44352985733    
+
+
+     TOTAL INERTIA
+     -------------
+                      IXX                  IYY                  IZZ                  IXY                  IYZ                  IZX
+      8.4135868880371E-03  8.4126028272288E-03  8.4133963550663E-03 -3.0845807860402E-08 -4.9469789544977E-08  1.5250656954178E-07
+
+
+
+      ADDED NODAL NON-STRUCTURAL MASSES 
+     -----------------------------------
+
+      TOTAL ADDED MASS =   0.000000000000    
+
+
+ 
+
+
+         SOLID ELEMENTS TIME STEP
+         ------------------------
+
+      TIME STEP       ELEMENT NUMBER
+  1.7832867003311E-07          92367
+  2.4806785621793E-07          28076
+  2.4934232182489E-07          26119
+  2.5614609332097E-07          29423
+  2.5690942863312E-07           6707
+  2.6326720869427E-07          17983
+  2.6441280785468E-07          17994
+  2.6565744968593E-07           1538
+  2.6835174967958E-07          12889
+  2.6997983859198E-07          25837
+  2.7167312959581E-07           5697
+  2.7170238111882E-07          31134
+  2.7231325371772E-07          11358
+  2.7437763938308E-07          28077
+  2.7540759632904E-07           6683
+  2.7700336193021E-07          11392
+  2.7867029649814E-07          14377
+  2.7878460368164E-07           1707
+  2.7983767375520E-07           4282
+  2.8096821831354E-07          16044
+  2.8125839721221E-07           1247
+  2.8230793165238E-07          12499
+  2.8238733618965E-07          12341
+  2.8245656579563E-07           6930
+  2.8288506579059E-07           6835
+  2.8362265422985E-07          13162
+  2.8382906581942E-07          10506
+  2.8383677560112E-07           8118
+  2.8423139399789E-07          22556
+  2.8434298738191E-07           6292
+  2.8460610382438E-07          24689
+  2.8591846906032E-07          10792
+  2.8629920457024E-07          16506
+  2.8658681672350E-07            166
+  2.8818709302286E-07          19390
+  2.8954134984028E-07           9343
+  2.8961647404533E-07          18866
+  2.9046359888171E-07           6838
+  2.9172610743689E-07           9508
+  2.9179889513858E-07          24966
+  2.9217248828562E-07          14683
+  2.9220253379787E-07           7255
+  2.9237740895837E-07          12845
+  2.9347573943561E-07           2163
+  2.9348574297589E-07          26875
+  2.9471590555237E-07          30398
+  2.9543239835189E-07          19270
+  2.9580056923996E-07          23207
+  2.9601564088717E-07          19274
+  2.9639497584065E-07           9179
+  2.9654459347762E-07          27398
+  2.9662763718835E-07          14618
+  2.9690662155825E-07          30361
+  2.9711470901273E-07          32353
+  2.9766508872271E-07          14983
+  2.9796260318955E-07          22822
+  2.9865678628433E-07          25388
+  2.9870950922437E-07          10295
+  2.9898237696780E-07          10767
+  2.9913108085840E-07            717
+  2.9921095695327E-07           7533
+  2.9981882893914E-07          28232
+  2.9986137811791E-07          13914
+  3.0034188705154E-07           6454
+  3.0040005275387E-07           1034
+  3.0044503867389E-07          23329
+  3.0054520227529E-07          14867
+  3.0059983307402E-07           8813
+  3.0116998999739E-07           7419
+  3.0124572301919E-07           1219
+  3.0145436669381E-07           2260
+  3.0227236737970E-07           8187
+  3.0229270663913E-07           7318
+  3.0236441237228E-07          19049
+  3.0289434923403E-07           2636
+  3.0303759921105E-07           1990
+  3.0308278141729E-07           7776
+  3.0370057142507E-07          16198
+  3.0382629732709E-07          14892
+  3.0391904109098E-07           6728
+  3.0427571411901E-07           4866
+  3.0503350910175E-07          10306
+  3.0510692503553E-07          26083
+  3.0573871227892E-07          24087
+  3.0578804542164E-07           8459
+  3.0633936703847E-07          19691
+  3.0644866508166E-07           4201
+  3.0698959056473E-07          29459
+  3.0715502758800E-07          12469
+  3.0726607411846E-07          25194
+  3.0756792180496E-07          20953
+  3.0806389584171E-07          10776
+  3.0821204592385E-07          13358
+  3.0849020658922E-07          12379
+  3.0886482991412E-07           2022
+  3.0893095943197E-07           3440
+  3.0904374337033E-07          17985
+  3.0908917117640E-07            241
+  3.0950786282715E-07          12094
+  3.0981307912903E-07          10735
+  3.0995361785329E-07          25295
+  3.1013296809523E-07          17934
+  3.1079810714256E-07          26790
+  3.1104972606757E-07          52666
+  3.1143038311742E-07            271
+  3.1181277349280E-07          18987
+  3.1191540127070E-07          19151
+  3.1206637273041E-07           7809
+  3.1234506379987E-07           9907
+  3.1264083601476E-07           4636
+  3.1270994780150E-07           9245
+  3.1283830449125E-07          13573
+  3.1344074629170E-07            471
+  3.1345068029696E-07           2710
+  3.1395014407992E-07           9790
+  3.1420658852916E-07          21291
+  3.1449753309021E-07          17839
+  3.1492679081954E-07          11877
+  3.1575894479047E-07           6016
+  3.1597039446507E-07          26821
+  3.1633233195745E-07           4761
+  3.1639725144432E-07           1671
+  3.1673669229977E-07           6072
+  3.1726132420868E-07          23066
+  3.1745014208567E-07           6126
+  3.1777155838271E-07            621
+  3.1782378097286E-07           5421
+  3.1803155844992E-07          83516
+  3.1804582186417E-07          19447
+  3.1826033909548E-07          20667
+  3.1844404242819E-07          26626
+  3.1915403199580E-07           3180
+  3.1915808178158E-07          12704
+  3.1925800619739E-07          22837
+  3.1926211715401E-07           1006
+  3.1934510767402E-07          19161
+  3.1985918344567E-07          13424
+  3.2036461372938E-07          16831
+  3.2066609213525E-07           8388
+  3.2069830950073E-07          12449
+  3.2093277810578E-07           9944
+  3.2101417431008E-07           1512
+  3.2131563019194E-07           2416
+  3.2136860704484E-07          10426
+  3.2146118339067E-07          20149
+  3.2212949691136E-07           4998
+  3.2216899759562E-07           2007
+  3.2228650199080E-07           5671
+  3.2244502108242E-07           2900
+  3.2280801076366E-07          14268
+  3.2291465554642E-07          17352
+  3.2300296668524E-07            142
+  3.2315541516601E-07           3784
+  3.2320105663840E-07          43992
+  3.2346697722826E-07          21599
+  3.2362357490976E-07          25773
+  3.2373850170180E-07           6226
+  3.2448797325134E-07           7484
+  3.2464543920840E-07          27144
+  3.2471904711337E-07           6678
+  3.2481077822533E-07          18275
+  3.2492575563336E-07          24991
+  3.2558077188334E-07          19432
+  3.2560678125760E-07          14848
+  3.2604396639848E-07          23435
+  3.2608295352974E-07           6389
+  3.2618584422693E-07          17734
+  3.2678007919975E-07          11831
+  3.2678610593435E-07          25421
+  3.2680219144200E-07          15100
+  3.2757672863293E-07           9833
+  3.2778742426325E-07           7020
+  3.2781022550200E-07          31254
+  3.2797975626458E-07           5689
+  3.2802210772605E-07           1282
+  3.2825929701237E-07           2648
+  3.2853211111675E-07          17794
+  3.2855638902876E-07          14326
+  3.2878150259655E-07          23928
+  3.2882610630790E-07           3036
+  3.2891214025211E-07          10118
+  3.2907725709920E-07          13443
+  3.2907771765085E-07           8876
+  3.2910505653938E-07          26621
+  3.2942482705049E-07          12598
+  3.2950827616518E-07           7684
+  3.2973456628972E-07          17225
+  3.2982455858895E-07          15057
+  3.2983508148253E-07           9225
+  3.2999910564854E-07          15158
+  3.3078455792789E-07          16543
+  3.3098493488756E-07           7395
+  3.3113814926426E-07          11968
+  3.3115626155986E-07          77086
+  3.3115913743485E-07          15029
+  3.3138339936881E-07           6511
+  3.3172804071011E-07           2670
+  3.3201950010281E-07           8188
+  3.3204879737724E-07          19171
+  3.3212475553381E-07           9555
+  3.3213334938104E-07            284
+  3.3254469308126E-07          17350
+  3.3279259070263E-07          12772
+  3.3315217419336E-07          19081
+  3.3320965272031E-07          28928
+  3.3335300666155E-07          14662
+  3.3336131889615E-07            750
+  3.3386255638408E-07          29538
+  3.3404285380978E-07          25182
+  3.3432517306992E-07          18890
+  3.3438338791321E-07          19255
+  3.3446035885288E-07           1750
+  3.3452189222677E-07           9878
+  3.3483602832480E-07           5670
+  3.3530335582438E-07          14306
+  3.3531021403730E-07            531
+  3.3540677602319E-07           1124
+  3.3551937987088E-07          11175
+  3.3578937595769E-07          32351
+  3.3588180544837E-07            705
+  3.3592283012913E-07          22730
+  3.3610146173450E-07           5677
+  3.3610181591675E-07          16888
+  3.3630165562202E-07           1132
+  3.3655203709355E-07           5940
+  3.3692201887815E-07          19355
+  3.3722942236219E-07           9482
+  3.3725491727600E-07           7597
+  3.3733902638059E-07           2649
+  3.3737090711915E-07           8606
+  3.3741017788119E-07           3776
+  3.3749666686780E-07          29142
+  3.3760853747952E-07           1624
+  3.3783041739791E-07           1443
+  3.3788743747678E-07           7799
+  3.3789122566616E-07          13725
+  3.3796063615225E-07          28991
+  3.3855375810963E-07          20071
+  3.3855909072794E-07          14489
+  3.3877960581999E-07          12046
+  3.3887132849087E-07           8922
+  3.3899383133796E-07           4899
+  3.3906927461413E-07          11172
+  3.3909407115339E-07           2930
+  3.3909850687292E-07          26469
+  3.3931045698161E-07          18616
+  3.3937244536379E-07           4729
+  3.3963665820127E-07          13383
+  3.3972868295257E-07          12235
+  3.3980130966767E-07            618
+  3.4008117579642E-07          12239
+  3.4024013518043E-07          14584
+  3.4053269337153E-07          23996
+  3.4066821251221E-07            699
+  3.4102098092682E-07           3229
+  3.4111390832200E-07          13191
+  3.4120125256562E-07          20027
+  3.4121648158964E-07          18432
+  3.4133447277567E-07          23973
+  3.4142944145293E-07          19994
+  3.4161615255235E-07           8451
+  3.4166070068255E-07          19395
+  3.4174793591661E-07           4519
+  3.4175230816670E-07          20104
+  3.4189954843103E-07            430
+  3.4207709937828E-07          16891
+  3.4233515769643E-07          12519
+  3.4237941151819E-07          15707
+  3.4239774431767E-07          11737
+  3.4243805558574E-07           6618
+  3.4247309337952E-07          15658
+  3.4251849266685E-07          17578
+  3.4260970853339E-07           6302
+  3.4269049347757E-07           6281
+  3.4283247779073E-07          23851
+  3.4291043350501E-07           4955
+  3.4353309754292E-07           6153
+  3.4384371000866E-07          15420
+  3.4403242592653E-07           6315
+  3.4405128262849E-07          14720
+  3.4413644436051E-07          23401
+  3.4432524844233E-07           8353
+  3.4439741145887E-07          96837
+  3.4443175928623E-07          15679
+  3.4452221392461E-07          11673
+  3.4460401543051E-07          12682
+  3.4476664999708E-07          26499
+  3.4477175372235E-07           7706
+  3.4478296201694E-07           4269
+  3.4487319083549E-07           2910
+  3.4503166759644E-07           4540
+  3.4527967920403E-07          22437
+  3.4534345264490E-07          18911
+  3.4535174378065E-07          13341
+  3.4566393459171E-07           2351
+  3.4568662377553E-07          31108
+  3.4587128225289E-07           4827
+  3.4604810977288E-07          21251
+  3.4614300739895E-07           5536
+  3.4623459852385E-07           6694
+  3.4640858063494E-07           9511
+  3.4653625628089E-07           1127
+  3.4655462763306E-07          22563
+  3.4677106455020E-07          32220
+  3.4689436950179E-07           6491
+  3.4709014547952E-07           7014
+  3.4758115499334E-07          19349
+  3.4769001430799E-07           5569
+  3.4769872941657E-07           3583
+  3.4770361509699E-07           4391
+  3.4774413199707E-07          69575
+  3.4785147417838E-07          13247
+  3.4785882338302E-07          14719
+  3.4807122514834E-07          16153
+  3.4829023667170E-07          14957
+  3.4832135160701E-07          27821
+  3.4853242327177E-07          16720
+  3.4868728325296E-07           2915
+  3.4879486197066E-07           9462
+  3.4890100966817E-07          12297
+  3.4898593318313E-07           6372
+  3.4925164901146E-07          25615
+  3.4937551599770E-07          14563
+  3.4939438665484E-07           4922
+  3.4966355641542E-07          31842
+  3.4967510783694E-07           3263
+  3.4978406233380E-07           6122
+  3.4978893979728E-07           5098
+  3.4995406774329E-07           4034
+  3.5003053987037E-07           9100
+  3.5006325015396E-07          18082
+  3.5026570651700E-07           8136
+  3.5036442569000E-07           6536
+  3.5036468066800E-07           6320
+  3.5049263092526E-07          11314
+  3.5058184381835E-07          14123
+  3.5079197662778E-07          30250
+  3.5082433725940E-07           1866
+  3.5112822833424E-07          18166
+  3.5143271671419E-07          30260
+  3.5150471439511E-07          31605
+  3.5157551866488E-07          13939
+  3.5166190861822E-07           8247
+  3.5170227961695E-07           2778
+  3.5171155478534E-07           4939
+  3.5194720971124E-07          16614
+  3.5232880101982E-07          14468
+  3.5232917159381E-07           7247
+  3.5238584361910E-07          24764
+  3.5242200007433E-07          25752
+  3.5242329452356E-07           4316
+  3.5252245820763E-07           8225
+  3.5254190510694E-07           4064
+  3.5256510530858E-07          14428
+  3.5259557735061E-07           1603
+  3.5261170437128E-07           3382
+  3.5262845915161E-07          12627
+  3.5276611308107E-07          24008
+  3.5304118884569E-07          25820
+  3.5314477253548E-07           9534
+  3.5334290955195E-07           5828
+  3.5337980676795E-07          10607
+  3.5347250810641E-07           7978
+  3.5355341713734E-07          18294
+  3.5367085742871E-07          14740
+  3.5378466593385E-07            719
+  3.5379275549418E-07          24812
+  3.5415787668182E-07          19642
+  3.5423937350923E-07          35298
+  3.5426640561593E-07           1683
+  3.5426848323371E-07          29057
+  3.5431924618927E-07          31908
+  3.5450451663054E-07          17799
+  3.5476234062321E-07           3693
+  3.5486238182679E-07          10087
+  3.5507871930034E-07           9988
+  3.5509657017278E-07          11280
+  3.5519444468434E-07          10558
+  3.5519550597668E-07          17278
+  3.5526261891727E-07          45012
+  3.5527446285358E-07          20131
+  3.5532816646327E-07          25007
+  3.5534047459629E-07          16229
+  3.5553810401975E-07            492
+  3.5571826647907E-07          89052
+  3.5574059990799E-07          41626
+  3.5580523346770E-07          15164
+  3.5581504351240E-07          23421
+  3.5593592505786E-07           4848
+  3.5610085353708E-07          38211
+  3.5621316704931E-07           1129
+  3.5626060456677E-07          21078
+  3.5630123574197E-07          10913
+  3.5640651813983E-07          24277
+  3.5660939141846E-07          10241
+  3.5664860770017E-07          18712
+  3.5671614284707E-07           7919
+  3.5686801802870E-07           1865
+  3.5694061326277E-07          64754
+  3.5695313395377E-07          29055
+  3.5715320103161E-07           4752
+  3.5735424299305E-07          31130
+  3.5749084803721E-07          26590
+  3.5752959933733E-07           8524
+  3.5765207659362E-07          55630
+  3.5782637926834E-07          21728
+  3.5801509450150E-07          13930
+  3.5839168554091E-07           4235
+  3.5842155216198E-07           5270
+  3.5870076367539E-07          25978
+  3.5872451169471E-07           9313
+  3.5879714581609E-07          73559
+  3.5880676135580E-07           6402
+  3.5882220370798E-07          26553
+  3.5885135548897E-07          22765
+  3.5886814205578E-07           7019
+  3.5890149564369E-07          16679
+  3.5894810528735E-07           5897
+  3.5917081015156E-07          24503
+  3.5939843341789E-07           7646
+  3.5963832542372E-07           6901
+  3.5964539266893E-07          26313
+  3.5992419774656E-07          31253
+  3.5994697051124E-07          27427
+  3.6002955727416E-07           9586
+  3.6011305551847E-07          19412
+  3.6026212847216E-07          12994
+  3.6030993452242E-07            292
+  3.6032203431744E-07          13871
+  3.6036434170842E-07          25322
+  3.6041308363593E-07          22014
+  3.6052416684792E-07          17694
+  3.6053741878660E-07           1078
+  3.6058655623819E-07           4555
+  3.6078023972768E-07          11979
+  3.6087359944382E-07           8512
+  3.6089399473319E-07          15129
+  3.6096825043123E-07          29032
+  3.6106089810790E-07           2723
+  3.6130363460829E-07           9857
+  3.6156581302809E-07          18600
+  3.6191315623234E-07           4977
+  3.6216750211509E-07          18073
+  3.6222428790292E-07          15914
+  3.6235144643648E-07           1896
+  3.6235633770237E-07           3908
+  3.6256753114602E-07          17043
+  3.6258954971186E-07           9202
+  3.6259004830982E-07           8144
+  3.6269967206206E-07          12837
+  3.6301122323292E-07           8740
+  3.6327221048300E-07          24371
+  3.6332395379476E-07           1314
+  3.6348631305371E-07            322
+  3.6351219111109E-07           2302
+  3.6352785444233E-07           6764
+  3.6352997913428E-07          25952
+  3.6355173960427E-07          26627
+  3.6364137022579E-07           3527
+  3.6370304650998E-07          26554
+  3.6391095950339E-07           9002
+  3.6391819949398E-07           2863
+  3.6395205535316E-07           4591
+  3.6395802840393E-07            828
+  3.6416986336872E-07          12326
+  3.6433671210590E-07          23232
+  3.6435667960539E-07           8891
+  3.6444797789899E-07          19425
+  3.6449921082926E-07          11795
+  3.6454096221704E-07          29104
+  3.6462731037003E-07          29587
+  3.6463091658483E-07          13278
+  3.6469268760231E-07            394
+  3.6475189868402E-07         103162
+  3.6476988059174E-07           5005
+  3.6480552831219E-07            225
+  3.6482149604930E-07          36994
+  3.6493822986502E-07           9178
+  3.6509078590177E-07           1507
+  3.6513747464004E-07           2882
+  3.6516570171548E-07         103161
+  3.6529467419829E-07           7792
+  3.6542488296341E-07           5118
+  3.6568039326314E-07           7232
+  3.6575715183179E-07          14416
+  3.6585375252785E-07           5292
+  3.6599155184811E-07          14642
+  3.6610911849786E-07           5979
+  3.6614617375697E-07          24417
+  3.6623392426181E-07           1234
+  3.6639982687073E-07          15348
+  3.6648354509743E-07          10186
+  3.6668638040355E-07          14005
+  3.6673574849794E-07          26826
+  3.6679113748743E-07           5707
+  3.6689152505708E-07          77094
+  3.6689337921933E-07           5814
+  3.6691928804011E-07          44893
+  3.6708838161556E-07          23912
+  3.6712099619307E-07          31208
+  3.6713599859220E-07          11730
+  3.6716964714553E-07          23129
+  3.6735133135596E-07           7864
+  3.6744760660757E-07          18066
+  3.6777356903838E-07          18121
+  3.6788008474450E-07          36355
+  3.6789254845680E-07          48042
+  3.6804029438305E-07          18832
+  3.6811991826679E-07           4308
+  3.6812614440755E-07          25220
+  3.6814921564381E-07          26644
+  3.6818937183925E-07           5095
+  3.6831303045456E-07          12846
+  3.6834948515160E-07           6661
+  3.6848502744817E-07           2873
+  3.6852292508960E-07          12226
+  3.6861673317640E-07          13353
+  3.6862388744944E-07           9367
+  3.6866417868596E-07          29607
+  3.6881723435375E-07            640
+  3.6884624345338E-07           3646
+  3.6893947248898E-07           1605
+  3.6894679850104E-07           9985
+  3.6913782945177E-07           1262
+  3.6924034981514E-07          11550
+  3.6935600936165E-07          19247
+  3.6943545973527E-07          15945
+  3.6944395290896E-07          16652
+  3.6957849635391E-07          24271
+  3.6962680702388E-07          32611
+  3.6967431809493E-07          26011
+  3.6977089986118E-07         101992
+  3.6983201935308E-07          22449
+  3.6986718530840E-07          10142
+  3.7000770370891E-07           6333
+  3.7001727916922E-07           3572
+  3.7004678107917E-07          21956
+  3.7009005764883E-07           5203
+  3.7013069330429E-07           4331
+  3.7066038239248E-07          15558
+  3.7089889334836E-07           1942
+  3.7095582673111E-07           6605
+  3.7095707357819E-07           2477
+  3.7101824129875E-07          65274
+  3.7104255112146E-07          31364
+  3.7117628337956E-07          20460
+  3.7121089069443E-07           2701
+  3.7131649191712E-07          12115
+  3.7134090081086E-07           3336
+  3.7137216574288E-07          71495
+  3.7142690119589E-07          21861
+  3.7154554092637E-07          25324
+  3.7160157331054E-07            908
+  3.7162241729035E-07          12419
+  3.7163870507923E-07           3751
+  3.7167648754757E-07          24195
+  3.7168344769389E-07          17761
+  3.7169871262895E-07           6494
+  3.7172993956616E-07           8270
+  3.7183958358000E-07          12503
+  3.7193711244371E-07          17618
+  3.7196797950924E-07          55406
+  3.7197710431429E-07          14639
+  3.7211523593795E-07          10063
+  3.7214332282797E-07          20539
+  3.7217051360239E-07           4023
+  3.7221924338310E-07          13125
+  3.7224041873225E-07          11167
+  3.7225438295639E-07          76542
+  3.7226834531013E-07          32357
+  3.7231230868721E-07           6462
+  3.7231255413653E-07          19598
+  3.7231929372614E-07           4094
+  3.7232627284600E-07          31973
+  3.7239440254988E-07          31779
+  3.7270124354007E-07          13508
+  3.7270775568818E-07          18510
+  3.7278319265033E-07          17026
+  3.7278325965714E-07          95394
+  3.7279352982661E-07           1421
+  3.7282182901908E-07           9060
+  3.7288282517286E-07          26829
+  3.7299712366648E-07           6413
+  3.7302614197426E-07          17539
+  3.7303250288633E-07          14654
+  3.7305027996901E-07           8433
+  3.7316045538701E-07          24013
+  3.7317397312473E-07          15824
+  3.7348702755613E-07           7253
+  3.7350073383080E-07          18515
+  3.7355918065876E-07          24590
+  3.7382326785029E-07           1937
+  3.7386988208917E-07          13798
+  3.7406488690320E-07          26530
+  3.7407735547202E-07          26533
+  3.7415785607649E-07           4373
+  3.7432339116180E-07          12613
+  3.7437133187408E-07           6089
+  3.7437562284260E-07          72971
+  3.7446947514705E-07           8937
+  3.7447519623174E-07          18429
+  3.7454797100813E-07          14092
+  3.7471599784258E-07           6014
+  3.7494378678940E-07          14297
+  3.7498093890126E-07          34789
+  3.7503531272029E-07           1516
+  3.7506335008512E-07           7335
+  3.7523259304568E-07          21810
+  3.7525519135677E-07          15843
+  3.7535113973381E-07           3235
+  3.7543133052032E-07          86595
+  3.7554140587247E-07          18358
+  3.7555348023858E-07            289
+  3.7557809306736E-07           2196
+  3.7558734136925E-07          23033
+  3.7568023327009E-07          14214
+  3.7574742566731E-07          42634
+  3.7576784645961E-07          20007
+  3.7578729801581E-07          18024
+  3.7592836262971E-07          17870
+  3.7594637712303E-07          70674
+  3.7595613972364E-07          13951
+  3.7600562089792E-07           6589
+  3.7602404960793E-07          27577
+  3.7603911296714E-07            628
+  3.7606435627738E-07          24092
+  3.7612179114394E-07          12373
+  3.7613032878782E-07           8306
+  3.7615519305356E-07           2316
+  3.7642871356082E-07          20453
+  3.7651471357805E-07          16749
+  3.7655053257649E-07          25992
+  3.7660787560733E-07           8620
+  3.7663880620210E-07          16822
+  3.7672223272452E-07          18899
+  3.7675209520538E-07          20101
+  3.7679542969154E-07           7976
+  3.7685639402663E-07           2932
+  3.7701676816976E-07          15657
+  3.7707899483630E-07          32495
+  3.7709892973298E-07          13111
+  3.7719706589147E-07           9535
+  3.7723897304921E-07           6515
+  3.7733971788812E-07          15227
+  3.7734202274809E-07          13480
+  3.7738479050040E-07          24626
+  3.7740373040198E-07          19776
+  3.7745924401017E-07           9572
+  3.7748388956382E-07          93799
+  3.7751025875956E-07          29869
+  3.7754015626607E-07          12439
+  3.7758516952747E-07          19646
+  3.7763165581940E-07          12008
+  3.7782429704415E-07           6611
+  3.7788515148629E-07          73523
+  3.7790906706536E-07          18745
+  3.7791153729757E-07          20757
+  3.7795909376517E-07            158
+  3.7797029223954E-07          22259
+  3.7800527067095E-07          19224
+  3.7804496478999E-07           5101
+  3.7815886928738E-07           4904
+  3.7836922895500E-07          18065
+  3.7838050119527E-07           9947
+  3.7840591799474E-07          24180
+  3.7846119406317E-07          21529
+  3.7856603821562E-07          22553
+  3.7856970015100E-07          12574
+  3.7864048476074E-07          14746
+  3.7864166005901E-07          16991
+  3.7868849123072E-07          26023
+  3.7870130001798E-07           9812
+  3.7871736980022E-07          11187
+  3.7873937896545E-07          14161
+  3.7876413540574E-07          15802
+  3.7879188849490E-07          18120
+  3.7880587492662E-07          30240
+  3.7886210851495E-07          13361
+  3.7887380736034E-07          18385
+  3.7893822777914E-07          29579
+  3.7900209698761E-07           1130
+  3.7903508013594E-07          18447
+  3.7907288873974E-07          31665
+  3.7914939669653E-07           8438
+  3.7915176467491E-07            739
+  3.7919322147562E-07           4181
+  3.7920813507872E-07          12716
+  3.7926684331187E-07          24190
+  3.7928130270504E-07          13010
+  3.7929133878943E-07          14849
+  3.7936730324382E-07          15985
+  3.7937696908600E-07          24307
+  3.7938706031392E-07          78090
+  3.7943042026896E-07           5511
+  3.7948236800915E-07          15765
+  3.7960053526572E-07          13816
+  3.7966499437056E-07          56897
+  3.7991032579919E-07          18644
+  3.7992713064685E-07          20226
+  3.8007876221853E-07            831
+  3.8024239125086E-07          16580
+  3.8026796106303E-07           5116
+  3.8030128691684E-07          23097
+  3.8037169483416E-07          11962
+  3.8037355229488E-07          23913
+  3.8038370021515E-07          53366
+  3.8044262295153E-07          20345
+  3.8044594231357E-07          16903
+  3.8051921394327E-07          19410
+  3.8056803129355E-07          14653
+  3.8056806893285E-07          19445
+  3.8059528900191E-07           5200
+  3.8059759633330E-07          17533
+  3.8072535227441E-07           3815
+  3.8073946238771E-07            145
+  3.8077564686122E-07          18489
+  3.8082602274504E-07          74353
+  3.8084787552900E-07          63948
+  3.8096602922275E-07          19352
+  3.8098395677045E-07          29025
+  3.8099346001532E-07          11728
+  3.8102430042735E-07          14772
+  3.8124627934581E-07          59506
+  3.8127845265170E-07          44244
+  3.8128691015925E-07           4604
+  3.8137386979776E-07          11279
+  3.8143563658621E-07          22672
+  3.8145417758454E-07          25948
+  3.8150110446243E-07          18566
+  3.8154990852053E-07          25477
+  3.8170914580437E-07         103534
+  3.8173790756676E-07          11510
+  3.8205024656453E-07           5181
+  3.8205693292071E-07           8544
+  3.8227344259041E-07         103810
+  3.8237809834514E-07          68891
+  3.8242884659410E-07          11004
+  3.8243198505380E-07           3150
+  3.8251605260446E-07           8315
+  3.8253292898459E-07          23801
+  3.8262286047687E-07           7412
+  3.8262736423762E-07          12380
+  3.8278404091076E-07           7160
+  3.8283940372186E-07          24409
+  3.8285098434868E-07           9785
+  3.8286359675692E-07          61171
+  3.8289767098391E-07           8820
+  3.8297791694652E-07          64954
+  3.8303419541228E-07          71691
+  3.8314606788134E-07          16693
+  3.8315743577312E-07          24391
+  3.8320031015118E-07           8124
+  3.8335829282872E-07          28548
+  3.8341408526854E-07          26746
+  3.8342186578847E-07          25198
+  3.8354706055492E-07           8308
+  3.8360242145865E-07          20451
+  3.8366519162559E-07           5805
+  3.8367179363903E-07            536
+  3.8371471286398E-07          18877
+  3.8376080643124E-07           8453
+  3.8378499347842E-07          25424
+  3.8396922679652E-07          18139
+  3.8397281336351E-07           5937
+  3.8405377492881E-07           7278
+  3.8406595120859E-07          23869
+  3.8409357646409E-07           7480
+  3.8411978157403E-07          14469
+  3.8416133628983E-07          30177
+  3.8441981384529E-07          25942
+  3.8442700953818E-07          21092
+  3.8445611217630E-07           5100
+  3.8445930055534E-07          10602
+  3.8446664568283E-07          17485
+  3.8447540800103E-07          10398
+  3.8447927559715E-07           6199
+  3.8451695506540E-07           4812
+  3.8455350032541E-07          29501
+  3.8473860415145E-07           4789
+  3.8480781543416E-07          17247
+  3.8483561203002E-07           1830
+  3.8487428920064E-07          75949
+  3.8503006025956E-07          15127
+  3.8509249460104E-07          88893
+  3.8512852090764E-07          10528
+  3.8513800937709E-07          19823
+  3.8513901945849E-07          24667
+  3.8514753628386E-07          19396
+  3.8518351584900E-07          18650
+  3.8523366810187E-07          15947
+  3.8532702888905E-07          25473
+  3.8541018164338E-07           1788
+  3.8543009839171E-07          12702
+  3.8545095500213E-07          15746
+  3.8551818767868E-07           2090
+  3.8560124059268E-07          21326
+  3.8560775848013E-07           3413
+  3.8565085082156E-07          13150
+  3.8567378964133E-07           6414
+  3.8576934014561E-07           5367
+  3.8590645980724E-07          21246
+  3.8602057770537E-07          18017
+  3.8603275624092E-07           6265
+  3.8603474081275E-07          22498
+  3.8625784169807E-07          28216
+  3.8628942551139E-07         101083
+  3.8636595937095E-07          95393
+  3.8639059966402E-07          31612
+  3.8642560211954E-07           9153
+  3.8646105471469E-07          25648
+  3.8646339738721E-07          14943
+  3.8651242738879E-07           4928
+  3.8651998351751E-07          23975
+  3.8652284735884E-07           8605
+  3.8655552532109E-07          20234
+  3.8659256759360E-07           2872
+  3.8678157600737E-07          19312
+  3.8687381795967E-07          16765
+  3.8688344984311E-07          76948
+  3.8688374492674E-07          23670
+  3.8693282729857E-07          18943
+  3.8695941550382E-07          73749
+  3.8702000306190E-07          28975
+  3.8703681084004E-07           4218
+  3.8719002552362E-07          56499
+  3.8727428700987E-07          13710
+  3.8743704893126E-07           6441
+  3.8745116136306E-07          12950
+  3.8747599588382E-07          59403
+  3.8748355669617E-07             26
+  3.8757863042623E-07           9750
+  3.8761854608859E-07          58904
+  3.8763736682156E-07           6269
+  3.8764726796492E-07          17330
+  3.8772478977492E-07          23414
+  3.8772542375298E-07          18208
+  3.8785134636994E-07          41605
+  3.8787682296350E-07          17523
+  3.8789679620142E-07            857
+  3.8801821460528E-07          25652
+  3.8809967226883E-07          18768
+  3.8817984115670E-07          28972
+  3.8820012202018E-07           5001
+  3.8823795488252E-07          34453
+  3.8827911435206E-07           3324
+  3.8836532364530E-07          10163
+  3.8837161259326E-07          46207
+  3.8838505329297E-07          14349
+  3.8839007361957E-07          19440
+  3.8839499051672E-07          54685
+  3.8843882953133E-07           4732
+  3.8847468443928E-07           8265
+  3.8859800033501E-07            918
+  3.8862614235145E-07            445
+  3.8868723275115E-07          25555
+  3.8874941955211E-07          22527
+  3.8876428899713E-07          18050
+  3.8878985451441E-07          13601
+  3.8885320961751E-07          99108
+  3.8888649782607E-07           7243
+  3.8888875952272E-07          16658
+  3.8891424679776E-07           7504
+  3.8894209911782E-07          64315
+  3.8896539046309E-07          23972
+  3.8898409580239E-07          24370
+  3.8899592603473E-07          38808
+  3.8899914361444E-07          13640
+  3.8901560655238E-07          29399
+  3.8905798109678E-07           2460
+  3.8907362707857E-07          24510
+  3.8907541080074E-07          13166
+  3.8910365880354E-07          16775
+  3.8910377297072E-07           8377
+  3.8915451656489E-07          19939
+  3.8917229242431E-07          12371
+  3.8928646445979E-07          50020
+  3.8939067844787E-07           9030
+  3.8941521110036E-07          23320
+  3.8941851325521E-07          29054
+  3.8945123644402E-07           9916
+  3.8953453945101E-07          15659
+  3.8956648720769E-07          17193
+  3.8958221896599E-07          25174
+  3.8959752232135E-07           3682
+  3.8963067546778E-07          15345
+  3.8963481599831E-07          15590
+  3.8963974960195E-07           4836
+  3.8964965193459E-07           6330
+  3.8966102254520E-07          16677
+  3.8966291070472E-07          14601
+  3.8970133005898E-07          29955
+  3.8970491406994E-07           5073
+  3.8971987025171E-07           4474
+  3.8973456601101E-07          12279
+  3.8976915699901E-07          14981
+  3.8990556352032E-07          16271
+  3.8993023542044E-07          48990
+  3.8998863676564E-07          38739
+  3.9001534990593E-07           4914
+  3.9001600505912E-07           4086
+  3.9004950735676E-07          13542
+  3.9017842690050E-07          20519
+  3.9021504862752E-07          25531
+  3.9022187582557E-07          17132
+  3.9023334114909E-07           3124
+  3.9028097738305E-07          13931
+  3.9032508717619E-07           8016
+  3.9034517478655E-07          12576
+  3.9041408453859E-07          11577
+  3.9042946690845E-07          22281
+  3.9055154102355E-07           3590
+  3.9057636932614E-07          69326
+  3.9085134563371E-07           1396
+  3.9086179661505E-07          82884
+  3.9090621974566E-07           6734
+  3.9091472444351E-07           8764
+  3.9099513009403E-07           4311
+  3.9102259450389E-07          24685
+  3.9105157638784E-07           3939
+  3.9107432260987E-07          24977
+  3.9108304628083E-07          28574
+  3.9109366966768E-07          77259
+  3.9110840591447E-07          14124
+  3.9111087277063E-07          13442
+  3.9115662250333E-07          23102
+  3.9118445282925E-07          24752
+  3.9129354160007E-07          24446
+  3.9131424621562E-07           8821
+  3.9137564130879E-07          40449
+  3.9141343139980E-07          28968
+  3.9147107206654E-07          43115
+  3.9147627257635E-07           6497
+  3.9148363973116E-07          41735
+  3.9148403935947E-07          18396
+  3.9148910807137E-07          13121
+  3.9150334794256E-07          24878
+  3.9153781928675E-07          25434
+  3.9164941911669E-07          18112
+  3.9181740754098E-07           6487
+  3.9186730449223E-07          40297
+  3.9187392618331E-07          83679
+  3.9190077505377E-07          11794
+  3.9191679810583E-07          10842
+  3.9204264499382E-07          89840
+  3.9207839188750E-07           6063
+  3.9210369223543E-07         104271
+  3.9215791341558E-07          25757
+  3.9219354319018E-07          10271
+  3.9223695082178E-07           7510
+  3.9223734710162E-07          17747
+  3.9226835085417E-07            578
+  3.9230165963191E-07          95907
+  3.9250506267082E-07          24014
+  3.9262071238563E-07          25369
+  3.9263420041478E-07           5984
+  3.9264695686313E-07          66368
+  3.9293134147644E-07          11969
+  3.9300603898820E-07          14157
+  3.9302560347148E-07          12126
+  3.9303335323754E-07          19650
+  3.9309383717627E-07          25963
+  3.9317134019215E-07          52177
+  3.9317175290597E-07          23842
+  3.9320662695713E-07          17245
+  3.9324168953493E-07          47221
+  3.9327965138241E-07          31610
+  3.9335425244301E-07           3350
+  3.9336920891836E-07          15459
+  3.9337835376708E-07           5490
+  3.9341601761057E-07           9355
+  3.9353240038600E-07           3858
+  3.9356651695212E-07          21129
+  3.9358008296091E-07          12102
+  3.9362927748382E-07          57295
+  3.9367592958545E-07          50621
+  3.9379943836868E-07            747
+  3.9382974321048E-07          15963
+  3.9392947415631E-07          25642
+  3.9393892742483E-07          94499
+  3.9394645693753E-07            583
+  3.9398573633315E-07          25619
+  3.9401093661048E-07          28722
+  3.9402928502647E-07             10
+  3.9404426350892E-07          41938
+  3.9413859686693E-07          19554
+  3.9421858066766E-07            252
+  3.9425621865948E-07          20080
+  3.9431968766766E-07           8848
+  3.9437810517666E-07           5694
+  3.9440758343699E-07          14927
+  3.9445720857746E-07          26345
+  3.9454541561589E-07           5404
+  3.9456833984428E-07          28742
+  3.9460422865751E-07           4691
+  3.9460745033380E-07          24677
+  3.9460880418157E-07          18705
+  3.9475013505442E-07           1403
+  3.9476483466983E-07          16502
+  3.9481123201159E-07           3130
+  3.9488309017432E-07          14837
+  3.9497002255047E-07           1331
+  3.9501363954022E-07          10424
+  3.9503166338096E-07           8585
+  3.9504636863737E-07          16487
+  3.9508293788229E-07            625
+  3.9510457918994E-07          24600
+  3.9510830742602E-07            184
+  3.9513260098914E-07          71443
+  3.9517897790796E-07           4927
+  3.9521146652868E-07          74131
+  3.9526346970595E-07          25679
+  3.9528509149785E-07          23884
+  3.9533324342474E-07           7271
+  3.9535407128861E-07          11780
+  3.9536231325462E-07          10692
+  3.9546261979709E-07           6493
+  3.9553435599700E-07          39550
+  3.9553552785126E-07           5824
+  3.9556814885964E-07           5903
+  3.9567166065777E-07          31592
+  3.9569696917722E-07          12130
+  3.9579043079970E-07          12951
+  3.9579994908849E-07          13887
+  3.9591588938808E-07          70224
+  3.9592257761889E-07          20536
+  3.9599174933773E-07          36006
+  3.9599844424295E-07          72956
+  3.9603845731008E-07           2990
+  3.9607473986026E-07          26135
+  3.9613009248052E-07           2803
+  3.9620173722331E-07          17027
+  3.9622087720049E-07          13201
+  3.9628852382772E-07          86109
+  3.9629591401743E-07          19056
+  3.9630515882445E-07          24059
+  3.9635916422429E-07          27971
+  3.9646485665465E-07          19700
+  3.9649196055196E-07          17861
+  3.9657515602880E-07          12006
+  3.9658181874889E-07           8680
+  3.9661160071973E-07          44841
+  3.9664693398717E-07          95017
+  3.9668710256045E-07           5015
+  3.9670305587947E-07           8921
+  3.9671212208721E-07           1939
+  3.9672564078268E-07          14877
+  3.9672584161338E-07          32314
+  3.9685116864684E-07          69772
+  3.9691247328376E-07          12113
+  3.9695393936891E-07           1185
+  3.9698140518381E-07          12200
+  3.9703468113930E-07           8430
+  3.9714905374642E-07          14136
+  3.9717136847566E-07           1177
+  3.9718422882673E-07           1106
+  3.9725452669024E-07          14321
+  3.9727333216579E-07           3771
+  3.9737750746012E-07           3226
+  3.9739039307785E-07          20134
+  3.9742667831220E-07          19480
+  3.9742829018789E-07          21666
+  3.9744849017221E-07           3333
+  3.9746269252292E-07          19631
+  3.9750334547266E-07           5847
+  3.9750539791407E-07           9798
+  3.9750990210732E-07          73263
+  3.9752361033241E-07          25126
+  3.9756946305148E-07          22250
+  3.9761956583464E-07          38386
+  3.9763433362990E-07           3064
+  3.9774674343504E-07          11664
+  3.9774705095439E-07          99210
+  3.9779292963347E-07          10511
+  3.9779760279005E-07          17624
+  3.9780657082420E-07           1746
+  3.9781094319420E-07          14608
+  3.9785353005682E-07          10247
+  3.9786703931783E-07          10862
+  3.9789716251772E-07          68729
+  3.9791136941887E-07           7824
+  3.9798949209165E-07          39198
+  3.9802424648721E-07          32878
+  3.9805752961291E-07           8747
+  3.9812213149901E-07          19397
+  3.9813010612678E-07          20751
+  3.9814441796436E-07          13051
+  3.9818871044844E-07          26060
+  3.9819013108125E-07          16412
+  3.9822949040773E-07          10534
+  3.9829051303999E-07          64818
+  3.9837299456563E-07           5496
+  3.9840544031378E-07           7661
+  3.9842000061242E-07           7351
+  3.9854511274481E-07         100702
+  3.9855273066236E-07          52490
+  3.9862157882298E-07          22749
+  3.9864792525385E-07          15583
+  3.9866436818176E-07          18538
+  3.9867151972002E-07          15305
+  3.9870232767870E-07           2868
+  3.9880303891169E-07          28061
+  3.9883338945276E-07          15379
+  3.9887617225656E-07          12758
+  3.9889272759109E-07          14431
+  3.9891216771591E-07            404
+  3.9894830152821E-07          17299
+  3.9896877043727E-07           1094
+  3.9897675986091E-07            596
+  3.9900249126314E-07          27279
+  3.9900825308613E-07          23787
+  3.9904968857942E-07           3960
+  3.9905562143464E-07          23862
+  3.9912164098064E-07          21410
+  3.9915396951789E-07           4558
+  3.9918233800158E-07          54842
+  3.9918429261070E-07          18858
+  3.9918992693311E-07           6083
+  3.9919248396952E-07          61119
+  3.9921738458415E-07          70995
+  3.9922122435617E-07          64082
+  3.9925221210029E-07           1114
+  3.9929702433488E-07          34919
+  3.9931499626368E-07          11420
+  3.9937978563559E-07          16250
+  3.9949502852250E-07          31194
+  3.9953666667025E-07           4127
+  3.9953772613701E-07           7392
+  3.9956419914700E-07           7433
+  3.9966868700609E-07          31351
+  3.9969151331986E-07          25815
+  3.9975603904752E-07          25972
+  3.9978619979317E-07          31366
+  3.9982975296626E-07          16261
+  3.9983541219065E-07          13960
+  3.9993421245894E-07         100721
+  3.9996923228480E-07            759
+  3.9998744915789E-07           2765
+  4.0004184803288E-07          44473
+  4.0004800212844E-07          14208
+  4.0005460816726E-07          16473
+  4.0017787104646E-07            784
+  4.0025061212552E-07          13795
+  4.0026537945244E-07         101201
+  4.0029012806401E-07          73159
+  4.0029967449810E-07          30511
+  4.0030806544607E-07          18802
+  4.0033899848880E-07          10455
+  4.0042819669891E-07          29232
+  4.0049204289442E-07          17067
+  4.0055185518779E-07          17477
+  4.0059561465328E-07          32683
+  4.0060194103888E-07            462
+  4.0061758863110E-07          14673
+  4.0066113205548E-07          19712
+  4.0070108570718E-07          13041
+  4.0071857727179E-07         102460
+  4.0075802500464E-07           3609
+  4.0077253979546E-07           8645
+  4.0083196146467E-07          40638
+  4.0087469445503E-07          17372
+  4.0090683818253E-07           7689
+  4.0092812835144E-07          24037
+  4.0094181745966E-07           1835
+  4.0101602479580E-07           5251
+  4.0104586462926E-07          10516
+  4.0105306563348E-07          13285
+  4.0126813762466E-07           7259
+  4.0128895407069E-07           1530
+  4.0139694016624E-07          13318
+  4.0139798574250E-07          22577
+  4.0143865352852E-07          11998
+  4.0148344219888E-07           5362
+  4.0150529988647E-07          14939
+  4.0152918088706E-07          63531
+  4.0156358556977E-07          24085
+  4.0157282790365E-07          70315
+  4.0159034561958E-07         100673
+  4.0161009488613E-07          15635
+  4.0162504656900E-07          82860
+  4.0164939837808E-07          10772
+  4.0165113225140E-07          10010
+  4.0170647295879E-07          14447
+  4.0177758185325E-07          16469
+  4.0178137937376E-07          19366
+  4.0185048127167E-07           8342
+  4.0189982273101E-07           7211
+  4.0194611463261E-07          17187
+  4.0200652821762E-07          31790
+  4.0203614320168E-07           6684
+  4.0204475395381E-07           9223
+  4.0205725875359E-07          22224
+  4.0210985232168E-07          18833
+  4.0213055247722E-07          13169
+  4.0215743220706E-07          57222
+  4.0216656124605E-07           5759
+  4.0217301314151E-07          70692
+  4.0221580131913E-07           8823
+  4.0225233817890E-07          20935
+  4.0226308144814E-07          11943
+  4.0228437947906E-07           8652
+  4.0230580572943E-07          51740
+  4.0234209418460E-07           7042
+  4.0236828450021E-07          25621
+  4.0242478614715E-07          22251
+  4.0243310097110E-07            637
+  4.0244251233084E-07          12546
+  4.0259517741358E-07           7294
+  4.0260342239062E-07          24994
+  4.0266119969813E-07          26075
+  4.0269930769343E-07          22852
+  4.0270414228340E-07          15622
+  4.0270641063831E-07          11124
+  4.0272469409894E-07          23149
+  4.0275552343471E-07          12610
+  4.0277721217910E-07          77764
+  4.0279007452930E-07          12327
+  4.0286573258012E-07          16613
+  4.0289055646025E-07          12063
+  4.0293333462578E-07            878
+  4.0298537590259E-07          18310
+  4.0300493754576E-07          28838
+  4.0303489038985E-07          19077
+  4.0308810072195E-07          66642
+  4.0311705343896E-07          14488
+  4.0326976399516E-07          21444
+  4.0335111253935E-07           3518
+  4.0340238749416E-07          63623
+  4.0342500047537E-07          69044
+  4.0347815669701E-07          20452
+  4.0348877893420E-07           3873
+  4.0349207139169E-07           8734
+  4.0351666124853E-07           4490
+  4.0359225547305E-07          28699
+  4.0375473023957E-07           3694
+  4.0379169833661E-07           3256
+  4.0380860739245E-07          11066
+  4.0381170545186E-07           9900
+  4.0382251128937E-07           3242
+  4.0386453011978E-07           9074
+  4.0389542371529E-07           4968
+  4.0393875424906E-07          29669
+  4.0398048203971E-07          11864
+  4.0407305106404E-07          34576
+  4.0413630987919E-07          28844
+  4.0414330259480E-07          32494
+  4.0416080078267E-07           1543
+  4.0416681034092E-07          15335
+  4.0423803277612E-07          14612
+  4.0424862812422E-07          14196
+  4.0425241212322E-07          17891
+  4.0428047285207E-07          27402
+  4.0429566621152E-07          23733
+  4.0433398542730E-07          22328
+  4.0433403433690E-07           3497
+  4.0434621417993E-07          66089
+  4.0438317843170E-07          15711
+  4.0439748830221E-07          21597
+  4.0439922687968E-07          24040
+  4.0441069662995E-07          32432
+  4.0444641897516E-07          32710
+  4.0444771035278E-07          22264
+  4.0446597858191E-07          13806
+  4.0447854648082E-07           2290
+  4.0448087615338E-07           2869
+  4.0449894803086E-07          29472
+  4.0452983459019E-07          25765
+  4.0453373253637E-07           1288
+  4.0461452327058E-07          26825
+  4.0461812636123E-07           7698
+  4.0461876867111E-07           1951
+  4.0474937497621E-07           3929
+  4.0475913927071E-07          22599
+  4.0477239747321E-07           5058
+  4.0483533516242E-07           7518
+  4.0488381779061E-07          19676
+  4.0489896831568E-07          19327
+  4.0492089960867E-07          15516
+  4.0492751283644E-07          17796
+  4.0496503597931E-07          11050
+  4.0498984570619E-07          14542
+  4.0504153290317E-07          19753
+  4.0510455469308E-07          19143
+  4.0513918187133E-07          12056
+  4.0521152076914E-07           6135
+  4.0529583655838E-07            956
+  4.0530603732106E-07          97971
+  4.0531618148657E-07          31048
+  4.0533006654130E-07          10804
+  4.0533048951830E-07           5272
+  4.0536976212297E-07         100500
+  4.0542560002028E-07          29915
+  4.0548556455833E-07          94396
+  4.0552003366369E-07          23793
+  4.0553029879844E-07          12178
+  4.0559088920445E-07          26258
+  4.0559260793577E-07          28987
+  4.0561196223043E-07          20361
+  4.0562861427431E-07           9860
+  4.0563351608101E-07          17163
+  4.0563774577979E-07           1681
+  4.0565738926384E-07           9969
+  4.0569196192133E-07          26392
+  4.0570955478336E-07           6864
+  4.0579058158527E-07           7907
+  4.0581253844042E-07           8906
+  4.0583926107192E-07          20503
+  4.0585808595167E-07          15954
+  4.0589107466220E-07           1196
+  4.0596547607421E-07          72677
+  4.0598577168614E-07          23013
+  4.0603176820977E-07           9796
+  4.0606655871201E-07          20543
+  4.0614089529731E-07           5353
+  4.0614234193404E-07            310
+  4.0615405590973E-07           4444
+  4.0621990205900E-07          19392
+  4.0624922621362E-07          15310
+  4.0626993557128E-07           2740
+  4.0629232937293E-07          13305
+  4.0629297704094E-07          11713
+  4.0631372504547E-07            420
+  4.0632911519312E-07          12404
+  4.0639818477709E-07          11465
+  4.0639963404610E-07          53746
+  4.0644468044774E-07          27555
+  4.0651261638030E-07          13081
+  4.0656110293265E-07          21738
+  4.0656429480885E-07           8117
+  4.0657489670918E-07          21888
+  4.0667353709417E-07          10669
+  4.0678122876631E-07          37551
+  4.0678791999377E-07          23128
+  4.0679766060947E-07          59815
+  4.0679965033990E-07          82818
+  4.0694176237020E-07          80958
+  4.0695537887790E-07           4684
+  4.0698661285564E-07           4965
+  4.0706816601228E-07           8098
+  4.0707939999419E-07           8912
+  4.0710412780883E-07          25739
+  4.0713027508457E-07          16955
+  4.0713062704326E-07          14218
+  4.0715921552296E-07          33555
+  4.0717918934838E-07          20077
+  4.0722960876302E-07          31629
+  4.0726103994240E-07          27582
+  4.0727542200086E-07          13724
+  4.0727687300115E-07          26964
+  4.0730667141301E-07          19210
+  4.0734311308844E-07          13623
+  4.0734343055535E-07          19071
+  4.0741435718439E-07          19154
+  4.0742522838549E-07          12171
+  4.0747178775857E-07          66312
+  4.0759226208798E-07          19593
+  4.0761855194678E-07           4728
+  4.0763563432206E-07           9384
+  4.0763770609211E-07          22867
+  4.0764075668623E-07          17304
+  4.0766398257964E-07          18936
+  4.0767729591761E-07            608
+  4.0774182232272E-07          24405
+  4.0775400612319E-07           3358
+  4.0777310817493E-07          55964
+  4.0778203283238E-07          11406
+  4.0778603793361E-07          30161
+  4.0781487194043E-07          27107
+  4.0783501485209E-07          24016
+  4.0787353799120E-07           4178
+  4.0789589867896E-07           9274
+  4.0796457832608E-07          20873
+  4.0797367977513E-07           6563
+  4.0817404796221E-07           2137
+  4.0820353587688E-07          12651
+  4.0826688728230E-07          29535
+  4.0827701823925E-07          11684
+  4.0828977707061E-07           8672
+  4.0829781146704E-07           1310
+  4.0831471402330E-07           3738
+  4.0835227522835E-07          34468
+  4.0835326910133E-07           1359
+  4.0835346467734E-07          16657
+  4.0835507116642E-07           8416
+  4.0838540509554E-07          12428
+  4.0839881645439E-07          15961
+  4.0861783518299E-07           8873
+  4.0862771747708E-07           1962
+  4.0869425000971E-07            160
+  4.0870698623375E-07          10093
+  4.0872559242922E-07          11690
+  4.0886944038815E-07          28260
+  4.0889353137942E-07          13631
+  4.0892412077833E-07          19174
+  4.0892756162131E-07           6788
+  4.0893143276801E-07          16485
+  4.0895977935092E-07          12228
+  4.0898507914965E-07          16938
+  4.0900546887191E-07          77980
+  4.0900584194678E-07          28825
+  4.0900675014316E-07          18800
+  4.0901646321577E-07          88356
+  4.0913030702057E-07          99177
+  4.0917083729442E-07           2818
+  4.0919861892910E-07          67303
+  4.0922708209711E-07            670
+  4.0925547278128E-07          77694
+  4.0930648270786E-07          17741
+  4.0933002730911E-07          13758
+  4.0934164581708E-07          31531
+  4.0939917255301E-07          19076
+  4.0949112941874E-07          18534
+  4.0949210797581E-07          19083
+  4.0951558072297E-07          19138
+  4.0952658173306E-07          19690
+  4.0958689786251E-07          22012
+  4.0964639027155E-07          13823
+  4.0967286793388E-07          23971
+  4.0968495247987E-07         101096
+  4.0973346389298E-07          20845
+  4.0973542882540E-07           9469
+  4.0974538286232E-07          20111
+  4.0978261844415E-07          47748
+  4.0981232185919E-07          78101
+  4.0983260157223E-07          39098
+  4.0985960847148E-07          40393
+  4.0986983962960E-07           9656
+  4.0988744087601E-07          29354
+  4.0990143466285E-07          12699
+  4.0993986430568E-07          67175
+  4.0999850520774E-07          10079
+  4.1001403518163E-07          16913
+  4.1005220596382E-07            808
+  4.1018659883894E-07          32075
+  4.1024258155562E-07           9471
+  4.1025820499686E-07          15128
+  4.1027398686173E-07          19498
+  4.1032301307689E-07           7563
+  4.1033396363928E-07          99497
+  4.1035985958169E-07          15596
+  4.1040572452241E-07            229
+  4.1041366585804E-07          24728
+  4.1041758062294E-07          20424
+  4.1042120894273E-07           7725
+  4.1046070879391E-07         104285
+  4.1047034304367E-07          17666
+  4.1052464774503E-07          69171
+  4.1052509133332E-07           4014
+  4.1054173920604E-07           5815
+  4.1064585502353E-07           9215
+  4.1065262754465E-07          64711
+  4.1065394659617E-07          16880
+  4.1066781895519E-07          27160
+  4.1068955131468E-07          23613
+  4.1069013173059E-07          16552
+  4.1070936300650E-07          14507
+  4.1072919348564E-07          24557
+  4.1073902159162E-07           6469
+  4.1074510126125E-07          17029
+  4.1080309873913E-07           5906
+  4.1081851291771E-07           1644
+  4.1082430113256E-07          45298
+  4.1083559410164E-07          13961
+  4.1084493993416E-07          25878
+  4.1084760236208E-07          11396
+  4.1085172770176E-07           8097
+  4.1087315603838E-07           9176
+  4.1088171524560E-07          26406
+  4.1089432163505E-07          31063
+  4.1090814456173E-07          12378
+  4.1092080576105E-07          23863
+  4.1092392104187E-07          93798
+  4.1096246651969E-07          16456
+  4.1096852361905E-07          14840
+  4.1099332550838E-07          26883
+  4.1101595269197E-07          22053
+  4.1104822976853E-07          24299
+  4.1113757698105E-07          22645
+  4.1116636772176E-07           6660
+  4.1119738596605E-07          11675
+  4.1119812927515E-07          13501
+  4.1120072730383E-07           5159
+  4.1128170647877E-07          31600
+  4.1130778295929E-07           5850
+  4.1131972105432E-07          77818
+  4.1132645828223E-07          25553
+  4.1134322622457E-07            356
+  4.1137631016530E-07          10620
+  4.1137728174094E-07           5978
+  4.1140431620907E-07           8426
+  4.1140963208160E-07           6743
+  4.1142468780486E-07          27920
+  4.1147635637716E-07          27017
+  4.1153203752775E-07           4679
+  4.1153888123923E-07           9066
+  4.1155173045499E-07          30657
+  4.1155618629733E-07           4554
+  4.1156068047320E-07          25647
+  4.1161596219073E-07          14177
+  4.1163690687289E-07          15881
+  4.1163982566377E-07            311
+  4.1169752737310E-07          32142
+  4.1174128154312E-07          18428
+  4.1175516661873E-07          13842
+  4.1176097936702E-07          98049
+  4.1180226680743E-07          14262
+  4.1181049454439E-07          17528
+  4.1181587152975E-07           7260
+  4.1183705842253E-07          17089
+  4.1190126887707E-07          13287
+  4.1194991313239E-07           9244
+  4.1195065331852E-07          19826
+  4.1199568876421E-07          23488
+  4.1202249094893E-07          82469
+  4.1204657570068E-07          13352
+  4.1206875840078E-07          73778
+  4.1210448950987E-07          42230
+  4.1213538650348E-07           8857
+  4.1216468112239E-07          28372
+  4.1219257785053E-07          58779
+  4.1221096559196E-07          15086
+  4.1227967287572E-07           3813
+  4.1238281988440E-07          51885
+  4.1238400521476E-07           3661
+  4.1238776803188E-07           6096
+  4.1241961030966E-07          17973
+  4.1242315772337E-07           5901
+  4.1246181763432E-07           3551
+  4.1248979442619E-07           3831
+  4.1259793799286E-07          12857
+  4.1261027622452E-07           6705
+  4.1264654083357E-07          18482
+  4.1264795401282E-07          12421
+  4.1266631190379E-07            542
+  4.1270744113341E-07          20581
+  4.1270777455530E-07          19145
+  4.1271961352734E-07          17172
+  4.1278317540521E-07          19964
+  4.1280649496029E-07          16290
+  4.1283110284694E-07          16894
+  4.1288254549543E-07          22263
+  4.1288438157837E-07          79922
+  4.1289014544966E-07          28065
+  4.1289637067762E-07           7153
+  4.1290493587624E-07          22810
+  4.1296995479398E-07          11937
+  4.1297681670402E-07          53931
+  4.1298500232906E-07          81211
+  4.1298501122570E-07          22444
+  4.1299452077596E-07           8979
+  4.1300974831022E-07          25808
+  4.1302939486150E-07          31731
+  4.1307260125956E-07          11492
+  4.1310973981385E-07          65922
+  4.1313542808470E-07           4756
+  4.1315813091520E-07          19144
+  4.1316225810774E-07          12983
+  4.1318546245895E-07         102924
+  4.1318927187408E-07           6745
+  4.1323473243868E-07          18180
+  4.1323997193331E-07          50393
+  4.1325083213672E-07          21413
+  4.1331359448745E-07           6756
+  4.1334940507078E-07          30900
+  4.1342594654394E-07          13161
+  4.1342698255523E-07            760
+  4.1344034840354E-07           4371
+  4.1344750106763E-07           2095
+  4.1345278224107E-07          74243
+  4.1346958558196E-07            766
+  4.1351193219323E-07          25067
+  4.1351471543650E-07          19811
+  4.1351553912021E-07          13532
+  4.1352350664147E-07          45178
+  4.1354248616341E-07           2078
+  4.1354525399543E-07          26200
+  4.1357540774791E-07          13412
+  4.1359500493068E-07           8052
+  4.1360015358634E-07           9894
+  4.1360288302222E-07          18957
+  4.1360903770588E-07           1121
+  4.1362392056445E-07          11845
+  4.1365861431886E-07           7089
+  4.1370086131329E-07          50161
+  4.1371268132902E-07          42927
+  4.1375290960776E-07          30372
+  4.1375445582918E-07           7757
+  4.1381190737893E-07          82100
+  4.1384227807611E-07          30222
+  4.1384700498386E-07          14191
+  4.1386123817968E-07          12895
+  4.1387376744142E-07          41962
+  4.1388445860048E-07          11726
+  4.1388660933771E-07          15775
+  4.1393737867972E-07          22483
+  4.1396583941356E-07           5592
+  4.1396868506083E-07          21379
+  4.1405017311253E-07          11181
+  4.1406026133837E-07           5356
+  4.1407871915054E-07          34823
+  4.1414618180915E-07           2735
+  4.1416359796789E-07          11844
+  4.1417467077121E-07           4465
+  4.1423762121723E-07          15099
+  4.1425573723136E-07           8489
+  4.1426388190551E-07           8482
+  4.1426400333938E-07          69113
+  4.1427934317908E-07          67214
+  4.1433974408202E-07           5352
+  4.1435997575678E-07          11885
+  4.1438644620792E-07          16465
+  4.1440380831801E-07           8993
+  4.1443618578678E-07          10830
+  4.1445778345131E-07           6920
+  4.1449596249245E-07           3660
+  4.1454992345856E-07           1102
+  4.1459711317081E-07          15522
+  4.1460787040691E-07          70114
+  4.1461165575091E-07          11654
+  4.1464831336548E-07          29422
+  4.1464957607831E-07           3913
+  4.1465506051198E-07          11644
+  4.1469114943376E-07          10855
+  4.1473932684391E-07          69782
+  4.1474442595137E-07          18116
+  4.1478305015283E-07           3588
+  4.1480875594053E-07          25156
+  4.1483062123902E-07          32153
+  4.1483433261997E-07          22706
+  4.1485754410453E-07          17763
+  4.1487779057720E-07          14907
+  4.1490779912799E-07           8423
+  4.1491737708833E-07          58140
+  4.1501404580590E-07           9836
+  4.1501618131597E-07           6264
+  4.1502337812115E-07           9694
+  4.1503833963564E-07          63706
+  4.1505025663537E-07           6992
+  4.1505536233378E-07          15246
+  4.1506387590968E-07          31182
+  4.1506531117517E-07          15949
+  4.1508603952766E-07          26389
+  4.1512175435684E-07          65878
+  4.1515028727578E-07          19072
+  4.1517300061821E-07          61642
+  4.1523457068934E-07          63773
+  4.1534877667807E-07          30114
+  4.1535999839120E-07          32704
+  4.1536405039644E-07          25738
+  4.1537404497741E-07          32562
+  4.1538034682113E-07          20808
+  4.1538259664358E-07          11232
+  4.1538681891945E-07           5516
+  4.1542038391089E-07          11413
+  4.1543460689054E-07          26269
+  4.1545456804651E-07          14064
+  4.1545797217465E-07          12902
+  4.1549280640309E-07           5371
+  4.1551998547415E-07             76
+  4.1552527370755E-07           8596
+  4.1553594489170E-07          26259
+  4.1554084437648E-07          53661
+  4.1557074879724E-07          12092
+  4.1562555966791E-07          27032
+  4.1567462254110E-07           3407
+  4.1573316068083E-07          11421
+  4.1577282166824E-07          12750
+  4.1578320331230E-07           7961
+  4.1578513891882E-07          13828
+  4.1589176613096E-07          24018
+  4.1592414769607E-07          12400
+  4.1599239813911E-07           2263
+  4.1600282039836E-07          35528
+  4.1604798368932E-07          42594
+  4.1605776454073E-07          12862
+  4.1610055433377E-07          31953
+  4.1610287834305E-07          22079
+  4.1622693070535E-07           9809
+  4.1626500225985E-07          11559
+  4.1628253251336E-07          24845
+  4.1633148294276E-07          17169
+  4.1634679409155E-07          24726
+  4.1635427863556E-07          16188
+  4.1636018519336E-07          23388
+  4.1638388242171E-07          12676
+  4.1639288726948E-07           7176
+  4.1639664011097E-07          15874
+  4.1643325139072E-07           6942
+  4.1645318012101E-07          18570
+  4.1646868891940E-07          24010
+  4.1647598886943E-07          19095
+  4.1648052176222E-07           8289
+  4.1649005255738E-07          11438
+  4.1650813657655E-07          95195
+  4.1654843496244E-07          20660
+  4.1656652331492E-07           3697
+  4.1664567516314E-07            457
+  4.1666874082065E-07          12838
+  4.1673145777671E-07          13476
+  4.1674346430227E-07           6968
+  4.1679229376577E-07          60920
+  4.1683054445794E-07          73509
+  4.1684498402885E-07          10782
+  4.1687103539143E-07          16844
+  4.1688704681087E-07          19209
+  4.1691906518562E-07          12561
+  4.1694171027880E-07           5773
+  4.1695216963661E-07          24701
+  4.1697088829084E-07          19085
+  4.1698791569983E-07           4912
+  4.1717370230721E-07          25005
+  4.1719020870414E-07          13719
+  4.1719039551659E-07          29028
+  4.1725171971046E-07          15139
+  4.1725993503529E-07          41403
+  4.1727059523015E-07          18222
+  4.1727631944107E-07          23857
+  4.1732044148698E-07           8788
+  4.1733481567664E-07            115
+  4.1734582072771E-07          12800
+  4.1735164715239E-07          52036
+  4.1735865875007E-07          91034
+  4.1738490536554E-07            304
+  4.1748582595440E-07           4390
+  4.1752061491045E-07           4016
+  4.1752062553138E-07           7525
+  4.1752992814594E-07           3399
+  4.1756759842788E-07          20962
+  4.1771382651514E-07            632
+  4.1771587525099E-07           8387
+  4.1772351254906E-07           9771
+  4.1776011512059E-07          25737
+  4.1776695744998E-07          11636
+  4.1781286631001E-07           4426
+  4.1783644085760E-07          45708
+  4.1788075446737E-07          18683
+  4.1788321108368E-07          10254
+  4.1791243054995E-07          78157
+  4.1791873902241E-07          18102
+  4.1792821210418E-07          24778
+  4.1799420233960E-07           3601
+  4.1801249080953E-07          32224
+  4.1801409227305E-07           7024
+  4.1804822626376E-07          39673
+  4.1809103588788E-07          24758
+  4.1814467985694E-07           1258
+  4.1814607502140E-07          14865
+  4.1822102851656E-07          10648
+  4.1822715199544E-07            549
+  4.1823257637385E-07          95698
+  4.1824342022535E-07          49060
+  4.1825178637283E-07           7489
+  4.1825694955973E-07          16168
+  4.1828634480316E-07          29300
+  4.1828733359943E-07           9514
+  4.1828834216709E-07          10450
+  4.1833562299799E-07           2968
+  4.1835968049040E-07          17397
+  4.1836626014172E-07           3871
+  4.1837251374905E-07           3009
+  4.1837410982741E-07          19692
+  4.1840661739779E-07           4628
+  4.1843163852006E-07          67284
+  4.1844789806397E-07           6709
+  4.1851172944045E-07          34879
+  4.1853634162376E-07          67981
+  4.1855830103870E-07           5399
+  4.1856160315283E-07          23051
+  4.1856538344820E-07          13457
+  4.1856543543844E-07          15270
+  4.1856629107763E-07          30856
+  4.1860009036517E-07          74816
+  4.1861386389998E-07          74038
+  4.1864125251486E-07           3371
+  4.1866043158246E-07          64291
+  4.1871330381453E-07          14442
+  4.1871791931997E-07          19604
+  4.1875441276940E-07          27219
+  4.1876082957710E-07           1047
+  4.1878059421946E-07          11914
+  4.1879730541068E-07            205
+  4.1881162807530E-07          70205
+  4.1881835009790E-07          76147
+  4.1884515673969E-07          17803
+  4.1886488917727E-07          19159
+  4.1887487554270E-07          78608
+  4.1887899861457E-07          98989
+  4.1890866363724E-07          28771
+  4.1895931077951E-07           6853
+  4.1900192258311E-07          22983
+  4.1902681489019E-07           3363
+  4.1902706619918E-07          13612
+  4.1906660625611E-07          20578
+  4.1908399114182E-07          45783
+  4.1912137227992E-07          93497
+  4.1912428633125E-07           2961
+  4.1915009854008E-07           6407
+  4.1915257599878E-07          12334
+  4.1921903402352E-07          19264
+  4.1922177758063E-07          12396
+  4.1923589953649E-07          13095
+  4.1924583380953E-07           2194
+  4.1928462556353E-07           1345
+  4.1929910224728E-07          18835
+  4.1933331010250E-07           9879
+  4.1935903982503E-07           7145
+  4.1936242951648E-07           3002
+  4.1936572971144E-07           9959
+  4.1936980021383E-07          34420
+  4.1946148730518E-07          23092
+  4.1948014013568E-07          58660
+  4.1950639065486E-07          12973
+  4.1951787303366E-07          32266
+  4.1952603642399E-07           8004
+  4.1959713775851E-07          17710
+  4.1961838428272E-07          28939
+  4.1962215607556E-07          65713
+  4.1963485141474E-07          12592
+  4.1968321406158E-07           5571
+  4.1970496309172E-07           3958
+  4.1979803740542E-07          28757
+  4.1983128536161E-07          22245
+  4.1983637251402E-07          18235
+  4.1987553558486E-07           1547
+  4.1993046114765E-07           5340
+  4.1993106687005E-07          10320
+  4.1994078266774E-07          11252
+  4.1995165392078E-07          27346
+  4.1998344633354E-07           8808
+  4.2001278915715E-07          31589
+  4.2004476946405E-07          15965
+  4.2005388495169E-07          21519
+  4.2013388735878E-07           8781
+  4.2019100306101E-07           5215
+  4.2019743930376E-07          21639
+  4.2019922404607E-07           6022
+  4.2021946479203E-07           4292
+  4.2022031641654E-07          52458
+  4.2022835769267E-07           9708
+  4.2023455511553E-07          11197
+  4.2025285954313E-07           6790
+  4.2030459665019E-07          10550
+  4.2031264862739E-07          66804
+  4.2031405011387E-07          30649
+  4.2031532141472E-07          10154
+  4.2040307078480E-07          23010
+  4.2043370263874E-07          12840
+  4.2045941177781E-07             12
+  4.2051595302487E-07          14273
+  4.2054173845882E-07          10361
+  4.2058404986053E-07           3210
+  4.2060188216113E-07            589
+  4.2062043682783E-07           8213
+  4.2062536410673E-07          96010
+  4.2072229732023E-07          16836
+  4.2072761523882E-07          53239
+  4.2074548469877E-07           6375
+  4.2075670652606E-07           8336
+  4.2079757072537E-07          15891
+  4.2080719457077E-07          48954
+  4.2081126481839E-07          11188
+  4.2082354855048E-07          20060
+  4.2083065019107E-07          12268
+  4.2089230293296E-07          12824
+  4.2099353478872E-07          25121
+  4.2100576725247E-07            680
+  4.2104162336178E-07          22248
+  4.2107192116385E-07          69361
+  4.2108404329388E-07           4174
+  4.2109727639805E-07          57491
+  4.2111758124471E-07          22055
+  4.2113520422120E-07          64618
+  4.2114490553069E-07           8131
+  4.2118333710740E-07          72765
+  4.2119191324609E-07          22148
+  4.2121891388267E-07          20559
+  4.2129538895679E-07           2875
+  4.2131321638500E-07           5378
+  4.2133355102398E-07          27373
+  4.2133798550808E-07          18964
+  4.2137500863997E-07          23846
+  4.2138401822087E-07           2132
+  4.2140773117010E-07           1195
+  4.2141717365473E-07           9839
+  4.2144586690606E-07          15627
+  4.2145635719758E-07          24407
+  4.2147720695166E-07          20344
+  4.2161939049796E-07          13695
+  4.2162406954435E-07          23929
+  4.2162706216308E-07          19661
+  4.2166777110208E-07          17084
+  4.2172392947145E-07           4150
+  4.2175099024343E-07          10407
+  4.2177532771509E-07          16065
+  4.2179111283394E-07           5999
+  4.2180155303733E-07           4418
+  4.2182334251841E-07          29680
+  4.2188369802690E-07           1252
+  4.2189017211064E-07          23375
+  4.2189593752794E-07          48949
+  4.2191983101401E-07          11503
+  4.2195119893597E-07          20820
+  4.2198312341351E-07          17362
+  4.2199966720964E-07          11702
+  4.2202972047578E-07          10990
+  4.2207248765213E-07          21276
+  4.2212592638825E-07          25520
+  4.2212989384950E-07           6428
+  4.2224659193571E-07          78347
+  4.2231377248957E-07          13073
+  4.2231666361003E-07          47557
+  4.2232642207840E-07          14998
+  4.2232939863911E-07          23723
+  4.2235993756199E-07          84366
+  4.2238715173676E-07          43665
+  4.2239000698400E-07          46316
+  4.2239415539438E-07          20875
+  4.2240591957426E-07           9808
+  4.2241456587450E-07          17044
+  4.2241746784025E-07          32643
+  4.2245394525503E-07          17708
+  4.2246064309310E-07          67472
+  4.2246152389722E-07          45340
+  4.2250904540756E-07           5239
+  4.2254193466449E-07          23922
+  4.2254262317208E-07          15037
+  4.2259961454602E-07          22620
+  4.2260006667554E-07          18754
+  4.2263617793742E-07          29033
+  4.2264652124073E-07          17527
+  4.2267102070409E-07           5419
+  4.2267273129852E-07          18044
+  4.2270239207484E-07          20839
+  4.2273145568959E-07           8166
+  4.2273610224273E-07          19478
+  4.2276575642713E-07          23084
+  4.2278416051998E-07          29542
+  4.2278624977207E-07           5852
+  4.2281016637363E-07          36927
+  4.2282169066820E-07          10282
+  4.2283175924646E-07          14562
+  4.2286485030276E-07          16365
+  4.2294206737949E-07          16812
+  4.2296753385895E-07          17039
+  4.2300727157608E-07          11300
+  4.2302252196909E-07          20586
+  4.2303830223285E-07           6401
+  4.2307547610135E-07          14152
+  4.2308279826412E-07           3770
+  4.2308658814058E-07           9741
+  4.2309967504647E-07          12804
+  4.2312519987774E-07           6929
+  4.2313548730927E-07          67359
+  4.2316027479397E-07          18295
+  4.2318411856962E-07          27744
+  4.2319754655275E-07          56501
+  4.2321056948914E-07          18544
+  4.2321943495825E-07          30141
+  4.2323254409521E-07          28265
+  4.2324959919929E-07          22767
+  4.2325747749812E-07           4586
+  4.2328916997725E-07          30670
+  4.2331349752457E-07          25157
+  4.2333192443986E-07           9334
+  4.2336354878796E-07           4907
+  4.2336462079056E-07          21594
+  4.2336543012159E-07          22150
+  4.2339449373707E-07          14059
+  4.2341387740199E-07          75611
+  4.2343596681842E-07           6602
+  4.2344290976305E-07           9935
+  4.2346248594392E-07          26482
+  4.2347082758380E-07          15578
+  4.2349589407826E-07          20568
+  4.2350128286259E-07          96996
+  4.2351033660526E-07          19616
+  4.2352326798969E-07           9240
+  4.2353441789277E-07           1606
+  4.2357438172770E-07          13873
+  4.2361586222518E-07            534
+  4.2366222118857E-07           5449
+  4.2374715985840E-07          40501
+  4.2379117652778E-07           6356
+  4.2379709809425E-07          25317
+  4.2379969940761E-07          11704
+  4.2382121526134E-07          25441
+  4.2382375604930E-07          26819
+  4.2387279121472E-07          21814
+  4.2392644633918E-07          25556
+  4.2395918779434E-07          20742
+  4.2402014295486E-07          16424
+  4.2403258110659E-07           8138
+  4.2403718490999E-07          31594
+  4.2406595422239E-07          17454
+  4.2408783381920E-07          15135
+  4.2408874943054E-07          10755
+  4.2412470801258E-07          29360
+  4.2412882539829E-07           2679
+  4.2416658737880E-07         101939
+  4.2419693509880E-07           8115
+  4.2420685812624E-07          17024
+  4.2424667120960E-07           6643
+  4.2425142305483E-07          15750
+  4.2426480201013E-07          14429
+  4.2426707548054E-07          27265
+  4.2427210757980E-07          32259
+  4.2427767386314E-07          82208
+  4.2430008135296E-07          18874
+  4.2431059659556E-07           5764
+  4.2432935943515E-07          10667
+  4.2439073355306E-07          24650
+  4.2442276771032E-07          20093
+  4.2444662338306E-07          43690
+  4.2445586821678E-07          24479
+  4.2447586154069E-07          68979
+  4.2451051515171E-07           4319
+  4.2453713275308E-07          17786
+  4.2454118833325E-07          19641
+  4.2454410266849E-07           2056
+  4.2457329445673E-07          11442
+  4.2457618488856E-07           8575
+  4.2457834975127E-07          10440
+  4.2459120707537E-07         101140
+  4.2459198865623E-07          12618
+  4.2460461539182E-07           3090
+  4.2460476678199E-07          26763
+  4.2460771035086E-07           8852
+  4.2464566189603E-07          17815
+  4.2467071718436E-07          65507
+  4.2467528937154E-07           1133
+  4.2468585625752E-07          16062
+  4.2476074018350E-07          23060
+  4.2478165332034E-07           5013
+  4.2483631581147E-07          12681
+  4.2489499532943E-07          23064
+  4.2493890660489E-07          22593
+  4.2494172202333E-07          17248
+  4.2495550671666E-07          43247
+  4.2497845339270E-07           7466
+  4.2499267129747E-07          19943
+  4.2502295439068E-07           4570
+  4.2503098774184E-07          26862
+  4.2503405814756E-07          23565
+  4.2503588896693E-07           6390
+  4.2505821682308E-07           8757
+  4.2507503230076E-07          13039
+  4.2507749654620E-07           2443
+  4.2512837008766E-07          12352
+  4.2516508635896E-07          26131
+  4.2518070587543E-07          17712
+  4.2520334129676E-07          81631
+  4.2522939476189E-07             75
+  4.2525019093811E-07          12896
+  4.2530845276861E-07          10232
+  4.2534097285771E-07          81872
+  4.2534925826191E-07          31921
+  4.2536411795815E-07           1366
+  4.2536527577593E-07          18868
+  4.2537256243418E-07          13186
+  4.2538021850016E-07          21017
+  4.2539247430883E-07          86172
+  4.2539739894174E-07          34054
+  4.2547104127380E-07          13029
+  4.2550255066509E-07          19188
+  4.2557764105006E-07          17635
+  4.2558658574506E-07          19830
+  4.2559946280999E-07          22024
+  4.2561790844296E-07          13647
+  4.2563182744910E-07          12645
+  4.2563511233952E-07          31846
+  4.2565652153344E-07          28890
+  4.2568637849867E-07          17580
+  4.2569228898168E-07          70672
+  4.2571140324941E-07          11459
+  4.2574811369625E-07          11581
+  4.2577909465672E-07          14603
+  4.2580885532732E-07          13463
+  4.2581001549134E-07          12830
+  4.2583271185533E-07          15476
+  4.2592391922400E-07           3349
+  4.2595898596084E-07          12652
+  4.2597188463417E-07          31519
+  4.2598195276788E-07          19284
+  4.2598901621443E-07          29631
+  4.2599253004134E-07          66877
+  4.2599478906665E-07          52438
+
+         TRIANGULAR SHELL ELEMENTS TIME STEP
+         ------------------------
+
+      TIME STEP       ELEMENT NUMBER
+  1.0000000000000E+30         109739
+  1.0000000000000E+30         104298
+  1.0000000000000E+30         109735
+  1.0000000000000E+30         109736
+  1.0000000000000E+30         109737
+  1.0000000000000E+30         109738
+  1.0000000000000E+30         109741
+  1.0000000000000E+30         109740
+  1.0000000000000E+30         109733
+  1.0000000000000E+30         109742
+  1.0000000000000E+30         109743
+  1.0000000000000E+30         109744
+  1.0000000000000E+30         109745
+  1.0000000000000E+30         109734
+  1.0000000000000E+30         109731
+  1.0000000000000E+30         109732
+  1.0000000000000E+30         109723
+  1.0000000000000E+30         109730
+  1.0000000000000E+30         109719
+  1.0000000000000E+30         109720
+  1.0000000000000E+30         109721
+  1.0000000000000E+30         109722
+  1.0000000000000E+30         109725
+  1.0000000000000E+30         109724
+  1.0000000000000E+30         109747
+  1.0000000000000E+30         109726
+  1.0000000000000E+30         109727
+  1.0000000000000E+30         109728
+  1.0000000000000E+30         109729
+  1.0000000000000E+30         109746
+  1.0000000000000E+30         109749
+  1.0000000000000E+30         109748
+  1.0000000000000E+30         109771
+  1.0000000000000E+30         109750
+  1.0000000000000E+30         109767
+  1.0000000000000E+30         109768
+  1.0000000000000E+30         109769
+  1.0000000000000E+30         109770
+  1.0000000000000E+30         109773
+  1.0000000000000E+30         109772
+  1.0000000000000E+30         109765
+  1.0000000000000E+30         109774
+  1.0000000000000E+30         109775
+  1.0000000000000E+30         109776
+  1.0000000000000E+30         109777
+  1.0000000000000E+30         109766
+  1.0000000000000E+30         109763
+  1.0000000000000E+30         109764
+  1.0000000000000E+30         109755
+  1.0000000000000E+30         109762
+  1.0000000000000E+30         109751
+  1.0000000000000E+30         109752
+  1.0000000000000E+30         109753
+  1.0000000000000E+30         109754
+  1.0000000000000E+30         109757
+  1.0000000000000E+30         109756
+  1.0000000000000E+30         109717
+  1.0000000000000E+30         109758
+  1.0000000000000E+30         109759
+  1.0000000000000E+30         109760
+  1.0000000000000E+30         109761
+  1.0000000000000E+30         109718
+  1.0000000000000E+30         109715
+  1.0000000000000E+30         109716
+  1.0000000000000E+30         109675
+  1.0000000000000E+30         109714
+  1.0000000000000E+30         109671
+  1.0000000000000E+30         109672
+  1.0000000000000E+30         109673
+  1.0000000000000E+30         109674
+  1.0000000000000E+30         109677
+  1.0000000000000E+30         109676
+  1.0000000000000E+30         109669
+  1.0000000000000E+30         109678
+  1.0000000000000E+30         109679
+  1.0000000000000E+30         109680
+  1.0000000000000E+30         109681
+  1.0000000000000E+30         109670
+  1.0000000000000E+30         109667
+  1.0000000000000E+30         109668
+  1.0000000000000E+30         109659
+  1.0000000000000E+30         109666
+  1.0000000000000E+30         109655
+  1.0000000000000E+30         109656
+  1.0000000000000E+30         109657
+  1.0000000000000E+30         109658
+  1.0000000000000E+30         109661
+  1.0000000000000E+30         109660
+  1.0000000000000E+30         109683
+  1.0000000000000E+30         109662
+  1.0000000000000E+30         109663
+  1.0000000000000E+30         109664
+  1.0000000000000E+30         109665
+  1.0000000000000E+30         109682
+  1.0000000000000E+30         109685
+  1.0000000000000E+30         109684
+  1.0000000000000E+30         109707
+  1.0000000000000E+30         109686
+  1.0000000000000E+30         109703
+  1.0000000000000E+30         109704
+  1.0000000000000E+30         109705
+  1.0000000000000E+30         109706
+  1.0000000000000E+30         109709
+  1.0000000000000E+30         109708
+  1.0000000000000E+30         109701
+  1.0000000000000E+30         109710
+  1.0000000000000E+30         109711
+  1.0000000000000E+30         109712
+  1.0000000000000E+30         109713
+  1.0000000000000E+30         109702
+  1.0000000000000E+30         109699
+  1.0000000000000E+30         109700
+  1.0000000000000E+30         109691
+  1.0000000000000E+30         109698
+  1.0000000000000E+30         109687
+  1.0000000000000E+30         109688
+  1.0000000000000E+30         109689
+  1.0000000000000E+30         109690
+  1.0000000000000E+30         109693
+  1.0000000000000E+30         109692
+  1.0000000000000E+30         109779
+  1.0000000000000E+30         109694
+  1.0000000000000E+30         109695
+  1.0000000000000E+30         109696
+  1.0000000000000E+30         109697
+  1.0000000000000E+30         109778
+  1.0000000000000E+30         109781
+  1.0000000000000E+30         109780
+  1.0000000000000E+30         109867
+  1.0000000000000E+30         109782
+  1.0000000000000E+30         109863
+  1.0000000000000E+30         109864
+  1.0000000000000E+30         109865
+  1.0000000000000E+30         109866
+  1.0000000000000E+30         109869
+  1.0000000000000E+30         109868
+  1.0000000000000E+30         109861
+  1.0000000000000E+30         109870
+  1.0000000000000E+30         109871
+  1.0000000000000E+30         109872
+  1.0000000000000E+30         109873
+  1.0000000000000E+30         109862
+  1.0000000000000E+30         109859
+  1.0000000000000E+30         109860
+  1.0000000000000E+30         109851
+  1.0000000000000E+30         109858
+  1.0000000000000E+30         109847
+  1.0000000000000E+30         109848
+  1.0000000000000E+30         109849
+  1.0000000000000E+30         109850
+  1.0000000000000E+30         109853
+  1.0000000000000E+30         109852
+  1.0000000000000E+30         109875
+  1.0000000000000E+30         109854
+  1.0000000000000E+30         109855
+  1.0000000000000E+30         109856
+  1.0000000000000E+30         109857
+  1.0000000000000E+30         109874
+  1.0000000000000E+30         109877
+  1.0000000000000E+30         109876
+  1.0000000000000E+30         109899
+  1.0000000000000E+30         109878
+  1.0000000000000E+30         109895
+
+
+         NODAL TIME STEP (estimation)
+         ---------------
+
+      TIME STEP       NODE NUMBER
+  3.9349334080841E-07           6838
+  4.1556815364920E-07           6983
+  4.2326252682052E-07           6869
+  4.5288822474153E-07           6974
+  4.5382715432290E-07           6380
+  4.5383568037691E-07           6946
+  4.5626494552557E-07           6873
+  4.5768611059828E-07           6796
+  4.6019352830912E-07           6963
+  4.6213484169734E-07           6939
+  4.6408779565023E-07           6678
+  4.6781759081806E-07           6970
+  4.7372923572316E-07           6877
+  4.7477704401627E-07           6968
+  4.7586485713107E-07           6955
+  4.7622923407062E-07           6495
+  4.7660678501120E-07           6937
+  4.8013142181527E-07           6941
+  4.8581607740106E-07           6903
+  4.8672887591915E-07           5176
+  4.8749314230593E-07           6651
+  4.8994925596016E-07           6926
+  4.9017771297507E-07           5664
+  4.9025870708584E-07           6859
+  4.9138355171471E-07           6961
+  4.9138380952129E-07           4125
+  4.9228781875580E-07           6942
+  4.9620490202942E-07           3981
+  4.9853649607659E-07           6074
+  5.0050932845717E-07           6875
+  5.0094574616555E-07           6789
+  5.0176253580819E-07           6928
+  5.0208540569457E-07           3872
+  5.0386721845269E-07           6606
+  5.0470306636951E-07           6890
+  5.0486810548351E-07          15358
+  5.0560787799348E-07           6910
+  5.0668351853494E-07           6747
+  5.0723017650745E-07            175
+  5.0765159784219E-07           6697
+  5.0911254479498E-07           6782
+  5.0950457344700E-07           6893
+  5.0957376449191E-07           6940
+  5.0963845715408E-07           5096
+  5.0971709917756E-07           6944
+  5.1021695389823E-07           6348
+  5.1079532425906E-07           6856
+  5.1084254737950E-07           6746
+  5.1113865713840E-07           6880
+  5.1135490664095E-07           6912
+  5.1156432528105E-07           6964
+  5.1185693062614E-07           6922
+  5.1253181590255E-07           6761
+  5.1338376673540E-07            597
+  5.1422296111104E-07           4986
+  5.1457565533294E-07           4707
+  5.1464934158020E-07           6858
+  5.1468073078054E-07           4163
+  5.1478650023600E-07           6848
+  5.1502670526622E-07           6972
+  5.1519341826809E-07           6956
+  5.1564195201955E-07           4087
+  5.1576054959400E-07           6895
+  5.1583900736409E-07           5470
+  5.1596683585885E-07           6930
+  5.1670565384482E-07            800
+  5.1722018320956E-07           6745
+  5.1728599351688E-07           6957
+  5.1822927622107E-07            772
+  5.1828338195002E-07           3909
+  5.1830375466953E-07           6309
+  5.1870425482078E-07           6650
+  5.2010589654971E-07           6894
+  5.2051216776827E-07           6347
+  5.2065150360500E-07           6691
+  5.2109470911240E-07           2896
+  5.2126387116238E-07           3030
+  5.2185158460209E-07           6412
+  5.2256915178159E-07           1560
+  5.2258579981778E-07           6777
+  5.2266425572674E-07           3388
+  5.2266428567433E-07           6044
+  5.2369960684683E-07           6867
+  5.2373121439656E-07           6544
+  5.2402068305826E-07           6751
+  5.2436321021620E-07           4649
+  5.2537702295527E-07           1910
+  5.2608413642244E-07           6793
+  5.2617058493661E-07           6924
+  5.2645599176904E-07           1722
+  5.2656563691969E-07           6610
+  5.2689266791836E-07           6913
+  5.2727255744357E-07           5970
+  5.2728786274999E-07           5875
+  5.2753667036023E-07           6791
+  5.2795607844130E-07           6861
+  5.2803067427522E-07           6829
+  5.2808286697869E-07           6851
+  5.2817569632968E-07           6896
+  5.2848310943305E-07           2978
+  5.2875239861507E-07           6775
+  5.2892869666766E-07           6780
+  5.2899278225721E-07           6935
+  5.2920205057827E-07           2032
+  5.2956983898515E-07           6562
+  5.2982576371133E-07           6899
+  5.2999554693618E-07           6812
+  5.3002433401502E-07           6462
+  5.3031126672210E-07           5708
+  5.3044966196116E-07           6902
+  5.3063006751886E-07           6733
+  5.3084105047913E-07           5972
+  5.3102077795890E-07           6933
+  5.3105282887181E-07           6929
+  5.3109241423401E-07           6960
+  5.3153265970409E-07           1833
+  5.3238373828511E-07           6801
+  5.3246862934017E-07           6958
+  5.3254679800367E-07           6129
+  5.3268230546238E-07           4987
+  5.3361649481546E-07           2801
+  5.3396403370748E-07           6743
+  5.3420799296444E-07           6936
+  5.3435475322020E-07           6732
+  5.3446285403390E-07           4084
+  5.3458185456294E-07           4188
+  5.3475359811115E-07           6769
+  5.3479678479119E-07            542
+  5.3485214414272E-07           3696
+  5.3504309916462E-07            467
+  5.3514787707853E-07           1506
+  5.3557567759593E-07           4451
+  5.3560279265285E-07           6852
+  5.3560708947492E-07           6907
+  5.3561829668319E-07           6705
+  5.3575390213741E-07           6381
+  5.3612279383884E-07           6660
+  5.3631643402185E-07           4806
+  5.3639832830698E-07           3984
+  5.3653661803798E-07           5273
+  5.3657392734877E-07           6675
+  5.3730655603087E-07           4100
+  5.3736431553589E-07           6704
+  5.3758182260819E-07           6163
+  5.3766542952672E-07           3851
+  5.3791615371359E-07           1975
+  5.3806719295351E-07           6811
+  5.3851974789401E-07           3309
+  5.3886495916892E-07           6943
+  5.3931618822128E-07           5024
+  5.3985139238681E-07           5144
+  5.4030828835895E-07           6576
+  5.4031682583134E-07           6630
+  5.4039617293720E-07           6287
+  5.4111542445832E-07           6305
+  5.4132522651324E-07           6398
+  5.4133215911306E-07           6706
+  5.4138670977384E-07           6688
+  5.4178379414761E-07           4214
+  5.4187623618316E-07           6765
+  5.4214486360878E-07            484
+  5.4231219365570E-07           6261
+  5.4240152407785E-07           6121
+  5.4272850321618E-07           4101
+  5.4280191385431E-07           6826
+  5.4280367883310E-07           4228
+  5.4286437864432E-07           6485
+  5.4287278148031E-07           6553
+  5.4289433213244E-07           6563
+  5.4311451588359E-07           4419
+  5.4334006440850E-07          15356
+  5.4382060852926E-07           2309
+  5.4390090613903E-07           6905
+  5.4407362875912E-07           3351
+  5.4424241413393E-07           4108
+  5.4434617697412E-07           4042
+  5.4441420810211E-07           6906
+  5.4452348909440E-07           6602
+  5.4484927150306E-07           4311
+  5.4493953853321E-07           6220
+  5.4494992711932E-07           6759
+  5.4509856968170E-07           1081
+  5.4530532913736E-07           1378
+  5.4549851730223E-07           6570
+  5.4550155585234E-07           6949
+  5.4571532622812E-07           6716
+  5.4576161271844E-07            790
+  5.4578590185329E-07           4319
+  5.4587982324257E-07           6310
+  5.4628328613224E-07           6369
+  5.4633994319591E-07           6465
+  5.4650338760398E-07           6799
+  5.4659941068050E-07           6819
+  5.4669339095618E-07            156
+  5.4676831512604E-07           2952
+  5.4697026188831E-07           2934
+  5.4703301519807E-07           6802
+  5.4708786118943E-07           5839
+  5.4710836686093E-07            830
+  5.4727055573604E-07            710
+  5.4761233421599E-07           3223
+  5.4764964792010E-07           6654
+  5.4779824242173E-07           3821
+  5.4791785654288E-07           1361
+  5.4800495039989E-07           2752
+  5.4802219503903E-07           3460
+  5.4814160921041E-07           6666
+  5.4816083444077E-07           2271
+  5.4823152186747E-07           2614
+  5.4823228456795E-07           5860
+  5.4828289773957E-07           4116
+  5.4862295797556E-07           6849
+  5.4864913763035E-07           4912
+  5.4865593222239E-07           1498
+  5.4880569635652E-07           6787
+  5.4931633791435E-07             55
+  5.4949195862999E-07           1818
+  5.4954677006191E-07           6792
+  5.4955492012128E-07           5114
+  5.5018366834130E-07           4005
+  5.5036985247701E-07           6721
+  5.5037426596149E-07           6728
+  5.5055368893917E-07           6701
+  5.5058874094432E-07           6155
+  5.5059490593152E-07           6647
+  5.5061996339178E-07           5961
+  5.5087423963631E-07           6773
+  5.5103662324405E-07            421
+  5.5131138135243E-07           6727
+  5.5191483639696E-07           6684
+  5.5211923534844E-07           6709
+  5.5228226704571E-07           3905
+  5.5234968548615E-07           6628
+  5.5243651346975E-07           2969
+  5.5246360032717E-07           6748
+  5.5296483075431E-07           6232
+  5.5309727093703E-07           6915
+  5.5309763211903E-07           5005
+  5.5322829639407E-07           6692
+  5.5345961230495E-07           6813
+  5.5350165829472E-07           6763
+  5.5390899546850E-07           3889
+  5.5398024245575E-07           3721
+  5.5403546585402E-07           6073
+  5.5414598038164E-07           4024
+  5.5442993001459E-07           4324
+  5.5443244701125E-07           4482
+  5.5447125114871E-07           1798
+  5.5447629121897E-07           6948
+  5.5462517877355E-07           2987
+  5.5469429350819E-07           4247
+  5.5473175636628E-07           1060
+  5.5488376306942E-07           6758
+  5.5490011913405E-07           2967
+  5.5504343714134E-07           2293
+  5.5515607931939E-07           6820
+  5.5517108050719E-07           6806
+  5.5529070697760E-07           5945
+  5.5534603506131E-07           6278
+  5.5541710085477E-07           5792
+  5.5564520935272E-07           2812
+  5.5586170011928E-07           5032
+  5.5595713655445E-07           6496
+  5.5599101196919E-07          14998
+  5.5631539248954E-07            628
+  5.5633062684428E-07           6144
+  5.5633978241169E-07           6872
+  5.5643768253663E-07           6377
+  5.5655684785670E-07           3944
+  5.5667352405215E-07           5584
+  5.5675579779340E-07           3884
+  5.5679929853621E-07           6744
+  5.5688518977933E-07           3948
+  5.5695829768489E-07           6476
+  5.5699558492392E-07           6280
+  5.5703188210825E-07           6640
+  5.5706963781674E-07           6520
+  5.5718274388236E-07           6425
+  5.5741974572965E-07           6667
+  5.5760339240387E-07           6864
+  5.5783097845994E-07          15115
+  5.5789148732023E-07           6500
+  5.5789712898808E-07           6090
+  5.5790495041328E-07           4706
+  5.5794231799461E-07            168
+  5.5810080451024E-07           3538
+  5.5840039233120E-07           6394
+  5.5856187572138E-07           4264
+  5.5868474301376E-07           1845
+  5.5869985577166E-07           6364
+  5.5880210566231E-07           6059
+  5.5887807869640E-07           2961
+  5.5890159088274E-07           1118
+  5.5907106481721E-07           2682
+  5.5912907645521E-07           4463
+  5.5924175271538E-07           6876
+  5.5930451253992E-07           5711
+  5.5936769634480E-07           1970
+  5.5941330350191E-07           4697
+  5.5942864397942E-07           6568
+  5.5943165189307E-07           6779
+  5.5945587936009E-07           1535
+  5.5951315800384E-07           3837
+  5.5973104917863E-07           6715
+  5.5976170082876E-07           6449
+  5.5998497720808E-07           4202
+  5.6009355041814E-07           6934
+  5.6038150206902E-07           4937
+  5.6042721557796E-07           6898
+  5.6081387728163E-07           2340
+  5.6081709313089E-07           4236
+  5.6087297335219E-07           6809
+  5.6089088147692E-07           3891
+  5.6103555505036E-07           6795
+  5.6103859678688E-07           6510
+  5.6124569059504E-07           1918
+  5.6133369070338E-07           6053
+  5.6168540505064E-07           3029
+  5.6170737553641E-07            582
+  5.6172563044343E-07           3009
+  5.6202072099004E-07           4208
+  5.6202164140189E-07           5429
+  5.6210202964699E-07           6708
+  5.6212437547143E-07          15313
+  5.6226140533131E-07           4517
+  5.6242564630116E-07           6917
+  5.6243804371147E-07           2964
+  5.6253373712466E-07           2776
+  5.6257948922936E-07           5359
+  5.6261524777901E-07           2872
+  5.6269878492419E-07           6909
+  5.6289978334554E-07           6908
+  5.6294189136629E-07           5187
+  5.6296342751723E-07           2559
+  5.6333846994669E-07           3570
+  5.6334813134760E-07           6656
+  5.6358269281754E-07           6794
+  5.6361634345276E-07           1180
+  5.6372327261638E-07           2108
+  5.6375089749380E-07           6976
+  5.6383060680485E-07           3859
+  5.6392959443147E-07           6863
+  5.6395019756179E-07           6641
+  5.6406754023349E-07           6676
+  5.6419955951434E-07           6971
+  5.6420425171294E-07           2539
+  5.6423781740095E-07           2459
+  5.6454743365759E-07           6713
+  5.6461328312354E-07           6646
+  5.6461804783568E-07           4489
+  5.6474599968250E-07          14550
+  5.6480467460769E-07              2
+  5.6524562498017E-07           4999
+  5.6538240333322E-07          15361
+  5.6540843998869E-07           1199
+  5.6548808322868E-07           1277
+  5.6548835469691E-07           6950
+  5.6554489200618E-07           4466
+  5.6573763191449E-07           1407
+  5.6584867114866E-07           3830
+  5.6597351667457E-07           6533
+  5.6603500978138E-07            760
+  5.6604983910072E-07           5021
+  5.6610259912945E-07           3142
+  5.6612146284577E-07           4117
+  5.6666510267116E-07           6881
+  5.6667746894869E-07           6734
+  5.6679620681183E-07           4457
+  5.6685812444168E-07           3604
+  5.6692449643443E-07           5031
+  5.6705901637951E-07           4854
+  5.6706934583516E-07           6668
+  5.6713937137137E-07            535
+  5.6728636748540E-07           3363
+  5.6730739099658E-07           3752
+  5.6734018122360E-07          15302
+  5.6739192693380E-07           6805
+  5.6747679618271E-07           5546
+  5.6749389507755E-07           2663
+  5.6754419387743E-07           6832
+  5.6759393793241E-07            942
+  5.6781378575286E-07           1323
+  5.6806240412148E-07           6770
+  5.6810313681998E-07           6840
+  5.6813735044503E-07          15253
+  5.6826688839563E-07           4815
+  5.6830669669674E-07           3907
+  5.6832645651400E-07           6953
+  5.6833028383927E-07           6962
+  5.6833902423732E-07           5589
+  5.6840287832994E-07           3267
+  5.6841378752446E-07           6604
+  5.6885243983945E-07          15214
+  5.6889400340017E-07           4990
+  5.6891296318846E-07           1960
+  5.6927578971404E-07           3158
+  5.6930296483464E-07           3933
+  5.6935892497394E-07           3854
+  5.6940206106380E-07           6879
+  5.6958143300827E-07           6631
+  5.6983622669981E-07           1657
+  5.6988285916789E-07           6731
+  5.7004659104167E-07           5567
+  5.7008464866051E-07           4916
+  5.7011727802893E-07           4757
+  5.7023921780963E-07           6919
+  5.7031973709394E-07           6690
+  5.7055126392543E-07           4432
+  5.7058917719031E-07           2388
+  5.7069245973058E-07           6599
+  5.7077308742201E-07          15208
+  5.7086414767554E-07           6469
+  5.7090183926586E-07           4030
+  5.7093678749623E-07           2262
+  5.7095347581618E-07           2864
+  5.7096198395960E-07           1899
+  5.7114884531483E-07           6803
+  5.7119534862269E-07           6753
+  5.7128580856460E-07           5728
+  5.7131123236707E-07           6932
+  5.7166853280477E-07           6883
+  5.7167675286974E-07           4427
+  5.7203454385009E-07           4693
+  5.7203928362667E-07           5004
+  5.7215167103561E-07           4174
+  5.7221907103942E-07           6947
+  5.7223241033555E-07           6952
+  5.7223961521547E-07           4857
+  5.7229246335387E-07           4881
+  5.7236157070297E-07           6693
+  5.7241425418500E-07           6141
+  5.7242841984711E-07           5434
+  5.7242987787230E-07            661
+  5.7244046216963E-07           1359
+  5.7251476140306E-07           4414
+  5.7254204961014E-07           2750
+  5.7260095148624E-07           3906
+  5.7271590401699E-07           3838
+  5.7281782320234E-07           1046
+  5.7289428907620E-07           2143
+  5.7304341441016E-07             16
+  5.7317525778011E-07           6679
+  5.7325012889162E-07           3781
+  5.7329312084475E-07           3840
+  5.7333654664355E-07           5395
+  5.7338333309039E-07           4809
+  5.7353655146523E-07           3987
+  5.7360483128128E-07           6383
+  5.7380703234943E-07           6509
+  5.7387626464329E-07           2263
+  5.7390295074269E-07           5585
+  5.7391260586077E-07           5209
+  5.7396340380645E-07           5730
+  5.7399888770702E-07           5017
+  5.7413213489067E-07           3059
+  5.7425325626646E-07           6236
+  5.7426302991489E-07           4138
+  5.7433142941876E-07           6969
+  5.7438962454952E-07           2561
+  5.7445393089504E-07           3145
+  5.7466910612344E-07           4293
+  5.7486964328389E-07           6927
+  5.7504165936368E-07           5587
+  5.7508416553555E-07           4914
+  5.7509350930600E-07           2862
+  5.7512946585347E-07           2610
+  5.7529217856649E-07           4612
+  5.7531539058326E-07           2468
+  5.7533299147314E-07           6959
+  5.7544457262658E-07            844
+  5.7555467690800E-07           1175
+  5.7556116419462E-07           6225
+  5.7567426312038E-07           4963
+  5.7584940181174E-07           1745
+  5.7593794508148E-07           4823
+  5.7601546993586E-07           4082
+  5.7602608393210E-07           6836
+  5.7619152177223E-07            509
+  5.7639878171687E-07           4194
+  5.7640877193141E-07           5228
+  5.7643825902905E-07           2368
+  5.7649907399670E-07          15871
+  5.7665064162075E-07           6916
+  5.7665215737409E-07           6557
+  5.7681656005771E-07           2195
+  5.7692395819005E-07           6404
+  5.7699544007367E-07           4452
+  5.7705316477289E-07           6386
+  5.7707167784933E-07           4833
+  5.7708706396671E-07           2922
+  5.7730288606706E-07           4140
+  5.7740194699471E-07            329
+  5.7740296642711E-07           6195
+  5.7747030844813E-07          13217
+  5.7752492116419E-07           1830
+  5.7753093046350E-07           5233
+  5.7757596080858E-07           5013
+  5.7765491030301E-07           6938
+  5.7769507728834E-07           6611
+  5.7769976557589E-07             59
+  5.7773141391279E-07           2074
+  5.7778915189662E-07           3549
+  5.7794282714913E-07           6429
+  5.7796578143145E-07           4722
+  5.7797577550153E-07           5560
+  5.7799062306182E-07           5423
+  5.7801947919895E-07           3524
+  5.7811964669538E-07           3940
+  5.7814373708628E-07           4904
+  5.7819867384688E-07           4933
+  5.7820566767052E-07            262
+  5.7821626254921E-07           3480
+  5.7827750787701E-07           6771
+  5.7827764520780E-07           3507
+  5.7835178443344E-07           5637
+  5.7841422202691E-07          15216
+  5.7842112330590E-07           3901
+  5.7846752013459E-07           1223
+  5.7847282817350E-07           6274
+
+
+         NODAL TIME STEP DISTRIBUTION 
+         ----------------------------
+
+
+            % OF NODES
+                   ^
+                   |                                                            
+          10.698 --|                                              #             
+                   |                                              #             
+                   |                                              #             
+                   |                                              #  #          
+                   |                                           #  #  #          
+                   |                                           #  #  #          
+                   |                       #  #                #  #  #          
+                   |                       #  #                #  #  #          
+                   |                       #  #                #  #  #          
+                   |                       #  #                #  #  #          
+                   |                       #  #            #   #  #  #          
+                   |                       #  #            #   #  #  #          
+                   |                       #  #   #        #   #  #  #   #      
+                   |                    #  #  #   #        #   #  #  #   #      
+                   |                    #  #  #   #        #   #  #  #   #      
+                   |                    #  #  #   #     #  #   #  #  #   #      
+                   |                    #  #  #   #  #  #  #   #  #  #   #      
+                   |                    #  #  #   #  #  #  #   #  #  #   #      
+                   |                 #  #  #  #   #  #  #  #   #  #  #   #      
+                   |                 #  #  #  #   #  #  #  #   #  #  #   #      
+                   |                 #  #  #  #   #  #  #  #   #  #  #   #  #   
+                   |             #   #  #  #  #   #  #  #  #   #  #  #   #  #   
+           0.000 --|#  #   #  #  #   #  #  #  #   #  #  #  #   #  #  #   #  # # 
+                    -------------------------------------------------------------> NODAL TIME STEP
+                    |                                                          |
+                3.935E-07                                                  1.024E-06
+  
+  
+
+
+     INITIAL ADDED MASS ESTIMATION for /DT/NODA/CST
+     ----------------------------------------------
+
+
+            DM/M - at first cycle - scaling factor = 0.9
+                   ^
+                   |                                                            
+           0.100 --|                                                          * 
+                   |                                                            
+                   |                                                        *   
+                   |                                                      *     
+                   |                                                    *       
+                   |                                                 *          
+                   |                                                            
+                   |                                               *            
+                   |                                             *              
+                   |                                           *                
+                   |                                        *                   
+                   |                                      *                     
+                   |                                                            
+                   |                                   *                        
+                   |                                 *                          
+                   |                              *                             
+                   |                           *                                
+                   |                        *                                   
+                   |                                                            
+                   |                     *                                      
+                   |                 *                                          
+                   |             *                                              
+           0.005 --|*      *                                                    
+                    -------------------------------------------------------------> TARGET TIME STEP
+                    |                                                          |
+                5.756E-07                                                  7.410E-07
+  
+  
+              DM/M at first cycle          |  Target time step - scaling factor = 0.9  |  Target time step - scaling factor = 0.67
+    -------------------------------------  |  ---------------------------------------  |  ---------------------------------------
+                 1.000E-02                 |                 5.994E-07                 |                 4.462E-07
+                 2.000E-02                 |                 6.274E-07                 |                 4.671E-07
+                 3.000E-02                 |                 6.474E-07                 |                 4.819E-07
+                 4.000E-02                 |                 6.642E-07                 |                 4.945E-07
+                 5.000E-02                 |                 6.793E-07                 |                 5.057E-07
+
+
+    WARNING : These added mass estimations are valid at first cycle only.
+    Because of element deformation or contacts the added mass can increase during the run
+
+
+ SUMMARY OF POSSIBLE INCOMPATIBLE KINEMATIC CONDITIONS :
+ -----------------------------------------------------
+                                  
+ NO TRUE INCOMPATIBLE KINEMATIC CONDITION
+
+ 
+    STARTER STORAGE 
+    --------------- 
+ 
+    STARTER MEMORY USAGE        265 MB
+
+
+     LOCAL ENGINE STORAGE EVALUATION FOR SPMD PROCESSOR     1
+     --------------------------------------------------------
+        RESTART FILE SIZE        56 MB
+
+
+     RESTART FILES AB_FINE_SCALED_0000 WRITTEN
+     -------------
+
+  
+------------------------------------------------------------------------
+  
+                   ** COMPUTE TIME INFORMATION **
+  
+ EXECUTION STARTED      :      2026/11/19  23:41:40
+ EXECUTION COMPLETED    :      2026/11/19  23:41:42
+  
+ ELAPSED TIME...........=          1.45 s
+                               00:00:01
+  
+------------------------------------------------------------------------
+
+
+
+     TERMINATION WITH WARNING           
+     ------------------                                                                  
+
+
+------------------------------------------------------------------------------------------------------------------------
+|            ERROR(S) SUMMARY                               |             WARNING(S) SUMMARY                           |
+------------------------------------------------------------------------------------------------------------------------
+|                                                           |                                                          |
+|                                                           |  --- INTERFACES                             4 WARNING(S) |
+|                                                           |       |                                                  |
+|                                                           |       |                                                  |
+|                                                           |       |---     2 WARNING ID :           94               |
+|                                                           |       | ** WARNING IN INTERFACE GAP                      |
+|                                                           |       |                                                  |
+|                                                           |       |---     2 WARNING ID :          614               |
+|                                                           |       | ** WARNING IN INTERFACE DEFINITION               |
+|                                                           |       |                                                  |
+|                                                           |                                                          |
+|                                                           |                                                          |
+------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+              0 ERROR(S)            
+              4 WARNING(S)          
+
+

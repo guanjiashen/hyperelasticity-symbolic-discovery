@@ -1,0 +1,24 @@
+{
+  "schema": "sr_sympy_bundle_v1",
+  "materials": {
+    "core": {
+      "index": 1,
+      "model_sha256": "5b29b1c544255e0e588cf27e7890da46023694b47b191f879833cb59e4b634c1",
+      "initial_shear_modulus": 14.409186759296404,
+      "bulk_kappa": 1436.1156136765403,
+      "metadata_package": "models/core/material.flat"
+    },
+    "cover": {
+      "index": 2,
+      "model_sha256": "19010a06154f4f8bfc86b1233ee6763abbd8b2205600c0cc3d1c5239235481ea",
+      "initial_shear_modulus": 50.0,
+      "bulk_kappa": 483.3333333333334,
+      "metadata_package": "models/cover/material.flat"
+    }
+  },
+  "source_sha256": {
+    "lecmuser01.f90": "965e4f84cc7058773ac3770c4110261347b5f1cf5ad8d448ada868ab3931529c",
+    "luser01.f90": "b6a8cc188ff9d571a970cd70f47d15d91e4c925fd62c2f130e40c88b95259160",
+    "build.sh": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
+  }
+}

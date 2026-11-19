@@ -1,0 +1,17 @@
+{
+  "case": "perforated",
+  "model": "five_term",
+  "mesh": "fine",
+  "name": "FIG10_CANN_CSR",
+  "work": "/home/guanjs/codex_runs/sympy_full_fe_20261119/perforated/five_term/fine",
+  "archive": "/mnt/c/Users/14278/Desktop/\u4e2a\u4eba\u8d44\u6599/work/Hyperelasticity-SR-new/simulation/sympy_full_fe_20261119/perforated/five_term/fine",
+  "library": "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/five_term/libraduser_sympy.so",
+  "threads": 4,
+  "cpus": "10-13",
+  "end_time_s": 0.18,
+  "model_sha256": "48429c2effb0793be8dd57a5c33b06d94b7853f2150c0de3e6ae433b21cb0b94",
+  "reference_shear_mpa": 0.3332051982952398,
+  "bulk_mpa": 33.20945143009221,
+  "migration_source": "65c940d93d2885595ca9e5a4c2fd23525b1f494cca3e45f2c5d75517c63d83c7",
+  "geometry_bc_unchanged_sha256": "37ea813553f4e0172b1371bfba48402ed80a41375b6953eebfede15c7e918c86"
+}

@@ -1,0 +1,65 @@
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenRadioss Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenRadioss Software                                               **
+** COPYRIGHT (C) 1986-2026 Altair Engineering, Inc.                   **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: CASE  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     1
+ 19/11/2026
+     ANIMATION FILE: CASEA001 WRITTEN
+     RESTART FILES: CASE_0001_[0001-0001].rst WRITTEN
+     ANIMATION FILE: CASEA002 WRITTEN
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .3493E+01 .5582E-01 .5402E-01 .1245E+00 .3517E-01 .1947E+00 .4048E+01
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .0000E+00     0.00 % 
+ CONTACT FORCES..............: .8755E-03     0.02 % 
+ ELEMENT FORCES..............: .3493E+01    86.30 % 
+ KINEMATIC COND..............: .5582E-01     1.38 % 
+ INTEGRATION.................: .5402E-01     1.33 % 
+ ASSEMBLING..................: .1947E+00     4.81 % 
+ OTHERS (including I/O)......: .2492E+00     6.16 % 
+ TOTAL.......................: .4048E+01   100.00 % 
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:       42 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:       42 MB
+ MINIMUM MEMORY PER PROCESSOR...............:       42 MB
+ AVERAGE MEMORY PER PROCESSOR...............:       42 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:          3 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:          0 MB
+ RESTART FILE SIZE .........................:          2 MB
+  
+ ELAPSED TIME     =          8.30 s
+                          0:00:08
+  
+     NORMAL TERMINATION      
+     TOTAL NUMBER OF CYCLES  :    1848

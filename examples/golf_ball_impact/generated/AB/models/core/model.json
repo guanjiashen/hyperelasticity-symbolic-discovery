@@ -1,0 +1,97 @@
+{
+  "bulk_kappa": 1436.1156136765403,
+  "canonical_energy": "2772348142486033*I1**5/100000000000000000000000 + 24421636154004487*I1**4/10000000000000000000000 + 5891184159957223*I1**3/25000000000000000000 + 112468061235547*I1**2/4000000000000000 + 7029253827221687*I1/1000000000000000 - 2134738165039662922824489/100000000000000000000000",
+  "canonical_sympy_srepr": "Add(Mul(Rational(2772348142486033, 100000000000000000000000), Pow(Symbol('I1', positive=True), Integer(5))), Mul(Rational(24421636154004487, 10000000000000000000000), Pow(Symbol('I1', positive=True), Integer(4))), Mul(Rational(5891184159957223, 25000000000000000000), Pow(Symbol('I1', positive=True), Integer(3))), Mul(Rational(112468061235547, 4000000000000000), Pow(Symbol('I1', positive=True), Integer(2))), Mul(Rational(7029253827221687, 1000000000000000), Symbol('I1', positive=True)), Rational(-2134738165039662922824489, 100000000000000000000000))",
+  "cse": {
+    "sr_energy": {
+      "cse_temporaries": 0,
+      "symbolic_operations_after": 14,
+      "symbolic_operations_before": 20
+    },
+    "sr_gradient": {
+      "cse_temporaries": 0,
+      "symbolic_operations_after": 11,
+      "symbolic_operations_before": 16
+    }
+  },
+  "derivatives": {
+    "d2W_dI1I1": "2772348142486033*I1**3/5000000000000000000000 + 73264908462013461*I1**2/2500000000000000000000 + 17673552479871669*I1/12500000000000000000 + 112468061235547/2000000000000000",
+    "d2W_dI1I2": "0",
+    "d2W_dI2I2": "0",
+    "dW_dI1": "2772348142486033*I1**4/20000000000000000000000 + 24421636154004487*I1**3/2500000000000000000000 + 17673552479871669*I1**2/25000000000000000000 + 112468061235547*I1/2000000000000000 + 7029253827221687/1000000000000000",
+    "dW_dI2": "0"
+  },
+  "domain_contract": "Caller must remain in the real, finite domain of the energy and required derivatives; sampled screening is not a proof.",
+  "floating_point": "double precision / C double",
+  "generated_file_sha256": {
+    "build.sh": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef",
+    "lecmuser01.f90": "e6f11379fa4eebc882b85496d920a8a44c22fdf1b126b68dad4f5455644d106b",
+    "luser01.f90": "8bd0cf7794975f97b387c72782a9c068b655f585fcec7ee73113b88a0ab23df9",
+    "material.flat": "763f79e327805c4c5572f86977a8e248851c0cefc4f8bebbc3a43e331e2211fb",
+    "material_card.rad": "4928b585bc5ec14186d49fe7f12f34141963e5d4f8460ad8203677d0ff6835ec",
+    "sr_generated.c": "fc72921829828f3196589c45d9f47aa839751a79d4fc814d4aef30e9e13ff60e",
+    "sr_generated.f90": "b984d85f2b0c4379dcf0dbf7c78a100fbdc05bf96c2c729f2ad018af8ed14269",
+    "sr_generated.h": "1d39c185dcab0c530c08d77070e6d73174969c4fd44737158c6edbd16264921a"
+  },
+  "generation_options": {
+    "coefficient_digits": 17,
+    "cse_optimizations": "basic",
+    "cse_order": "canonical",
+    "languages": [
+      "fortran",
+      "c"
+    ],
+    "maximum_absolute_power_exponent": 1000,
+    "shared_negative_integer_power_reciprocals": true
+  },
+  "generator_sha256": "39a3c242fd8546046b615fbdd4bf5a73e9c10a549f59aada154258576a6c8901",
+  "hessian_generated": false,
+  "initial_shear_modulus": 14.409186759296404,
+  "model_sha256": "5b29b1c544255e0e588cf27e7890da46023694b47b191f879833cb59e4b634c1",
+  "openradioss_adapter": true,
+  "parameters": {},
+  "poisson_ratio": 0.495,
+  "reference_state": {
+    "I1": 3,
+    "I2": 3,
+    "energy": 0
+  },
+  "restart_model_id_words": [
+    1529459141,
+    1143299598
+  ],
+  "rmse": 0.0,
+  "sampled_validation": {
+    "all_sampled_values_finite_real": true,
+    "domain": {
+      "I1": [
+        3.0,
+        50.0
+      ],
+      "I2": [
+        3.0,
+        626.0
+      ]
+    },
+    "grid_per_axis": 17,
+    "grid_points": 289,
+    "reference_state": [
+      3.0,
+      3.0
+    ],
+    "scope": "Finite sampled screening, not a domain-wide admissibility or stability proof."
+  },
+  "schema": "sr_sympy_codegen_v1",
+  "source_expression": "(-21.347381650396631)*I1**(0)*I2**(0)+(7.0292538272216873)*I1**(1)*I2**(0)+(0.028117015308886752)*I1**(2)*I2**(0)+(0.00023564736639828892)*I1**(3)*I2**(0)+(2.4421636154004487e-06)*I1**(4)*I2**(0)+(2.7723481424860328e-08)*I1**(5)*I2**(0)",
+  "supported_operators": [
+    "+",
+    "-",
+    "*",
+    "/",
+    "fixed real powers",
+    "exp",
+    "log",
+    "sqrt"
+  ],
+  "sympy_version": "1.14.0"
+}

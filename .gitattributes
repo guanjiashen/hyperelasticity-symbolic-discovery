@@ -1,5 +1,2 @@
-* text=auto
-*.sh text eol=lf
-*.py text eol=lf
-*.f90 text eol=lf
-*.pt binary
+# Preserve archived sources, solver evidence and manifest checksums byte for byte.
+* -text

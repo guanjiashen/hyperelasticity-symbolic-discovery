@@ -1,0 +1,47 @@
+ERROR STOP Generated SymPy USER01: invalid input or model mismatch
+
+Error termination. Backtrace:
+#0  0x769b2ac23e59 in ???
+#1  0x769b2ac24a71 in ???
+#2  0x769b2ac2610b in ???
+#3  0x769b1ee1a63f in ???
+#4  0x769b1ee450ce in ???
+#5  0xb7c0f6 in ???
+#6  0xa7be1e in ???
+#7  0xb84fb4 in ???
+#8  0x1001d45 in ???
+#9  0x108a9fd in ???
+#10  0x470887 in ???
+#11  0x769b2a82a1c9 in __libc_start_call_main
+	at ../sysdeps/nptl/libc_start_call_main.h:58
+#12  0x769b2a82a28a in __libc_start_main_impl
+	at ../csu/libc-start.c:360
+#13  0x470b14 in ???
+#14  0xffffffffffffffff in ???
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                        OpenRadioss Starter                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenRadioss Software                                               **
+** COPYRIGHT (C) 1986-2026 Altair Engineering, Inc.                   **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+Five-hole silicone coupon with Meunier_CANN_CSR material
+ .. UNITS SYSTEM                                                                         
+ .. CONTROL VARIABLES                                                                    
+ .. STARTER RUNNING ON    1 THREAD
+ .. FUNCTIONS & TABLES
+ .. MATERIALS                                                                            

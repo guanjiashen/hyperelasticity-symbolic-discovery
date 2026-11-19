@@ -1,0 +1,770 @@
+{
+  "implementation": "SymPy-generated fixed energy gradients",
+  "cases": {
+    "two_term": {
+      "coarse": {
+        "mesh": "coarse",
+        "mesh_nodes": 2589,
+        "mesh_prisms": 2962,
+        "normal_termination": true,
+        "history_end_s": 0.1799001,
+        "selected_state": {
+          "target_force_N": 20.0,
+          "selected_animation_index": 55,
+          "selected_animation_time_s": 0.135,
+          "history_sample_time_s": 0.135,
+          "moving_grip_reaction_N": 19.998737646205655,
+          "uniform_top_displacement_mm": 55.40760962887963,
+          "reaction_source": "local slope d(EXTERNAL WORK)/d(grip displacement)",
+          "force_range_N": [
+            0.03928121017798772,
+            23.668774896853765
+          ],
+          "internal_energy": 570.3592,
+          "kinetic_energy": 0.2072568,
+          "kinetic_internal_energy_ratio_percent": 0.036337942826204964
+        },
+        "selected_force_target_error_percent": -0.006311768971727361,
+        "saved_frames": [
+          {
+            "animation_index": 54,
+            "time_s": 0.1325,
+            "force_N": 19.621280961734563,
+            "vtk": "neighbor_A054.vtk",
+            "vtk_sha256": "91f555cf228621edff3f21f47c2553d42b0126e16b7d3d23925b73507d8c6521"
+          },
+          {
+            "animation_index": 55,
+            "time_s": 0.135,
+            "force_N": 19.998737646205655,
+            "vtk": "selected_state.vtk",
+            "vtk_sha256": "69bb3657b2ba1d75a9b749f0f587e3bb046292876c710d88273ac7c8c407ef96"
+          },
+          {
+            "animation_index": 56,
+            "time_s": 0.1375,
+            "force_N": 20.37100618824895,
+            "vtk": "neighbor_A056.vtk",
+            "vtk_sha256": "298bc771a7ae978420d2f99077b9b755962c3dcc1e9efdecd388cba0a1853b1a"
+          }
+        ],
+        "path": {
+          "minimum": 1.1227562045179855,
+          "maximum": 2.476109957768413,
+          "maximum_position_mm": 57.01747508451856,
+          "sampling_spacing_mm": 0.05001532902150751,
+          "material_segments_mm": [
+            [
+              0.0,
+              4.0012263217206
+            ],
+            [
+              23.957342601302095,
+              37.861604069281185
+            ],
+            [
+              57.01747508451856,
+              61.868961999604785
+            ]
+          ]
+        },
+        "cell_stretch_max": 2.6860917714841244,
+        "top_displacement_min_mm": 55.4076,
+        "top_displacement_max_mm": 55.4076,
+        "top_displacement_spread_mm": 0.0,
+        "history_interpolated_20N": {
+          "time_s": 0.1350090081478447,
+          "grip_displacement_mm": 55.41121422794341
+        },
+        "force_interpolated_20N_estimate": {
+          "method": "Linear interpolation of stretches in generalized force between two saved fields; this is an estimate, not a saved equilibrium field.",
+          "bracketing_frames": [
+            {
+              "animation_index": 55,
+              "time_s": 0.135,
+              "force_N": 19.998737646205655,
+              "vtk": "selected_state.vtk",
+              "vtk_sha256": "69bb3657b2ba1d75a9b749f0f587e3bb046292876c710d88273ac7c8c407ef96"
+            },
+            {
+              "animation_index": 56,
+              "time_s": 0.1375,
+              "force_N": 20.37100618824895,
+              "vtk": "neighbor_A056.vtk",
+              "vtk_sha256": "298bc771a7ae978420d2f99077b9b755962c3dcc1e9efdecd388cba0a1853b1a"
+            }
+          ],
+          "upper_frame_weight": 0.0033909762759343326,
+          "estimated_time_s": 0.13500847744068983
+        },
+        "last_solver_progress": {
+          "cycle": 1716000,
+          "time_s": 0.1799,
+          "dt_s": 1.015e-07,
+          "printed_energy_error_percent": -0.4
+        },
+        "source_hashes": {
+          "figure10.msh": "043d834986380e1b5b7ba39b054c28a0cebb1019470d8e088030e6e5fd812da8",
+          "selected_state.vtk": "69bb3657b2ba1d75a9b749f0f587e3bb046292876c710d88273ac7c8c407ef96",
+          "selected_state.json": "f079184b230b88e2423510b9fa70682dd21ff5bc65828d806cf3b02207dd4e8b",
+          "material.meta": "d9aa2172339f2e257f78fcc0084c8a633d3f69a3de7773dfff975f6f6a21d105",
+          "FIG10_CANN_CSR_0000.rad": "fd0a683dcb2d387bb1f286437cfc0ec132f586ae8b11206241b5d2624ed9517f",
+          "FIG10_CANN_CSR_0001.rad": "6c8b59ddfb387cb3fdd2eb5067b4e630e7f3991e6f494b6bc94f7cc9fabadfae"
+        },
+        "execution": {
+          "case": "perforated",
+          "model": "two_term",
+          "mesh": "coarse",
+          "name": "FIG10_CANN_CSR",
+          "work": "/home/guanjs/codex_runs/sympy_full_fe_20261119/perforated/two_term/coarse",
+          "archive": "/mnt/c/Users/14278/Desktop/\u4e2a\u4eba\u8d44\u6599/work/Hyperelasticity-SR-new/simulation/sympy_full_fe_20261119/perforated/two_term/coarse",
+          "library": "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/two_term/libraduser_sympy.so",
+          "threads": 3,
+          "cpus": "0-2",
+          "end_time_s": 0.18,
+          "model_sha256": "a9bf4daf7c2a48df589668d4d0b18afa560112d2c101ae708d1e204c04929946",
+          "reference_shear_mpa": 0.37050559756755735,
+          "bulk_mpa": 33.20945143009221,
+          "migration_source": "Fixed two-term energy in manuscript",
+          "geometry_bc_unchanged_sha256": "1ed0d68251e1215561b1999dcd285a2e48728259d63d0d140b4a1ce3066c2d52",
+          "started_utc": "2026-11-19T13:19:49Z",
+          "library_sha256": "62df3b1b4049f7c76e04c167433822abf5e31bada07b9a444d1c397a507d49b5",
+          "engine_sha256": "01370e02c37d13a61e585ab0ec9864a217dec44ad83c86132bd6412912378b60",
+          "normal_termination": true,
+          "starter_command": [
+            "taskset",
+            "-c",
+            "0-2",
+            "/home/guanjs/OpenRadioss-latest-20251211/exec/starter_linux64_gf",
+            "-dylib",
+            "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/two_term/libraduser_sympy.so",
+            "-i",
+            "FIG10_CANN_CSR_0000.rad"
+          ],
+          "starter_elapsed_s": 0.5593111620000002,
+          "engine_command": [
+            "taskset",
+            "-c",
+            "0-2",
+            "/home/guanjs/OpenRadioss-latest-20251211/exec/engine_linux64_gf",
+            "-dylib",
+            "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/two_term/libraduser_sympy.so",
+            "-i",
+            "FIG10_CANN_CSR_0001.rad"
+          ],
+          "engine_elapsed_s": 1935.296593474
+        },
+        "saved_state_jacobians": {
+          "cells": 2962,
+          "minimum_J": 0.9589046501372249,
+          "maximum_J": 1.0608323023704747
+        },
+        "experiment_errors": {
+          "valid_points": 28,
+          "rmse_stretch": 0.06315347807747777,
+          "mae_stretch": 0.05199678732423823,
+          "max_abs_error_stretch": 0.12843117946182936,
+          "signed_bias_stretch": 0.04564545214017352,
+          "max_error_position_mm": 26.261652,
+          "excluded_experiment_positions_mm": [
+            23.934284
+          ]
+        },
+        "force_20N_experiment_errors": {
+          "valid_points": 28,
+          "rmse_stretch": 0.06319495190703435,
+          "mae_stretch": 0.05203632594645148,
+          "max_abs_error_stretch": 0.12848279729316592,
+          "signed_bias_stretch": 0.045693571883929765,
+          "max_error_position_mm": 26.261652,
+          "excluded_experiment_positions_mm": [
+            23.934284
+          ]
+        }
+      },
+      "fine": {
+        "mesh": "fine",
+        "mesh_nodes": 6387,
+        "mesh_prisms": 7706,
+        "normal_termination": true,
+        "history_end_s": 0.1799,
+        "selected_state": {
+          "target_force_N": 20.0,
+          "selected_animation_index": 57,
+          "selected_animation_time_s": 0.14,
+          "history_sample_time_s": 0.14,
+          "moving_grip_reaction_N": 19.881401494611445,
+          "uniform_top_displacement_mm": 57.32103604649858,
+          "reaction_source": "local slope d(EXTERNAL WORK)/d(grip displacement)",
+          "force_range_N": [
+            0.03877786342173477,
+            22.744785296076472
+          ],
+          "internal_energy": 582.0652,
+          "kinetic_energy": 0.170364,
+          "kinetic_internal_energy_ratio_percent": 0.029268886028575494
+        },
+        "selected_force_target_error_percent": -0.5929925269427727,
+        "saved_frames": [
+          {
+            "animation_index": 56,
+            "time_s": 0.1375,
+            "force_N": 19.531413075761144,
+            "vtk": "neighbor_A056.vtk",
+            "vtk_sha256": "06866598d027ab033dfe2eab78b79dceaf4484070feefdf2f03a4f6466a7d1fb"
+          },
+          {
+            "animation_index": 57,
+            "time_s": 0.14,
+            "force_N": 19.881401494611445,
+            "vtk": "selected_state.vtk",
+            "vtk_sha256": "93c174c2a5350cbba003318f0c2875a65c5e309ee381832a755e3a62dbbab361"
+          },
+          {
+            "animation_index": 58,
+            "time_s": 0.14250000000000002,
+            "force_N": 20.198432290522014,
+            "vtk": "neighbor_A058.vtk",
+            "vtk_sha256": "50f997fbd83dbff4a5a0155196729a559b5f362b2435a01171b5577c2a24cfad"
+          }
+        ],
+        "path": {
+          "minimum": 1.0988737155355441,
+          "maximum": 2.523500726872568,
+          "maximum_position_mm": 57.01747508451856,
+          "sampling_spacing_mm": 0.05001532902150751,
+          "material_segments_mm": [
+            [
+              0.0,
+              4.0012263217206
+            ],
+            [
+              24.007357930323604,
+              37.861604069281185
+            ],
+            [
+              57.01747508451856,
+              61.868961999604785
+            ]
+          ]
+        },
+        "cell_stretch_max": 2.947724122519813,
+        "top_displacement_min_mm": 57.321,
+        "top_displacement_max_mm": 57.321,
+        "top_displacement_spread_mm": 0.0,
+        "history_interpolated_20N": {
+          "time_s": 0.14089135006643766,
+          "grip_displacement_mm": 57.64236975420617
+        },
+        "force_interpolated_20N_estimate": {
+          "method": "Linear interpolation of stretches in generalized force between two saved fields; this is an estimate, not a saved equilibrium field.",
+          "bracketing_frames": [
+            {
+              "animation_index": 57,
+              "time_s": 0.14,
+              "force_N": 19.881401494611445,
+              "vtk": "selected_state.vtk",
+              "vtk_sha256": "93c174c2a5350cbba003318f0c2875a65c5e309ee381832a755e3a62dbbab361"
+            },
+            {
+              "animation_index": 58,
+              "time_s": 0.14250000000000002,
+              "force_N": 20.198432290522014,
+              "vtk": "neighbor_A058.vtk",
+              "vtk_sha256": "50f997fbd83dbff4a5a0155196729a559b5f362b2435a01171b5577c2a24cfad"
+            }
+          ],
+          "upper_frame_weight": 0.37409143502264086,
+          "estimated_time_s": 0.1409352285875566
+        },
+        "last_solver_progress": {
+          "cycle": 2628000,
+          "time_s": 0.18,
+          "dt_s": 6.734e-08,
+          "printed_energy_error_percent": -0.3
+        },
+        "source_hashes": {
+          "figure10_fine.msh": "4a1a20262fc00fc7b9fb9dfe696989bcce484dd656115299e620ea6fa91dd1a2",
+          "selected_state.vtk": "93c174c2a5350cbba003318f0c2875a65c5e309ee381832a755e3a62dbbab361",
+          "selected_state.json": "9c364ea9b1d342c627d20a7f14593bdad33da5efd5050d10bc0504afcdc1ff7a",
+          "material.meta": "d9aa2172339f2e257f78fcc0084c8a633d3f69a3de7773dfff975f6f6a21d105",
+          "FIG10_CANN_CSR_0000.rad": "026f089f9808e60616c473bc1ae899ba49fe13eab0faff17fc7812fe709a38c7",
+          "FIG10_CANN_CSR_0001.rad": "6c8b59ddfb387cb3fdd2eb5067b4e630e7f3991e6f494b6bc94f7cc9fabadfae"
+        },
+        "execution": {
+          "case": "perforated",
+          "model": "two_term",
+          "mesh": "fine",
+          "name": "FIG10_CANN_CSR",
+          "work": "/home/guanjs/codex_runs/sympy_full_fe_20261119/perforated/two_term/fine",
+          "archive": "/mnt/c/Users/14278/Desktop/\u4e2a\u4eba\u8d44\u6599/work/Hyperelasticity-SR-new/simulation/sympy_full_fe_20261119/perforated/two_term/fine",
+          "library": "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/two_term/libraduser_sympy.so",
+          "threads": 4,
+          "cpus": "3-6",
+          "end_time_s": 0.18,
+          "model_sha256": "a9bf4daf7c2a48df589668d4d0b18afa560112d2c101ae708d1e204c04929946",
+          "reference_shear_mpa": 0.37050559756755735,
+          "bulk_mpa": 33.20945143009221,
+          "migration_source": "Fixed two-term energy in manuscript",
+          "geometry_bc_unchanged_sha256": "37ea813553f4e0172b1371bfba48402ed80a41375b6953eebfede15c7e918c86",
+          "started_utc": "2026-11-19T13:19:49Z",
+          "library_sha256": "62df3b1b4049f7c76e04c167433822abf5e31bada07b9a444d1c397a507d49b5",
+          "engine_sha256": "01370e02c37d13a61e585ab0ec9864a217dec44ad83c86132bd6412912378b60",
+          "normal_termination": true,
+          "starter_command": [
+            "taskset",
+            "-c",
+            "3-6",
+            "/home/guanjs/OpenRadioss-latest-20251211/exec/starter_linux64_gf",
+            "-dylib",
+            "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/two_term/libraduser_sympy.so",
+            "-i",
+            "FIG10_CANN_CSR_0000.rad"
+          ],
+          "starter_elapsed_s": 0.5892226560000005,
+          "engine_command": [
+            "taskset",
+            "-c",
+            "3-6",
+            "/home/guanjs/OpenRadioss-latest-20251211/exec/engine_linux64_gf",
+            "-dylib",
+            "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/two_term/libraduser_sympy.so",
+            "-i",
+            "FIG10_CANN_CSR_0001.rad"
+          ],
+          "engine_elapsed_s": 4476.97459903
+        },
+        "saved_state_jacobians": {
+          "cells": 7706,
+          "minimum_J": 0.966201498560669,
+          "maximum_J": 1.0843089271519988
+        },
+        "experiment_errors": {
+          "valid_points": 28,
+          "rmse_stretch": 0.08511714311691036,
+          "mae_stretch": 0.07477500803975436,
+          "max_abs_error_stretch": 0.1297683144167312,
+          "signed_bias_stretch": 0.07201392173934303,
+          "max_error_position_mm": 60.034502,
+          "excluded_experiment_positions_mm": [
+            23.934284
+          ]
+        },
+        "force_20N_experiment_errors": {
+          "valid_points": 28,
+          "rmse_stretch": 0.08986345716128945,
+          "mae_stretch": 0.07902393342571819,
+          "max_abs_error_stretch": 0.13682513233739257,
+          "signed_bias_stretch": 0.07660528468117987,
+          "max_error_position_mm": 60.034502,
+          "excluded_experiment_positions_mm": [
+            23.934284
+          ]
+        }
+      }
+    },
+    "five_term": {
+      "coarse": {
+        "mesh": "coarse",
+        "mesh_nodes": 2589,
+        "mesh_prisms": 2962,
+        "normal_termination": true,
+        "history_end_s": 0.1799001,
+        "selected_state": {
+          "target_force_N": 20.0,
+          "selected_animation_index": 54,
+          "selected_animation_time_s": 0.1325,
+          "history_sample_time_s": 0.1325001,
+          "moving_grip_reaction_N": 19.97583201880221,
+          "uniform_top_displacement_mm": 54.385225956333834,
+          "reaction_source": "local slope d(EXTERNAL WORK)/d(grip displacement)",
+          "force_range_N": [
+            0.03876034234890339,
+            24.29751409536257
+          ],
+          "internal_energy": 554.8374,
+          "kinetic_energy": 0.2279386,
+          "kinetic_internal_energy_ratio_percent": 0.04108205394949944
+        },
+        "selected_force_target_error_percent": -0.12083990598895866,
+        "saved_frames": [
+          {
+            "animation_index": 53,
+            "time_s": 0.13,
+            "force_N": 19.56458245179101,
+            "vtk": "neighbor_A053.vtk",
+            "vtk_sha256": "ba18ec0bce9e2af3def0492fc4c645bb675cceda018cd90f30d1654ba0a43515"
+          },
+          {
+            "animation_index": 54,
+            "time_s": 0.1325,
+            "force_N": 19.97583201880221,
+            "vtk": "selected_state.vtk",
+            "vtk_sha256": "6654b43daab2682ab1cc211ed695272128eaa756e7d8b551670a373848643666"
+          },
+          {
+            "animation_index": 55,
+            "time_s": 0.135,
+            "force_N": 20.372063446187443,
+            "vtk": "neighbor_A055.vtk",
+            "vtk_sha256": "e55cd156e9e1b868298048aa3b04ac85342be17c122bc554d84a8c56b87580ed"
+          }
+        ],
+        "path": {
+          "minimum": 1.1213456061499028,
+          "maximum": 2.423663457499811,
+          "maximum_position_mm": 57.01747508451856,
+          "sampling_spacing_mm": 0.05001532902150751,
+          "material_segments_mm": [
+            [
+              0.0,
+              4.0012263217206
+            ],
+            [
+              23.957342601302095,
+              37.861604069281185
+            ],
+            [
+              57.01747508451856,
+              61.868961999604785
+            ]
+          ]
+        },
+        "cell_stretch_max": 2.60467635543461,
+        "top_displacement_min_mm": 54.3852,
+        "top_displacement_max_mm": 54.3852,
+        "top_displacement_spread_mm": 0.0,
+        "history_interpolated_20N": {
+          "time_s": 0.13265716764704744,
+          "grip_displacement_mm": 54.45073882890066
+        },
+        "force_interpolated_20N_estimate": {
+          "method": "Linear interpolation of stretches in generalized force between two saved fields; this is an estimate, not a saved equilibrium field.",
+          "bracketing_frames": [
+            {
+              "animation_index": 54,
+              "time_s": 0.1325,
+              "force_N": 19.97583201880221,
+              "vtk": "selected_state.vtk",
+              "vtk_sha256": "6654b43daab2682ab1cc211ed695272128eaa756e7d8b551670a373848643666"
+            },
+            {
+              "animation_index": 55,
+              "time_s": 0.135,
+              "force_N": 20.372063446187443,
+              "vtk": "neighbor_A055.vtk",
+              "vtk_sha256": "e55cd156e9e1b868298048aa3b04ac85342be17c122bc554d84a8c56b87580ed"
+            }
+          ],
+          "upper_frame_weight": 0.06099460953230869,
+          "estimated_time_s": 0.13265248652383077
+        },
+        "last_solver_progress": {
+          "cycle": 1717000,
+          "time_s": 0.1799,
+          "dt_s": 1.014e-07,
+          "printed_energy_error_percent": -0.4
+        },
+        "source_hashes": {
+          "figure10.msh": "043d834986380e1b5b7ba39b054c28a0cebb1019470d8e088030e6e5fd812da8",
+          "selected_state.vtk": "6654b43daab2682ab1cc211ed695272128eaa756e7d8b551670a373848643666",
+          "selected_state.json": "26955e455600bd8de8c5607141fbb01f1e4a712a835d26792e4fc5fe10684f6a",
+          "material.meta": "6a374bab932e895ddea6e4250f13cd7846323bad5c8ecd99d764b00357c402d5",
+          "FIG10_CANN_CSR_0000.rad": "0406e596b1d4e0e5e5f123f8758cd417015b78ff789b3819170deb643e2fd236",
+          "FIG10_CANN_CSR_0001.rad": "6c8b59ddfb387cb3fdd2eb5067b4e630e7f3991e6f494b6bc94f7cc9fabadfae"
+        },
+        "execution": {
+          "case": "perforated",
+          "model": "five_term",
+          "mesh": "coarse",
+          "name": "FIG10_CANN_CSR",
+          "work": "/home/guanjs/codex_runs/sympy_full_fe_20261119/perforated/five_term/coarse",
+          "archive": "/mnt/c/Users/14278/Desktop/\u4e2a\u4eba\u8d44\u6599/work/Hyperelasticity-SR-new/simulation/sympy_full_fe_20261119/perforated/five_term/coarse",
+          "library": "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/five_term/libraduser_sympy.so",
+          "threads": 3,
+          "cpus": "7-9",
+          "end_time_s": 0.18,
+          "model_sha256": "48429c2effb0793be8dd57a5c33b06d94b7853f2150c0de3e6ae433b21cb0b94",
+          "reference_shear_mpa": 0.3332051982952398,
+          "bulk_mpa": 33.20945143009221,
+          "migration_source": "65c940d93d2885595ca9e5a4c2fd23525b1f494cca3e45f2c5d75517c63d83c7",
+          "geometry_bc_unchanged_sha256": "1ed0d68251e1215561b1999dcd285a2e48728259d63d0d140b4a1ce3066c2d52",
+          "started_utc": "2026-11-19T13:19:49Z",
+          "library_sha256": "2203e4790c99182e452298dd1a5f13e30cb7da0f857fd48a3452fe94cf62291f",
+          "engine_sha256": "01370e02c37d13a61e585ab0ec9864a217dec44ad83c86132bd6412912378b60",
+          "normal_termination": true,
+          "starter_command": [
+            "taskset",
+            "-c",
+            "7-9",
+            "/home/guanjs/OpenRadioss-latest-20251211/exec/starter_linux64_gf",
+            "-dylib",
+            "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/five_term/libraduser_sympy.so",
+            "-i",
+            "FIG10_CANN_CSR_0000.rad"
+          ],
+          "starter_elapsed_s": 0.5607645089999984,
+          "engine_command": [
+            "taskset",
+            "-c",
+            "7-9",
+            "/home/guanjs/OpenRadioss-latest-20251211/exec/engine_linux64_gf",
+            "-dylib",
+            "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/five_term/libraduser_sympy.so",
+            "-i",
+            "FIG10_CANN_CSR_0001.rad"
+          ],
+          "engine_elapsed_s": 1912.596374041
+        },
+        "saved_state_jacobians": {
+          "cells": 2962,
+          "minimum_J": 0.9597297349202392,
+          "maximum_J": 1.0598824611142006
+        },
+        "experiment_errors": {
+          "valid_points": 28,
+          "rmse_stretch": 0.04816159894594784,
+          "mae_stretch": 0.03810261889859605,
+          "max_abs_error_stretch": 0.1084884147421501,
+          "signed_bias_stretch": 0.027115842882386578,
+          "max_error_position_mm": 26.261652,
+          "excluded_experiment_positions_mm": [
+            23.934284
+          ]
+        },
+        "force_20N_experiment_errors": {
+          "valid_points": 28,
+          "rmse_stretch": 0.04872011269205094,
+          "mae_stretch": 0.03841893771130374,
+          "max_abs_error_stretch": 0.10946417242723827,
+          "signed_bias_stretch": 0.027961662601387764,
+          "max_error_position_mm": 26.261652,
+          "excluded_experiment_positions_mm": [
+            23.934284
+          ]
+        }
+      },
+      "fine": {
+        "mesh": "fine",
+        "mesh_nodes": 6387,
+        "mesh_prisms": 7706,
+        "normal_termination": true,
+        "history_end_s": 0.1799,
+        "selected_state": {
+          "target_force_N": 20.0,
+          "selected_animation_index": 56,
+          "selected_animation_time_s": 0.1375,
+          "history_sample_time_s": 0.1375,
+          "moving_grip_reaction_N": 19.91712240157766,
+          "uniform_top_displacement_mm": 56.38745615521692,
+          "reaction_source": "local slope d(EXTERNAL WORK)/d(grip displacement)",
+          "force_range_N": [
+            0.03807783088528629,
+            23.33679533300623
+          ],
+          "internal_energy": 569.2028,
+          "kinetic_energy": 0.1871907,
+          "kinetic_internal_energy_ratio_percent": 0.03288646858378068
+        },
+        "selected_force_target_error_percent": -0.4143879921116955,
+        "saved_frames": [
+          {
+            "animation_index": 55,
+            "time_s": 0.135,
+            "force_N": 19.543720664277323,
+            "vtk": "neighbor_A055.vtk",
+            "vtk_sha256": "289e6f74b6ea372710b788df2cb4b6053eafc7a3006bdc3b2df47632b9da7582"
+          },
+          {
+            "animation_index": 56,
+            "time_s": 0.1375,
+            "force_N": 19.91712240157766,
+            "vtk": "selected_state.vtk",
+            "vtk_sha256": "c4f314d3f34302ce7c2f64ae67e23ea6dcce9d29155f6df5356f939808065a31"
+          },
+          {
+            "animation_index": 57,
+            "time_s": 0.14,
+            "force_N": 20.286454074560982,
+            "vtk": "neighbor_A057.vtk",
+            "vtk_sha256": "f3b9be3a6a362afdf1421bd94fd458332681ba7f6a1a90175053e66e8d89d79b"
+          }
+        ],
+        "path": {
+          "minimum": 1.0978458616257218,
+          "maximum": 2.482873474687719,
+          "maximum_position_mm": 57.01747508451856,
+          "sampling_spacing_mm": 0.05001532902150751,
+          "material_segments_mm": [
+            [
+              0.0,
+              4.0012263217206
+            ],
+            [
+              24.007357930323604,
+              37.861604069281185
+            ],
+            [
+              57.01747508451856,
+              61.868961999604785
+            ]
+          ]
+        },
+        "cell_stretch_max": 2.824333937615816,
+        "top_displacement_min_mm": 56.3875,
+        "top_displacement_max_mm": 56.3875,
+        "top_displacement_spread_mm": 0.0,
+        "history_interpolated_20N": {
+          "time_s": 0.13803323032097323,
+          "grip_displacement_mm": 56.590570277190395
+        },
+        "force_interpolated_20N_estimate": {
+          "method": "Linear interpolation of stretches in generalized force between two saved fields; this is an estimate, not a saved equilibrium field.",
+          "bracketing_frames": [
+            {
+              "animation_index": 56,
+              "time_s": 0.1375,
+              "force_N": 19.91712240157766,
+              "vtk": "selected_state.vtk",
+              "vtk_sha256": "c4f314d3f34302ce7c2f64ae67e23ea6dcce9d29155f6df5356f939808065a31"
+            },
+            {
+              "animation_index": 57,
+              "time_s": 0.14,
+              "force_N": 20.286454074560982,
+              "vtk": "neighbor_A057.vtk",
+              "vtk_sha256": "f3b9be3a6a362afdf1421bd94fd458332681ba7f6a1a90175053e66e8d89d79b"
+            }
+          ],
+          "upper_frame_weight": 0.2243988384556495,
+          "estimated_time_s": 0.13806099709613914
+        },
+        "last_solver_progress": {
+          "cycle": 2628000,
+          "time_s": 0.18,
+          "dt_s": 6.734e-08,
+          "printed_energy_error_percent": -0.3
+        },
+        "source_hashes": {
+          "figure10_fine.msh": "4a1a20262fc00fc7b9fb9dfe696989bcce484dd656115299e620ea6fa91dd1a2",
+          "selected_state.vtk": "c4f314d3f34302ce7c2f64ae67e23ea6dcce9d29155f6df5356f939808065a31",
+          "selected_state.json": "8e1f2b419fd6fb07629f5a554abc122d03909ca6f9f1770029854c5176497f06",
+          "material.meta": "6a374bab932e895ddea6e4250f13cd7846323bad5c8ecd99d764b00357c402d5",
+          "FIG10_CANN_CSR_0000.rad": "ce7400d2c09c06eb26955cb11e570be66712fa9abae9c704aa968d4fcfd26f66",
+          "FIG10_CANN_CSR_0001.rad": "6c8b59ddfb387cb3fdd2eb5067b4e630e7f3991e6f494b6bc94f7cc9fabadfae"
+        },
+        "execution": {
+          "case": "perforated",
+          "model": "five_term",
+          "mesh": "fine",
+          "name": "FIG10_CANN_CSR",
+          "work": "/home/guanjs/codex_runs/sympy_full_fe_20261119/perforated/five_term/fine",
+          "archive": "/mnt/c/Users/14278/Desktop/\u4e2a\u4eba\u8d44\u6599/work/Hyperelasticity-SR-new/simulation/sympy_full_fe_20261119/perforated/five_term/fine",
+          "library": "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/five_term/libraduser_sympy.so",
+          "threads": 4,
+          "cpus": "10-13",
+          "end_time_s": 0.18,
+          "model_sha256": "48429c2effb0793be8dd57a5c33b06d94b7853f2150c0de3e6ae433b21cb0b94",
+          "reference_shear_mpa": 0.3332051982952398,
+          "bulk_mpa": 33.20945143009221,
+          "migration_source": "65c940d93d2885595ca9e5a4c2fd23525b1f494cca3e45f2c5d75517c63d83c7",
+          "geometry_bc_unchanged_sha256": "37ea813553f4e0172b1371bfba48402ed80a41375b6953eebfede15c7e918c86",
+          "started_utc": "2026-11-19T13:19:49Z",
+          "library_sha256": "2203e4790c99182e452298dd1a5f13e30cb7da0f857fd48a3452fe94cf62291f",
+          "engine_sha256": "01370e02c37d13a61e585ab0ec9864a217dec44ad83c86132bd6412912378b60",
+          "normal_termination": true,
+          "starter_command": [
+            "taskset",
+            "-c",
+            "10-13",
+            "/home/guanjs/OpenRadioss-latest-20251211/exec/starter_linux64_gf",
+            "-dylib",
+            "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/five_term/libraduser_sympy.so",
+            "-i",
+            "FIG10_CANN_CSR_0000.rad"
+          ],
+          "starter_elapsed_s": 0.5882592560000006,
+          "engine_command": [
+            "taskset",
+            "-c",
+            "10-13",
+            "/home/guanjs/OpenRadioss-latest-20251211/exec/engine_linux64_gf",
+            "-dylib",
+            "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/five_term/libraduser_sympy.so",
+            "-i",
+            "FIG10_CANN_CSR_0001.rad"
+          ],
+          "engine_elapsed_s": 4493.538920244
+        },
+        "saved_state_jacobians": {
+          "cells": 7706,
+          "minimum_J": 0.967106926425704,
+          "maximum_J": 1.0853835250191537
+        },
+        "experiment_errors": {
+          "valid_points": 28,
+          "rmse_stretch": 0.06394541786538636,
+          "mae_stretch": 0.055512185907578435,
+          "max_abs_error_stretch": 0.1053983139463508,
+          "signed_bias_stretch": 0.051987991554548044,
+          "max_error_position_mm": 1.465798,
+          "excluded_experiment_positions_mm": [
+            23.934284
+          ]
+        },
+        "force_20N_experiment_errors": {
+          "valid_points": 28,
+          "rmse_stretch": 0.06669562314333276,
+          "mae_stretch": 0.05803132080953035,
+          "max_abs_error_stretch": 0.10861148830056955,
+          "signed_bias_stretch": 0.05481533457350416,
+          "max_error_position_mm": 1.465798,
+          "excluded_experiment_positions_mm": [
+            23.934284
+          ]
+        }
+      }
+    }
+  },
+  "common_experimental_points": 28,
+  "common_20N_points": 28,
+  "two_term_mesh_comparison": {
+    "common_uniform_path_samples": 457,
+    "rms_fine_minus_coarse": 0.0439942551910603,
+    "mae_fine_minus_coarse": 0.03592543149868651,
+    "max_abs_fine_minus_coarse": 0.11140537193049393,
+    "path_peak_change": 0.04739076910415507,
+    "max_difference_s_mm": 60.21845614189504
+  },
+  "von_mises": {
+    "coarse": {
+      "front_surface_von_mises_min_mpa": 0.0263081,
+      "front_surface_von_mises_max_mpa": 3.04686,
+      "color_limit_mpa": [
+        0,
+        2.6
+      ],
+      "clipped_front_surface_faces": 3
+    },
+    "fine": {
+      "front_surface_von_mises_min_mpa": 0.0153111,
+      "front_surface_von_mises_max_mpa": 3.81098,
+      "color_limit_mpa": [
+        0,
+        2.6
+      ],
+      "clipped_front_surface_faces": 9
+    }
+  },
+  "field_scale": {
+    "saved_width_in": 1.7873172234351413,
+    "saved_height_in": 2.775,
+    "in_per_mm": 0.019585435408613176,
+    "specimen_bottom_from_pdf_bottom_in": 0.03700980392156858,
+    "deformed_height_mm": 137.9076,
+    "deformed_top_mm": 55.4076,
+    "deformed_bottom_mm": -82.5,
+    "stretch_definition": "largest singular value of reconstructed full 3D F",
+    "source": "/mnt/c/Users/14278/Desktop/\u4e2a\u4eba\u8d44\u6599/work/Hyperelasticity-SR-new/simulation/sympy_full_fe_20261119/perforated/two_term/coarse/selected_state.vtk"
+  }
+}

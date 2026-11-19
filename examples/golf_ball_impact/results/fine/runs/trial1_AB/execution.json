@@ -1,0 +1,63 @@
+{
+  "name": "AB_FINE_SCALED",
+  "model": "AB",
+  "mesh": "fine",
+  "trial": 1,
+  "work_directory": "/home/guanjs/codex_runs/sympy_full_fe_20261119/golf/fine/trial1_AB",
+  "stop_s": 0.001,
+  "dt_s": 2.5e-08,
+  "threads": 4,
+  "cpus": "0-3",
+  "library_sha256": "7e70e961e4e2eb61438a76d0e7c6a708fec7f056d1b3622a804e7a9e02d2526e",
+  "engine_sha256": "01370e02c37d13a61e585ab0ec9864a217dec44ad83c86132bd6412912378b60",
+  "starter_input_sha256": "da5b4c74a571304f63f8501db887305a5c599de7b4b83f5339931f3f2952d069",
+  "engine_input_sha256": "a620f971e71ec902c5c177dbca0aa9df6d944ac0d06862060d1cc6d202d48922",
+  "normal_termination": true,
+  "result": {
+    "source": "AB_FINE_SCALED_0001.out",
+    "threads": 4,
+    "cycles": 40002,
+    "wall_s": {
+      "contact_sorting": 3.109,
+      "contact_forces": 1.179,
+      "element_forces": 507.0,
+      "kinematic_conditions": 1.568,
+      "integration": 4.771,
+      "io": 2.298,
+      "t0": 1.081,
+      "assembling": 52.21,
+      "resol": 576.4,
+      "other_within_resol_by_difference": 3.183999999999969,
+      "engine": 576.51,
+      "outside_resol_by_difference": 0.11000000000001364
+    },
+    "cpu_user_s": {
+      "contact_sorting": 12.24,
+      "contact_forces": 4.881,
+      "element_forces": 2028.0,
+      "kinematic_conditions": 6.298,
+      "integration": 18.84,
+      "io": 5.108,
+      "t0": 3.798,
+      "assembling": 207.3,
+      "resol": 2299.0,
+      "other_within_resol_by_difference": 12.534999999999854
+    },
+    "engine_ms_per_cycle": 14.412029398530073,
+    "element_wall_ms_per_cycle": 12.674366281685916,
+    "sampled_dt_ns_range": [
+      25.0,
+      25.0
+    ],
+    "last_logged_time_ms": 1.0,
+    "initial_energy_J": 103.2623,
+    "max_abs_energy_with_contact_drift_percent": 0.8389160419630448,
+    "normal_termination": true,
+    "model": "AB",
+    "mesh": "fine",
+    "trial": 1,
+    "engine_wall_s": 576.51,
+    "element_wall_s": 507.0,
+    "element_cpu_user_s": 2028.0
+  }
+}

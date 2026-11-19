@@ -1,0 +1,60 @@
+{
+  "models": {
+    "NN8": {
+      "source_sha256": "bfe91fb33600e1f12447173c0a324994cdf75acda183625657df41d55911dd48",
+      "library_sha256": "4274fb8a8ab97b7400d9feb5134ef6c7cfe8d6e8558c4bb2f81dfef0f38d0112",
+      "validation": {
+        "states": 128,
+        "independent_mpmath_precision_digits": 60,
+        "maximum_absolute_gradient_error": 6.217248937900877e-15,
+        "maximum_scaled_gradient_error": 4.825305259375239e-15,
+        "scaled_tolerance": 3e-12
+      }
+    },
+    "NN4x2": {
+      "source_sha256": "676cc56bde8d4b3a8c88b19d4f08d2a71a964029aaa71899ee91930699068f75",
+      "library_sha256": "8f7ba4e595578891bdfeed835102fbea586f3340aaf7df47e2dddc09e77e6e5b",
+      "validation": {
+        "states": 128,
+        "independent_mpmath_precision_digits": 60,
+        "maximum_absolute_gradient_error": 2.930988785010413e-14,
+        "maximum_scaled_gradient_error": 9.447001921423861e-15,
+        "scaled_tolerance": 3e-12
+      }
+    },
+    "SR": {
+      "source_sha256": "aa92629c360463f6f2680fe83d1dcb872eaf4d61a60cecfebf819ad6654ee39e",
+      "library_sha256": "62df3b1b4049f7c76e04c167433822abf5e31bada07b9a444d1c397a507d49b5",
+      "validation": {
+        "states": 128,
+        "independent_mpmath_precision_digits": 60,
+        "maximum_absolute_gradient_error": 2.220446049250313e-16,
+        "maximum_scaled_gradient_error": 2.220446049250313e-16,
+        "scaled_tolerance": 3e-12
+      }
+    }
+  },
+  "fresh_generated_starter_restart_sha256": "14751ef2fe0952b92a972907bea0f169f352bbdd4c0963ed4ff6edae94211273",
+  "deck_sha256": "d1b713723043f0def2b9502d43ae0dfe5aaa2a853968c564086ea4ee39900184",
+  "shared_callback_including_model_guard": true,
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "engine_sha256": "01370e02c37d13a61e585ab0ec9864a217dec44ad83c86132bd6412912378b60",
+  "threads": 8,
+  "orders": [
+    [
+      "NN8",
+      "NN4x2",
+      "SR"
+    ],
+    [
+      "NN4x2",
+      "SR",
+      "NN8"
+    ],
+    [
+      "SR",
+      "NN8",
+      "NN4x2"
+    ]
+  ]
+}

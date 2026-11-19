@@ -1,0 +1,16 @@
+test_compiled_material_gradients_are_distinct_and_reentrant (test_sympy_bundle.BundleTests.test_compiled_material_gradients_are_distinct_and_reentrant) ... ok
+test_rejected_bundle_preserves_previous_sources_and_binary (test_sympy_bundle.BundleTests.test_rejected_bundle_preserves_previous_sources_and_binary) ... ok
+test_compiled_energy_gradient_hessian (test_sympy_codegen.CompiledNumericalTests.test_compiled_energy_gradient_hessian) ... ok
+test_build_rejects_sdk_compiler_error_even_with_zero_exit_status (test_sympy_codegen.ParserAndGenerationTests.test_build_rejects_sdk_compiler_error_even_with_zero_exit_status) ... ok
+test_existing_material_package_format (test_sympy_codegen.ParserAndGenerationTests.test_existing_material_package_format) ... ok
+test_rejects_undefined_reference_and_nonpositive_shear (test_sympy_codegen.ParserAndGenerationTests.test_rejects_undefined_reference_and_nonpositive_shear) ... ok
+test_rejects_unsupported_or_unsafe_input (test_sympy_codegen.ParserAndGenerationTests.test_rejects_unsupported_or_unsafe_input) ... ok
+test_reproducible_sources (test_sympy_codegen.ParserAndGenerationTests.test_reproducible_sources) ... ok
+test_reusing_output_removes_only_stale_managed_artifacts (test_sympy_codegen.ParserAndGenerationTests.test_reusing_output_removes_only_stale_managed_artifacts) ... ok
+test_contact_and_noncontact_headers (test_sympy_fe_timers.TimerTests.test_contact_and_noncontact_headers) ... ok
+test_incomplete_or_missing_phase_columns_are_rejected (test_sympy_fe_timers.TimerTests.test_incomplete_or_missing_phase_columns_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.276s
+
+OK

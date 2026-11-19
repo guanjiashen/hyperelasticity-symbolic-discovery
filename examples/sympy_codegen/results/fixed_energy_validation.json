@@ -1,0 +1,109 @@
+{
+  "method": "Native generated gradients versus independent 80-digit energy differentiation",
+  "scaled_tolerance": 3e-12,
+  "energies": {
+    "two_term": {
+      "states": 128,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "maximum_scaled_error": 2.220446049250313e-16,
+      "domain": {
+        "I1": [
+          3,
+          20
+        ],
+        "I2": [
+          3,
+          40
+        ]
+      },
+      "library_sha256": "62df3b1b4049f7c76e04c167433822abf5e31bada07b9a444d1c397a507d49b5",
+      "symbol": "sr_gradient_"
+    },
+    "five_term": {
+      "states": 128,
+      "maximum_absolute_error": 8.326672684688674e-17,
+      "maximum_scaled_error": 8.326672684688674e-17,
+      "domain": {
+        "I1": [
+          3.0015687942504883,
+          7.674161434173584
+        ],
+        "I2": [
+          3.0015687942504883,
+          14.984977722167969
+        ]
+      },
+      "library_sha256": "2203e4790c99182e452298dd1a5f13e30cb7da0f857fd48a3452fe94cf62291f",
+      "symbol": "sr_gradient_"
+    },
+    "golf_AB_core": {
+      "states": 128,
+      "maximum_absolute_error": 1.7763568394002505e-15,
+      "maximum_scaled_error": 2.2043769013851856e-16,
+      "domain": {
+        "I1": [
+          3.0,
+          50.0
+        ],
+        "I2": [
+          3.0,
+          626.0
+        ]
+      },
+      "library_sha256": "7e70e961e4e2eb61438a76d0e7c6a708fec7f056d1b3622a804e7a9e02d2526e",
+      "symbol": "sr_gradient_1_"
+    },
+    "golf_AB_cover": {
+      "states": 128,
+      "maximum_absolute_error": 7.105427357601002e-15,
+      "maximum_scaled_error": 2.0818682653159886e-16,
+      "domain": {
+        "I1": [
+          3.0,
+          50.0
+        ],
+        "I2": [
+          3.0,
+          626.0
+        ]
+      },
+      "library_sha256": "7e70e961e4e2eb61438a76d0e7c6a708fec7f056d1b3622a804e7a9e02d2526e",
+      "symbol": "sr_gradient_2_"
+    },
+    "golf_SR_core": {
+      "states": 128,
+      "maximum_absolute_error": 1.7763568394002505e-15,
+      "maximum_scaled_error": 2.140297803320058e-16,
+      "domain": {
+        "I1": [
+          3.0,
+          50.0
+        ],
+        "I2": [
+          3.0,
+          626.0
+        ]
+      },
+      "library_sha256": "322654f4eaaf49f004054038aeddb821a1d0fee09d3838d24ba2c041614aa6c9",
+      "symbol": "sr_gradient_1_"
+    },
+    "golf_SR_cover": {
+      "states": 128,
+      "maximum_absolute_error": 7.105427357601002e-15,
+      "maximum_scaled_error": 2.1335282567221935e-16,
+      "domain": {
+        "I1": [
+          3.0,
+          50.0
+        ],
+        "I2": [
+          3.0,
+          626.0
+        ]
+      },
+      "library_sha256": "322654f4eaaf49f004054038aeddb821a1d0fee09d3838d24ba2c041614aa6c9",
+      "symbol": "sr_gradient_2_"
+    }
+  },
+  "maximum_scaled_error": 2.220446049250313e-16
+}

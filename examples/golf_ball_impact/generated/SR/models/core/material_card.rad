@@ -1,0 +1,10 @@
+/MAT/USER01/1
+Generated_SymPy_energy
+# RHO_I (example only: use the actual material density)
+1.1e-9
+PACKAGE
+material.flat
+# NU SIGCUT
+0.495 1.0e30
+# IFORM
+2

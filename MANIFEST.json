@@ -1,48 +1,48 @@
 [
   {
     "path": ".gitattributes",
-    "bytes": 76,
-    "sha256": "baf5608d39647024418be052fad1ac4327e3aef9e7019f6571416186a88d789a"
+    "bytes": 91,
+    "sha256": "3e5cf52c623b3e7f4bef63eb3a8480e0b87daba7cbf085f3c6ee14383ce8f61e"
   },
   {
     "path": ".gitignore",
-    "bytes": 176,
-    "sha256": "f9fbb8a48d55330af706aaa73b075778d62578c67143ad33b6deb735a78b214f"
-  },
-  {
-    "path": "LICENSES/CANN-MIT.txt",
-    "bytes": 1076,
-    "sha256": "1cb34f0f1aa0d383613ad637c5d955f2191fc48db36b644fab0c9c266e2f8841"
-  },
-  {
-    "path": "LICENSES/OpenRadioss-AGPL-3.0.md",
-    "bytes": 34283,
-    "sha256": "ad858d53cae05eed9531ecd4c467440803acffe34c69de7b88e03affc5b6a1bd"
-  },
-  {
-    "path": "LICENSES/README.md",
-    "bytes": 655,
-    "sha256": "aa56459cce78906f9dae8348bf48be369b8cc6ab9e89adc205f499da85a11ecb"
-  },
-  {
-    "path": "README.md",
-    "bytes": 4807,
-    "sha256": "11015b7c1e58a3e231360bc3b0cbdff20eddb09fc35cb7212794ad7b893201b9"
-  },
-  {
-    "path": "VERIFICATION.md",
-    "bytes": 3945,
-    "sha256": "66b3a5cde00148f418ca09780dbd1676a770bd828f874d9911c484a782488ede"
-  },
-  {
-    "path": "data/README.md",
-    "bytes": 1948,
-    "sha256": "bdd2080660ee376e65590de5d3e740b99ca7e65adb4aadd74babe397a9fca32d"
+    "bytes": 345,
+    "sha256": "eff2530035018945cf36e440c11d274d0fc9061133e4370174f83e31de771364"
   },
   {
     "path": "data/brain-source.md",
     "bytes": 3474,
     "sha256": "dd93a8974212b752968bf81e8e9cdc447b406c8b00f74a6b8a48d1cc1525a6ab"
+  },
+  {
+    "path": "data/discovery/meunier/NN_output/ffbp_model.json",
+    "bytes": 86,
+    "sha256": "3456f9afe8225914e85a6416bd2bc09d47080def9d927ebe23ea65bba6f2ff1d"
+  },
+  {
+    "path": "data/discovery/meunier/NN_output/ffbp_model.pt",
+    "bytes": 2525,
+    "sha256": "2dc1d445dbe3584b04ea1054b9bab099673baa4440f894b4be004febb5fb29ae"
+  },
+  {
+    "path": "data/discovery/meunier/SR_output/experiment_prediction_summary.json",
+    "bytes": 565,
+    "sha256": "c2bb2966a07cb5aa83bc154d024dca20cbbde7e537d05b68cdf7814887a07071"
+  },
+  {
+    "path": "data/discovery/meunier/SR_output/experiment_predictions.csv",
+    "bytes": 6422,
+    "sha256": "3637c5779f6f96368fb424465910adcdf75e3868fd3b58eee95fc4a66e408b8c"
+  },
+  {
+    "path": "data/discovery/meunier/SR_output/material_package.json",
+    "bytes": 1998,
+    "sha256": "61ec24d5b94e7ae93a8d12b20075a501f6b0cd9f5ea58df3bb50e93bfc6a98b4"
+  },
+  {
+    "path": "data/discovery/meunier/SR_output/simplification_summary.json",
+    "bytes": 2895,
+    "sha256": "a3bf242df9a66d61cc99ed61f69b2996504879266a7f87cc488082f069541acf"
   },
   {
     "path": "data/experimental/Budday_2017_brain_CX/SN/stress_stretch.txt",
@@ -81,33 +81,33 @@
   },
   {
     "path": "data/experimental/Treloar_1944/ET/stress_stretch.txt",
-    "bytes": 335,
-    "sha256": "ff959fda9dfecac8f277947478c7a418141d7105ebd85a12756538e6f5b9f94d"
+    "bytes": 350,
+    "sha256": "723add7dd871870797cb44e4fecdd6e074336df58314180bd4681cecca460417"
   },
   {
     "path": "data/experimental/Treloar_1944/PS/stress_stretch.txt",
-    "bytes": 272,
-    "sha256": "f250f2bc20d9ca47a56efbf8da2bb1fd1a19bdbe6750abb19ee22ac9d0b5fdc4"
+    "bytes": 284,
+    "sha256": "f88ad3c388212b604fb2432371b7e2b190a36affeaaaba5cf3d83c69466f7988"
   },
   {
     "path": "data/experimental/Treloar_1944/UT/stress_stretch.txt",
-    "bytes": 503,
-    "sha256": "db4ed08046a06baa34dbf8eef3784ac54ac3b43372037b3eb5848f137a70062a"
+    "bytes": 526,
+    "sha256": "fc70175aed290e13c5feaa4236bab22e998349ba5e546f29f38bcc15a7fce8ae"
   },
   {
     "path": "data/experimental/Yohsuke_2011/ET/stress_stretch.txt",
-    "bytes": 420,
-    "sha256": "f9c8e0f3e22ecf5ce805621bc02ef1c9ad6cdf8e5a54f0edc2238259f5e40ea0"
+    "bytes": 440,
+    "sha256": "698e664ac455699d66d9da4a0ab9ae95051abbf46bd195492060760bc0b89511"
   },
   {
     "path": "data/experimental/Yohsuke_2011/PS/stress_stretch.txt",
-    "bytes": 419,
-    "sha256": "74e77b42f41b2696cfb9afc2b18e1a8ed4f5b9d4ce62788cf05c295111cd62c5"
+    "bytes": 438,
+    "sha256": "a2ae88fc4dc3833fd261ba70b7db167bf4423c9f882beb65ace4ecd32c5af517"
   },
   {
     "path": "data/experimental/Yohsuke_2011/UT/stress_stretch.txt",
-    "bytes": 419,
-    "sha256": "1810e56783883edcc61ccf19e99ba9727cbc0353f00caea543ba4fa03185f8ac"
+    "bytes": 438,
+    "sha256": "a65ce9773e9d87a24cdeaa0252343956f86872f635c47b3284238f108b2fdd74"
   },
   {
     "path": "data/figure_data/fig2_benchmarks.json",
@@ -121,8 +121,8 @@
   },
   {
     "path": "data/figure_data/fig3_brain_predictions.csv",
-    "bytes": 9073,
-    "sha256": "67c02c2718a8c2c721514f23a54835e9e7b7c6d4bcfd8ea6942630f975dc298e"
+    "bytes": 9142,
+    "sha256": "6ab6d13ed8bb94e3f982a3c1f5c5fdd8e64443b2da055f20257c5a14fa8e5754"
   },
   {
     "path": "data/figure_data/fig3_experiments.json",
@@ -131,13 +131,13 @@
   },
   {
     "path": "data/figure_data/fig3_treloar_predictions.csv",
-    "bytes": 7549,
-    "sha256": "f4ae7a6f2752de69746f8b4523278f010ca152ab8a3cec6f794a755e6d36809e"
+    "bytes": 7606,
+    "sha256": "9da5ed454c1bad9efffb969a13a9737591e821975c404965b8d3a7f25a3f3f00"
   },
   {
     "path": "data/figure_data/fig3_yohsuke_predictions.csv",
-    "bytes": 8413,
-    "sha256": "12c8dbf4782e7a769a265cd2a7ee97924eeadba807694962277adbc87eecaaa0"
+    "bytes": 8477,
+    "sha256": "3176405ed58f926495ed33abd6bbd946e5a0e2778bd9e8fdfa367c7dbd55ceb2"
   },
   {
     "path": "data/figure_data/si_cann_convergence.json",
@@ -146,273 +146,1968 @@
   },
   {
     "path": "data/meunier-source.md",
-    "bytes": 1631,
-    "sha256": "29a1d8462c5784b6043f87ccca18b126a1ff85b7558a9caec0de9e4b988a7835"
+    "bytes": 1155,
+    "sha256": "1ade0de811e90d25cbb365ad5f382336392c4134b5005701910af88423301da4"
   },
   {
-    "path": "examples/ball_impact_meunier/BALL_FINE.msh",
-    "bytes": 1554686,
-    "sha256": "fc2593518ac1c4629fd4e85a5206359c4b1c074d8b20ecc03e1a66a08214b789"
+    "path": "data/README.md",
+    "bytes": 1938,
+    "sha256": "410c09ff25f6dd79d39d86db09a97287180cdba87bad4914fa43235c24e9947a"
   },
   {
-    "path": "examples/ball_impact_meunier/BALL_FINET01.csv",
-    "bytes": 628383,
-    "sha256": "476d5557606b50b16a25bc54538e63f89c080e4bc834b9466f10711bd6165d2c"
+    "path": "examples/golf_ball_impact/figs/fig2_ab_histories.pdf",
+    "bytes": 31989,
+    "sha256": "121d48e09ff844247873e1e72ef283c9d165226a116f4ee8abf3eef2052a38b2"
   },
   {
-    "path": "examples/ball_impact_meunier/BALL_FINE_0000.rad",
-    "bytes": 2232749,
-    "sha256": "78a37ac8c50722e6d2bc54bdbabf28ca101033e9045309e295d191a972fae93d"
+    "path": "examples/golf_ball_impact/figs/fig2_ab_histories.png",
+    "bytes": 72233,
+    "sha256": "6aa3529a38096a7a2716e0512a90a96dc28ed606249530e6ab059cb8ec99f93b"
   },
   {
-    "path": "examples/ball_impact_meunier/BALL_FINE_0001.rad",
-    "bytes": 333,
-    "sha256": "82e1f18398bf5efe4f56190a2480defb1c0c78f8b0f946a702475e802d1092e7"
+    "path": "examples/golf_ball_impact/figs/fig2_ab_impact.pdf",
+    "bytes": 560103,
+    "sha256": "2fa8bad1478d37bc7b65bf315a5103a1d71eabe800607f5399d1c609d60fe93e"
   },
   {
-    "path": "examples/ball_impact_meunier/BALL_FINE_metadata.json",
-    "bytes": 332,
-    "sha256": "b8e778254eea0fd3c11985186ae7e5763456e26f50a6d39c7bac61d230c57b63"
+    "path": "examples/golf_ball_impact/figs/fig2_ab_impact.png",
+    "bytes": 707298,
+    "sha256": "9db4806d27a804d862935b7d5b9363f51fcc624ff88048b5d30dce25beb75dd3"
   },
   {
-    "path": "examples/ball_impact_meunier/BALL_IMPACT.msh",
-    "bytes": 491356,
-    "sha256": "5049f149b1dfeb73137a4bfc415ff92f0f2f4c4b0df707290b44edced4b12ecb"
+    "path": "examples/golf_ball_impact/figs/geometry.pdf",
+    "bytes": 499007,
+    "sha256": "5af0988a84ebf03a1d2f00a5e2a30ebe15f983a53b1f8ef1b69af3bee7097d30"
   },
   {
-    "path": "examples/ball_impact_meunier/BALL_IMPACTT01.csv",
-    "bytes": 634239,
-    "sha256": "2166850164461da79ef78d5a9be2544aa9ef5dfcd46750d96b806472ef7aeda2"
+    "path": "examples/golf_ball_impact/figs/geometry.png",
+    "bytes": 385754,
+    "sha256": "a60c4743afa28e78a52139a0ddfce1d0e01e29c38d08217f31f16664a6f92c86"
   },
   {
-    "path": "examples/ball_impact_meunier/BALL_IMPACT_0000.rad",
-    "bytes": 726429,
-    "sha256": "391ae2bf0cb8415a6b62b7056933ef653af580fda1422aea756e0c344128bdff"
+    "path": "examples/golf_ball_impact/figs/histories.pdf",
+    "bytes": 31296,
+    "sha256": "aa4c72d1b8d2946383b450e3519eb2fea2ca5128adb6263aa58792cf3dd59794"
   },
   {
-    "path": "examples/ball_impact_meunier/BALL_IMPACT_0001.rad",
-    "bytes": 335,
-    "sha256": "0383dcd506a96ef35032c5e6b203dca95adb11a4cfaec529605cf56f6a4af893"
+    "path": "examples/golf_ball_impact/figs/histories.png",
+    "bytes": 154150,
+    "sha256": "6d494a87598382fa20d7d4d8e41c0d316e6590f5c38b6fa8f91104896d0d98c7"
   },
   {
-    "path": "examples/ball_impact_meunier/BALL_IMPACT_metadata.json",
-    "bytes": 334,
-    "sha256": "e5cd7779ae564c499a8f8b3a92c8b31b2219e36abd19dc1a57b71e517bfa5852"
+    "path": "examples/golf_ball_impact/figs/sequence.pdf",
+    "bytes": 2169564,
+    "sha256": "5ae740615896446c489c2f74ac03d50f1f7671aec3074db09da143d6d6b026eb"
   },
   {
-    "path": "examples/ball_impact_meunier/README.md",
-    "bytes": 1373,
-    "sha256": "729fcdd0157c9eb31546b0534b3e0e903990097a34a0b963c7a2ad5e357db0f3"
+    "path": "examples/golf_ball_impact/figs/sequence.png",
+    "bytes": 562399,
+    "sha256": "81c44d4f6ee6974bdb71ef7cca37be79d8000d3090c6f7043f496420c859a4f8"
   },
   {
-    "path": "examples/ball_impact_meunier/audit_ball.py",
-    "bytes": 2340,
-    "sha256": "07e63fed3955d537bc82007a258c2a503f32409d68b4c1874fb54e9727b396c4"
+    "path": "examples/golf_ball_impact/generated/AB/build.log",
+    "bytes": 404,
+    "sha256": "c8d52096b7e74d2e6eae8cc2a53a7bc81b2dea15d0332d763bf0765608c15f8c"
   },
   {
-    "path": "examples/ball_impact_meunier/ball.geo",
-    "bytes": 492,
-    "sha256": "b77335b7dc0e5f5da0c16563a7c043e5e3718397b611b5b5de7cc3ea80823c1d"
+    "path": "examples/golf_ball_impact/generated/AB/build.sh",
+    "bytes": 452,
+    "sha256": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
   },
   {
-    "path": "examples/ball_impact_meunier/ball_impact_metrics.json",
-    "bytes": 2311,
-    "sha256": "48797e542aa2baa751fb055b4dec6aede74848b08d0f88eba5fea1dc47ef9f3a"
+    "path": "examples/golf_ball_impact/generated/AB/bundle.json",
+    "bytes": 879,
+    "sha256": "5396c51594f7e23205b1ed09410658171a6a20cbe288610f085a62b4d0bfd7e9"
   },
   {
-    "path": "examples/ball_impact_meunier/ball_impact_qa.json",
-    "bytes": 2427,
-    "sha256": "047fe4b3db0085cd857227aa85232ac6316115b082cd67865895eec071719f24"
+    "path": "examples/golf_ball_impact/generated/AB/lecmuser01.f90",
+    "bytes": 4847,
+    "sha256": "965e4f84cc7058773ac3770c4110261347b5f1cf5ad8d448ada868ab3931529c"
   },
   {
-    "path": "examples/ball_impact_meunier/build_ball_case.py",
-    "bytes": 8187,
-    "sha256": "35a5893247778582b75cb22b2a3564f75d2fe0d369228d7916cd5344420b8cd9"
+    "path": "examples/golf_ball_impact/generated/AB/luser01.f90",
+    "bytes": 7148,
+    "sha256": "b6a8cc188ff9d571a970cd70f47d15d91e4c925fd62c2f130e40c88b95259160"
   },
   {
-    "path": "examples/ball_impact_meunier/meunier_csr.flat",
-    "bytes": 363,
-    "sha256": "65c940d93d2885595ca9e5a4c2fd23525b1f494cca3e45f2c5d75517c63d83c7"
+    "path": "examples/golf_ball_impact/generated/AB/models/core/build.sh",
+    "bytes": 452,
+    "sha256": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
   },
   {
-    "path": "examples/ball_impact_meunier/postprocess_ball.py",
-    "bytes": 14048,
-    "sha256": "f5f351c8533311d18026fdbf8470fc97e34034a76682c9f0a192f7adccd382b5"
+    "path": "examples/golf_ball_impact/generated/AB/models/core/lecmuser01.f90",
+    "bytes": 3952,
+    "sha256": "e6f11379fa4eebc882b85496d920a8a44c22fdf1b126b68dad4f5455644d106b"
   },
   {
-    "path": "examples/ball_impact_meunier/run_ball_wsl.sh",
-    "bytes": 1735,
-    "sha256": "cf5d1073fbf21144f55460e27815c8646bccf9deab5f75e3c075d366ebdcc85c"
+    "path": "examples/golf_ball_impact/generated/AB/models/core/luser01.f90",
+    "bytes": 6488,
+    "sha256": "8bd0cf7794975f97b387c72782a9c068b655f585fcec7ee73113b88a0ab23df9"
   },
   {
-    "path": "examples/figure10_cann_csr/FIG10_CANN_CSRT01.csv",
-    "bytes": 2516620,
-    "sha256": "7db9f0f90397a13fb1d09fced5a24446c10c23ca6945e21a5ef9f793f906f021"
+    "path": "examples/golf_ball_impact/generated/AB/models/core/material.flat",
+    "bytes": 166,
+    "sha256": "763f79e327805c4c5572f86977a8e248851c0cefc4f8bebbc3a43e331e2211fb"
   },
   {
-    "path": "examples/figure10_cann_csr/FIG10_CANN_CSR_0000.rad",
-    "bytes": 401475,
-    "sha256": "136edec218e0dfc6fc236ca03d80e97f02a7dd899050345378217e1387e7d323"
+    "path": "examples/golf_ball_impact/generated/AB/models/core/material_card.rad",
+    "bytes": 157,
+    "sha256": "4928b585bc5ec14186d49fe7f12f34141963e5d4f8460ad8203677d0ff6835ec"
   },
   {
-    "path": "examples/figure10_cann_csr/FIG10_CANN_CSR_0001.rad",
-    "bytes": 351,
-    "sha256": "6c8b59ddfb387cb3fdd2eb5067b4e630e7f3991e6f494b6bc94f7cc9fabadfae"
+    "path": "examples/golf_ball_impact/generated/AB/models/core/model.json",
+    "bytes": 4266,
+    "sha256": "a24554c1c17243df44ad985ce92e028e90f5fa14ee68e19c8863ba51ec9d9d0a"
   },
   {
-    "path": "examples/figure10_cann_csr/README.md",
-    "bytes": 7117,
-    "sha256": "d36f5ee2df9762e0ff23213caef29aa4b5a14a74f825f13c2571bd5b7a4339a1"
+    "path": "examples/golf_ball_impact/generated/AB/models/core/sr_generated.c",
+    "bytes": 495,
+    "sha256": "fc72921829828f3196589c45d9f47aa839751a79d4fc814d4aef30e9e13ff60e"
   },
   {
-    "path": "examples/figure10_cann_csr/aggregate_evaluation_cost.py",
-    "bytes": 2136,
-    "sha256": "037d8e32982e491d507ec239c7c8bcaa858a1f36d3a5b08d864c1b3f6c6035dc"
+    "path": "examples/golf_ball_impact/generated/AB/models/core/sr_generated.f90",
+    "bytes": 696,
+    "sha256": "b984d85f2b0c4379dcf0dbf7c78a100fbdc05bf96c2c729f2ad018af8ed14269"
   },
   {
-    "path": "examples/figure10_cann_csr/benchmark_evaluation_cost.py",
-    "bytes": 7146,
-    "sha256": "f93429a61ab20bd4eb5b5d49d809749bf5e29bf50f3bec4be16c539c5bece3d5"
+    "path": "examples/golf_ball_impact/generated/AB/models/core/sr_generated.h",
+    "bytes": 233,
+    "sha256": "1d39c185dcab0c530c08d77070e6d73174969c4fd44737158c6edbd16264921a"
   },
   {
-    "path": "examples/figure10_cann_csr/build_radioss_case.py",
-    "bytes": 10423,
-    "sha256": "5f05703e467bbceb31fc3461562e9c71d8f0d7247f273ff9f6581032e9b5d271"
+    "path": "examples/golf_ball_impact/generated/AB/models/cover/build.sh",
+    "bytes": 452,
+    "sha256": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
   },
   {
-    "path": "examples/figure10_cann_csr/cann_csr_config.json",
-    "bytes": 1855,
-    "sha256": "e8f28032836a9010632dca82232123fd7bdd1fd1f7432c0e1d49619fbfe73fa7"
+    "path": "examples/golf_ball_impact/generated/AB/models/cover/lecmuser01.f90",
+    "bytes": 3950,
+    "sha256": "01cd79a0e886345285c2c55886b7e16fbfa9dc58b711cc01a489efd41728985f"
   },
   {
-    "path": "examples/figure10_cann_csr/compare_meshes.py",
-    "bytes": 9406,
-    "sha256": "d16238ad43f667833b9549a638106fdf9cf968c40c601b3a9ecee022f117be87"
+    "path": "examples/golf_ball_impact/generated/AB/models/cover/luser01.f90",
+    "bytes": 6486,
+    "sha256": "9adcfe8721695b1fd1e845206435a1c8c5b412f72164263facf8c46c2651ab7c"
   },
   {
-    "path": "examples/figure10_cann_csr/figure10.geo",
-    "bytes": 1976,
-    "sha256": "773d70108b50e24c3643cfb289659bd42cb3a00ebc9f2a1b5a7f0a47fe478f92"
+    "path": "examples/golf_ball_impact/generated/AB/models/cover/material.flat",
+    "bytes": 150,
+    "sha256": "4c17a529e8127817190a09101775404e60272e12e02d3e15a6d1b94d7b71099c"
   },
   {
-    "path": "examples/figure10_cann_csr/figure10.msh",
+    "path": "examples/golf_ball_impact/generated/AB/models/cover/material_card.rad",
+    "bytes": 157,
+    "sha256": "4928b585bc5ec14186d49fe7f12f34141963e5d4f8460ad8203677d0ff6835ec"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/AB/models/cover/model.json",
+    "bytes": 4239,
+    "sha256": "ab59506de8b8135186d4a9b5a9d02927b4f9d64dbd1c40c7ea19fcafbff211ff"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/AB/models/cover/sr_generated.c",
+    "bytes": 494,
+    "sha256": "8244bb870b4dc59c9189f19b1f6cd0392b9588a886a35d2b52d823ff7d5784ac"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/AB/models/cover/sr_generated.f90",
+    "bytes": 695,
+    "sha256": "2ad2d0563314cdd9c8d8f76c0cecc6a258a07a1f35830530f4f9d7401d054638"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/AB/models/cover/sr_generated.h",
+    "bytes": 233,
+    "sha256": "1d39c185dcab0c530c08d77070e6d73174969c4fd44737158c6edbd16264921a"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/build.log",
+    "bytes": 404,
+    "sha256": "c8d52096b7e74d2e6eae8cc2a53a7bc81b2dea15d0332d763bf0765608c15f8c"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/build.sh",
+    "bytes": 452,
+    "sha256": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/bundle.json",
+    "bytes": 892,
+    "sha256": "825c38cb98b7a94a3d685cc854334eb3d8eba798e39e04370ddec3ed6d1af07f"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/lecmuser01.f90",
+    "bytes": 4634,
+    "sha256": "5d5c9fb542e353bb2217eceff1f83f7154e463af7ebaaf3350fcd245625b0164"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/luser01.f90",
+    "bytes": 6935,
+    "sha256": "efc37e984337757881412db60f9b3099252f7f4576c867fe6caf0cb8140fdcd9"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/core/build.sh",
+    "bytes": 452,
+    "sha256": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/core/lecmuser01.f90",
+    "bytes": 3845,
+    "sha256": "692ba1bff6c688128937a958ff7677666bc89db38c4f4622b5bb2fad8a2b918e"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/core/luser01.f90",
+    "bytes": 6381,
+    "sha256": "fe25463ce28d630d6c0e2a2c71f20d68ed15b886848aaf523ee177af5a4bb75d"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/core/material.flat",
+    "bytes": 166,
+    "sha256": "c2b57031d51afe05b6736cda2112299e18b816d2c618c8ec9c3edd7aeb2f7320"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/core/material_card.rad",
+    "bytes": 157,
+    "sha256": "4928b585bc5ec14186d49fe7f12f34141963e5d4f8460ad8203677d0ff6835ec"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/core/model.json",
+    "bytes": 3395,
+    "sha256": "5f28cd21ef113711d7b0f8c8d9b9059e01de5ec560dbe10c7cbcd33df805b855"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/core/sr_generated.c",
+    "bytes": 297,
+    "sha256": "822dee189133e0b04a6fca91fe8785827305f7c35d525d711c05ca06fa0bc0b2"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/core/sr_generated.f90",
+    "bytes": 489,
+    "sha256": "a00ad606c676452f651e98bfb85f5692c89b9388c038f0ee23f9740e4aa9d97d"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/core/sr_generated.h",
+    "bytes": 233,
+    "sha256": "1d39c185dcab0c530c08d77070e6d73174969c4fd44737158c6edbd16264921a"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/cover/build.sh",
+    "bytes": 452,
+    "sha256": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/cover/lecmuser01.f90",
+    "bytes": 3844,
+    "sha256": "160cc5594ea6dc59598d3b0bfa2f2f7201b6c5519dc1e9739b966c3d58ae3a12"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/cover/luser01.f90",
+    "bytes": 6380,
+    "sha256": "d18ebeefd33e9d02b38e42ffcaa68a17683d84a80efa81a48f8167ae6bd24d05"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/cover/material.flat",
+    "bytes": 166,
+    "sha256": "53c5d439f7988adfdb9c1f4d314d694857affe0dae90d960ab9f46dd7e26c60f"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/cover/material_card.rad",
+    "bytes": 157,
+    "sha256": "4928b585bc5ec14186d49fe7f12f34141963e5d4f8460ad8203677d0ff6835ec"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/cover/model.json",
+    "bytes": 3390,
+    "sha256": "caab98c5e461a62eca560008a2188fe47993a5921a1e82fb327466949e0364fb"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/cover/sr_generated.c",
+    "bytes": 295,
+    "sha256": "3c3b878a55de5bb59a5120f443854f56df406cc3ff1bc3b5b613546976bf5a7a"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/cover/sr_generated.f90",
+    "bytes": 487,
+    "sha256": "70d90b253ea5de3ca7224a0463b925cea302226740b2b4070fb0a291d6298d76"
+  },
+  {
+    "path": "examples/golf_ball_impact/generated/SR/models/cover/sr_generated.h",
+    "bytes": 233,
+    "sha256": "1d39c185dcab0c530c08d77070e6d73174969c4fd44737158c6edbd16264921a"
+  },
+  {
+    "path": "examples/golf_ball_impact/inputs/coarse/CASE_0000.rad",
+    "bytes": 4445832,
+    "sha256": "00f2366574c1030d3edd535eb3dbf9f0f7d157accd0020377d88dd8cb74a2e78"
+  },
+  {
+    "path": "examples/golf_ball_impact/inputs/coarse/CASE_0001.rad",
+    "bytes": 384,
+    "sha256": "e2f7bb1a985b1d4b1fbfecfd961ea4e72c57d149693940bf1d2be0e4d69c5069"
+  },
+  {
+    "path": "examples/golf_ball_impact/inputs/coarse/geometry.npz",
+    "bytes": 729889,
+    "sha256": "f3e860c05b1dc2933bba54c3ddc56931c3e5b5be2997406977f1e4b9bf0d78f1"
+  },
+  {
+    "path": "examples/golf_ball_impact/inputs/coarse/geometry_metadata.json",
+    "bytes": 951,
+    "sha256": "e0fc6a9e0e6bf9547b046cc1b0592bd8f3027e4be34c756adf476f33bff96b41"
+  },
+  {
+    "path": "examples/golf_ball_impact/inputs/fine/CASE_0000.rad",
+    "bytes": 8045869,
+    "sha256": "752c156f1900ef80165e0767a8d8c8c4c8c49cab5882c285ba3d345a5cc91641"
+  },
+  {
+    "path": "examples/golf_ball_impact/inputs/fine/CASE_0001.rad",
+    "bytes": 384,
+    "sha256": "e2f7bb1a985b1d4b1fbfecfd961ea4e72c57d149693940bf1d2be0e4d69c5069"
+  },
+  {
+    "path": "examples/golf_ball_impact/inputs/fine/geometry.npz",
+    "bytes": 1488636,
+    "sha256": "08170c2ab6cb5b126ca710f33f2fcf0f8712bb05a22f78d8cb0b872fa5a62f9e"
+  },
+  {
+    "path": "examples/golf_ball_impact/inputs/fine/geometry_metadata.json",
+    "bytes": 949,
+    "sha256": "6c48f05e460d304f7df825f675c10ae4b1224cab3291d136297c9d86ee8367af"
+  },
+  {
+    "path": "examples/golf_ball_impact/models/AB.json",
+    "bytes": 959,
+    "sha256": "30cf5c7dbeb195f0e1a7d80b7259234254a68b417942b5c84d809730a03752c3"
+  },
+  {
+    "path": "examples/golf_ball_impact/models/SR.json",
+    "bytes": 716,
+    "sha256": "bc73ae6146a373d513107e35e86e1fa2524d43f60bc7d0f90769964e84ff5520"
+  },
+  {
+    "path": "examples/golf_ball_impact/postprocess.py",
+    "bytes": 7149,
+    "sha256": "3a09b4919f38e2aa4b7e4cd859e4edf8b3fc694ed5439363b9a233440289d5a4"
+  },
+  {
+    "path": "examples/golf_ball_impact/postprocessing/analyze.py",
+    "bytes": 15634,
+    "sha256": "834227f4210e4187939d2b007846f677a176cd9d6d5487c443cddb08e03ac2fe"
+  },
+  {
+    "path": "examples/golf_ball_impact/postprocessing/compression_fields.py",
+    "bytes": 1146,
+    "sha256": "d493666aa61d2a9bc70464debb00df58ab0d30d1dfc098fe9e9dcb5666a1f4bf"
+  },
+  {
+    "path": "examples/golf_ball_impact/postprocessing/figstyle.py",
+    "bytes": 3587,
+    "sha256": "84fe3c424c5775cfcb4b04dbf8bf4eb5bc5844353ad612e7dd5456b35f16a633"
+  },
+  {
+    "path": "examples/golf_ball_impact/postprocessing/render_surface_sequence.py",
+    "bytes": 5638,
+    "sha256": "b93af98a7a8d899665bea343b514266819e41377e64b35bc6a0ceddbc8e57237"
+  },
+  {
+    "path": "examples/golf_ball_impact/README.md",
+    "bytes": 1930,
+    "sha256": "9f0dbca60dc32e00d098735c79caeb5a5fad5b8030321bcacc207463272632d4"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/results.json",
+    "bytes": 9882,
+    "sha256": "8a6e32f0a12d4631c2a4c47e746a47dfc87d8be844409bddcac70c6226b18e23"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_AB/AB_COARSE_SCALED_0000.out",
+    "bytes": 107448,
+    "sha256": "51e0764470b22de4385bb558b5fbaf27722718e2beb69f2e4b6a154c7e8af85b"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_AB/AB_COARSE_SCALED_0000.rad",
+    "bytes": 4445835,
+    "sha256": "eba315991d2d89f6290acdd8d123f60a942f8ad8ffbc24fd8eee805e2246c85c"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_AB/AB_COARSE_SCALED_0001.out",
+    "bytes": 69459,
+    "sha256": "fc6cd87d6c21ad12993a9e35e3e0e4d4fc35b7f5b9a71723c514cfe7c0b2f2e3"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_AB/AB_COARSE_SCALED_0001.rad",
+    "bytes": 399,
+    "sha256": "984ddb1ec35d42148082d0ae91723a3b71ae3dccb1d2f1fc2007e706cd0444ff"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_AB/AB_COARSE_SCALEDT01.csv",
+    "bytes": 565178,
+    "sha256": "0786a5c77411fa7790ad7181004b7fd300157fef9ea14241980d04275d5d5551"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_AB/core.meta",
+    "bytes": 166,
+    "sha256": "763f79e327805c4c5572f86977a8e248851c0cefc4f8bebbc3a43e331e2211fb"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_AB/cover.meta",
+    "bytes": 150,
+    "sha256": "4c17a529e8127817190a09101775404e60272e12e02d3e15a6d1b94d7b71099c"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_AB/engine_stdout.log",
+    "bytes": 5100,
+    "sha256": "3bd20e6ce4e5aa297fcc6bf7d9d44a2fe3e60a1aa8b020af7b96995f4b9be325"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_AB/execution.json",
+    "bytes": 1953,
+    "sha256": "d76630987efac3354c0ae23d3108d0ad9c1afcf0e3e26bae854b6c90db2e3f79"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_AB/history_conversion.log",
+    "bytes": 120,
+    "sha256": "c4761bd05e6cd7580017e37dffe4dbebcb34de24d074f09c5b576825f5f32dfb"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_AB/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "1338066f3fa3f0aec465ffad4ac53da47855b64a0bb7acf0ffb44a8394f110cc"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/core.meta",
+    "bytes": 166,
+    "sha256": "c2b57031d51afe05b6736cda2112299e18b816d2c618c8ec9c3edd7aeb2f7320"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/cover.meta",
+    "bytes": 166,
+    "sha256": "53c5d439f7988adfdb9c1f4d314d694857affe0dae90d960ab9f46dd7e26c60f"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/engine_stdout.log",
+    "bytes": 5100,
+    "sha256": "86fa12ee0355b67ebac769245e5b4eed355966f633d2b106aba8f7fd848b1b9c"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/execution.json",
+    "bytes": 1957,
+    "sha256": "4f35a3cca1ddf56a2799de45248f908e753da842605aea26f64a593f6b6403a9"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/history_conversion.log",
+    "bytes": 120,
+    "sha256": "635e3ce045cef1aaf09c76e53d0348242b2ad32b30052ae534b4253b478554de"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/SR_COARSE_SCALED_0000.out",
+    "bytes": 107448,
+    "sha256": "b4839ebb8c410a1c966fdcae4d932cbd495dde7845e74b384065224dc64c7a6c"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/SR_COARSE_SCALED_0000.rad",
+    "bytes": 4445835,
+    "sha256": "1dadf039aa8a1eb76bb84373b1ddd42da8d3b623f294ecdf1ec6ed1bee71edcb"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/SR_COARSE_SCALED_0001.out",
+    "bytes": 69459,
+    "sha256": "344587557385027b9b969ba17972cc2c8f5c9ced96c4b52aa39bf840d50d0be9"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/SR_COARSE_SCALED_0001.rad",
+    "bytes": 399,
+    "sha256": "1bbdf9253ad94c88458170bd8b2a1382951a6e3988793691f70045559cf2bba6"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/SR_COARSE_SCALEDT01.csv",
+    "bytes": 565185,
+    "sha256": "fb316f6e9b15a2684250bb8cce34c66b65c8087446e241075bf417eee79ee8d7"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "7d2aa93fbc5c6494f8a1a2f83634c779903ce6855bfc6adab3dda267efaf7377"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_AB/AB_COARSE_SCALED_0000.out",
+    "bytes": 107448,
+    "sha256": "d6665570fba7963f379059d1ab3b37c67067f919b4a5cc38c7bed3ac642c98d8"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_AB/AB_COARSE_SCALED_0001.out",
+    "bytes": 69459,
+    "sha256": "7ee986541a53ff5cf935134c0871e18543d27317f5c26ac1e7943bdb226bfca2"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_AB/AB_COARSE_SCALEDT01.csv",
+    "bytes": 565178,
+    "sha256": "0786a5c77411fa7790ad7181004b7fd300157fef9ea14241980d04275d5d5551"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_AB/core.meta",
+    "bytes": 166,
+    "sha256": "763f79e327805c4c5572f86977a8e248851c0cefc4f8bebbc3a43e331e2211fb"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_AB/cover.meta",
+    "bytes": 150,
+    "sha256": "4c17a529e8127817190a09101775404e60272e12e02d3e15a6d1b94d7b71099c"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_AB/engine_stdout.log",
+    "bytes": 5100,
+    "sha256": "8a2e711a180961771bcb7fe625e0db6247cd8f4e901862e97770606f94e001c6"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_AB/execution.json",
+    "bytes": 1956,
+    "sha256": "444863726f57647f58a05507038bd02860da42808b43a16438c2fec0e6b342d9"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_AB/history_conversion.log",
+    "bytes": 120,
+    "sha256": "c4761bd05e6cd7580017e37dffe4dbebcb34de24d074f09c5b576825f5f32dfb"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_AB/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "ebc4a32d0b5079aa1cb59f7639364b0ff87e7c5412db2a8c8a31b188eb0bfe30"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_SR/core.meta",
+    "bytes": 166,
+    "sha256": "c2b57031d51afe05b6736cda2112299e18b816d2c618c8ec9c3edd7aeb2f7320"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_SR/cover.meta",
+    "bytes": 166,
+    "sha256": "53c5d439f7988adfdb9c1f4d314d694857affe0dae90d960ab9f46dd7e26c60f"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_SR/engine_stdout.log",
+    "bytes": 5100,
+    "sha256": "b575f4ac1176846a9a1e92bdf74a24a1f2bd4c3f40f113985610673a8082e44a"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_SR/execution.json",
+    "bytes": 1958,
+    "sha256": "bccbda16984b8859b2f1e1282bf0a264347661d24c60ed6809e6512114701f76"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_SR/history_conversion.log",
+    "bytes": 120,
+    "sha256": "635e3ce045cef1aaf09c76e53d0348242b2ad32b30052ae534b4253b478554de"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_SR/SR_COARSE_SCALED_0000.out",
+    "bytes": 107448,
+    "sha256": "20ca46ff6b6aa5b15a35917f0e9cae446b0621a7af396f95d98caa438d91fd7e"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_SR/SR_COARSE_SCALED_0001.out",
+    "bytes": 69459,
+    "sha256": "dddb564be8fcd087e543f275a4fecf754006878b322600b0196153e0c92408d0"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_SR/SR_COARSE_SCALEDT01.csv",
+    "bytes": 565185,
+    "sha256": "fb316f6e9b15a2684250bb8cce34c66b65c8087446e241075bf417eee79ee8d7"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial2_SR/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "e372a8d88b3929877408cf1929c49bb256082292130e7d715a8216a3851d8386"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_AB/AB_COARSE_SCALED_0000.out",
+    "bytes": 107448,
+    "sha256": "c0c5affac627253d1de0e3ccfaeda4ea02f3a06ff5e42eba8cbeca7289348cbd"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_AB/AB_COARSE_SCALED_0001.out",
+    "bytes": 69459,
+    "sha256": "2f5fd43b19bbc8b333a47dfb377202a36fb7e17bfea77c94a14f7608c899a757"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_AB/AB_COARSE_SCALEDT01.csv",
+    "bytes": 565178,
+    "sha256": "0786a5c77411fa7790ad7181004b7fd300157fef9ea14241980d04275d5d5551"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_AB/core.meta",
+    "bytes": 166,
+    "sha256": "763f79e327805c4c5572f86977a8e248851c0cefc4f8bebbc3a43e331e2211fb"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_AB/cover.meta",
+    "bytes": 150,
+    "sha256": "4c17a529e8127817190a09101775404e60272e12e02d3e15a6d1b94d7b71099c"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_AB/engine_stdout.log",
+    "bytes": 5100,
+    "sha256": "7cf05e7e70f6a41b582620bad441b8b55c63ebef0b283fc4d4bac54db0d1d300"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_AB/execution.json",
+    "bytes": 1958,
+    "sha256": "46890c19f26838780274b36ba91a9dd67e5dc5b9b1d95f4dd7374462fed30e85"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_AB/history_conversion.log",
+    "bytes": 120,
+    "sha256": "c4761bd05e6cd7580017e37dffe4dbebcb34de24d074f09c5b576825f5f32dfb"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_AB/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "802ce79f3dc9ad7f787c214314f9ef118d8f4c8e156be7f61d2dc9d9874c30f1"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_SR/core.meta",
+    "bytes": 166,
+    "sha256": "c2b57031d51afe05b6736cda2112299e18b816d2c618c8ec9c3edd7aeb2f7320"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_SR/cover.meta",
+    "bytes": 166,
+    "sha256": "53c5d439f7988adfdb9c1f4d314d694857affe0dae90d960ab9f46dd7e26c60f"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_SR/engine_stdout.log",
+    "bytes": 5100,
+    "sha256": "21e780faf27852acba8dfefea25c6b9cf5d9cade5a5c3e437018eb0709bdae7b"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_SR/execution.json",
+    "bytes": 1960,
+    "sha256": "01738cbb4e4d59fc466b00fd0a18bee8b9666f1038b6829358da47efdf64f982"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_SR/history_conversion.log",
+    "bytes": 120,
+    "sha256": "635e3ce045cef1aaf09c76e53d0348242b2ad32b30052ae534b4253b478554de"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_SR/SR_COARSE_SCALED_0000.out",
+    "bytes": 107448,
+    "sha256": "c092f182ca7685c5f466bf43846952516b7c42ab7b700d48bf217dee7f7027f4"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_SR/SR_COARSE_SCALED_0001.out",
+    "bytes": 69459,
+    "sha256": "0171ef5ef37fa405b19fe6d88ee72fea6b67bf94bd36f5b3d640869dfb53f535"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_SR/SR_COARSE_SCALEDT01.csv",
+    "bytes": 565185,
+    "sha256": "fb316f6e9b15a2684250bb8cce34c66b65c8087446e241075bf417eee79ee8d7"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/coarse/runs/trial3_SR/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "4eeef6e1e7d5adc820383b027946a7ee49bd0409857140b0f776377aacdb0387"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/results.json",
+    "bytes": 9894,
+    "sha256": "d65678bc3cce5d69da517ce14e68e171407f97cdc7f7f471093debabb94db119"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_AB/AB_FINE_SCALED_0000.out",
+    "bytes": 176776,
+    "sha256": "3134d7c850e900f88be62d977415c4f306230fbfd0a9a81a8b7263e6ea6e3cab"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_AB/AB_FINE_SCALED_0000.rad",
+    "bytes": 8045870,
+    "sha256": "da5b4c74a571304f63f8501db887305a5c599de7b4b83f5339931f3f2952d069"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_AB/AB_FINE_SCALED_0001.out",
+    "bytes": 69373,
+    "sha256": "48d0361c460e90d93493117c48ff122159c0428f053df64f318d2aaa32e94d90"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_AB/AB_FINE_SCALED_0001.rad",
+    "bytes": 397,
+    "sha256": "a620f971e71ec902c5c177dbca0aa9df6d944ac0d06862060d1cc6d202d48922"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_AB/AB_FINE_SCALEDT01.csv",
+    "bytes": 565183,
+    "sha256": "a127f6e7964ee0b2727e812b7414e2151552472845c71cdfe280615554933955"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_AB/core.meta",
+    "bytes": 166,
+    "sha256": "763f79e327805c4c5572f86977a8e248851c0cefc4f8bebbc3a43e331e2211fb"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_AB/cover.meta",
+    "bytes": 150,
+    "sha256": "4c17a529e8127817190a09101775404e60272e12e02d3e15a6d1b94d7b71099c"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_AB/engine_stdout.log",
+    "bytes": 5014,
+    "sha256": "d802fb7fa95e7418fe6b7e4ac3262fdc8799d78116e88825121b84fb25194ae0"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_AB/execution.json",
+    "bytes": 1951,
+    "sha256": "edc7a0f1f3952bf16c0a33dc93b7a9779729a6c0d320ff346831e55414a54fe3"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_AB/history_conversion.log",
+    "bytes": 116,
+    "sha256": "fadaee79571ebefe8b7d7f1d5f6e760ac751a102812a49a7dd60f8dc1755fb29"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_AB/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "911d6f8c926f2648ef280bd23016e84faf10fb836a9bb15c0874fc96669c7992"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_SR/core.meta",
+    "bytes": 166,
+    "sha256": "c2b57031d51afe05b6736cda2112299e18b816d2c618c8ec9c3edd7aeb2f7320"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_SR/cover.meta",
+    "bytes": 166,
+    "sha256": "53c5d439f7988adfdb9c1f4d314d694857affe0dae90d960ab9f46dd7e26c60f"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_SR/engine_stdout.log",
+    "bytes": 5014,
+    "sha256": "ea197a89318e6949709cd8531176a4f4a3163e5b39c91e7620d11490a7a604a3"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_SR/execution.json",
+    "bytes": 1952,
+    "sha256": "02b5a7e4a91d7c9ad40e0dfcdd7ff59f1f268cfe229b7febdaae98826b713cab"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_SR/history_conversion.log",
+    "bytes": 116,
+    "sha256": "b54d06861c222229769c203581752fe938a5fc4343c2d1fd955706e3cd097344"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_SR/SR_FINE_SCALED_0000.out",
+    "bytes": 176776,
+    "sha256": "4749a57d0c8c6d7193ce0489ca5de2f47173d83719a141be8ce5e7a342edbb7e"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_SR/SR_FINE_SCALED_0000.rad",
+    "bytes": 8045870,
+    "sha256": "f0725c3c9144b07be5245c56661389c7ef8126f3d97fe2c1a2201d38804cb3f1"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_SR/SR_FINE_SCALED_0001.out",
+    "bytes": 69373,
+    "sha256": "5ca4d4155cc6fb96d1d4b3f406ca39e7392b0473c39c62ec9d50ebf27d7a61ac"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_SR/SR_FINE_SCALED_0001.rad",
+    "bytes": 397,
+    "sha256": "ea46de19b782029d9c6e2db95d3fe0cd0391bc59ae6d1c8ce8a419928f053ae5"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_SR/SR_FINE_SCALEDT01.csv",
+    "bytes": 565174,
+    "sha256": "e0091e430dc12f3531544f894cc1db17633ecfec3491765e868cc841fa4dbf4d"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial1_SR/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "32a8661a9fa439699d32d2b032f492a52b993a9ac3599ac2218771ab218de7e7"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_AB/AB_FINE_SCALED_0000.out",
+    "bytes": 176776,
+    "sha256": "e019aafcdcee2ef49bb2b37500e4ed8be385749c088d277023f791b012f50997"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_AB/AB_FINE_SCALED_0001.out",
+    "bytes": 69373,
+    "sha256": "8e91dbb8f89c2a8da54dd6714d6a9df478ee79ef8e6b5e8dced281418b6bfeec"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_AB/AB_FINE_SCALEDT01.csv",
+    "bytes": 565183,
+    "sha256": "a127f6e7964ee0b2727e812b7414e2151552472845c71cdfe280615554933955"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_AB/core.meta",
+    "bytes": 166,
+    "sha256": "763f79e327805c4c5572f86977a8e248851c0cefc4f8bebbc3a43e331e2211fb"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_AB/cover.meta",
+    "bytes": 150,
+    "sha256": "4c17a529e8127817190a09101775404e60272e12e02d3e15a6d1b94d7b71099c"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_AB/engine_stdout.log",
+    "bytes": 5014,
+    "sha256": "4fcd3d97e31d99253f23b9f3fa1a9d830ec7cc7f8ee03f05c9d9ff2a850848b2"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_AB/execution.json",
+    "bytes": 1950,
+    "sha256": "f48b1568e5c50d6de58e6f5ae1a18be6ca52337e2da3dc5f6efce804e7297e0d"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_AB/history_conversion.log",
+    "bytes": 116,
+    "sha256": "fadaee79571ebefe8b7d7f1d5f6e760ac751a102812a49a7dd60f8dc1755fb29"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_AB/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "f13e2f0a759e78406a89a84fa9478ca49d291a193734876222e0092565b53a54"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_SR/core.meta",
+    "bytes": 166,
+    "sha256": "c2b57031d51afe05b6736cda2112299e18b816d2c618c8ec9c3edd7aeb2f7320"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_SR/cover.meta",
+    "bytes": 166,
+    "sha256": "53c5d439f7988adfdb9c1f4d314d694857affe0dae90d960ab9f46dd7e26c60f"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_SR/engine_stdout.log",
+    "bytes": 5014,
+    "sha256": "6136c8a3265149ebfddf12e5343b1f8956ba6bb74eb70bf0095915f3fdde418b"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_SR/execution.json",
+    "bytes": 1950,
+    "sha256": "e9dba71c3e82c04b3923da2df683b85abbc091978c4991b14f0a35c7d230dc77"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_SR/history_conversion.log",
+    "bytes": 116,
+    "sha256": "b54d06861c222229769c203581752fe938a5fc4343c2d1fd955706e3cd097344"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_SR/SR_FINE_SCALED_0000.out",
+    "bytes": 176776,
+    "sha256": "b7fe9f4d8353b7d4b41960b2d9ea1d2396c251ed3a49e4c7f913c93baca14ff3"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_SR/SR_FINE_SCALED_0001.out",
+    "bytes": 69373,
+    "sha256": "9d90ef565dbbe5c9ff157d0ea255e5f91abc2ad744694a777af9a2c811018fe8"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_SR/SR_FINE_SCALEDT01.csv",
+    "bytes": 565174,
+    "sha256": "e0091e430dc12f3531544f894cc1db17633ecfec3491765e868cc841fa4dbf4d"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial2_SR/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "d9b6228e720f0c24420768e4ee56e39ecb714ee0e63398cc809eb28634c3492f"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_AB/AB_FINE_SCALED_0000.out",
+    "bytes": 176776,
+    "sha256": "495df4942c6fded69755631d06d59022aefc6567e36910c14c7d6fc924f24c27"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_AB/AB_FINE_SCALED_0001.out",
+    "bytes": 69373,
+    "sha256": "ec6e3919a231219e073e31e1cba5f98bf7a91fdf4b1e425f5e11e0ba9095adb5"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_AB/AB_FINE_SCALEDT01.csv",
+    "bytes": 565183,
+    "sha256": "a127f6e7964ee0b2727e812b7414e2151552472845c71cdfe280615554933955"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_AB/core.meta",
+    "bytes": 166,
+    "sha256": "763f79e327805c4c5572f86977a8e248851c0cefc4f8bebbc3a43e331e2211fb"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_AB/cover.meta",
+    "bytes": 150,
+    "sha256": "4c17a529e8127817190a09101775404e60272e12e02d3e15a6d1b94d7b71099c"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_AB/engine_stdout.log",
+    "bytes": 5014,
+    "sha256": "3efc701f441f8d420e4cd91f1eac1da5cfeff216b4e1201a55cf8516974dca63"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_AB/execution.json",
+    "bytes": 1949,
+    "sha256": "240d4b42900476e1e2367cbecd6a63026ac0b4514d0b248e7caadc3a71722acf"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_AB/history_conversion.log",
+    "bytes": 116,
+    "sha256": "fadaee79571ebefe8b7d7f1d5f6e760ac751a102812a49a7dd60f8dc1755fb29"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_AB/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "615fdb0e619e05534392893372567b32ed04d104f2573d9d4cad7aaecb93927e"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_SR/core.meta",
+    "bytes": 166,
+    "sha256": "c2b57031d51afe05b6736cda2112299e18b816d2c618c8ec9c3edd7aeb2f7320"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_SR/cover.meta",
+    "bytes": 166,
+    "sha256": "53c5d439f7988adfdb9c1f4d314d694857affe0dae90d960ab9f46dd7e26c60f"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_SR/engine_stdout.log",
+    "bytes": 5014,
+    "sha256": "74300891f42f141eec0ba5518133704eba15d969eceba84f468501224f1383de"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_SR/execution.json",
+    "bytes": 1952,
+    "sha256": "3213a418ffde040fd958e3c4a32727298fd4bed6bd32daa060a50e2ac66a6544"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_SR/history_conversion.log",
+    "bytes": 116,
+    "sha256": "b54d06861c222229769c203581752fe938a5fc4343c2d1fd955706e3cd097344"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_SR/SR_FINE_SCALED_0000.out",
+    "bytes": 176776,
+    "sha256": "014dfd851766fcc2f52476d1b76489705ec4a46975bb5f02a59b04dbb5a1ca79"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_SR/SR_FINE_SCALED_0001.out",
+    "bytes": 69373,
+    "sha256": "78c621f5fded90536748af277993c6fab0d7cd66630a6393814938ad8b0c4d5e"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_SR/SR_FINE_SCALEDT01.csv",
+    "bytes": 565174,
+    "sha256": "e0091e430dc12f3531544f894cc1db17633ecfec3491765e868cc841fa4dbf4d"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/fine/runs/trial3_SR/starter_stdout.log",
+    "bytes": 4011,
+    "sha256": "af63e0277148359b52eaab3b6d459035a7c6ac546722182fe1e5652c7ac67f7c"
+  },
+  {
+    "path": "examples/golf_ball_impact/results/publication_results.json",
+    "bytes": 27651,
+    "sha256": "1be7118b75ddc22c5c54045b91771f6122f771d0a942c7b8af5285929623fed8"
+  },
+  {
+    "path": "examples/neural_timing/mlp_codegen.py",
+    "bytes": 5403,
+    "sha256": "f40c6f8f785b9596a940a0d218a4441ff0ffeca92e88359f95806a1e4cdca566"
+  },
+  {
+    "path": "examples/neural_timing/mlp_gradient.f90",
+    "bytes": 2465,
+    "sha256": "ae805ea79fcbece37cef4edc3f9655c4b883cd484266e9d1bd8f133708d45560"
+  },
+  {
+    "path": "examples/neural_timing/NN4x2.json",
+    "bytes": 1673,
+    "sha256": "2cd03f2f2832c1f7bd90403d50a686cb174ffcaf3ac38f06bc7da0450e1b946f"
+  },
+  {
+    "path": "examples/neural_timing/NN8.json",
+    "bytes": 1476,
+    "sha256": "845169745af6191ab9c409b754ed96ead0d8971b4a9946d79e310c4ca812620f"
+  },
+  {
+    "path": "examples/neural_timing/README.md",
+    "bytes": 1795,
+    "sha256": "34b0e36870b99640600d871b653f6f41fab27784fc1e28224834075048ae1d27"
+  },
+  {
+    "path": "examples/neural_timing/results/build_NN4x2/build.log",
+    "bytes": 404,
+    "sha256": "c8d52096b7e74d2e6eae8cc2a53a7bc81b2dea15d0332d763bf0765608c15f8c"
+  },
+  {
+    "path": "examples/neural_timing/results/build_NN4x2/build.sh",
+    "bytes": 452,
+    "sha256": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
+  },
+  {
+    "path": "examples/neural_timing/results/build_NN4x2/lecmuser01.f90",
+    "bytes": 3934,
+    "sha256": "6f892b1cef15171194bdc6706a0eb4741097f042471d51cc150f52a9e9c1cb6f"
+  },
+  {
+    "path": "examples/neural_timing/results/build_NN4x2/luser01.f90",
+    "bytes": 11026,
+    "sha256": "676cc56bde8d4b3a8c88b19d4f08d2a71a964029aaa71899ee91930699068f75"
+  },
+  {
+    "path": "examples/neural_timing/results/build_NN8/build.log",
+    "bytes": 404,
+    "sha256": "c8d52096b7e74d2e6eae8cc2a53a7bc81b2dea15d0332d763bf0765608c15f8c"
+  },
+  {
+    "path": "examples/neural_timing/results/build_NN8/build.sh",
+    "bytes": 452,
+    "sha256": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
+  },
+  {
+    "path": "examples/neural_timing/results/build_NN8/lecmuser01.f90",
+    "bytes": 3934,
+    "sha256": "6f892b1cef15171194bdc6706a0eb4741097f042471d51cc150f52a9e9c1cb6f"
+  },
+  {
+    "path": "examples/neural_timing/results/build_NN8/luser01.f90",
+    "bytes": 10856,
+    "sha256": "bfe91fb33600e1f12447173c0a324994cdf75acda183625657df41d55911dd48"
+  },
+  {
+    "path": "examples/neural_timing/results/build_SR/build.log",
+    "bytes": 404,
+    "sha256": "c8d52096b7e74d2e6eae8cc2a53a7bc81b2dea15d0332d763bf0765608c15f8c"
+  },
+  {
+    "path": "examples/neural_timing/results/build_SR/build.sh",
+    "bytes": 452,
+    "sha256": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
+  },
+  {
+    "path": "examples/neural_timing/results/build_SR/lecmuser01.f90",
+    "bytes": 3934,
+    "sha256": "6f892b1cef15171194bdc6706a0eb4741097f042471d51cc150f52a9e9c1cb6f"
+  },
+  {
+    "path": "examples/neural_timing/results/build_SR/luser01.f90",
+    "bytes": 6470,
+    "sha256": "aa92629c360463f6f2680fe83d1dcb872eaf4d61a60cecfebf819ad6654ee39e"
+  },
+  {
+    "path": "examples/neural_timing/results/preparation_audit.json",
+    "bytes": 2027,
+    "sha256": "037acc0d283d23af46e7f7971e5ee644904270f094fa10eeb5713baf5c7b513c"
+  },
+  {
+    "path": "examples/neural_timing/results/results.json",
+    "bytes": 10488,
+    "sha256": "87dcfcacca8ce466a5084e16137af1e939addd0ac798073c6f62fda92883bdc8"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_NN4x2/engine_stdout.log",
+    "bytes": 3438,
+    "sha256": "422db33e1f50a7e7cbd17ec39caa55bfe8d16e6d5f39e3d84c50d15a87319c5e"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_NN4x2/execution.json",
+    "bytes": 454,
+    "sha256": "21cf8d93644ad07511f9b792ad863b098c18dd84943e1d051e0083e314e20a96"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_NN4x2/FIG10_CANN_CSR_0001.out",
+    "bytes": 39001,
+    "sha256": "93e269d97274029587940eeab1aba7bfc47513d33b67ee51f9ac47f843d7c0a0"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_NN4x2/FIG10_CANN_CSR_0001.rad",
+    "bytes": 402,
+    "sha256": "d1b713723043f0def2b9502d43ae0dfe5aaa2a853968c564086ea4ee39900184"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_NN8/engine_stdout.log",
+    "bytes": 3438,
+    "sha256": "05cf84df98bf112de0defa12f4588e7d19175eac1f8a7639a22a8ec245d4e693"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_NN8/execution.json",
+    "bytes": 452,
+    "sha256": "ef6a651f83acbf5e7d5bc8c374d2dc1a58944e4c461350953ba4b342e8de0158"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_NN8/FIG10_CANN_CSR_0001.out",
+    "bytes": 38999,
+    "sha256": "1a4031cad9b1546f9a236e53f44d26426c29baac6718997e5b9bc5e58608d06b"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_NN8/FIG10_CANN_CSR_0001.rad",
+    "bytes": 402,
+    "sha256": "d1b713723043f0def2b9502d43ae0dfe5aaa2a853968c564086ea4ee39900184"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_SR/engine_stdout.log",
+    "bytes": 3438,
+    "sha256": "ba05f9d6539b7ff90c52088f52f44e75a10502d65409aedaac581e6d6221941d"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_SR/execution.json",
+    "bytes": 451,
+    "sha256": "cfe60ac0ab9bd3c4dd4633fd4497094fff495cba0534e714954f460f209a512c"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_SR/FIG10_CANN_CSR_0001.out",
+    "bytes": 38998,
+    "sha256": "1d1751a7345091f9a014839894b371d8ac850fe17a142b58d739671c71af7687"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial1_SR/FIG10_CANN_CSR_0001.rad",
+    "bytes": 402,
+    "sha256": "d1b713723043f0def2b9502d43ae0dfe5aaa2a853968c564086ea4ee39900184"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_NN4x2/engine_stdout.log",
+    "bytes": 3438,
+    "sha256": "bd2e5608839c350fac02e1c0a7795ede03f3d9a90ab74e02127cd315231c231a"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_NN4x2/execution.json",
+    "bytes": 454,
+    "sha256": "d81ce2b112ec815e5117c32a6c6cbeefd5de6f735681e45112f47435b2a5ec9d"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_NN4x2/FIG10_CANN_CSR_0001.out",
+    "bytes": 39001,
+    "sha256": "911c32ff5be43cac4a653783b6b6cec1d74e66679078364a4cb7cf6a6fdfd144"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_NN4x2/FIG10_CANN_CSR_0001.rad",
+    "bytes": 402,
+    "sha256": "d1b713723043f0def2b9502d43ae0dfe5aaa2a853968c564086ea4ee39900184"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_NN8/engine_stdout.log",
+    "bytes": 3438,
+    "sha256": "5368f16baf63698eb65953a795d60f5c925c5f99abae9e1442e1234392be163b"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_NN8/execution.json",
+    "bytes": 450,
+    "sha256": "60d1371436416a44c5a1a8fc5eacc8867fea3d67bc41c5111c8209c06250f06a"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_NN8/FIG10_CANN_CSR_0001.out",
+    "bytes": 38999,
+    "sha256": "bd39f4103ffe59398a98b55ee9538410bf921b17817c81a35199928e42e4195b"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_NN8/FIG10_CANN_CSR_0001.rad",
+    "bytes": 402,
+    "sha256": "d1b713723043f0def2b9502d43ae0dfe5aaa2a853968c564086ea4ee39900184"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_SR/engine_stdout.log",
+    "bytes": 3438,
+    "sha256": "de7d4030a9d6a8d394c8a2baabeeecc56f00a80420811db53131aa6f0868ef50"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_SR/execution.json",
+    "bytes": 451,
+    "sha256": "8a6c71e9627627df5db35a91caca8d7880c69cdc2dec1f2dbae60e430a0256fc"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_SR/FIG10_CANN_CSR_0001.out",
+    "bytes": 38998,
+    "sha256": "22e102281b727b02cee3c1cfa094646603a384471c792c00e9bf364559946ac8"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial2_SR/FIG10_CANN_CSR_0001.rad",
+    "bytes": 402,
+    "sha256": "d1b713723043f0def2b9502d43ae0dfe5aaa2a853968c564086ea4ee39900184"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_NN4x2/engine_stdout.log",
+    "bytes": 3438,
+    "sha256": "92ec3b0b0f778c35e510bb70599785bdd21dab4f08d5484d391e74fb97185a86"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_NN4x2/execution.json",
+    "bytes": 453,
+    "sha256": "ed82a6bb5aa4e7f1aebd50e06f61c2dd00756b197c99b792e6f5fb9626066a97"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_NN4x2/FIG10_CANN_CSR_0001.out",
+    "bytes": 39001,
+    "sha256": "974cb3baca99a2f9068c36b188a62441dc28617e2b0370c222b0fadd726224f6"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_NN4x2/FIG10_CANN_CSR_0001.rad",
+    "bytes": 402,
+    "sha256": "d1b713723043f0def2b9502d43ae0dfe5aaa2a853968c564086ea4ee39900184"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_NN8/engine_stdout.log",
+    "bytes": 3438,
+    "sha256": "e627aba03d820f39099b48d9172e5e66e28c7b2f20d366e1fac3e8e47f619c3e"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_NN8/execution.json",
+    "bytes": 452,
+    "sha256": "086d1d0d7f4e5b1b940ecd50f5879b13153f7db1c6ed70748a95cadc7a9efcf3"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_NN8/FIG10_CANN_CSR_0001.out",
+    "bytes": 38999,
+    "sha256": "53d635742c41aebfab36dadf74323adcdef3728804af60ca1f4af799cbdf3edd"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_NN8/FIG10_CANN_CSR_0001.rad",
+    "bytes": 402,
+    "sha256": "d1b713723043f0def2b9502d43ae0dfe5aaa2a853968c564086ea4ee39900184"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_SR/engine_stdout.log",
+    "bytes": 3438,
+    "sha256": "cc2e8580db41c00694e538fe79fed828074e27e59875b5fccbe7930329db5092"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_SR/execution.json",
+    "bytes": 451,
+    "sha256": "dbb67b6ae695859c01de575ad26df01044f91ea491e710f8a8cfaef410c3fb7d"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_SR/FIG10_CANN_CSR_0001.out",
+    "bytes": 38998,
+    "sha256": "34e8e880316ccf5eb2307adf7b6a4a275d43b7da551a5e3e0773ca14cb77fc3b"
+  },
+  {
+    "path": "examples/neural_timing/results/runs/trial3_SR/FIG10_CANN_CSR_0001.rad",
+    "bytes": 402,
+    "sha256": "d1b713723043f0def2b9502d43ae0dfe5aaa2a853968c564086ea4ee39900184"
+  },
+  {
+    "path": "examples/neural_timing/results/timing_trials.csv",
+    "bytes": 535,
+    "sha256": "c79affd6a1f39a2393c1a35ac0990f634e55d6abd0b69322b018920199505f33"
+  },
+  {
+    "path": "examples/neural_timing/run.py",
+    "bytes": 7516,
+    "sha256": "0925178c910f1066f56f03036a472d0ff226025ce0d5c60fcb130a4d616a9ebc"
+  },
+  {
+    "path": "examples/neural_timing/training_summary.json",
+    "bytes": 4338,
+    "sha256": "5c22782a2dc6435bf03689517c839fcbae0708cf5c5720dc802e4bfec3875479"
+  },
+  {
+    "path": "examples/perforated_specimen/figs/fig3_validation.pdf",
+    "bytes": 33843,
+    "sha256": "c2ec9dadc676f5faf8657bd572e87442f218c68590a1acd30b3e815e1af0bdd4"
+  },
+  {
+    "path": "examples/perforated_specimen/figs/fig3_validation.png",
+    "bytes": 59720,
+    "sha256": "05563235dd36b47bce6559583823ef6377a4dc5bb03e9c129e26f808b54c5894"
+  },
+  {
+    "path": "examples/perforated_specimen/figs/fig4_field.pdf",
+    "bytes": 58953,
+    "sha256": "f4f89b479bce86a0158465c1e66eb1fbba57182209bfbafdad4b9c37ea1ba2f9"
+  },
+  {
+    "path": "examples/perforated_specimen/figs/fig4_field.png",
+    "bytes": 159929,
+    "sha256": "e796420e1e3057c5e4e60cf6bb7212a0c45d025e53d0fa3444e7eaf4f66c010d"
+  },
+  {
+    "path": "examples/perforated_specimen/figs/heterogeneous_cann_csr_path_mesh_comparison.pdf",
+    "bytes": 38729,
+    "sha256": "bf2840e11ff7a83cd7c1b57cd7a218f6801bd40d65990ecfd41980731947b5a9"
+  },
+  {
+    "path": "examples/perforated_specimen/figs/heterogeneous_cann_csr_path_mesh_comparison.png",
+    "bytes": 108326,
+    "sha256": "d513fd803530ccb22fddcd215e3051c85a9cb1385ae52526df10d9c2bf2446dc"
+  },
+  {
+    "path": "examples/perforated_specimen/figs/heterogeneous_von_mises_mesh_comparison.pdf",
+    "bytes": 70280,
+    "sha256": "f6e63fe384afc43c4ffdc22a0f11655e92b905c971697c5b8fa98d98fd7c99ba"
+  },
+  {
+    "path": "examples/perforated_specimen/figs/heterogeneous_von_mises_mesh_comparison.png",
+    "bytes": 323749,
+    "sha256": "95cfd2976dd6a5325f2227af01ff828901400fbfb3ff5b96d6b60bd3e6cef20f"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/five_term/build.log",
+    "bytes": 404,
+    "sha256": "c8d52096b7e74d2e6eae8cc2a53a7bc81b2dea15d0332d763bf0765608c15f8c"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/five_term/build.sh",
+    "bytes": 452,
+    "sha256": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/five_term/lecmuser01.f90",
+    "bytes": 3926,
+    "sha256": "9670283096cbd3a80562903286b11234546322a805b2dd9b288c0eb1dd7bf8ec"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/five_term/luser01.f90",
+    "bytes": 6462,
+    "sha256": "7e914ac96c7a63e91d80a02c6cab41da08d8ae744b9b6322617521285ab1d07c"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/five_term/material.flat",
+    "bytes": 231,
+    "sha256": "6a374bab932e895ddea6e4250f13cd7846323bad5c8ecd99d764b00357c402d5"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/five_term/material_card.rad",
+    "bytes": 157,
+    "sha256": "4928b585bc5ec14186d49fe7f12f34141963e5d4f8460ad8203677d0ff6835ec"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/five_term/model.json",
+    "bytes": 4176,
+    "sha256": "c0c74bbcc3ddb6f9f2fc12fd7adc26ee04689d8705a7e45c040e8ff1e6cc0fb0"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/five_term/sr_generated.c",
+    "bytes": 590,
+    "sha256": "1f9bb31c44ff1f0374d581ecfc1d32bd9e50e51a744673a7dc0e17451c901f4a"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/five_term/sr_generated.f90",
+    "bytes": 913,
+    "sha256": "3115e040c2d22d5ca5df780070371d17f0d16a978fe8569ddbc17cc8f8da7f26"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/five_term/sr_generated.h",
+    "bytes": 311,
+    "sha256": "b77cce3e1ac558e83ace4d41a631c7c7b6f917c39a8e86ef300389ea8fc994a2"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/two_term/build.log",
+    "bytes": 404,
+    "sha256": "c8d52096b7e74d2e6eae8cc2a53a7bc81b2dea15d0332d763bf0765608c15f8c"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/two_term/build.sh",
+    "bytes": 452,
+    "sha256": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/two_term/lecmuser01.f90",
+    "bytes": 3934,
+    "sha256": "6f892b1cef15171194bdc6706a0eb4741097f042471d51cc150f52a9e9c1cb6f"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/two_term/luser01.f90",
+    "bytes": 6470,
+    "sha256": "aa92629c360463f6f2680fe83d1dcb872eaf4d61a60cecfebf819ad6654ee39e"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/two_term/material.flat",
+    "bytes": 166,
+    "sha256": "d9aa2172339f2e257f78fcc0084c8a633d3f69a3de7773dfff975f6f6a21d105"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/two_term/material_card.rad",
+    "bytes": 157,
+    "sha256": "4928b585bc5ec14186d49fe7f12f34141963e5d4f8460ad8203677d0ff6835ec"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/two_term/model.json",
+    "bytes": 3683,
+    "sha256": "d28421832514e7ba2ec89d969acddbe6e7a2ec19d0dc0f494716f9750c767f1e"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/two_term/sr_generated.c",
+    "bytes": 624,
+    "sha256": "56432e251d347e0c4eab04e5f2fcfb1eb75b70200634cbcbd406421d7e0151c5"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/two_term/sr_generated.f90",
+    "bytes": 931,
+    "sha256": "c26182adb385228a05f14ebe01fb8fdaab8f27beb421416fc49009100c27951c"
+  },
+  {
+    "path": "examples/perforated_specimen/generated/two_term/sr_generated.h",
+    "bytes": 311,
+    "sha256": "b77cce3e1ac558e83ace4d41a631c7c7b6f917c39a8e86ef300389ea8fc994a2"
+  },
+  {
+    "path": "examples/perforated_specimen/inputs/coarse/CASE_0000.rad",
+    "bytes": 401270,
+    "sha256": "727661e5c0d00957d8f483cd5b4e144a185a869f50b6fc468b5cb083964bf2cf"
+  },
+  {
+    "path": "examples/perforated_specimen/inputs/coarse/CASE_0001.rad",
+    "bytes": 341,
+    "sha256": "1bd8b1c1df73d7bdfdf7e751dede2c967488d313f7ff41e789a0154eaa8c9a5b"
+  },
+  {
+    "path": "examples/perforated_specimen/inputs/coarse/figure10.msh",
     "bytes": 342651,
     "sha256": "043d834986380e1b5b7ba39b054c28a0cebb1019470d8e088030e6e5fd812da8"
   },
   {
-    "path": "examples/figure10_cann_csr/mesh_metadata.json",
+    "path": "examples/perforated_specimen/inputs/coarse/mesh_metadata.json",
     "bytes": 1475,
     "sha256": "1a9da2544a1199cee7628f692b18bbbeec14960653654b3ca474452ca2b3ffed"
   },
   {
-    "path": "examples/figure10_cann_csr/nn_cache/material.flat",
-    "bytes": 363,
-    "sha256": "65c940d93d2885595ca9e5a4c2fd23525b1f494cca3e45f2c5d75517c63d83c7"
-  },
-  {
-    "path": "examples/figure10_cann_csr/nn_cache/output/NN_output/ffbp_model.json",
-    "bytes": 86,
-    "sha256": "3456f9afe8225914e85a6416bd2bc09d47080def9d927ebe23ea65bba6f2ff1d"
-  },
-  {
-    "path": "examples/figure10_cann_csr/nn_cache/output/NN_output/ffbp_model.pt",
-    "bytes": 2525,
-    "sha256": "2dc1d445dbe3584b04ea1054b9bab099673baa4440f894b4be004febb5fb29ae"
-  },
-  {
-    "path": "examples/figure10_cann_csr/nn_cache/output/SR_output/experiment_prediction_summary.json",
-    "bytes": 565,
-    "sha256": "c2bb2966a07cb5aa83bc154d024dca20cbbde7e537d05b68cdf7814887a07071"
-  },
-  {
-    "path": "examples/figure10_cann_csr/nn_cache/output/SR_output/experiment_predictions.csv",
-    "bytes": 6374,
-    "sha256": "150636b7687274cb27dc44116124aaa4a8afa005b4a988a34b2f9f12894e3b86"
-  },
-  {
-    "path": "examples/figure10_cann_csr/nn_cache/output/SR_output/material_package.json",
-    "bytes": 1998,
-    "sha256": "61ec24d5b94e7ae93a8d12b20075a501f6b0cd9f5ea58df3bb50e93bfc6a98b4"
-  },
-  {
-    "path": "examples/figure10_cann_csr/nn_cache/output/SR_output/simplification_summary.json",
-    "bytes": 2895,
-    "sha256": "a3bf242df9a66d61cc99ed61f69b2996504879266a7f87cc488082f069541acf"
-  },
-  {
-    "path": "examples/figure10_cann_csr/path_maximum_stretch.csv",
-    "bytes": 30486,
-    "sha256": "23c849b96477a8c911864bfb497a6bef1723f3890dfff44ac7ba932bb8ce78c5"
-  },
-  {
-    "path": "examples/figure10_cann_csr/plot_fig4_panels.py",
-    "bytes": 7635,
-    "sha256": "bf6af114ba91c186fd94d7c0bb83060c2579c5329ae8e30291bb7ae9a8397b99"
-  },
-  {
-    "path": "examples/figure10_cann_csr/plot_identification.py",
-    "bytes": 4611,
-    "sha256": "55f004b76880c5965da5eb0ccef232ca688a82d68165a2861dbfc10d6051a859"
-  },
-  {
-    "path": "examples/figure10_cann_csr/plot_simulation_only.py",
-    "bytes": 2590,
-    "sha256": "94f5ec35b6211da2773b434fc3a2dbb781c090eef0961bc29ed2fda3e46e563a"
-  },
-  {
-    "path": "examples/figure10_cann_csr/postprocess.py",
-    "bytes": 18965,
-    "sha256": "77ed23af474a0f844e5ab67aea5aa7be256cf7b1e66b62f1cf6bd78cf48b4508"
-  },
-  {
-    "path": "examples/figure10_cann_csr/qa_summary.json",
-    "bytes": 1990,
-    "sha256": "721831bc5f2ac24f3026f421ac8c162d3c7ad065b642e797a925c3f2b9a9434f"
-  },
-  {
-    "path": "examples/figure10_cann_csr/run_cann_csr_wsl.sh",
-    "bytes": 2325,
-    "sha256": "dc764082f2d9c25e0386bde97ce3fc391776697736da3929f02dfa200c5c77b6"
-  },
-  {
-    "path": "examples/figure10_cann_csr/run_fine_wsl.sh",
-    "bytes": 2807,
-    "sha256": "85db03266a3f0bb50559a582a5ec8cc21d91282ac15b486de63809fa81aed522"
-  },
-  {
-    "path": "examples/figure10_cann_csr/select_state.py",
-    "bytes": 4438,
-    "sha256": "3b758fb7db872e985c21f848d90dcc0e3870b3759ba4344346ad967dcac8c36b"
-  },
-  {
-    "path": "examples/figure10_cann_csr/selected_state.json",
-    "bytes": 513,
-    "sha256": "b684f665ccd3cbdc25dd40a625fedfd3332b30ebc5d266c02112a406899863d2"
-  },
-  {
-    "path": "examples/figure10_cann_csr/zhan_fig11_experiment.csv",
+    "path": "examples/perforated_specimen/inputs/coarse/zhan_fig11_experiment.csv",
     "bytes": 588,
     "sha256": "523fa2fd82e20b852bc14361c4253e2f946abf13104c63f4c3d69e40d670e865"
   },
   {
-    "path": "examples/material_point/audit_material_point.py",
-    "bytes": 1929,
-    "sha256": "aadbc5bbed0c139b634a6598253a3c9a9531925f3de6c05617faba71e2710ebf"
+    "path": "examples/perforated_specimen/inputs/fine/CASE_0000.rad",
+    "bytes": 1009763,
+    "sha256": "5b65af37fac85da695e4628ea16dfa6837e5b7701df4bff1abbf82a3a60c5d60"
   },
   {
-    "path": "examples/material_point/material_point_audit.json",
-    "bytes": 2835,
-    "sha256": "53dbe7e13f81dd0d6145f95f69a5beb092362aa86328adb68afef44ae9c82a58"
+    "path": "examples/perforated_specimen/inputs/fine/CASE_0001.rad",
+    "bytes": 341,
+    "sha256": "1bd8b1c1df73d7bdfdf7e751dede2c967488d313f7ff41e789a0154eaa8c9a5b"
   },
   {
-    "path": "examples/material_point/material_point_rerun.json",
-    "bytes": 2901,
-    "sha256": "ea13c5c1fb8632cfe6ecf93aa0c39273e612d55cf895e10a3bdd73cade82cce8"
+    "path": "examples/perforated_specimen/inputs/fine/figure10_fine.msh",
+    "bytes": 880644,
+    "sha256": "4a1a20262fc00fc7b9fb9dfe696989bcce484dd656115299e620ea6fa91dd1a2"
   },
   {
-    "path": "examples/sympy_codegen/README.md",
-    "bytes": 3275,
-    "sha256": "ca1be66cdf42c652dd22c1c5a7b6b161397e62c88a567819407fb985cd2184cd"
+    "path": "examples/perforated_specimen/inputs/fine/mesh_metadata.json",
+    "bytes": 1956,
+    "sha256": "c043a826e1a62cb7e378e765d4fe6c51fddc2e49f691fedfb2597669ef5a61b1"
+  },
+  {
+    "path": "examples/perforated_specimen/inputs/fine/zhan_fig11_experiment.csv",
+    "bytes": 588,
+    "sha256": "523fa2fd82e20b852bc14361c4253e2f946abf13104c63f4c3d69e40d670e865"
+  },
+  {
+    "path": "examples/perforated_specimen/models/five_term.json",
+    "bytes": 458,
+    "sha256": "3810125ae21a21c1d1b8981d55b0ff07dd4e1ad3e114b887e668160a9f52e84f"
+  },
+  {
+    "path": "examples/perforated_specimen/models/two_term.json",
+    "bytes": 266,
+    "sha256": "53ddf519f19fa7ad80d47fe332253103963f9830aa0983b80528e2f0348a9b22"
+  },
+  {
+    "path": "examples/perforated_specimen/postprocess.py",
+    "bytes": 4865,
+    "sha256": "c5d9a2f270d9459a8805f931760a90d63594f085329078c35f5e1785d94853ed"
+  },
+  {
+    "path": "examples/perforated_specimen/postprocessing/case_view.py",
+    "bytes": 1641,
+    "sha256": "1b8d5a3f9a9e4647dd445a821ba05ea96663f7d66143ce8fe43be651a292dead"
+  },
+  {
+    "path": "examples/perforated_specimen/postprocessing/extract.py",
+    "bytes": 9394,
+    "sha256": "c72e3bd3136c0dff461b679914a198b8c39a38acc152de59c9cf1032e5f6b72f"
+  },
+  {
+    "path": "examples/perforated_specimen/postprocessing/figstyle.py",
+    "bytes": 3587,
+    "sha256": "84fe3c424c5775cfcb4b04dbf8bf4eb5bc5844353ad612e7dd5456b35f16a633"
+  },
+  {
+    "path": "examples/perforated_specimen/postprocessing/geometry.py",
+    "bytes": 10405,
+    "sha256": "e86bc06637fe2c7785418816af11f5ec531e577d554aff2d8d6cc1d077ef1b1e"
+  },
+  {
+    "path": "examples/perforated_specimen/postprocessing/plot_fields.py",
+    "bytes": 8508,
+    "sha256": "c79ec0b9dad3db6b33546c53d887087ba9a1ec0913142f98c3ed6895559b1fba"
+  },
+  {
+    "path": "examples/perforated_specimen/postprocessing/sampling.py",
+    "bytes": 3060,
+    "sha256": "f5e2c594443d49e842814e81d1355f432ed29b5aed5ebcab79ba2cc6a78b8ad5"
+  },
+  {
+    "path": "examples/perforated_specimen/postprocessing/select_state.py",
+    "bytes": 4438,
+    "sha256": "3b758fb7db872e985c21f848d90dcc0e3870b3759ba4344346ad967dcac8c36b"
+  },
+  {
+    "path": "examples/perforated_specimen/README.md",
+    "bytes": 1575,
+    "sha256": "f6a684d68a6c81fdbb8f469576a7270e5bb5f0fec4a00fb4e5d4d299da955b96"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/converted_frames.json",
+    "bytes": 598,
+    "sha256": "b0e518b2a5f4f11172d4ead13bde3fd534b1fb11b67cf2b06f59f16f3598c59e"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/engine_stdout.log",
+    "bytes": 6574,
+    "sha256": "1b40d32f2a3f211ad66fc02e9d81947efc7f1ff50a7228f09b8bf4c5d420ac33"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/execution.json",
+    "bytes": 1752,
+    "sha256": "20f7bbad04bf5c2cfa2d15b9672098ea7ba963fa48474b1e89cd54e189ac9043"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/experimental_point_errors.csv",
+    "bytes": 2954,
+    "sha256": "8c7250030588c6ae894de5f84a807c62226c587b6696075279c8368ebcda1e6f"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/FIG10_CANN_CSR_0000.out",
+    "bytes": 33895,
+    "sha256": "5b17e7cb1da3e29e8fa7d887d03996bc9d0dd7a843629743ef22296087ecfa75"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/FIG10_CANN_CSR_0000.rad",
+    "bytes": 401276,
+    "sha256": "0406e596b1d4e0e5e5f123f8758cd417015b78ff789b3819170deb643e2fd236"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/FIG10_CANN_CSR_0001.out",
+    "bytes": 259997,
+    "sha256": "abb40adf31f01dbab68e3ea76b9e93f0b80259568c2c1006d32846582d54cb38"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/FIG10_CANN_CSR_0001.rad",
+    "bytes": 351,
+    "sha256": "6c8b59ddfb387cb3fdd2eb5067b4e630e7f3991e6f494b6bc94f7cc9fabadfae"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/FIG10_CANN_CSRT01.csv",
+    "bytes": 2516657,
+    "sha256": "de80fe5e34fb01d12fa642d20e243f8f541bf3d80a0865de8b151c3603bdd451"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/force_displacement.csv",
+    "bytes": 156425,
+    "sha256": "608d2d9801f4e15384b0ff33fecbe558d89f58f6032ff1f56971ac722927cff8"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/force_interpolated_20N_path.csv",
+    "bytes": 35692,
+    "sha256": "dbd51559a06329ddb88d7b178e6ea557bafe134d4e903d18bbd293e0de16b482"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/history_conversion.log",
+    "bytes": 116,
+    "sha256": "17a8f82a673e6a2c5836273883d0f35dfdb52423e38d51f5cf5e4faaa6501b0b"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/material.meta",
+    "bytes": 231,
+    "sha256": "6a374bab932e895ddea6e4250f13cd7846323bad5c8ecd99d764b00357c402d5"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/mesh_metadata.json",
+    "bytes": 1475,
+    "sha256": "1a9da2544a1199cee7628f692b18bbbeec14960653654b3ca474452ca2b3ffed"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/neighbor_A053.vtk.gz",
+    "bytes": 267718,
+    "sha256": "60dcce41c28f7642f6727c50d752b199f221818d9ecddade556d7146e4524254"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/neighbor_A055.vtk.gz",
+    "bytes": 267284,
+    "sha256": "db335c3671766b938edc68c68ce350dfd726f66558c0acf1f4ff5a25bf2f7fb6"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/path_maximum_stretch.csv",
+    "bytes": 30945,
+    "sha256": "39309fff73396e57f3e887835f9fea8dacbb31b97f1295c5f005e5f59cff6a2e"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/prediction_metrics.json",
+    "bytes": 5505,
+    "sha256": "e1ca6828a412186849d77916933deca38180459efa81ae37ac3daf124211c5ef"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/preparation.json",
+    "bytes": 859,
+    "sha256": "30a46a03288401fcd5b0fc2f2f5dd21c00ff6a8438280aadc649d0f48c92604b"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/selected_state.json",
+    "bytes": 513,
+    "sha256": "26955e455600bd8de8c5607141fbb01f1e4a712a835d26792e4fc5fe10684f6a"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/selected_state.vtk.gz",
+    "bytes": 266736,
+    "sha256": "5c3317113388469ba47610446ed258b3ff88f39cea80d91d452053b7c726efbf"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/starter_stdout.log",
+    "bytes": 3541,
+    "sha256": "80b537f053e62cf8f58645521f26ca1c8ba0ef0bd2f4c1dd351f7581f94b8200"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/coarse/zhan_fig11_experiment.csv",
+    "bytes": 588,
+    "sha256": "523fa2fd82e20b852bc14361c4253e2f946abf13104c63f4c3d69e40d670e865"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/converted_frames.json",
+    "bytes": 598,
+    "sha256": "64e41638390b3f6ed403ae357883b650c52922ef7909dcd01354aa6825ce332e"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/engine_stdout.log",
+    "bytes": 6638,
+    "sha256": "f60dbeb5cef375aa37552b15e3f115b06242246ee44490bc76a88b0b8180a45c"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/execution.json",
+    "bytes": 1752,
+    "sha256": "faec8cdb59b7060058b557fe9b06a17337667ac7b96ec122e64386000e4b9b51"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/experimental_point_errors.csv",
+    "bytes": 2937,
+    "sha256": "0269a61b861329767f43a43e3002b85832da519f11b986edc3f2dead6621d2e1"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/FIG10_CANN_CSR_0000.out",
+    "bytes": 41352,
+    "sha256": "6aebaef4c24b90cce90a1d1ef5954ac292fad18c7616937119f17796365fc324"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/FIG10_CANN_CSR_0000.rad",
+    "bytes": 1009769,
+    "sha256": "ce7400d2c09c06eb26955cb11e570be66712fa9abae9c704aa968d4fcfd26f66"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/FIG10_CANN_CSR_0001.out",
+    "bytes": 390789,
+    "sha256": "07c6ba895ab015e26eaed999cc040932e34a4506e0fa51e8ee65a2a9bcee4582"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/FIG10_CANN_CSR_0001.rad",
+    "bytes": 351,
+    "sha256": "6c8b59ddfb387cb3fdd2eb5067b4e630e7f3991e6f494b6bc94f7cc9fabadfae"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/FIG10_CANN_CSRT01.csv",
+    "bytes": 3726159,
+    "sha256": "e003fce3e43fc75f10c682d5b6d8436261ca0cac73e171264fc76c75330cb0b3"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/force_displacement.csv",
+    "bytes": 155628,
+    "sha256": "c8a87cfb93f5898da1d0b19f4d4dd1b10cd33eaab0cc1935bbc65459d1db06e6"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/force_interpolated_20N_path.csv",
+    "bytes": 35654,
+    "sha256": "20bf73869ee9111ec6605dc785b3532c055d88c65c6288aa12a17e9a44dfad47"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/history_conversion.log",
+    "bytes": 116,
+    "sha256": "17a8f82a673e6a2c5836273883d0f35dfdb52423e38d51f5cf5e4faaa6501b0b"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/material.meta",
+    "bytes": 231,
+    "sha256": "6a374bab932e895ddea6e4250f13cd7846323bad5c8ecd99d764b00357c402d5"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/mesh_metadata.json",
+    "bytes": 1956,
+    "sha256": "c043a826e1a62cb7e378e765d4fe6c51fddc2e49f691fedfb2597669ef5a61b1"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/neighbor_A055.vtk.gz",
+    "bytes": 594486,
+    "sha256": "bf1f9c78819b6537d021262eed066781204751eef713daed35650c7d6d7f450a"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/neighbor_A057.vtk.gz",
+    "bytes": 594377,
+    "sha256": "1d0ea61bf5091dff193024c6dbe9c3b36e1f2421dd3bfe49e4288f8b16fd1523"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/path_maximum_stretch.csv",
+    "bytes": 30953,
+    "sha256": "0892201c2cf91fc6f746432f13dc425e40792fa5d94511ceba55ed09185db757"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/prediction_metrics.json",
+    "bytes": 5499,
+    "sha256": "0faa0520d246d47e58f79b9df497855c0213dd0f3ef1ff11536d4bcb221b15aa"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/preparation.json",
+    "bytes": 855,
+    "sha256": "717e5a97040fc87eb839339107bfc6d55879e7ffcccfe26ab38fbe598482e55b"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/selected_state.json",
+    "bytes": 509,
+    "sha256": "8e1f2b419fd6fb07629f5a554abc122d03909ca6f9f1770029854c5176497f06"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/selected_state.vtk.gz",
+    "bytes": 594472,
+    "sha256": "bf3556d74082b49502cc508cd7c3160cc892cfd6aafc38696d5526d5fb1c7133"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/starter_stdout.log",
+    "bytes": 3541,
+    "sha256": "5cf2cd8ab23c0d8d790d0645dacadb96b6fcdd6929eaafaa1566aa8591e20403"
+  },
+  {
+    "path": "examples/perforated_specimen/results/five_term/fine/zhan_fig11_experiment.csv",
+    "bytes": 588,
+    "sha256": "523fa2fd82e20b852bc14361c4253e2f946abf13104c63f4c3d69e40d670e865"
+  },
+  {
+    "path": "examples/perforated_specimen/results/prediction_summary.json",
+    "bytes": 31092,
+    "sha256": "271557dd454ab30591cf6a7eac44755ef8d7242e3de8685d4f3a7a17069ae882"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/converted_frames.json",
+    "bytes": 600,
+    "sha256": "72e84debb7675293f9c9399fca159ba63293dba14efd7d0a9f79699c3c83769f"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/engine_stdout.log",
+    "bytes": 6574,
+    "sha256": "3957a781ca9df0c3be25e50d5e0cf6955834222bb6c1c7599b056a9347e6eda7"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/execution.json",
+    "bytes": 1718,
+    "sha256": "1a4df2ec67da25438ba31ddb177448ec5d470b34467a6b46216254e74634ac47"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/experimental_point_errors.csv",
+    "bytes": 2941,
+    "sha256": "e7fb900d5b29f6050d0e98d8c3eacba9ca560bcdf6c78fe8a157fb16014d101e"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/FIG10_CANN_CSR_0000.out",
+    "bytes": 33893,
+    "sha256": "cb066e7ddcd79fc40b93eb98ddccefe451ccad15e8c578028855b6e76a181dc0"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/FIG10_CANN_CSR_0000.rad",
+    "bytes": 401275,
+    "sha256": "fd0a683dcb2d387bb1f286437cfc0ec132f586ae8b11206241b5d2624ed9517f"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/FIG10_CANN_CSR_0001.out",
+    "bytes": 259855,
+    "sha256": "3dc1f75c057c79da6a3d1504364de9c8b8ad02b88b9454663e449240e9f822f2"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/FIG10_CANN_CSR_0001.rad",
+    "bytes": 351,
+    "sha256": "6c8b59ddfb387cb3fdd2eb5067b4e630e7f3991e6f494b6bc94f7cc9fabadfae"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/FIG10_CANN_CSRT01.csv",
+    "bytes": 2516482,
+    "sha256": "109072f357fc18e4c7b26cf6a248bfaf2ad9167189654d48de63d0f5b2ceac57"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/force_displacement.csv",
+    "bytes": 156380,
+    "sha256": "15e02d7bea3bf57b1a9e116401189f88d5e286cf721dedbbbda3b8955a920547"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/force_interpolated_20N_path.csv",
+    "bytes": 35673,
+    "sha256": "1637e5eb646057f403509e18d0f1c95d678ddafc19a022c02643cd1837d7c789"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/history_conversion.log",
+    "bytes": 116,
+    "sha256": "17a8f82a673e6a2c5836273883d0f35dfdb52423e38d51f5cf5e4faaa6501b0b"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/material.meta",
+    "bytes": 166,
+    "sha256": "d9aa2172339f2e257f78fcc0084c8a633d3f69a3de7773dfff975f6f6a21d105"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/mesh_metadata.json",
+    "bytes": 1475,
+    "sha256": "1a9da2544a1199cee7628f692b18bbbeec14960653654b3ca474452ca2b3ffed"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/neighbor_A054.vtk.gz",
+    "bytes": 250663,
+    "sha256": "d8452860d33b7ad8dc471b83d1a7adbc5427bcdcb803e90a044e39162dcf5adf"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/neighbor_A056.vtk.gz",
+    "bytes": 251844,
+    "sha256": "1143b7424354cb8a12ff12e01974953fe69fcb3a73bf634b6e1d73d0579c3f1a"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/path_maximum_stretch.csv",
+    "bytes": 31018,
+    "sha256": "e77ed7f86e2d4605827914443b14ba945a648b8cb8fad22d93dabf6ad4b075ce"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/prediction_metrics.json",
+    "bytes": 5475,
+    "sha256": "59f714d913bddd25bcf35f5cf81647eb3e81ea5d00e4e4679e0ee2748643e8ef"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/preparation.json",
+    "bytes": 827,
+    "sha256": "894f947ef812c82a7c5d0456095ba047054c85806f9b5054983c7a1a61d3fcc8"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/selected_state.json",
+    "bytes": 510,
+    "sha256": "f079184b230b88e2423510b9fa70682dd21ff5bc65828d806cf3b02207dd4e8b"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/selected_state.vtk.gz",
+    "bytes": 250968,
+    "sha256": "5da3b4e19fc3af7159dbbf8a05a8d8fb70f0439d2b46e5a70e26cad050c256f5"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/starter_stdout.log",
+    "bytes": 3541,
+    "sha256": "41ab64086b7ce75b35e1d94d77ecaa7939fe5e38df0fdbcf6741b9474f05b8ec"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/coarse/zhan_fig11_experiment.csv",
+    "bytes": 588,
+    "sha256": "523fa2fd82e20b852bc14361c4253e2f946abf13104c63f4c3d69e40d670e865"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/converted_frames.json",
+    "bytes": 612,
+    "sha256": "7788a139af58f7e9c01ce97102adf1b0239c1ba84d28cfa17ea2c4e1388a78cc"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/engine_stdout.log",
+    "bytes": 6638,
+    "sha256": "a3c40e23ed8defc82edb6d012264f90d7089f8b102fc0548a928c7cef47780a2"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/execution.json",
+    "bytes": 1711,
+    "sha256": "e6856331f03bea020eb4933b085135fbb42c8e819d2195ebe2f7e01cfe96aa63"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/experimental_point_errors.csv",
+    "bytes": 2925,
+    "sha256": "df2df0d8029433a13d76ee95f06833a1aa4ff7b5fe579f5e58f8086f4acc3c0a"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/FIG10_CANN_CSR_0000.out",
+    "bytes": 41350,
+    "sha256": "c110f5ab588d6f78dc1c38f50fe193982b7f1cc2c42ab33872d8be969935d089"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/FIG10_CANN_CSR_0000.rad",
+    "bytes": 1009768,
+    "sha256": "026f089f9808e60616c473bc1ae899ba49fe13eab0faff17fc7812fe709a38c7"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/FIG10_CANN_CSR_0001.out",
+    "bytes": 390788,
+    "sha256": "8554ae00657962e937c8d31283d11b7f27c74f5ab03987ce87f5910387571f27"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/FIG10_CANN_CSR_0001.rad",
+    "bytes": 351,
+    "sha256": "6c8b59ddfb387cb3fdd2eb5067b4e630e7f3991e6f494b6bc94f7cc9fabadfae"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/FIG10_CANN_CSRT01.csv",
+    "bytes": 3726185,
+    "sha256": "eef1b90b0a0cb0f2b55f960c346731499250b7a7ec3590cf74932cb0045ed5ae"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/force_displacement.csv",
+    "bytes": 155793,
+    "sha256": "d82870bc9f8a347495b6812d853fb3ea7db837d8ffa0c37ee7eee103b2e99552"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/force_interpolated_20N_path.csv",
+    "bytes": 35663,
+    "sha256": "9e9bdd53f1ff7e49396f97f9463394ea027593827c2f4e82b4b969745df2cb22"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/history_conversion.log",
+    "bytes": 116,
+    "sha256": "17a8f82a673e6a2c5836273883d0f35dfdb52423e38d51f5cf5e4faaa6501b0b"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/material.meta",
+    "bytes": 166,
+    "sha256": "d9aa2172339f2e257f78fcc0084c8a633d3f69a3de7773dfff975f6f6a21d105"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/mesh_metadata.json",
+    "bytes": 1956,
+    "sha256": "c043a826e1a62cb7e378e765d4fe6c51fddc2e49f691fedfb2597669ef5a61b1"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/neighbor_A056.vtk.gz",
+    "bytes": 595134,
+    "sha256": "cdfedbd411a7b12d285bf906bdbaac8f0940b4f58b52d3a66d3c0a5c3c3b8984"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/neighbor_A058.vtk.gz",
+    "bytes": 595160,
+    "sha256": "7fe12fb20170853e46ad0924f46ba067a71a95467484c40c830c94656445b480"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/path_maximum_stretch.csv",
+    "bytes": 30969,
+    "sha256": "8a7ee6235484632c71a17af2d798fd3bb108e285dc8fceb249cb06439e63903f"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/prediction_metrics.json",
+    "bytes": 5482,
+    "sha256": "0852aece43e0754f362d5c2bc9d10b5a957cc7ce2ccef2398630a9d8cda39537"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/preparation.json",
+    "bytes": 821,
+    "sha256": "5395109a90ed41ac87a780d8d695c3570f0668a3f45cf57392411b90a8b49cd7"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/selected_state.json",
+    "bytes": 507,
+    "sha256": "9c364ea9b1d342c627d20a7f14593bdad33da5efd5050d10bc0504afcdc1ff7a"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/selected_state.vtk.gz",
+    "bytes": 595008,
+    "sha256": "1cf282191b2b9bd43cdc10087faa5dea7e5b28bd8df108ba4afcafd7ef353c4d"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/starter_stdout.log",
+    "bytes": 3541,
+    "sha256": "5cf2cd8ab23c0d8d790d0645dacadb96b6fcdd6929eaafaa1566aa8591e20403"
+  },
+  {
+    "path": "examples/perforated_specimen/results/two_term/fine/zhan_fig11_experiment.csv",
+    "bytes": 588,
+    "sha256": "523fa2fd82e20b852bc14361c4253e2f946abf13104c63f4c3d69e40d670e865"
   },
   {
     "path": "examples/sympy_codegen/general_energy.json",
@@ -420,9 +2115,104 @@
     "sha256": "5f691d0eb97bb54b5a0846c7da42e90e625d11b8077748e915bf09a6695d7e41"
   },
   {
-    "path": "examples/sympy_codegen/timing_summary.json",
-    "bytes": 15122,
-    "sha256": "db93997ce1eac1a43a3565beaa2970cbb5bb70dbbe5250613374a361cd4fcbb3"
+    "path": "examples/sympy_codegen/README.md",
+    "bytes": 2573,
+    "sha256": "8e83ab2e3d73e4a75bc67e3a24bf53d55c5edcd2995961416198480dc1bb6ff8"
+  },
+  {
+    "path": "examples/sympy_codegen/results/compiled_validation.json",
+    "bytes": 8007,
+    "sha256": "a07ed69ae03adc6569d6f76f84e53926016766bc65c8d26f3abcb56239ce688f"
+  },
+  {
+    "path": "examples/sympy_codegen/results/fixed_energy_validation.json",
+    "bytes": 2781,
+    "sha256": "0f71683b16fe2788e9480d251c34e367a3fe17037fd991bf4b3257e33d8a2624"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/bundle_wrong_metadata/rejection.log",
+    "bytes": 2393,
+    "sha256": "84f6dca57ce9a55762aba0ca67d565327bab3eadd8859cdf0e702982ef84f821"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/bundle_wrong_restart/rejection.log",
+    "bytes": 2370,
+    "sha256": "0f5550819540d6ad752408148cd96caa0d19bbeda72d252a56c5b9b14dda4c0a"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/general/build.log",
+    "bytes": 404,
+    "sha256": "c8d52096b7e74d2e6eae8cc2a53a7bc81b2dea15d0332d763bf0765608c15f8c"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/general/engine_stdout.log",
+    "bytes": 3062,
+    "sha256": "1f4527db15ef2ec87c6bcb93593e8926c1cbb4e16651bbfef62d547bf239c2a2"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/general/starter_stdout.log",
+    "bytes": 3540,
+    "sha256": "c7a7b846f209de194de8cad0d762f01718d815793abb1aeefbd049db094fc9ad"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/golf_ball_impact/build.log",
+    "bytes": 404,
+    "sha256": "c8d52096b7e74d2e6eae8cc2a53a7bc81b2dea15d0332d763bf0765608c15f8c"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/golf_ball_impact/engine_stdout.log",
+    "bytes": 3064,
+    "sha256": "d2e8020d2a31bf212bfb70e0fac8ca0fadd71145dcff4d743bd941547d88a7d0"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/golf_ball_impact/history_conversion.log",
+    "bytes": 96,
+    "sha256": "57b43bfcd3c529d4eb3af8fac6097fe6a073166b4c45326615377b6a65963c84"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/golf_ball_impact/starter_stdout.log",
+    "bytes": 4010,
+    "sha256": "d1b13a1941e41dc59e4809c202f52f93066a6aee0871003792c038f8fe68151e"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/perforated_specimen/build.log",
+    "bytes": 404,
+    "sha256": "c8d52096b7e74d2e6eae8cc2a53a7bc81b2dea15d0332d763bf0765608c15f8c"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/perforated_specimen/engine_stdout.log",
+    "bytes": 3062,
+    "sha256": "c32876c421931e1a7f50ba0d399799e9f1aca9b3d607042c46fa43e0dc133c64"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/perforated_specimen/history_conversion.log",
+    "bytes": 96,
+    "sha256": "57b43bfcd3c529d4eb3af8fac6097fe6a073166b4c45326615377b6a65963c84"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/perforated_specimen/starter_stdout.log",
+    "bytes": 3540,
+    "sha256": "d0633dad5dc9ab3c9311784b4c9d1df02962b06c2660c65865d02fb9004ffd3a"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/wrong_metadata/rejection.log",
+    "bytes": 2416,
+    "sha256": "fa790129becd5a3dd833a05d000bd77ac5f273a4b5379202a7d77c49669ebbbf"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls/wrong_restart/rejection.log",
+    "bytes": 2262,
+    "sha256": "89247b5e4d6aec9f4f42179466d968b5389cec75bbdef060b9523e8609b9af9f"
+  },
+  {
+    "path": "examples/sympy_codegen/results/native_controls.json",
+    "bytes": 9127,
+    "sha256": "a70a766ad7f1723a4894a948fd049c76ad871956bdc1b35f0954e99c1f026dd7"
+  },
+  {
+    "path": "examples/sympy_codegen/results/unittest.log",
+    "bytes": 1686,
+    "sha256": "cff34d85187a90e9eaa15d6c21918dc6db2fbf2642a1cb68df0c74fa7e5904ad"
   },
   {
     "path": "examples/sympy_codegen/two_term_laurent.json",
@@ -430,9 +2220,24 @@
     "sha256": "363bcb86bfc4c228b12adb5792b9c7f9e68f5ce5a48d6dffd0b6656bd772b271"
   },
   {
-    "path": "examples/sympy_codegen/validation_summary.json",
-    "bytes": 11420,
-    "sha256": "b48d76f9b3d50ea1d0b18f786b80f362643ca97c5be933f6a857f9f6c7ba29be"
+    "path": "LICENSES/CANN-MIT.txt",
+    "bytes": 1076,
+    "sha256": "1cb34f0f1aa0d383613ad637c5d955f2191fc48db36b644fab0c9c266e2f8841"
+  },
+  {
+    "path": "LICENSES/OpenRadioss-AGPL-3.0.md",
+    "bytes": 34283,
+    "sha256": "ad858d53cae05eed9531ecd4c467440803acffe34c69de7b88e03affc5b6a1bd"
+  },
+  {
+    "path": "LICENSES/README.md",
+    "bytes": 873,
+    "sha256": "32da7102bf8fba3afe9da25961b42dfb29b9ac9d9cb96d7b348dff644937e9b4"
+  },
+  {
+    "path": "README.md",
+    "bytes": 5058,
+    "sha256": "3c025b9e9d9d326ee68cdd9ebaa4572e38f922d8810702135a02c0cd2a7a4b40"
   },
   {
     "path": "requirements.txt",
@@ -475,34 +2280,24 @@
     "sha256": "84fe3c424c5775cfcb4b04dbf8bf4eb5bc5844353ad612e7dd5456b35f16a633"
   },
   {
-    "path": "scripts/plot_heterogeneous_von_mises.py",
-    "bytes": 2872,
-    "sha256": "9b1ac5c4dac403bc475bdef75bba06a5eaaf0bd248b29fcd8d19ae49df0e0d57"
-  },
-  {
-    "path": "scripts/prepare_github_release.py",
-    "bytes": 3513,
-    "sha256": "60df8327a19b971ef4433465d94f80a3757ac52cd9e54e694c1f2511ac4ac66e"
-  },
-  {
     "path": "scripts/render_heterogeneous_mesh.py",
-    "bytes": 2321,
-    "sha256": "36a8dceb109c32b36fb5e24610dcccbc5bf69be5096ade25920a6a599edffe24"
+    "bytes": 2389,
+    "sha256": "f3e87e1afd3e6f8b6033b82df1bf3c884c7efd7075be36cd3275ff91d99dd158"
+  },
+  {
+    "path": "scripts/run_fe_suite.py",
+    "bytes": 3379,
+    "sha256": "7552666f4d93e33a0c26918f7121f943ae752caa96dcbdacfd28f01417b7a67e"
+  },
+  {
+    "path": "scripts/run_sympy_fe.py",
+    "bytes": 5186,
+    "sha256": "89477c5e2923d17c095de0ea8997423957c3882ef538e85560ae112f12a887b7"
   },
   {
     "path": "scripts/si_cann_convergence.py",
     "bytes": 4447,
     "sha256": "394f4a649e2efc633adfb339f99e70ba1715f46164de4a37f23ff8431a114534"
-  },
-  {
-    "path": "scripts/si_cann_loss_uniform.py",
-    "bytes": 3270,
-    "sha256": "87b8ffaacff6c119c21bb1c2e0fd6b8b2a93f4098f06deb8943a9b65fb815470"
-  },
-  {
-    "path": "scripts/si_cann_predictions_units.py",
-    "bytes": 986,
-    "sha256": "c84ddc133240d185f4028f9e69cb3e20dd4633897021a3e87cadbca35ae9428a"
   },
   {
     "path": "scripts/si_collect_convergence.py",
@@ -516,83 +2311,8 @@
   },
   {
     "path": "scripts/si_s7_panel_a.py",
-    "bytes": 1844,
-    "sha256": "fc68b4fc9fb2aa7a08d7fd60ae6dfa56b55e3c991e395aea30e88acf54686dae"
-  },
-  {
-    "path": "src/nn_invariant/README.md",
-    "bytes": 7851,
-    "sha256": "f6780acafb2da27e126930f8158565feabe2d838ba9fa82e875008a2bca7de9f"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/README.md",
-    "bytes": 9383,
-    "sha256": "6a665f2ff5bad9c7a6901aa2566bb062e83c4724a3feab404428bc72fc2074fe"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/evaluate_hall_of_fame.py",
-    "bytes": 6206,
-    "sha256": "267e2eb8195d9542cfff602d0cf7c36ebf76749d3116094726decfabde0dccd8"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/modules/__init__.py",
-    "bytes": 46,
-    "sha256": "fe38d90cdd729cb4dacfb35f7ad7b5fff78209e2a4af96370216a0fd90aafcea"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/modules/cli.py",
-    "bytes": 11133,
-    "sha256": "4c57f511318e4829d4226c419ef882b46031e343232b2836008397d2068ff4ed"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/modules/config.py",
-    "bytes": 1469,
-    "sha256": "8969089d5008e179b22b0046881575e2d19d2003429b54f6b7a937a5e85b081e"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/modules/experimental_prediction.py",
-    "bytes": 15989,
-    "sha256": "140a8df97abe4139777aad17e7969aec930ab7ae62b75f01aed04aa9cf6e1e5e"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/modules/exporting.py",
-    "bytes": 13557,
-    "sha256": "557904dfd523281e3039c5963c23b1482ece296d023818d6465d0879dc75928a"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/modules/fitting.py",
-    "bytes": 30878,
-    "sha256": "1cc8ffe6bb4c6975efd87d1924330d1efa046f8ae7cd6fd5c460eb537549d7d1"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/modules/material_package.py",
-    "bytes": 4688,
-    "sha256": "3a8d2b6a9934a35373e405b67f6714948eef1541442284449f23c0bf1421aed8"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/modules/pipeline.py",
-    "bytes": 1797,
-    "sha256": "12f587196ae7499118183b3435b3a7d3995e4415aab9707896b42288e5ae1f58"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/modules/plotting.py",
-    "bytes": 6618,
-    "sha256": "b3302365fda951a394f09a74dac756b8e08484d1b66d4bc787a82ef8da45a90b"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/modules/processes.py",
-    "bytes": 5953,
-    "sha256": "347d2aa927ebb9c9863630304d71c2d76a587bcd487758816b606ad910c9d12b"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/modules/simplification.py",
-    "bytes": 9081,
-    "sha256": "f32b04a90d72f8b8d20b3ef6dac0677c837481eb5f0a1fe8b35f77359bc3f5f4"
-  },
-  {
-    "path": "src/nn_invariant/Symbolic_Regression/nn_to_symbolic.py",
-    "bytes": 85,
-    "sha256": "6eebb382726cc0df92a6123980644b5ceea7f2067fe1deb2ddef157978b5495e"
+    "bytes": 1845,
+    "sha256": "ef14f10531d573ba2d61f27d83cdb2a7a0195e61d0cb1264262a2817584cc7b4"
   },
   {
     "path": "src/nn_invariant/activation_function.py",
@@ -660,19 +2380,19 @@
     "sha256": "f5449b71810c26811a945d3c4b5e64f982bfa28e25c07da02db575cc7c087f4f"
   },
   {
-    "path": "src/nn_invariant/run_all.sh",
-    "bytes": 11683,
-    "sha256": "dbec8cc2d9dabd558751fb17de0dd75e39dc882090783d6a60fe5f5125626a26"
+    "path": "src/nn_invariant/README.md",
+    "bytes": 1922,
+    "sha256": "8842f28c9d4377694843583b16eb0bcee85327e7cea8fd71aa85ac836e1f29fe"
   },
   {
     "path": "src/nn_invariant/run_symbolic.sh",
-    "bytes": 8504,
-    "sha256": "7097927b3bb3f2d41569af7d98ee9d9c1614fb601301613fbcafe6d8ce731739"
+    "bytes": 186,
+    "sha256": "0a949b5e6ab4a22142d6fcefea1212bc68b78cd75da800bb7cb7cc7986c8ef28"
   },
   {
     "path": "src/nn_invariant/run_train.sh",
-    "bytes": 5963,
-    "sha256": "53d47a8f9b31f14bf69ff78516642c7775a14a848fae7169ba255fe48568f2c5"
+    "bytes": 156,
+    "sha256": "cd50b723752844ab067a754f8971feb4e62b5a7bd42d9af937ac06a5d4142d19"
   },
   {
     "path": "src/nn_invariant/solver/network_invariant.py",
@@ -690,58 +2410,123 @@
     "sha256": "5eeeec594e468054440d6dbbb251e3a6523242c37e13d26983b84db48a74aa81"
   },
   {
+    "path": "src/nn_invariant/Symbolic_Regression/evaluate_hall_of_fame.py",
+    "bytes": 6206,
+    "sha256": "267e2eb8195d9542cfff602d0cf7c36ebf76749d3116094726decfabde0dccd8"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/modules/__init__.py",
+    "bytes": 46,
+    "sha256": "fe38d90cdd729cb4dacfb35f7ad7b5fff78209e2a4af96370216a0fd90aafcea"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/modules/cli.py",
+    "bytes": 11133,
+    "sha256": "4c57f511318e4829d4226c419ef882b46031e343232b2836008397d2068ff4ed"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/modules/config.py",
+    "bytes": 1469,
+    "sha256": "8969089d5008e179b22b0046881575e2d19d2003429b54f6b7a937a5e85b081e"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/modules/experimental_prediction.py",
+    "bytes": 15989,
+    "sha256": "140a8df97abe4139777aad17e7969aec930ab7ae62b75f01aed04aa9cf6e1e5e"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/modules/exporting.py",
+    "bytes": 13557,
+    "sha256": "557904dfd523281e3039c5963c23b1482ece296d023818d6465d0879dc75928a"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/modules/fitting.py",
+    "bytes": 30878,
+    "sha256": "1cc8ffe6bb4c6975efd87d1924330d1efa046f8ae7cd6fd5c460eb537549d7d1"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/modules/material_package.py",
+    "bytes": 4688,
+    "sha256": "3a8d2b6a9934a35373e405b67f6714948eef1541442284449f23c0bf1421aed8"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/modules/pipeline.py",
+    "bytes": 1797,
+    "sha256": "12f587196ae7499118183b3435b3a7d3995e4415aab9707896b42288e5ae1f58"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/modules/plotting.py",
+    "bytes": 6618,
+    "sha256": "b3302365fda951a394f09a74dac756b8e08484d1b66d4bc787a82ef8da45a90b"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/modules/processes.py",
+    "bytes": 5953,
+    "sha256": "347d2aa927ebb9c9863630304d71c2d76a587bcd487758816b606ad910c9d12b"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/modules/simplification.py",
+    "bytes": 9081,
+    "sha256": "f32b04a90d72f8b8d20b3ef6dac0677c837481eb5f0a1fe8b35f77359bc3f5f4"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/nn_to_symbolic.py",
+    "bytes": 85,
+    "sha256": "6eebb382726cc0df92a6123980644b5ceea7f2067fe1deb2ddef157978b5495e"
+  },
+  {
+    "path": "src/nn_invariant/Symbolic_Regression/README.md",
+    "bytes": 9383,
+    "sha256": "6a665f2ff5bad9c7a6901aa2566bb062e83c4724a3feab404428bc72fc2074fe"
+  },
+  {
     "path": "src/openradioss/README.md",
-    "bytes": 9993,
-    "sha256": "a71e6213bd93b199f5d89c6e01e596f5d05d1daaa76b113ca03b3082db6c5a4d"
-  },
-  {
-    "path": "src/openradioss/examples/nn_openradioss_config.json",
-    "bytes": 1647,
-    "sha256": "d2e05485afa39ebeaf2134044ca476771ced9db02f7b334a6411c72ea050839f"
-  },
-  {
-    "path": "src/openradioss/export_openradioss.py",
-    "bytes": 34999,
-    "sha256": "42a675c261a4175360cb95effe3a03fb5187274365aff2de86c4337dad00124c"
+    "bytes": 5898,
+    "sha256": "bbf27f7eeb4714ec7281240600aeb983b563ec87453629c512bfd5437bfd97d2"
   },
   {
     "path": "src/openradioss/requirements.txt",
-    "bytes": 47,
-    "sha256": "adcdc714a74356210735d110eb9b16ce9fba271d325bbaa60e4cf340d915bc42"
+    "bytes": 19,
+    "sha256": "aa368f43e2b009feddda790853cb40ec94591447b8fc5a1928e2256f9c812f8b"
+  },
+  {
+    "path": "src/openradioss/sympy_bundle.py",
+    "bytes": 6708,
+    "sha256": "793e42b5db5579f3c609fcf6cde3dc18dcbd95432a3fbfcecfd3370d36088866"
   },
   {
     "path": "src/openradioss/sympy_codegen.py",
-    "bytes": 23869,
-    "sha256": "ceda25768181bc244eaaf8a5e9b6f1807d7d69c15c2d8f18a8f8f997f9148d20"
+    "bytes": 23807,
+    "sha256": "5ef6ce07ca69b63ffc75efc98266f0e2b7772cf8d1ab6a051d3b99aef04adc33"
   },
   {
-    "path": "src/openradioss/userlib/README.md",
-    "bytes": 3966,
-    "sha256": "78aef2f3d86ede1687a7d0325a81da242fbe1cc4f5b9104762607301de6b1a9b"
-  },
-  {
-    "path": "src/openradioss/userlib/build.sh",
-    "bytes": 609,
-    "sha256": "52e5f3a6839ecb87ef2fa29a49c983c0a74860d53ff0a157aed86d1f59746e31"
-  },
-  {
-    "path": "src/openradioss/userlib/lecmuser01.f90",
-    "bytes": 10709,
-    "sha256": "be0d967acc3e889eaba9c114e95994d622dc0c7a324a38df3baa0af7cc38e339"
-  },
-  {
-    "path": "src/openradioss/userlib/luser01.f90",
-    "bytes": 7115,
-    "sha256": "7dfe897ea0456af3f81f70a179c897e131fec20a69705651543b097447d13884"
+    "path": "src/openradioss/templates/luser01.f90.in",
+    "bytes": 5893,
+    "sha256": "52ce81a8313e8fe738724168ea36c345f44c2a60fc50f775415ce71271a5f26a"
   },
   {
     "path": "tests/README.md",
-    "bytes": 1565,
-    "sha256": "3f14320c1b67517c0221524a2495e95d49e910b3660a1201a1523fcfc33fc091"
+    "bytes": 1905,
+    "sha256": "7ab1882f7688e106e8e4fb9272daa2bded3db392689a189a82c5b4e374edc9af"
+  },
+  {
+    "path": "tests/test_sympy_bundle.py",
+    "bytes": 3846,
+    "sha256": "e69f7fdb4be2b60488e9c7ebec44424257bb7c5b0d208981510f5ee762d9a4f0"
   },
   {
     "path": "tests/test_sympy_codegen.py",
-    "bytes": 10565,
-    "sha256": "8b85a3a0629b1304dc5f8eb728800d614f051240b52bd43967f5540a7c828803"
+    "bytes": 11605,
+    "sha256": "46f0b18d6dd00b2b454893470c245b719a31c8c54617dd4399f3bccddea45992"
+  },
+  {
+    "path": "tests/test_sympy_fe_timers.py",
+    "bytes": 1640,
+    "sha256": "a7c2dc9d58c6e3acbc5d750b9f7dc3217ff286378f135610f53c53a468f94d53"
+  },
+  {
+    "path": "VERIFICATION.md",
+    "bytes": 5110,
+    "sha256": "9c5e3dcb45ea84fbd01e65e658d84d7f204f236f4a448d883fcdbe9eadd17ebd"
   }
 ]

@@ -1,0 +1,72 @@
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenRadioss Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenRadioss Software                                               **
+** COPYRIGHT (C) 1986-2026 Altair Engineering, Inc.                   **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: FIG10_CANN_CSR  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     8
+ 20/11/2026
+     ANIMATION FILE: FIG10_CANN_CSRA001 WRITTEN
+     ANIMATION FILE: FIG10_CANN_CSRA002 WRITTEN
+     ANIMATION FILE: FIG10_CANN_CSRA003 WRITTEN
+     ANIMATION FILE: FIG10_CANN_CSRA004 WRITTEN
+     ANIMATION FILE: FIG10_CANN_CSRA005 WRITTEN
+     ANIMATION FILE: FIG10_CANN_CSRA006 WRITTEN
+     ANIMATION FILE: FIG10_CANN_CSRA007 WRITTEN
+     ANIMATION FILE: FIG10_CANN_CSRA008 WRITTEN
+     RESTART FILES: FIG10_CANN_CSR_0001_[0001-0001].rst WRITTEN
+     ANIMATION FILE: FIG10_CANN_CSRA009 WRITTEN
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .4798E+03 .4724E+02 .7928E+02 .4033E+02 .1353E+02 .4801E+02 .7412E+03
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .0000E+00     0.00 % 
+ CONTACT FORCES..............: .3668E+00     0.05 % 
+ ELEMENT FORCES..............: .4798E+03    64.73 % 
+ KINEMATIC COND..............: .4724E+02     6.37 % 
+ INTEGRATION.................: .7928E+02    10.70 % 
+ ASSEMBLING..................: .4801E+02     6.48 % 
+ OTHERS (including I/O)......: .8651E+02    11.67 % 
+ TOTAL.......................: .7412E+03   100.00 % 
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:       74 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:       74 MB
+ MINIMUM MEMORY PER PROCESSOR...............:       74 MB
+ AVERAGE MEMORY PER PROCESSOR...............:       74 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:          5 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:          3 MB
+ RESTART FILE SIZE .........................:          2 MB
+  
+ ELAPSED TIME     =         93.33 s
+                          0:01:33
+  
+     NORMAL TERMINATION      
+     TOTAL NUMBER OF CYCLES  :  200002

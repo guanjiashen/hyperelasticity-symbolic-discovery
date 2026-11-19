@@ -18,8 +18,8 @@ python src/openradioss/sympy_codegen.py \
 
 Both commands generate standalone double-precision Fortran and C kernels,
 a reproducibility record `model.json`, and an OpenRadioss `PACKAGE` adapter.
-The emitted `material.flat` is metadata for the generated energy, not a
-coefficient/exponent approximation. Copy it to the case directory and use
+The emitted `material.flat` contains the generated-model identity and
+reference constants. Copy it to the case directory and use
 the emitted `material_card.rad` as the material-card template. Density, bulk
 modulus and loading must be chosen for the actual physical application.
 
@@ -35,7 +35,7 @@ for **both Starter and Engine**, run Starter afresh with the matching generated
 metadata, then run Engine using that restart and the same library. A changed
 energy requires regeneration, rebuilding and a fresh Starter run. The
 generated Starter checks the full model SHA256; Engine checks the generated
-model's 64-bit restart identifier. An old table-backend restart cannot be used.
+model's 64-bit restart identifier. Always create a matching Starter restart.
 
 For standalone kernels, compile without OpenRadioss:
 
@@ -49,18 +49,7 @@ Fortran uses ordinary scalar reference arguments; C uses scalar input values
 and pointers for its outputs. Engine calls the gradient-only routine, so it
 does not evaluate forward energy or second derivatives at every point.
 
-`validation_summary.json` records the native-code and OpenRadioss checks.
-The native audit uses five model classes and 140 states per class for each
-language, with independently written energies and 80-digit numerical
-differentiation as the reference. The separate solver smoke uses the
-two-term law and an exponential/logarithmic test law; it does not rerun the
-entire historical structural-validation dataset. See `tests/README.md` for
-the portable native validation command.
-
-`timing_summary.json` reports nine fresh, balanced OpenRadioss runs for
-NN8, NN4x2 and the generated two-term gradient, using the same callback,
-mesh, 100 ns step and initial 0.0200 s interval. It contains individual
-trials, median/range statistics, timer definitions and numerical audits.
-The timing targets the generated gradient in the common callback rather
-than the separate generated adapter's model checks. It is independent
-of the full-ramp structural predictions made with the table backend.
+The independent compiled-code tests cover five expression classes with
+80-digit numerical differentiation. Full structural predictions and cost
+measurements are recorded in `../perforated_specimen`, `../golf_ball_impact`
+and `../neural_timing`. See `../../VERIFICATION.md` for the measured checks.

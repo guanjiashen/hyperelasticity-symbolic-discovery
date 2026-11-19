@@ -1,0 +1,105 @@
+{
+  "bulk_kappa": 33.20945143009221,
+  "canonical_energy": "839612827148933*I1**2/50000000000000000 - 5703700017998703*I1/(5000000000000000*I2**3) - 3657212939692181/150000000000000000",
+  "canonical_sympy_srepr": "Add(Mul(Rational(839612827148933, 50000000000000000), Pow(Symbol('I1', positive=True), Integer(2))), Mul(Integer(-1), Rational(5703700017998703, 5000000000000000), Symbol('I1', positive=True), Pow(Symbol('I2', positive=True), Integer(-3))), Rational(-3657212939692181, 150000000000000000))",
+  "cse": {
+    "sr_energy": {
+      "cse_temporaries": 0,
+      "symbolic_operations_after": 7,
+      "symbolic_operations_before": 10
+    },
+    "sr_gradient": {
+      "cse_temporaries": 1,
+      "symbolic_operations_after": 8,
+      "symbolic_operations_before": 10
+    },
+    "sr_hessian": {
+      "cse_temporaries": 1,
+      "symbolic_operations_after": 7,
+      "symbolic_operations_before": 9
+    }
+  },
+  "derivatives": {
+    "d2W_dI1I1": "839612827148933/25000000000000000",
+    "d2W_dI1I2": "17111100053996109/(5000000000000000*I2**4)",
+    "d2W_dI2I2": "-17111100053996109*I1/(1250000000000000*I2**5)",
+    "dW_dI1": "839612827148933*I1/25000000000000000 - 5703700017998703/(5000000000000000*I2**3)",
+    "dW_dI2": "17111100053996109*I1/(5000000000000000*I2**4)"
+  },
+  "domain_contract": "Caller must remain in the real, finite domain of the energy and required derivatives; sampled screening is not a proof.",
+  "floating_point": "double precision / C double",
+  "generated_file_sha256": {
+    "build.sh": "3896537ddcb084ef53e49f21378beb5bfbba8d9d6b8498eaf09fc3a295ccf9ef",
+    "lecmuser01.f90": "6f892b1cef15171194bdc6706a0eb4741097f042471d51cc150f52a9e9c1cb6f",
+    "luser01.f90": "aa92629c360463f6f2680fe83d1dcb872eaf4d61a60cecfebf819ad6654ee39e",
+    "material.flat": "d9aa2172339f2e257f78fcc0084c8a633d3f69a3de7773dfff975f6f6a21d105",
+    "material_card.rad": "4928b585bc5ec14186d49fe7f12f34141963e5d4f8460ad8203677d0ff6835ec",
+    "sr_generated.c": "56432e251d347e0c4eab04e5f2fcfb1eb75b70200634cbcbd406421d7e0151c5",
+    "sr_generated.f90": "c26182adb385228a05f14ebe01fb8fdaab8f27beb421416fc49009100c27951c",
+    "sr_generated.h": "b77cce3e1ac558e83ace4d41a631c7c7b6f917c39a8e86ef300389ea8fc994a2"
+  },
+  "generation_options": {
+    "coefficient_digits": 17,
+    "cse_optimizations": "basic",
+    "cse_order": "canonical",
+    "languages": [
+      "fortran",
+      "c"
+    ],
+    "maximum_absolute_power_exponent": 1000,
+    "shared_negative_integer_power_reciprocals": true
+  },
+  "generator_sha256": "39a3c242fd8546046b615fbdd4bf5a73e9c10a549f59aada154258576a6c8901",
+  "hessian_generated": true,
+  "initial_shear_modulus": 0.37050559756755735,
+  "model_sha256": "a9bf4daf7c2a48df589668d4d0b18afa560112d2c101ae708d1e204c04929946",
+  "openradioss_adapter": true,
+  "parameters": {
+    "a": 0.01679225654297866,
+    "b": 1.1407400035997406
+  },
+  "poisson_ratio": 0.495,
+  "reference_state": {
+    "I1": 3,
+    "I2": 3,
+    "energy": 0
+  },
+  "restart_model_id_words": [
+    2847886767,
+    2083145951
+  ],
+  "rmse": 0.0,
+  "sampled_validation": {
+    "all_sampled_values_finite_real": true,
+    "domain": {
+      "I1": [
+        3.0,
+        20.0
+      ],
+      "I2": [
+        3.0,
+        40.0
+      ]
+    },
+    "grid_per_axis": 17,
+    "grid_points": 289,
+    "reference_state": [
+      3.0,
+      3.0
+    ],
+    "scope": "Finite sampled screening, not a domain-wide admissibility or stability proof."
+  },
+  "schema": "sr_sympy_codegen_v1",
+  "source_expression": "a*(I1**2-9)-b*(I1/I2**3-1/9)",
+  "supported_operators": [
+    "+",
+    "-",
+    "*",
+    "/",
+    "fixed real powers",
+    "exp",
+    "log",
+    "sqrt"
+  ],
+  "sympy_version": "1.14.0"
+}

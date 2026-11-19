@@ -13,6 +13,7 @@ import ctypes
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import random
 import shutil
@@ -125,6 +126,23 @@ def points():
 
 
 class ParserAndGenerationTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('bash'), 'bash required')
+    def test_build_rejects_sdk_compiler_error_even_with_zero_exit_status(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            output=root/'generated'
+            generate_model(configuration('0.1*(I1-3)+0.02*(I2-3)'),output,openradioss=True)
+            sdk=root/'solver/tools/userlib/userlib_sdk/userlib_sdk/linux64_gfortran'
+            sdk.mkdir(parents=True)
+            script=sdk/'build_userlib.bash'
+            script.write_text('#!/usr/bin/env bash\necho "Error: invalid Fortran source"\nprintf stub > libraduser_sympy.so\nexit 0\n')
+            script.chmod(0o755)
+            result=subprocess.run(['bash','build.sh'],cwd=output,
+                                  env=dict(os.environ,OPENRADIOSS_ROOT=str(root/'solver')),
+                                  capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertFalse((output/'libraduser_sympy.so').exists())
+
     def test_rejects_unsupported_or_unsafe_input(self):
         invalid = ["__import__('os').system('echo unsafe')", "I1.__class__",
                    "I1[0]", "[I1][0]", "sin(I1)", "I3+I1", "I1**I2",

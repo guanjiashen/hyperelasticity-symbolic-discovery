@@ -1,0 +1,17 @@
+{
+  "case": "perforated",
+  "model": "two_term",
+  "mesh": "fine",
+  "name": "FIG10_CANN_CSR",
+  "work": "/home/guanjs/codex_runs/sympy_full_fe_20261119/perforated/two_term/fine",
+  "archive": "/mnt/c/Users/14278/Desktop/\u4e2a\u4eba\u8d44\u6599/work/Hyperelasticity-SR-new/simulation/sympy_full_fe_20261119/perforated/two_term/fine",
+  "library": "/home/guanjs/codex_runs/sympy_full_fe_20261119/generated/two_term/libraduser_sympy.so",
+  "threads": 4,
+  "cpus": "3-6",
+  "end_time_s": 0.18,
+  "model_sha256": "a9bf4daf7c2a48df589668d4d0b18afa560112d2c101ae708d1e204c04929946",
+  "reference_shear_mpa": 0.37050559756755735,
+  "bulk_mpa": 33.20945143009221,
+  "migration_source": "Fixed two-term energy in manuscript",
+  "geometry_bc_unchanged_sha256": "37ea813553f4e0172b1371bfba48402ed80a41375b6953eebfede15c7e918c86"
+}

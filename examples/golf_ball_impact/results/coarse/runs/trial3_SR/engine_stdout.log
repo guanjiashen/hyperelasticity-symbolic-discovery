@@ -1,0 +1,104 @@
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenRadioss Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                    Linux 64 bits, GNU compiler                     **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenRadioss Software                                               **
+** COPYRIGHT (C) 1986-2026 Altair Engineering, Inc.                   **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ ROOT: SR_COARSE_SCALED  RESTART: 0001
+ NUMBER OF HMPP PROCESSES     4
+ 19/11/2026
+     ANIMATION FILE: SR_COARSE_SCALEDA001 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA002 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA003 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA004 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA005 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA006 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA007 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA008 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA009 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA010 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA011 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA012 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA013 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA014 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA015 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA016 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA017 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA018 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA019 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA020 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA021 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA022 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA023 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA024 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA025 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA026 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA027 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA028 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA029 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA030 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA031 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA032 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA033 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA034 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA035 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA036 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA037 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA038 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA039 WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA040 WRITTEN
+     RESTART FILES: SR_COARSE_SCALED_0001_[0001-0001].rst WRITTEN
+     ANIMATION FILE: SR_COARSE_SCALEDA041 WRITTEN
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  CONTSORT  CONTFOR   ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .9972E+01 .3313E+01 .9697E+03 .5516E+01 .1297E+02 .4609E+01 .2905E+01 .1129E+03 .1132E+04
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .9972E+01     0.88 % 
+ CONTACT FORCES..............: .3313E+01     0.29 % 
+ ELEMENT FORCES..............: .9697E+03    85.63 % 
+ KINEMATIC COND..............: .5516E+01     0.49 % 
+ INTEGRATION.................: .1297E+02     1.15 % 
+ ASSEMBLING..................: .1129E+03     9.96 % 
+ OTHERS (including I/O)......: .1813E+02     1.60 % 
+ TOTAL.......................: .1132E+04   100.00 % 
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:      171 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:      171 MB
+ MINIMUM MEMORY PER PROCESSOR...............:      171 MB
+ AVERAGE MEMORY PER PROCESSOR...............:      171 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:        241 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:        210 MB
+ RESTART FILE SIZE .........................:         31 MB
+  
+ ELAPSED TIME     =        284.34 s
+                          0:04:44
+  
+     NORMAL TERMINATION      
+     TOTAL NUMBER OF CYCLES  :   40002

@@ -1,0 +1,361 @@
+{
+  "mesh": "coarse",
+  "results": [
+    {
+      "source": "AB_COARSE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 2.352,
+        "contact_forces": 0.7824,
+        "element_forces": 238.8,
+        "kinematic_conditions": 1.3,
+        "integration": 3.09,
+        "io": 1.448,
+        "t0": 0.8483,
+        "assembling": 25.98,
+        "resol": 277.0,
+        "other_within_resol_by_difference": 2.3992999999999824,
+        "engine": 277.02,
+        "outside_resol_by_difference": 0.01999999999998181
+      },
+      "cpu_user_s": {
+        "contact_sorting": 9.503,
+        "contact_forces": 3.184,
+        "element_forces": 955.4,
+        "kinematic_conditions": 5.135,
+        "integration": 11.8,
+        "io": 3.78,
+        "t0": 2.857,
+        "assembling": 103.3,
+        "resol": 1104.0,
+        "other_within_resol_by_difference": 9.04099999999994
+      },
+      "engine_ms_per_cycle": 6.925153742312884,
+      "element_wall_ms_per_cycle": 5.969701514924254,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8476501104468959,
+      "normal_termination": true,
+      "model": "AB",
+      "mesh": "coarse",
+      "trial": 1,
+      "engine_wall_s": 277.02,
+      "element_wall_s": 238.8,
+      "element_cpu_user_s": 955.4
+    },
+    {
+      "source": "SR_COARSE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 2.452,
+        "contact_forces": 0.7902,
+        "element_forces": 240.8,
+        "kinematic_conditions": 1.344,
+        "integration": 3.201,
+        "io": 1.493,
+        "t0": 0.8796,
+        "assembling": 27.07,
+        "resol": 280.5,
+        "other_within_resol_by_difference": 2.470199999999977,
+        "engine": 280.59,
+        "outside_resol_by_difference": 0.08999999999997499
+      },
+      "cpu_user_s": {
+        "contact_sorting": 9.281,
+        "contact_forces": 3.131,
+        "element_forces": 963.3,
+        "kinematic_conditions": 5.665,
+        "integration": 12.84,
+        "io": 4.008,
+        "t0": 3.073,
+        "assembling": 107.1,
+        "resol": 1118.0,
+        "other_within_resol_by_difference": 9.60200000000009
+      },
+      "engine_ms_per_cycle": 7.014399280035998,
+      "element_wall_ms_per_cycle": 6.019699015049247,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8061402854672051,
+      "normal_termination": true,
+      "model": "SR",
+      "mesh": "coarse",
+      "trial": 1,
+      "engine_wall_s": 280.59,
+      "element_wall_s": 240.8,
+      "element_cpu_user_s": 963.3
+    },
+    {
+      "source": "SR_COARSE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 2.404,
+        "contact_forces": 0.7883,
+        "element_forces": 240.6,
+        "kinematic_conditions": 1.333,
+        "integration": 3.171,
+        "io": 1.473,
+        "t0": 0.8602,
+        "assembling": 27.15,
+        "resol": 280.2,
+        "other_within_resol_by_difference": 2.420500000000004,
+        "engine": 280.29,
+        "outside_resol_by_difference": 0.09000000000003183
+      },
+      "cpu_user_s": {
+        "contact_sorting": 9.953,
+        "contact_forces": 3.387,
+        "element_forces": 961.2,
+        "kinematic_conditions": 5.598,
+        "integration": 12.75,
+        "io": 3.803,
+        "t0": 2.696,
+        "assembling": 107.9,
+        "resol": 1117.0,
+        "other_within_resol_by_difference": 9.712999999999965
+      },
+      "engine_ms_per_cycle": 7.006899655017249,
+      "element_wall_ms_per_cycle": 6.014699265036748,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8061402854672051,
+      "normal_termination": true,
+      "model": "SR",
+      "mesh": "coarse",
+      "trial": 2,
+      "engine_wall_s": 280.29,
+      "element_wall_s": 240.6,
+      "element_cpu_user_s": 961.2
+    },
+    {
+      "source": "AB_COARSE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 2.395,
+        "contact_forces": 0.7986,
+        "element_forces": 241.5,
+        "kinematic_conditions": 1.314,
+        "integration": 3.167,
+        "io": 1.446,
+        "t0": 0.8628,
+        "assembling": 27.12,
+        "resol": 281.1,
+        "other_within_resol_by_difference": 2.496600000000001,
+        "engine": 281.14,
+        "outside_resol_by_difference": 0.03999999999996362
+      },
+      "cpu_user_s": {
+        "contact_sorting": 8.99,
+        "contact_forces": 3.379,
+        "element_forces": 966.2,
+        "kinematic_conditions": 5.619,
+        "integration": 12.44,
+        "io": 3.99,
+        "t0": 2.801,
+        "assembling": 108.7,
+        "resol": 1121.0,
+        "other_within_resol_by_difference": 8.880999999999858
+      },
+      "engine_ms_per_cycle": 7.028148592570371,
+      "element_wall_ms_per_cycle": 6.037198140092995,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8476501104468959,
+      "normal_termination": true,
+      "model": "AB",
+      "mesh": "coarse",
+      "trial": 2,
+      "engine_wall_s": 281.14,
+      "element_wall_s": 241.5,
+      "element_cpu_user_s": 966.2
+    },
+    {
+      "source": "AB_COARSE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 2.486,
+        "contact_forces": 0.8231,
+        "element_forces": 244.1,
+        "kinematic_conditions": 1.366,
+        "integration": 3.195,
+        "io": 1.522,
+        "t0": 0.8854,
+        "assembling": 28.27,
+        "resol": 285.2,
+        "other_within_resol_by_difference": 2.552500000000009,
+        "engine": 285.22,
+        "outside_resol_by_difference": 0.020000000000038654
+      },
+      "cpu_user_s": {
+        "contact_sorting": 10.24,
+        "contact_forces": 3.12,
+        "element_forces": 976.7,
+        "kinematic_conditions": 5.617,
+        "integration": 12.16,
+        "io": 4.416,
+        "t0": 3.219,
+        "assembling": 111.7,
+        "resol": 1137.0,
+        "other_within_resol_by_difference": 9.827999999999975
+      },
+      "engine_ms_per_cycle": 7.130143492825359,
+      "element_wall_ms_per_cycle": 6.102194890255487,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8476501104468959,
+      "normal_termination": true,
+      "model": "AB",
+      "mesh": "coarse",
+      "trial": 3,
+      "engine_wall_s": 285.22,
+      "element_wall_s": 244.1,
+      "element_cpu_user_s": 976.7
+    },
+    {
+      "source": "SR_COARSE_SCALED_0001.out",
+      "threads": 4,
+      "cycles": 40002,
+      "wall_s": {
+        "contact_sorting": 2.511,
+        "contact_forces": 0.8084,
+        "element_forces": 243.3,
+        "kinematic_conditions": 1.367,
+        "integration": 3.206,
+        "io": 1.526,
+        "t0": 0.8968,
+        "assembling": 28.15,
+        "resol": 284.3,
+        "other_within_resol_by_difference": 2.5348000000000184,
+        "engine": 284.34,
+        "outside_resol_by_difference": 0.03999999999996362
+      },
+      "cpu_user_s": {
+        "contact_sorting": 9.972,
+        "contact_forces": 3.313,
+        "element_forces": 969.7,
+        "kinematic_conditions": 5.516,
+        "integration": 12.97,
+        "io": 4.609,
+        "t0": 2.905,
+        "assembling": 112.9,
+        "resol": 1132.0,
+        "other_within_resol_by_difference": 10.115000000000009
+      },
+      "engine_ms_per_cycle": 7.108144592770362,
+      "element_wall_ms_per_cycle": 6.082195890205489,
+      "sampled_dt_ns_range": [
+        25.0,
+        25.0
+      ],
+      "last_logged_time_ms": 1.0,
+      "initial_energy_J": 103.2623,
+      "max_abs_energy_with_contact_drift_percent": 0.8061402854672051,
+      "normal_termination": true,
+      "model": "SR",
+      "mesh": "coarse",
+      "trial": 3,
+      "engine_wall_s": 284.34,
+      "element_wall_s": 243.3,
+      "element_cpu_user_s": 969.7
+    }
+  ],
+  "summary": {
+    "engine_wall_s": {
+      "AB": {
+        "median": 281.14,
+        "min": 277.02,
+        "max": 285.22,
+        "values": [
+          277.02,
+          281.14,
+          285.22
+        ]
+      },
+      "SR": {
+        "median": 280.59,
+        "min": 280.29,
+        "max": 284.34,
+        "values": [
+          280.59,
+          280.29,
+          284.34
+        ]
+      },
+      "SR_time_reduction_percent": 0.19563206943160605
+    },
+    "element_wall_s": {
+      "AB": {
+        "median": 241.5,
+        "min": 238.8,
+        "max": 244.1,
+        "values": [
+          238.8,
+          241.5,
+          244.1
+        ]
+      },
+      "SR": {
+        "median": 240.8,
+        "min": 240.6,
+        "max": 243.3,
+        "values": [
+          240.8,
+          240.6,
+          243.3
+        ]
+      },
+      "SR_time_reduction_percent": 0.28985507246376274
+    },
+    "element_cpu_user_s": {
+      "AB": {
+        "median": 966.2,
+        "min": 955.4,
+        "max": 976.7,
+        "values": [
+          955.4,
+          966.2,
+          976.7
+        ]
+      },
+      "SR": {
+        "median": 963.3,
+        "min": 961.2,
+        "max": 969.7,
+        "values": [
+          963.3,
+          961.2,
+          969.7
+        ]
+      },
+      "SR_time_reduction_percent": 0.3001448975367471
+    }
+  },
+  "implementation": "SymPy-generated multi-material USER01 libraries",
+  "trials": 3,
+  "dt_s": 2.5e-08
+}

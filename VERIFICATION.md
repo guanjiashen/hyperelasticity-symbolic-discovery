@@ -1,73 +1,92 @@
 # Verification record
 
-## SymPy generator validation (2026-11-18)
+## Generated constitutive implementation
 
-The new expression-to-code path has independent validation in addition to
-the historical snapshot checks below. Six unittest cases passed, including
-actual C/Fortran compilation and concurrent calls, parser rejection, package
-input, reproducible generation and output-directory reuse. Five model classes at 140 states per
-class were compared with independently written energies and 80-digit
-`mpmath` numerical differentiation. The largest error over energy, gradient
-and Hessian, scaled by `max(1, abs(reference))`, was
-`4.4390957206082455e-16` for both languages.
+Eleven unittest cases passed on Linux/WSL, including actual C/Fortran
+compilation, independent high-precision differentiation, concurrent calls,
+parser rejection, reproducible output, safe regeneration, multi-material
+gradients, rejection of an SDK stub after a compiler error, and phase-timer
+parsing with and without contact columns.
 
-Fresh OpenRadioss Starter/Engine smoke runs of the new two-term Laurent law
-and a separate exponential/logarithmic law terminated normally at 0.2 ms
-with a 100 ns step (2,001 cycles; 2,962 elements; two threads). Wrong-model
-metadata and cross-model restart controls both failed with exit status 1.
-These are implementation checks, not a new full structural-prediction
-validation or proof of material stability. Summary values and environment
-versions are in `examples/sympy_codegen/validation_summary.json`.
+Five general expression classes were checked at 140 states each in both
+languages against independent 80-digit energies. The maximum error scaled
+by max(1, abs(reference)) was 4.439095720608245e-16.
+All six frozen FE energies were additionally checked at 128 states each
+through their actual compiled material libraries. The largest scaled gradient
+error was 2.220446049250313e-16.
 
-Nine new fixed-step Engine runs compare the generated two-term gradient
-with the two retained neural evaluators in the same callback. All runs
-terminate normally after 200,002 cycles at 100 ns through 0.0200 s; no
-printed added mass is present. At the 200 positive-cycle printed states,
-the generated SR implementation reproduces the previous implementation
-of the same energy exactly. The current generator also reproduces the
-timed Fortran kernel byte-for-byte after the output-lifecycle fix.
-Individual runs, controls and timer definitions are recorded in
-`examples/sympy_codegen/timing_summary.json`.
+Fresh public-entrypoint smoke runs for the perforated specimen and two-material
+golf ball terminated normally. An independent exponential/logarithmic material
+also terminated normally. Four negative controls rejected wrong-model metadata
+and cross-model restarts in both single- and multi-material libraries.
+Detailed results and compiler versions are in
+`examples/sympy_codegen/results/`.
 
-The following notes describe the archived release and its remaining limits.
+## Complete perforated-specimen reruns
 
-## Initial publication checks (2026-10-08)
+Both the two-term and five-term energies were regenerated with SymPy, compiled,
+initialized with new matching Starter restarts, and run to 0.180 s on both
+meshes. All four terminated normally, preserving geometry, boundary conditions,
+loading and automatic stable-step control without mass scaling. At the selected
+saved states all reconstructed element volume ratios are positive.
 
-Performed against the curated source layout using the existing WSL Python
-environment (not a newly installed clean environment):
+| Model | Coarse path RMSE | Fine path RMSE | Coarse estimated 20 N RMSE | Fine estimated 20 N RMSE |
+| --- | ---: | ---: | ---: | ---: |
+| two_term | 0.06315348 | 0.08511714 | 0.06319495 | 0.08986346 |
+| five_term | 0.04816160 | 0.06394542 | 0.04872011 | 0.06669562 |
 
-- All 59 Python source files parsed successfully.
-- Neural-training `main.py --help` imported and completed successfully.
-- Exporting the frozen Meunier material package produced the expected
-  six-term polynomial (five nonconstant terms), reference shear modulus
-  0.3332051983 MPa and bulk modulus 33.20945143 MPa.
-- The relocated single-thread material-point audit completed successfully,
-  including million-point derivative comparisons and 20,000 pointwise calls.
+All comparisons use the same 28 supported experimental positions. Sampling
+never crosses holes. The force-interpolated values are load-matching estimates.
+Native logs, histories, selected/adjacent fields (gzip-compressed), input cards,
+pointwise errors, path profiles and signed-J checks are under
+`examples/perforated_specimen/results/`.
 
-The underlying coarse and refined Meunier ball-impact analyses terminated
-normally before preparation of this publication. Their frozen history and
-QA tables are included; the entire simulation was not rerun from a clean
-checkout for this upload.
+## Complete golf-ball reruns and timings
 
-Dependency pinning, clean-environment full discovery, historical plotting
-path adaptation and complete solver workflows remain to be validated.
-No DOI or validated version release is claimed by this source/data upload.
+AB and SR each use a generated two-material library for core and cover.
+Twelve full 1 ms simulations cover both meshes in three serial paired rounds
+(AB/SR, SR/AB, AB/SR), with four bound threads. All terminate normally after
+40,002 cycles, with a 25 ns ceiling, the original nodal stability check and no
+mass scaling. The exact timed Fortran sources and model metadata are retained.
+Response/field figures use trial 1; timing statistics use all three trials.
+The exact trial-1 Starter/Engine input cards are retained; repeated trials
+use identical input-card hashes for the same mesh/model.
 
-## Directory consolidation (2026-10-08)
+| Mesh | AB Engine median (s) | SR Engine median (s) | SR change (%) | AB element CPU median (s) | SR element CPU median (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| coarse | 281.14 | 280.59 | -0.20 | 966.20 | 963.30 |
+| fine | 576.52 | 577.21 | +0.12 | 2028.00 | 2035.00 |
 
-The top-level source/data layout was consolidated into `src`, `data`,
-`examples`, `scripts`, and `LICENSES`. OpenRadioss integration is under
-`src/openradioss`; the material-point audit is under `examples/material_point`.
-Frozen figure tables are under `data/figure_data`. The duplicate Meunier
-model files were verified byte-for-byte against the canonical files in
-`examples/figure10_cann_csr/nn_cache/output` before removal.
-Repository references and figure-data input paths were updated. Full
-clean-environment discovery and solver validation remain outstanding.
+Engine and element-force wall times are distinct. CPU user time accumulates
+across threads. Native logs, histories, complete trial statistics, response
+metrics and sampled signed-J checks are in `examples/golf_ball_impact/results/`.
+The three response-history arrays are identical for every mesh/model pair;
+all sampled signed Jacobians are positive. The public golf postprocessor was
+used to produce these metrics and manuscript figures. The public perforated
+postprocessor independently reproduced all archived numerical metrics exactly.
 
-Validation of the consolidated layout used the existing WSL environment:
+## Neural cost comparison
 
-- All 59 Python sources parsed successfully.
-- Training and exporter help entry points completed.
-- Exporting the canonical material package reproduced material.flat byte-for-byte.
-- Figure 2, Figure 3 and SI convergence plotting scripts read the relocated
-  tables and rendered successfully to a temporary output directory.
+Nine serial fresh runs compare NN8, NN4x2 and generated two-term SR in three
+balanced cyclic rounds. All terminate normally after 200,002 cycles through
+the initial 0.020 s with a 100 ns ceiling and no printed added mass. All use
+the generated-only shared callback, including the restart-identity check,
+a common fresh undeformed Starter restart and a common wave-speed prescription.
+The neural gradients retain their original weights. This shared initial-state
+identity is a controlled timing convention, not an assertion that the neural
+energies equal the symbolic energy.
+
+Independent 60-digit checks at 128 states per model verify the actual native
+gradients. Individual errors and source/library hashes are in
+`examples/neural_timing/results/preparation_audit.json`. Timings do not
+establish full-history neural stability or structural prediction accuracy.
+
+## Scope and reproduction
+
+OpenRadioss-latest-20251211, its GNU Fortran user-library SDK, Linux/WSL and an
+Intel Core Ultra 5 235 were used. Scientific expressions, geometry and loads
+are frozen; timings remain hardware-dependent. New model files require
+regeneration, compilation and matching Starter restarts. The public run
+entry points have been exercised with fresh short solver runs. Full discovery
+was not repeated in a newly installed Python/Julia environment. Sampled
+numerical checks do not prove global material stability or mesh convergence.
