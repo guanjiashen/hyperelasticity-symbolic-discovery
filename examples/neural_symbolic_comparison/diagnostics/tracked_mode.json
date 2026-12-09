@@ -1,0 +1,245 @@
+[
+  {
+    "increment": 128,
+    "update": 1,
+    "time_s": 0.11520000000000008,
+    "effective_min_eigenvalue_N_per_mm": -0.5726846539669906,
+    "acceleration_effective_min_eigenvalue_tonne": -1.159686424283156e-07,
+    "rayleigh_of_first_negative_mode_N_per_mm": -0.5726846539669921,
+    "first_negative_mode_residual_projection_N": -0.10656323865178698,
+    "first_negative_mode_correction_projection_mm": 0.1860766442991314,
+    "correction_norm_mm": 0.21710735158538041,
+    "newton_residual_norm_N": 0.7048829976140126,
+    "mode_eigenpair_residual_norm_N_per_mm": 3.760613741434957e-14,
+    "overlap_with_first_negative_mode": 1.0,
+    "overlap_with_correction": 0.8570720564750394,
+    "projection_of_residual_N": 0.10656323865178698,
+    "element_5868_nodes": [
+      1303,
+      1302,
+      2391,
+      448,
+      447,
+      1779
+    ],
+    "element_5868_mode_squared_norm_fraction": 0.6283822671567049,
+    "mode_top_equations": [
+      {
+        "node": 1303,
+        "dof": 2,
+        "component": 0.4523682348161321
+      },
+      {
+        "node": 1302,
+        "dof": 2,
+        "component": -0.40099345428126715
+      },
+      {
+        "node": 227,
+        "dof": 2,
+        "component": 0.34727063655413276
+      },
+      {
+        "node": 448,
+        "dof": 2,
+        "component": 0.3472706365495253
+      },
+      {
+        "node": 226,
+        "dof": 2,
+        "component": -0.3204753434268162
+      },
+      {
+        "node": 447,
+        "dof": 2,
+        "component": -0.32047534342357364
+      },
+      {
+        "node": 1301,
+        "dof": 2,
+        "component": -0.12792219464264568
+      },
+      {
+        "node": 2391,
+        "dof": 1,
+        "component": -0.10904909222132075
+      },
+      {
+        "node": 225,
+        "dof": 2,
+        "component": -0.10390746541313003
+      },
+      {
+        "node": 446,
+        "dof": 2,
+        "component": -0.10390746541247858
+      }
+    ]
+  },
+  {
+    "increment": 128,
+    "update": 2,
+    "time_s": 0.11520000000000008,
+    "effective_min_eigenvalue_N_per_mm": -0.15811508726874404,
+    "acceleration_effective_min_eigenvalue_tonne": -3.2018305171920666e-08,
+    "rayleigh_of_first_negative_mode_N_per_mm": -0.1261121708788841,
+    "first_negative_mode_residual_projection_N": -0.03836289391095065,
+    "first_negative_mode_correction_projection_mm": 0.1999127080454756,
+    "correction_norm_mm": 0.24697736219260671,
+    "newton_residual_norm_N": 0.10151565322893912,
+    "mode_eigenpair_residual_norm_N_per_mm": 7.779245583035796e-14,
+    "overlap_with_first_negative_mode": 0.9792861829454713,
+    "overlap_with_correction": 0.8937226800431471,
+    "projection_of_residual_N": 0.034900627796526716,
+    "element_5868_nodes": [
+      1303,
+      1302,
+      2391,
+      448,
+      447,
+      1779
+    ],
+    "element_5868_mode_squared_norm_fraction": 0.5357968613984084,
+    "mode_top_equations": [
+      {
+        "node": 1303,
+        "dof": 2,
+        "component": 0.39376871386463963
+      },
+      {
+        "node": 448,
+        "dof": 2,
+        "component": 0.3563551286546466
+      },
+      {
+        "node": 227,
+        "dof": 2,
+        "component": 0.3563551286507872
+      },
+      {
+        "node": 1302,
+        "dof": 2,
+        "component": -0.3414979493193852
+      },
+      {
+        "node": 447,
+        "dof": 2,
+        "component": -0.31226557537418653
+      },
+      {
+        "node": 226,
+        "dof": 2,
+        "component": -0.3122655753711978
+      },
+      {
+        "node": 1301,
+        "dof": 2,
+        "component": -0.14871635293435959
+      },
+      {
+        "node": 446,
+        "dof": 2,
+        "component": -0.13969002414800993
+      },
+      {
+        "node": 225,
+        "dof": 2,
+        "component": -0.13969002414725118
+      },
+      {
+        "node": 2261,
+        "dof": 2,
+        "component": 0.11332204912038862
+      }
+    ]
+  },
+  {
+    "increment": 128,
+    "update": 3,
+    "time_s": 0.11520000000000008,
+    "effective_min_eigenvalue_N_per_mm": 0.007008757276255082,
+    "acceleration_effective_min_eigenvalue_tonne": 1.419273348441654e-09,
+    "rayleigh_of_first_negative_mode_N_per_mm": 0.20509646891142502,
+    "first_negative_mode_residual_projection_N": -0.029939163548923557,
+    "first_negative_mode_correction_projection_mm": -0.32895098220988306,
+    "correction_norm_mm": 0.4064799346948119,
+    "newton_residual_norm_N": 0.0737296248488349
+  },
+  {
+    "increment": 128,
+    "update": 4,
+    "time_s": 0.11520000000000008,
+    "effective_min_eigenvalue_N_per_mm": -0.41536664923284733,
+    "acceleration_effective_min_eigenvalue_tonne": -8.411174646965158e-08,
+    "rayleigh_of_first_negative_mode_N_per_mm": -0.411914903655225,
+    "first_negative_mode_residual_projection_N": -0.07819091917265572,
+    "first_negative_mode_correction_projection_mm": 0.17950671231964324,
+    "correction_norm_mm": 0.22195657884248707,
+    "newton_residual_norm_N": 0.18989184116142918,
+    "mode_eigenpair_residual_norm_N_per_mm": 3.7568342741813783e-14,
+    "overlap_with_first_negative_mode": 0.9987079066147603,
+    "overlap_with_correction": 0.8297467061966008,
+    "projection_of_residual_N": 0.07649713714915068,
+    "element_5868_nodes": [
+      1303,
+      1302,
+      2391,
+      448,
+      447,
+      1779
+    ],
+    "element_5868_mode_squared_norm_fraction": 0.6051051245978702,
+    "mode_top_equations": [
+      {
+        "node": 1303,
+        "dof": 2,
+        "component": 0.43606030911464505
+      },
+      {
+        "node": 1302,
+        "dof": 2,
+        "component": -0.3843551186058341
+      },
+      {
+        "node": 227,
+        "dof": 2,
+        "component": 0.3533182696436601
+      },
+      {
+        "node": 448,
+        "dof": 2,
+        "component": 0.3533182696430506
+      },
+      {
+        "node": 226,
+        "dof": 2,
+        "component": -0.32120423669571696
+      },
+      {
+        "node": 447,
+        "dof": 2,
+        "component": -0.32120423669522297
+      },
+      {
+        "node": 1301,
+        "dof": 2,
+        "component": -0.13412161635595074
+      },
+      {
+        "node": 225,
+        "dof": 2,
+        "component": -0.11441355390807884
+      },
+      {
+        "node": 446,
+        "dof": 2,
+        "component": -0.11441355390796905
+      },
+      {
+        "node": 2391,
+        "dof": 1,
+        "component": -0.10909485866689328
+      }
+    ]
+  }
+]

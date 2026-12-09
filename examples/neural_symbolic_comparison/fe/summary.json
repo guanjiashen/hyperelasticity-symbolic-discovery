@@ -1,0 +1,101 @@
+{
+  "mesh": {
+    "element_type": "C3D6",
+    "elements": 2962,
+    "nodes": 2589,
+    "layers_through_thickness": 2
+  },
+  "controls": {
+    "time_step_s": 0.0009,
+    "duration_s": 0.18,
+    "density_tonne_mm3": 1.1e-09,
+    "Newmark_alpha": 0.0,
+    "Newmark_beta": 0.25,
+    "Newmark_gamma": 0.5,
+    "bulk_modulus_MPa": 33.20945143009221
+  },
+  "fair_comparison": {
+    "identical_mesh_bytes": true,
+    "identical_native_solver_binary": true,
+    "identical_job_except_material_selector_and_heading": true,
+    "frozen_models_and_original_load_history": true,
+    "native_output_unchanged_by_state_replay": true
+  },
+  "models": [
+    {
+      "model": "SR",
+      "completed": true,
+      "accepted_increments": 200,
+      "Newton_updates_all_attempts": 400,
+      "Newton_updates_accepted_increments": 400,
+      "failed_requested_times_s": [],
+      "last_accepted_time_s": 0.18,
+      "final_grip_displacement_mm": 64.91444090773909,
+      "final_force_N": 23.291413306568398,
+      "state_selection_20N": {
+        "type": "time-domain kinematic interpolation between accepted dynamic states",
+        "force_definition": "total_top_constraint_force_N",
+        "target_force_N": 20.0,
+        "force_description": "Independently reconstructed moving-grip force: printed internal RF plus full-mass boundary-row acceleration term; not a directly output native constraint reaction.",
+        "bracket_time_s": [
+          0.1377000000000001,
+          0.13860000000000008
+        ],
+        "bracket_force_N": [
+          19.928632688700933,
+          20.06153636610581
+        ],
+        "upper_weight": 0.5369852263880894,
+        "time_s": 0.13818328670374935,
+        "grip_displacement_mm": 56.64658105183795,
+        "note": "Not a saved static equilibrium or an independently solved exact-force dynamic state.",
+        "field_interpolation": "Interpolate nodal U between first force-crossing accepted states; then differentiate C3D6 interpolation and/or apply separately named LS/area recovery."
+      },
+      "path_metrics_20N": {
+        "direct_gradient": {
+          "points": 28,
+          "rmse": 0.08406602049310563,
+          "mae": 0.06398074285131915,
+          "max_abs_error": 0.19191273006423715,
+          "bias": 0.034273228095632026
+        },
+        "explicit_style_LS_area_triangles": {
+          "points": 28,
+          "rmse": 0.06883993505230807,
+          "mae": 0.05651039476846707,
+          "max_abs_error": 0.14865996571273676,
+          "bias": 0.04313180992475415
+        }
+      },
+      "binary_sha256": "ce8a9b06c419257ddf3c88e8dc79aff711a9c21d38aa1ad470886d5559e15577",
+      "mesh_inp_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+      "native_replay_output_equality": {
+        "dat": true,
+        "sta": true,
+        "cvg": true
+      }
+    },
+    {
+      "model": "NN8",
+      "completed": false,
+      "accepted_increments": 127,
+      "Newton_updates_all_attempts": 259,
+      "Newton_updates_accepted_increments": 255,
+      "failed_requested_times_s": [
+        0.1152
+      ],
+      "last_accepted_time_s": 0.1143,
+      "final_grip_displacement_mm": 45.813435572235754,
+      "final_force_N": 15.932310414397646,
+      "state_selection_20N": null,
+      "path_metrics_20N": null,
+      "binary_sha256": "ce8a9b06c419257ddf3c88e8dc79aff711a9c21d38aa1ad470886d5559e15577",
+      "mesh_inp_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+      "native_replay_output_equality": {
+        "dat": true,
+        "sta": true,
+        "cvg": true
+      }
+    }
+  ]
+}

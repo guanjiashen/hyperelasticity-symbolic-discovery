@@ -1,0 +1,9 @@
+{
+  "uniform_density_Mg_mm3": 1.1338804959351273e-09,
+  "common_core_energy_scale": 14.058507654443375,
+  "common_cover_energy_scale": 48.78314053835557,
+  "core_initial_shear_MPa": 14.409186759296404,
+  "cover_initial_shear_MPa": 50.0,
+  "core_bulk_MPa": 1436.1156136765403,
+  "cover_bulk_MPa": 483.3333333333334
+}

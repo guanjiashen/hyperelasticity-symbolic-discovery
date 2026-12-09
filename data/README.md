@@ -8,7 +8,7 @@ inserted by the loader and should not be counted as measured points.
 
 - `Treloar_1944`: digitized vulcanized-rubber curves, Treloar (1944), MPa.
 - `Meunier_2008`: the silicone-rubber tensile data used for the main-text
-  identification panel (Figure 3A), from Meunier et al. (2008)
+  identification panel (Figure 2A), from Meunier et al. (2008)
   as reproduced by Zhan et al. (2023), MPa. The files contain 16 UT, 16 PS,
   and 12 ET measurements; three zero-stress reference anchors are added by
   the loader, giving 47 samples. See `meunier-source.md`.
@@ -24,8 +24,9 @@ or assign a new data license. Preserve these citations and source terms.
 The local CANN source license is retained in `../LICENSES/CANN-MIT.txt`;
 it is not asserted as a blanket license for every experimental dataset.
 
-`../data/figure_data/` contains the frozen tables used for main-text
-figures. Their target/prediction columns and synthetic-data records preserve
-the exact values plotted; they should be used when reproducing published
-plots rather than assuming every historical raw input uses the final protocol.
+[Figure 2–4 source data](figure_data/current) contain the current manuscript's
+frozen stress samples, neural predictions, symbolic candidates, pruning
+diagnostics, and timing records. See the
+[figure reproduction guide](../examples/discovery) for plots and refits.
+The parent `figure_data/` directory retains the earlier frozen tables.
 Synthetic generators are in `../src/nn_invariant/preprocess/synthetic_data.py`.

@@ -1,0 +1,16 @@
+CC = gcc
+FC = gfortran
+CFLAGS = -O3 -fopenmp -I/usr/include/spooles -DARCH=Linux -DSPOOLES -DARPACK -DMATRIXSTORAGE -DNETWORKOUT -DCALCULIX_EXTERNAL_BEHAVIOURS_SUPPORT
+FFLAGS = -O3 -fopenmp -cpp -fallow-argument-mismatch
+LIBS = -lspooles -larpack -llapack -lblas -lpthread -lm -ldl
+include Makefile.inc
+OCCXF = $(SCCXF:.f=.o)
+OCCXC = $(SCCXC:.c=.o)
+.c.o:
+	$(CC) $(CFLAGS) -c $< -o $@
+.f.o:
+	$(FC) $(FFLAGS) -c $< -o $@
+ccx_2.23_local: ccx_2.23.o ccx_2.23.a
+	$(FC) -O3 -fopenmp -o $@ ccx_2.23.o ccx_2.23.a $(LIBS)
+ccx_2.23.a: $(OCCXF) $(OCCXC)
+	ar rcs $@ $?

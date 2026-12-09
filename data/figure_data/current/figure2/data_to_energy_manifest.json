@@ -1,0 +1,423 @@
+{
+  "description": "Frozen six-case data-to-energy workflow; no new training, search, fitting, or FE solution.",
+  "sources": {
+    "figs/data/fig2_benchmarks.json": "956da05743eebc753c5e2b1b09cad6469873fe4b9f46fa53903b788bb6e76b55",
+    "figs/data/fig3_experiments.json": "1ee3ca86bc02348ec771da95fb6a2ecbf9fb18063aeedddb5dae6b2c701e6a2d",
+    "simulation/mr_robustness_20261130/baseline_neural_artifacts.json": "1b903a31cb2718cec2f98e77f8bc07dd7621b70a18ea3e3df7bb53cce80538e0",
+    "figs/data/ab_workflow_sources/ffbp_weights.txt": "bf7836f52e5ebb5de5e77d1a559d2dce010da5067883b8ccd17ee9dba195cd8a",
+    "notes/activation_study_predictions.csv": "faefd9bdaaf445fe2a8e524e9e50de218b8c0d93c382aea74edf7592f4a01899",
+    "simulation/figure10_cann_csr/nn_cache/output/SR_output/nn_loadcase_samples.csv": "5b82dde169916431b8ac39f48c8e02a40fe8e4927f0b1f8f1066e918b1412c7b",
+    "simulation/figure10_cann_csr/nn_cache/output/SR_output/experiment_predictions.csv": "3637c5779f6f96368fb424465910adcdf75e3868fd3b58eee95fc4a66e408b8c",
+    "simulation/figure10_two_term_laurent/coarse/two_term_laurent.flat": "8b8c676aac1dcb24a23bf4eeab93144bbb2d92c1be04d575fb3d4a970acee361",
+    "figs/data/data_to_energy_sources/brain_nn.csv": "4e8e65593ccb9f46b9d168f44be79e2d558270a181ba9718b69f3ef889925199",
+    "figs/data/fig3_treloar_predictions.csv": "9da5ed454c1bad9efffb969a13a9737591e821975c404965b8d3a7f25a3f3f00",
+    "figs/data/fig3_yohsuke_predictions.csv": "3176405ed58f926495ed33abd6bbd946e5a0e2778bd9e8fdfa367c7dbd55ceb2",
+    "figs/data/fig3_brain_predictions.csv": "6ab6d13ed8bb94e3f982a3c1f5c5fdd8e64443b2da055f20257c5a14fa8e5754",
+    "simulation/figure10_cann_csr/simpler_model_exploration/neural_target_search_20261202/results.json": "47c61a92c7d0c8228cbbbf211ce3a9c1b5b33695702991328a183bbfbdade2d0",
+    "figs/data/fig2_prune_ledger.json": "c1cf5361083434e305d65ab6f4707d2be58b26591ad08351f794c647426f37c9",
+    "figs/data/data_to_energy_deletions.json": "9b63ffc119b728205b49204357fe517b38a83fc2465b394c84eb09f3a255665d",
+    "simulation/figure10_two_term_laurent/manuscript_figure_summary.json": "0d51a0210cbf6458db655adb8be4f4dc2e1451c8803363058ff5864f3bc57ef9"
+  },
+  "drawing_sources": {
+    "scripts/fig_data_to_energy.py": "857def3c1e88f835c17afce52a206f67d3aeb30a296cf82c121532099a169c21",
+    "scripts/data_to_energy_layout.py": "6f730065be196a177c8dd74a5d059a73e10fc9eed8816cee0f8c78fe57e76334",
+    "scripts/data_to_energy_trees.py": "62dbf461e564f5ef8b0dd925b6f4377ebf23a004309ab695d797754a1d7de77b",
+    "scripts/data_to_energy_pruning.py": "f0e4c68942feabdf9ec2c7906b84090e1399ce5103eb4e384d37f5c86126ee8d",
+    "scripts/collect_data_to_energy_deletions.py": "8e7ee02798cc41efa3205505c0821efeb3c78669774d9d1a2c2c8eefd2131871",
+    "scripts/figstyle.py": "4cc45fa8a4c44e5137bc280f06d901aa0bf55d9ec56424c05f9fcfa0510006b2"
+  },
+  "graphical_records": {
+    "trees": {
+      "mooney_rivlin": {
+        "symbolic_expression": "I1*a + I2*b",
+        "numeric_expression": "17999133*I1/100000000 + 2502159*I2/125000000",
+        "reference_shift": "300012903/500000000",
+        "coefficients": {
+          "a": "0.17999133",
+          "b": "0.020017272"
+        }
+      },
+      "arruda_boyce": {
+        "symbolic_expression": "I2*a + (I1 + d)*(I1**2*b + c)",
+        "numeric_expression": "15918391*I1**3/250000000000 - 120409940957373*I1**2/250000000000000000 + 27128783*I1/50000000 + 57471957*I2/100000000000 - 205207621754949/50000000000000",
+        "reference_shift": "-49546337360709/20000000000000",
+        "coefficients": {
+          "a": "0.00057471957",
+          "b": "6.3673564e-5",
+          "c": "0.54257566",
+          "d": "-7.564203"
+        }
+      },
+      "treloar": {
+        "symbolic_expression": "(I1 + I2/I1)*(I1**4*a + b)",
+        "numeric_expression": "44198347*I1**5/10000000000000000 + 44198347*I1**3*I2/10000000000000000 + 1646727*I1/10000000 + 1646727*I2/(10000000*I1)",
+        "reference_shift": "658692232026443/1000000000000000",
+        "coefficients": {
+          "a": "4.4198347e-9",
+          "b": "0.1646727"
+        }
+      },
+      "meunier": {
+        "symbolic_expression": "I1**2*a - I1*b/I2**3",
+        "numeric_expression": "839612827148933*I1**2/50000000000000000 - 5703700017998703*I1/(5000000000000000*I2**3)",
+        "reference_shift": "24381419597947873/1000000000000000000",
+        "coefficients": {
+          "a": "0.01679225654297866",
+          "b": "1.1407400035997406"
+        }
+      },
+      "yohsuke": {
+        "symbolic_expression": "(I1*a + b + I2*a/I1)**2",
+        "numeric_expression": "105350250256729*I1**2/62500000000000000 + 8853739426173*I1/25000000000000 + 105350250256729*I2/31250000000000000 + 744077034801/40000000000 + 8853739426173*I2/(25000000000000*I1) + 105350250256729*I2**2/(62500000000000000*I1**2)",
+        "reference_shift": "391513551607/19531250000",
+        "coefficients": {
+          "a": "0.041056108",
+          "b": "4.312995"
+        }
+      },
+      "brain": {
+        "symbolic_expression": "(I1 - a)*(I1*I2*b - c)",
+        "numeric_expression": "11462871*I1**2*I2/10000000 - 2344741725921*I1*I2/1250000000000 - 19059301*I1/1000000 + 3898599078851/125000000000",
+        "reference_shift": "-14901873869779/1250000000000",
+        "coefficients": {
+          "a": "1.636408",
+          "b": "1.1462871",
+          "c": "19.059301"
+        }
+      }
+    },
+    "pruning": {
+      "mooney_rivlin": {
+        "metric": "deletion_refit_rmse",
+        "xlabel": "$100E_P^{(-k)}/P_{\\max}$",
+        "rows": [
+          {
+            "basis": "I1",
+            "value": 0.5051089859223912,
+            "removed": false,
+            "value_percent": 23.416797268769493
+          },
+          {
+            "basis": "I2",
+            "value": 0.2140688395794881,
+            "removed": false,
+            "value_percent": 9.924207958485653
+          }
+        ],
+        "budget": 0.00023561264098616354,
+        "budget_percent": 0.01092297623226224,
+        "peak_stress": 2.1570370197296143,
+        "xscale": "log",
+        "source": "figs/data/fig2_prune_ledger.json"
+      },
+      "arruda_boyce": {
+        "metric": "deletion_refit_rmse",
+        "xlabel": "$100E_P^{(-k)}/P_{\\max}$",
+        "rows": [
+          {
+            "basis": "I1",
+            "value": 2.3271575309446644,
+            "removed": false,
+            "value_percent": 17.06308635647488
+          },
+          {
+            "basis": "I1**3",
+            "value": 1.047863890738273,
+            "removed": false,
+            "value_percent": 7.683103451205109
+          },
+          {
+            "basis": "I1**2",
+            "value": 0.031136377937035886,
+            "removed": true,
+            "value_percent": 0.22829683788179939
+          },
+          {
+            "basis": "I2",
+            "value": 0.026417600968536657,
+            "removed": true,
+            "value_percent": 0.19369802029433555
+          }
+        ],
+        "budget": 0.0547350801983466,
+        "budget_percent": 0.4013262478942918,
+        "peak_stress": 13.6385498046875,
+        "xscale": "log",
+        "source": "figs/data/fig2_prune_ledger.json"
+      },
+      "treloar": {
+        "metric": "deletion_refit_rmse",
+        "xlabel": "$100E_P^{(-k)}/P_{\\max}$",
+        "rows": [
+          {
+            "basis": "I1",
+            "value": 0.8073584092959315,
+            "removed": false,
+            "stage": "further_deletion_from_final_support",
+            "value_percent": 12.779511812292847
+          },
+          {
+            "basis": "I1**5",
+            "value": 0.6119196563962264,
+            "removed": false,
+            "stage": "further_deletion_from_final_support",
+            "value_percent": 9.685951600986394
+          },
+          {
+            "basis": "I2/I1",
+            "value": 0.13027510745131626,
+            "removed": false,
+            "stage": "further_deletion_from_final_support",
+            "value_percent": 2.062098140494597
+          },
+          {
+            "basis": "I1**3*I2",
+            "value": 0.06370579165367109,
+            "removed": true,
+            "stage": "accepted_deletion_step_1",
+            "value_percent": 1.008386000041208
+          }
+        ],
+        "budget": 0.06959683432636182,
+        "budget_percent": 1.1016341145781279,
+        "peak_stress": 6.317599773406982,
+        "xscale": "linear",
+        "source": "figs/data/data_to_energy_deletions.json"
+      },
+      "meunier": {
+        "metric": "deletion_refit_rmse",
+        "xlabel": "$100E_P^{(-k)}/P_{\\max}$",
+        "rows": [
+          {
+            "basis": "I1**2",
+            "value": 0.35677016264681377,
+            "removed": false,
+            "retained_basis": [
+              "I1/I2**3"
+            ],
+            "stage": "final_support_deletion",
+            "value_percent": 35.31328797732962
+          },
+          {
+            "basis": "I1/I2**3",
+            "value": 0.05540553040101232,
+            "removed": false,
+            "retained_basis": [
+              "I1**2"
+            ],
+            "stage": "final_support_deletion",
+            "value_percent": 5.484066930015492
+          }
+        ],
+        "budget": 0.014284188647424676,
+        "budget_percent": 1.41385609011358,
+        "peak_stress": 1.0103000402450562,
+        "xscale": "linear",
+        "source": "simulation/figure10_two_term_laurent/manuscript_figure_summary.json"
+      },
+      "yohsuke": {
+        "metric": "deletion_refit_rmse",
+        "xlabel": "$100E_P^{(-k)}/P_{\\max}$",
+        "rows": [
+          {
+            "basis": "I1",
+            "value": 0.5559948673111588,
+            "removed": false,
+            "stage": "further_deletion_from_final_support",
+            "value_percent": 14.985576427718774
+          },
+          {
+            "basis": "I2/I1",
+            "value": 0.06969280283259473,
+            "removed": false,
+            "stage": "further_deletion_from_final_support",
+            "value_percent": 1.8784109075692237
+          },
+          {
+            "basis": "I2",
+            "value": 0.048026307615970924,
+            "removed": false,
+            "stage": "further_deletion_from_final_support",
+            "value_percent": 1.2944398332322882
+          },
+          {
+            "basis": "I1**2",
+            "value": 0.04452136492223881,
+            "removed": false,
+            "stage": "further_deletion_from_final_support",
+            "value_percent": 1.1999720787623487
+          },
+          {
+            "basis": "I2**2/I1**2",
+            "value": 0.02924508505083444,
+            "removed": true,
+            "stage": "accepted_deletion_step_1",
+            "value_percent": 0.7882347174963203
+          }
+        ],
+        "budget": 0.03994072212933235,
+        "budget_percent": 1.0765112759798598,
+        "peak_stress": 3.710200071334839,
+        "xscale": "linear",
+        "source": "figs/data/data_to_energy_deletions.json"
+      },
+      "brain": {
+        "metric": "deletion_refit_rmse",
+        "xlabel": "$100E_P^{(-k)}/P_{\\max}$",
+        "rows": [
+          {
+            "basis": "I1",
+            "value": 0.07527921811759972,
+            "removed": false,
+            "stage": "further_deletion_from_final_support",
+            "value_percent": 6.55513945105222
+          },
+          {
+            "basis": "I1**2*I2",
+            "value": 0.042951104415445904,
+            "removed": false,
+            "stage": "further_deletion_from_final_support",
+            "value_percent": 3.7400824033549345
+          },
+          {
+            "basis": "I1*I2",
+            "value": 0.026917453837342224,
+            "removed": false,
+            "stage": "further_deletion_from_final_support",
+            "value_percent": 2.343909354842075
+          }
+        ],
+        "budget": 0.01923123875428262,
+        "budget_percent": 1.6746115993642299,
+        "peak_stress": 1.1483999490737915,
+        "xscale": "linear",
+        "source": "figs/data/data_to_energy_deletions.json"
+      }
+    }
+  },
+  "cases": [
+    {
+      "key": "mooney_rivlin",
+      "peak_stress": 2.1570370197296143,
+      "unit": "MPa",
+      "selected_symbolic_term_count": 2,
+      "initial_polynomial_term_count": 2,
+      "final_term_count": 2,
+      "final_expression": "0.17999133*I1 + 0.020017272*I2 - 0.600025806",
+      "data_points": {
+        "UT": 40,
+        "PS": 40,
+        "ET": 40
+      },
+      "neural_points": {
+        "UT": 241,
+        "PS": 241,
+        "ET": 241
+      }
+    },
+    {
+      "key": "arruda_boyce",
+      "peak_stress": 13.6385498046875,
+      "unit": "MPa",
+      "selected_symbolic_term_count": 4,
+      "initial_polynomial_term_count": 4,
+      "final_term_count": 2,
+      "final_expression": "5.84212220435e-5*I1**3 + 0.53247614097*I1 - 1.599005795904",
+      "data_points": {
+        "UT": 40,
+        "PS": 40,
+        "ET": 40
+      },
+      "neural_points": {
+        "UT": 241,
+        "PS": 241,
+        "ET": 241
+      }
+    },
+    {
+      "key": "treloar",
+      "peak_stress": 6.317599773406982,
+      "unit": "MPa",
+      "selected_symbolic_term_count": 4,
+      "initial_polynomial_term_count": 4,
+      "final_term_count": 3,
+      "final_expression": "4.22720303025e-9*I1**5 + 0.168860300112*I1 - 0.689062831427909 + 0.182480903882*I2/I1",
+      "data_points": {
+        "UT": 25,
+        "PS": 14,
+        "ET": 17
+      },
+      "neural_points": {
+        "UT": 241,
+        "PS": 241,
+        "ET": 241
+      }
+    },
+    {
+      "key": "meunier",
+      "peak_stress": 1.0103000402450562,
+      "unit": "MPa",
+      "selected_symbolic_term_count": 2,
+      "initial_polynomial_term_count": 5,
+      "final_term_count": 2,
+      "final_expression": "0.0167922565429787*I1**2 - 1.14074000359974*I1/I2**3 - 0.0243814195979479",
+      "data_points": {
+        "UT": 17,
+        "PS": 17,
+        "ET": 13
+      },
+      "neural_points": {
+        "UT": 33,
+        "PS": 33,
+        "ET": 33
+      }
+    },
+    {
+      "key": "yohsuke",
+      "peak_stress": 3.710200071334839,
+      "unit": "kPa",
+      "selected_symbolic_term_count": 5,
+      "initial_polynomial_term_count": 5,
+      "final_term_count": 4,
+      "final_expression": "0.00107000483731*I1**2 + 0.361326319648*I1 + 0.00730114075446*I2 - 1.4258440870152 + 0.310331662272*I2/I1",
+      "data_points": {
+        "UT": 21,
+        "PS": 21,
+        "ET": 21
+      },
+      "neural_points": {
+        "UT": 241,
+        "PS": 241,
+        "ET": 241
+      }
+    },
+    {
+      "key": "brain",
+      "peak_stress": 1.1483999490737915,
+      "unit": "kPa",
+      "selected_symbolic_term_count": 3,
+      "initial_polynomial_term_count": 3,
+      "final_term_count": 3,
+      "final_expression": "(I1 - 1.636408)*(1.1462871*I1*I2 - 19.059301) + 11.9214990958232",
+      "data_points": {
+        "UT": 17,
+        "UC": 17,
+        "SS": 34
+      },
+      "neural_points": {
+        "UT": 32,
+        "UC": 32,
+        "SS": 64
+      }
+    }
+  ],
+  "notes": [
+    "Pmax is each case's maximum absolute input stress.",
+    "All pruning bars are deletion-and-refit RMSE: accepted deletion steps for removed terms, and further deletions from final support for retained terms.",
+    "Experimental deletion diagnostics are recomputed from archived measured-data rows by collect_data_to_energy_deletions.py; recorded pruning budgets and final laws are preserved.",
+    "Brain abscissae are lambda1-1 for tension/compression and gamma for shear.",
+    "Gel stress_mpa column in archived activation CSV is in kPa, matching original input units.",
+    "Silicone: polynomial search precedes supplemental Laurent search against the same neural energy/stress targets; measured-stress coefficient refitting and fixed-budget selection retain two terms.",
+    "The neural-target rerun reproduces the displayed/deployed two-term law after coefficient refitting; the silicone tree shows those refitted coefficients."
+  ]
+}

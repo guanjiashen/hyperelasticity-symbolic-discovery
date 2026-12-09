@@ -1,0 +1,168 @@
+--- a/nonlingeo.c
++++ b/nonlingeo.c
+@@ -39,6 +39,112 @@
+ 
+ #define max(a,b) ((a) >= (b) ? (a) : (b))
+ 
++
++/* Output-only Newton diagnostic. No solver array is written. */
++static void ccx_newton_trace(const char *phase, ITG step, ITG increment,
++    ITG attempt, ITG iteration, double step_time, double increment_size,
++    double relative_time, ITG equations, const double *values, ITG mortar,
++    ITG nmethod, ITG iexpl, ITG ithermal, ITG mt, const double *vold,
++    ITG nboun, const ITG *nodeboun, const ITG *ndirboun,
++    const double *xbounact, const ITG *nactdofinv, const double *fext, const double *f, double hht_alpha, double newmark_beta, double newmark_gamma){
++  static FILE *csv=NULL,*vectors=NULL;
++  static int initialized=0;
++  static ITG old_step=-1,old_increment=-1,old_attempt=-1;
++  static double initial_pre_l2=NAN,initial_pre_linf=NAN;
++  static double first_post_l2=NAN,first_post_linf=NAN;
++  ITG k,index=0;
++  double l2=0.,linf=0.,bc_error=0.,target=0.,actual=0.,static_l2=0.,dynamic_l2=0.;
++  int keep_vectors=1;
++  const char *selected=getenv("CCX_NEWTON_VECTOR_TIMES");
++  if(selected && selected[0]){
++    const char *cursor=selected; char *end; keep_vectors=0;
++    while(*cursor){double when=strtod(cursor,&end);if(end==cursor)break;
++      if(fabs(step_time-when)<1e-7*fmax(1.,fabs(step_time)))keep_vectors=1;
++      cursor=end;if(*cursor==',')cursor++;else break;
++    }
++  }
++  const char *path;
++  if(!initialized){
++    initialized=1;
++    path=getenv("CCX_NEWTON_TRACE");
++    if(path && path[0]){
++      csv=fopen(path,"w");
++      if(!csv){perror("CCX_NEWTON_TRACE");exit(91);}
++      fprintf(csv,"phase,step,increment,attempt,iteration,step_time,increment_size,relative_time,free_mechanical_equations,l2,linf,linf_equation,initial_pre_l2,initial_pre_linf,first_post_l2,first_post_linf,max_prescribed_displacement_error,loaded_y_target,loaded_y_actual,mortar,nmethod,iexpl,ithermal,hht_alpha,newmark_beta,newmark_gamma,static_imbalance_l2,dynamic_addition_l2\n");
++    }
++    path=getenv("CCX_NEWTON_TRACE_VECTORS");
++    if(path && path[0]){
++      vectors=fopen(path,"w");
++      if(!vectors){perror("CCX_NEWTON_TRACE_VECTORS");exit(92);}
++      fprintf(vectors,"phase,step,increment,attempt,iteration,equation,node,dof,value\n");
++    }
++  }
++  if(!csv)return;
++  if(step!=old_step || increment!=old_increment || attempt!=old_attempt){
++    old_step=step;old_increment=increment;old_attempt=attempt;
++    initial_pre_l2=NAN;initial_pre_linf=NAN;
++    first_post_l2=NAN;first_post_linf=NAN;
++  }
++  for(k=0;k<equations;++k){
++    double magnitude=fabs(values[k]);
++    l2=hypot(l2,values[k]);
++    if(magnitude>linf){linf=magnitude;index=k+1;}
++    if(strcmp(phase,"correction")!=0){
++      static_l2=hypot(static_l2,fext[k]-f[k]);
++      dynamic_l2=hypot(dynamic_l2,values[k]-(fext[k]-f[k]));
++    }
++    if(vectors && keep_vectors){
++      ITG flat=nactdofinv[k],node=flat/mt+1,dof=flat%mt;
++      fprintf(vectors,"%s,%" ITGFORMAT ",%" ITGFORMAT ",%" ITGFORMAT ",%" ITGFORMAT ",%" ITGFORMAT ",%" ITGFORMAT ",%" ITGFORMAT ",%.17e\n",
++        phase,step,increment,attempt,iteration,k+1,node,dof,values[k]);
++    }
++  }
++  if(strcmp(phase,"pre_solve")==0 && isnan(initial_pre_l2)){
++    initial_pre_l2=l2;initial_pre_linf=linf;
++  }
++  if(strcmp(phase,"post_update")==0 && isnan(first_post_l2)){
++    first_post_l2=l2;first_post_linf=linf;
++  }
++  for(k=0;k<nboun;++k){
++    ITG direction=ndirboun[k],node=nodeboun[k];
++    if(direction>=1 && direction<=3){
++      double value=vold[mt*(node-1)+direction];
++      bc_error=fmax(bc_error,fabs(value-xbounact[k]));
++      if(direction==2 && fabs(xbounact[k])>fabs(target)){
++        target=xbounact[k];actual=value;
++      }
++    }
++  }
++  fprintf(csv,"%s,%" ITGFORMAT ",%" ITGFORMAT ",%" ITGFORMAT ",%" ITGFORMAT ",%.17e,%.17e,%.17e,%" ITGFORMAT ",%.17e,%.17e,%" ITGFORMAT ",%.17e,%.17e,%.17e,%.17e,%.17e,%.17e,%.17e,%" ITGFORMAT ",%" ITGFORMAT ",%" ITGFORMAT ",%" ITGFORMAT ",%.17e,%.17e,%.17e,%.17e,%.17e\n",
++    phase,step,increment,attempt,iteration,step_time,increment_size,
++    relative_time,equations,l2,linf,index,initial_pre_l2,initial_pre_linf,
++    first_post_l2,first_post_linf,bc_error,target,actual,mortar,nmethod,
++    iexpl,ithermal,hht_alpha,newmark_beta,newmark_gamma,static_l2,dynamic_l2);
++  fflush(csv);
++  if(vectors)fflush(vectors);
++}
++
++
++/* Accepted-state output only. Header: 8-byte ASCII magic DYNST01 followed by
++   native uint64 nk,mt. Each record is 2 doubles (time,dt), then three arrays
++   vold,veold,accold, each nk*mt doubles in node-major order. */
++static void ccx_dynamic_state(double time,double dt,ITG nk,ITG mt,
++    const double *vold,const double *veold,const double *accold){
++  static FILE *file=NULL; static int initialized=0;
++  if(!initialized){
++    const char *path=getenv("CCX_DYNAMIC_STATE"); initialized=1;
++    if(path && path[0]){
++      unsigned long long count[2]={(unsigned long long)nk,(unsigned long long)mt};
++      file=fopen(path,"wb");if(!file){perror("CCX_DYNAMIC_STATE");exit(93);}
++      fwrite("DYNST01",1,8,file);fwrite(count,sizeof(unsigned long long),2,file);
++    }
++  }
++  if(file){size_t count=(size_t)nk*mt;
++    fwrite(&time,sizeof(double),1,file);fwrite(&dt,sizeof(double),1,file);
++    fwrite(vold,sizeof(double),count,file);fwrite(veold,sizeof(double),count,file);
++    fwrite(accold,sizeof(double),count,file);fflush(file);
++  }
++}
+ void nonlingeo(double **cop,ITG *nk,ITG **konp,ITG **ipkonp,char **lakonp,
+ 	       ITG *ne,
+ 	       ITG *nodeboun,ITG *ndirboun,double *xboun,ITG *nboun,
+@@ -2671,6 +2777,13 @@
+         if(masslesslinear==0){SFREE(ad);SFREE(au);} 
+       }
+       
++
++      if((*iexpl<=1)&&(*ithermal<2)){
++        ccx_newton_trace("pre_solve",*istep,iinc,icutb,iit,time,dtime,reltime,
++          neq[0],b,*mortar,*nmethod,*iexpl,*ithermal,mt,vold,
++          *nboun,nodeboun,ndirboun,xbounact,nactdofinv,fext,f,alpha[0],bet,gam);
++      }
++
+       /*    for(k=0;k<neq[1];++k){printf("f=%" ITGFORMAT ",%f\n",k,f[k]);}
+ 	    for(k=0;k<neq[1];++k){printf("fext=%" ITGFORMAT ",%f\n",k,fext[k]);}
+ 	    for(k=0;k<neq[1];++k){printf("b=%" ITGFORMAT ",%f\n",k,b[k]);}
+@@ -3135,6 +3248,13 @@
+ 	SFREE(au);SFREE(ad);	  
+       }
+ 
++
++      if((*iexpl<=1)&&(*ithermal<2)){
++        ccx_newton_trace("correction",*istep,iinc,icutb,iit,time,dtime,reltime,
++          neq[0],b,*mortar,*nmethod,*iexpl,*ithermal,mt,vold,
++          *nboun,nodeboun,ndirboun,xbounact,nactdofinv,fext,f,alpha[0],bet,gam);
++      }
++
+       /* calculating the displacements, stresses and forces */
+       
+       MNEW(v,double,mt**nk);
+@@ -3343,6 +3463,13 @@
+ 	  }
+ 	}
+       
++
++      if((*iexpl<=1)&&(*ithermal<2)){
++        ccx_newton_trace("post_update",*istep,iinc,icutb,iit,time,dtime,reltime,
++          neq[0],b,*mortar,*nmethod,*iexpl,*ithermal,mt,vold,
++          *nboun,nodeboun,ndirboun,xbounact,nactdofinv,fext,f,alpha[0],bet,gam);
++      }
++
+ 	/* calculating the maximum residual */
+ 
+ 	for(k=0;k<2;++k){
+@@ -3503,6 +3630,10 @@
+       SFREE(islavactdof);
+     }
+ 
++    if((icutb==0)&&(*nmethod==4)&&(*iexpl<=1)&&(*ithermal<2)){
++      ccx_dynamic_state(*ttime+time,dtime,*nk,mt,vold,veold,accold);
++    }
++
+     if((icutb==0)&&(*ndmat_>0)){
+       FORTRAN(calcdamage,(ipkon,lakon,kon,co,mi,thicke,
+ 			  ielmat,ielprop,prop,&ne0,ndmat_,ntmat_,

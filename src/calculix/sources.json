@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+    "file": "ccx_2.23.src.tar.bz2",
+    "sha256": "9c88385c10fb04f5dc6c4e98027a51bebdd8aee3920e05190d6c1dd08357d6e7",
+    "bytes": 1551289
+  },
+  {
+    "url": "https://www.dhondt.de/ccx_2.23.README.INSTALL",
+    "file": "ccx_2.23.README.INSTALL",
+    "sha256": "c974f617cf8f57e3291c0531380a43f1134d48c5c641fb2d6d870ee6089e5835",
+    "bytes": 17998
+  }
+]

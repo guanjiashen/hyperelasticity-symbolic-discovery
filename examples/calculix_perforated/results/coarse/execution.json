@@ -1,0 +1,27 @@
+{
+  "case": "radioss_coarse_SR_n200",
+  "tag": "native_coarse_SR_n200",
+  "binary_sha256": "ce8a9b06c419257ddf3c88e8dc79aff711a9c21d38aa1ad470886d5559e15577",
+  "threads": 1,
+  "wall_seconds": 28.759282133,
+  "cpu_user_seconds": 28.098464,
+  "cpu_system_seconds": 0.5643699999999999,
+  "returncode": 0,
+  "job_finished": true,
+  "all_target_time_reached": true,
+  "input_sha256": "b8fbe5730a7af8a62597f4dce49bc6fb995a9e89d9c4582b2908cf5f1892f8c1",
+  "mesh_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+  "output_sha256": {
+    "job.cvg": "337b7639df8a0420aa2813d77fe5e5cdac9ea9dffc94191b3ce3c426ce619ef1",
+    "job.inp": "b8fbe5730a7af8a62597f4dce49bc6fb995a9e89d9c4582b2908cf5f1892f8c1",
+    "spooles.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "b8b61eebafc48e0a1e557fe3205ff63a57de7711bb15fedbf52571e3cc4e6b4a",
+    "job.frd": "a6ad94345601078e44b6879ccd2adc6bcd896ee0058e05aedafd183057cbb3f1",
+    "job.12d": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "job.dat": "8a04bdb085735bc4a5dd2532c2dd6c3c456b37c679dcd42df83487cc271edabf",
+    "mesh.inp": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+    "job.sta": "5cb793fa8f3a5b1f6108c9a15d882400d3f209653e0e39bef5e79fd31aa1bcb8"
+  },
+  "accepted_increments": 200,
+  "session_toolchain": "CalculiX 2.23, GNU toolchain, SPOOLES, Ubuntu 24.04 under WSL"
+}

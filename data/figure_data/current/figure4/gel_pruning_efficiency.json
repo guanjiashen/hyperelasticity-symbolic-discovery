@@ -1,0 +1,958 @@
+{
+  "description": "Compiled scalar Polymer-gel energy and derivative evaluation costs; identical expanded-energy/CSE pipeline for all models.",
+  "scope": {
+    "tasks": {
+      "energy": [
+        "W"
+      ],
+      "gradient": [
+        "W1",
+        "W2"
+      ],
+      "gradient_hessian": [
+        "W1",
+        "W2",
+        "W11",
+        "W12",
+        "W22"
+      ]
+    },
+    "includes": "Per-point scalar function call, invariant reads, all requested outputs, and independent-channel checksum accumulations.",
+    "excludes": "Input/invariant construction, differentiation, CSE, compilation, fitting, finite-element kinematics, pressure, stress assembly, tangent assembly, and solver overhead.",
+    "precision": "float64",
+    "threads": 1,
+    "warning": "Derivative-kernel timings are not finite-element wall times or complete stress/tangent timings. Term counts alone do not predict the measured speedup."
+  },
+  "method": {
+    "energy_form": "Reference-shifted, algebraically expanded additive energy for every model, including the unpruned candidate.",
+    "optimization": "SymPy differentiation; shared negative integer power reciprocals; canonical CSE with basic optimizations; explicit multiplication for integer powers.",
+    "timing": "CLOCK_MONOTONIC_RAW, pinned to first available logical CPU; separate translation units, no LTO, noinline scalar kernels; same fixed shuffled input for every model.",
+    "checksum_control": "Only the driver disables loop and SLP vectorization. This keeps checksum reads scalar and avoids a mixed-width store-forwarding penalty when vectorized checksum loads cross separately stored scalar outputs. Kernel optimization is identical across all models and retains GCC -O3 vectorization.",
+    "warmup": "Four full passes per kernel, then doubling calibration until at least 12 ms.",
+    "repetitions": 15,
+    "target_seconds_per_trial": 0.08,
+    "trial_order": "Deterministic independently shuffled kernel order each round; seed 20261201.",
+    "operation_count_note": "SymPy arithmetic-operation counts after reciprocal sharing/CSE, before integer-power lowering; not machine instruction counts."
+  },
+  "environment": {
+    "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "compiler_argv": [
+      [
+        "gcc",
+        "-O3",
+        "-std=c11",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-lto",
+        "-c",
+        "kernels.c",
+        "-o",
+        "kernels.o"
+      ],
+      [
+        "gcc",
+        "-O3",
+        "-std=c11",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-lto",
+        "-fno-tree-vectorize",
+        "-fno-tree-slp-vectorize",
+        "-c",
+        "driver.c",
+        "-o",
+        "driver.o"
+      ],
+      [
+        "gcc",
+        "-O3",
+        "-std=c11",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-lto",
+        "driver.o",
+        "kernels.o",
+        "-lm",
+        "-o",
+        "benchmark"
+      ]
+    ],
+    "cpu": {
+      "lscpu": [
+        {
+          "field": "Architecture:",
+          "data": "x86_64"
+        },
+        {
+          "field": "CPU op-mode(s):",
+          "data": "32-bit, 64-bit"
+        },
+        {
+          "field": "Address sizes:",
+          "data": "46 bits physical, 48 bits virtual"
+        },
+        {
+          "field": "Byte Order:",
+          "data": "Little Endian"
+        },
+        {
+          "field": "CPU(s):",
+          "data": "14"
+        },
+        {
+          "field": "On-line CPU(s) list:",
+          "data": "0-13"
+        },
+        {
+          "field": "Vendor ID:",
+          "data": "GenuineIntel"
+        },
+        {
+          "field": "Model name:",
+          "data": "Intel(R) Core(TM) Ultra 5 235"
+        },
+        {
+          "field": "CPU family:",
+          "data": "6"
+        },
+        {
+          "field": "Model:",
+          "data": "198"
+        },
+        {
+          "field": "Thread(s) per core:",
+          "data": "1"
+        },
+        {
+          "field": "Core(s) per socket:",
+          "data": "14"
+        },
+        {
+          "field": "Socket(s):",
+          "data": "1"
+        },
+        {
+          "field": "Stepping:",
+          "data": "2"
+        },
+        {
+          "field": "BogoMIPS:",
+          "data": "6758.40"
+        },
+        {
+          "field": "Flags:",
+          "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities"
+        },
+        {
+          "field": "Virtualization:",
+          "data": "VT-x"
+        },
+        {
+          "field": "Hypervisor vendor:",
+          "data": "Microsoft"
+        },
+        {
+          "field": "Virtualization type:",
+          "data": "full"
+        },
+        {
+          "field": "L1d cache:",
+          "data": "672 KiB (14 instances)"
+        },
+        {
+          "field": "L1i cache:",
+          "data": "896 KiB (14 instances)"
+        },
+        {
+          "field": "L2 cache:",
+          "data": "42 MiB (14 instances)"
+        },
+        {
+          "field": "L3 cache:",
+          "data": "24 MiB (1 instance)"
+        },
+        {
+          "field": "NUMA node(s):",
+          "data": "1"
+        },
+        {
+          "field": "NUMA node0 CPU(s):",
+          "data": "0-13"
+        },
+        {
+          "field": "Vulnerability Gather data sampling:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Ghostwrite:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Indirect target selection:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Itlb multihit:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability L1tf:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Mds:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Meltdown:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Mmio stale data:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Old microcode:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Reg file data sampling:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Retbleed:",
+          "data": "Mitigation; Enhanced IBRS"
+        },
+        {
+          "field": "Vulnerability Spec rstack overflow:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Spec store bypass:",
+          "data": "Mitigation; Speculative Store Bypass disabled via prctl"
+        },
+        {
+          "field": "Vulnerability Spectre v1:",
+          "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization"
+        },
+        {
+          "field": "Vulnerability Spectre v2:",
+          "data": "Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S"
+        },
+        {
+          "field": "Vulnerability Srbds:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Tsa:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Tsx async abort:",
+          "data": "Not affected"
+        },
+        {
+          "field": "Vulnerability Vmscape:",
+          "data": "Not affected"
+        }
+      ]
+    },
+    "kernel": "Linux eit123 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "host_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "host_platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "1.26.4",
+    "sympy": "1.14.0",
+    "pinned_logical_cpu": 0
+  },
+  "inputs": {
+    "seed": 20261201,
+    "points": 32768,
+    "dtype": "float64",
+    "order": "fixed random shuffle",
+    "sampling": "Uniform principal stretch within each measured loading-path range, equal mode counts; exact incompressible invariants recomputed in float64.",
+    "paths": {
+      "UT": {
+        "stretch": [
+          1.0,
+          4.020199775695801
+        ],
+        "points": 10923
+      },
+      "PS": {
+        "stretch": [
+          1.0,
+          3.6331000328063965
+        ],
+        "points": 10923
+      },
+      "ET": {
+        "stretch": [
+          1.0,
+          3.2943999767303467
+        ],
+        "points": 10922
+      }
+    },
+    "I1_range": [
+      3.0,
+      21.71463215932569
+    ],
+    "I2_range": [
+      3.0,
+      117.97343425223126
+    ],
+    "sha256": "fa36d3a4e422ae4b651242e83e60dda7cbdb3284eb03acc6144ace90944ecd13"
+  },
+  "aliases": {
+    "unpruned": "unpruned",
+    "tau_02": "tau_02",
+    "tau_15": "tau_15",
+    "tau_85": "tau_85"
+  },
+  "models": [
+    {
+      "key": "unpruned",
+      "labels": [
+        "Unpruned (5 terms)"
+      ],
+      "term_count": 5,
+      "tolerance": null,
+      "expression": "16856040041076641*I1**2/10000000000000000000 + 8853739426173*I1/25000000000000 + 33712080082153283*I2/10000000000000000000 - 14435679722534026259/10000000000000000000 + 8853739426173*I2/(25000000000000*I1) + 16856040041076641*I2**2/(10000000000000000000*I1**2)"
+    },
+    {
+      "key": "tau_02",
+      "labels": [
+        "2% (4 terms)"
+      ],
+      "term_count": 4,
+      "tolerance": 0.02,
+      "expression": "535002418654337*I1**2/500000000000000000 + 4516578995600283*I1/12500000000000000 + 730114075445841*I2/100000000000000000 - 1392425866225809/976562500000000 + 387914577840009*I2/(1250000000000000*I1)"
+    },
+    {
+      "key": "tau_15",
+      "labels": [
+        "15% (3 terms)"
+      ],
+      "term_count": 3,
+      "tolerance": 0.15,
+      "expression": "7614690430270239*I1/20000000000000000 + 2166749358132537*I2/200000000000000000 - 286190380174959851/200000000000000000 + 5124941919245507*I2/(20000000000000000*I1)"
+    },
+    {
+      "key": "tau_85",
+      "labels": [
+        "85% (2 terms)"
+      ],
+      "term_count": 2,
+      "tolerance": 0.85,
+      "expression": "37465164069397183*I1/100000000000000000 + 473828168563081*I2/25000000000000000 - 118081430230948521/100000000000000000"
+    }
+  ],
+  "kernels": [
+    {
+      "function": "unpruned_energy",
+      "model": "unpruned",
+      "task": "energy",
+      "outputs": [
+        "W"
+      ],
+      "operation_counts": {
+        "before_cse": 21,
+        "after_cse": 16,
+        "temporaries": 1
+      }
+    },
+    {
+      "function": "unpruned_gradient",
+      "model": "unpruned",
+      "task": "gradient",
+      "outputs": [
+        "W1",
+        "W2"
+      ],
+      "operation_counts": {
+        "before_cse": 24,
+        "after_cse": 16,
+        "temporaries": 2
+      }
+    },
+    {
+      "function": "unpruned_gradient_hessian",
+      "model": "unpruned",
+      "task": "gradient_hessian",
+      "outputs": [
+        "W1",
+        "W2",
+        "W11",
+        "W12",
+        "W22"
+      ],
+      "operation_counts": {
+        "before_cse": 44,
+        "after_cse": 30,
+        "temporaries": 5
+      }
+    },
+    {
+      "function": "tau_02_energy",
+      "model": "tau_02",
+      "task": "energy",
+      "outputs": [
+        "W"
+      ],
+      "operation_counts": {
+        "before_cse": 15,
+        "after_cse": 10,
+        "temporaries": 0
+      }
+    },
+    {
+      "function": "tau_02_gradient",
+      "model": "tau_02",
+      "task": "gradient",
+      "outputs": [
+        "W1",
+        "W2"
+      ],
+      "operation_counts": {
+        "before_cse": 13,
+        "after_cse": 9,
+        "temporaries": 1
+      }
+    },
+    {
+      "function": "tau_02_gradient_hessian",
+      "model": "tau_02",
+      "task": "gradient_hessian",
+      "outputs": [
+        "W1",
+        "W2",
+        "W11",
+        "W12",
+        "W22"
+      ],
+      "operation_counts": {
+        "before_cse": 22,
+        "after_cse": 14,
+        "temporaries": 2
+      }
+    },
+    {
+      "function": "tau_15_energy",
+      "model": "tau_15",
+      "task": "energy",
+      "outputs": [
+        "W"
+      ],
+      "operation_counts": {
+        "before_cse": 11,
+        "after_cse": 7,
+        "temporaries": 0
+      }
+    },
+    {
+      "function": "tau_15_gradient",
+      "model": "tau_15",
+      "task": "gradient",
+      "outputs": [
+        "W1",
+        "W2"
+      ],
+      "operation_counts": {
+        "before_cse": 10,
+        "after_cse": 7,
+        "temporaries": 1
+      }
+    },
+    {
+      "function": "tau_15_gradient_hessian",
+      "model": "tau_15",
+      "task": "gradient_hessian",
+      "outputs": [
+        "W1",
+        "W2",
+        "W11",
+        "W12",
+        "W22"
+      ],
+      "operation_counts": {
+        "before_cse": 18,
+        "after_cse": 11,
+        "temporaries": 2
+      }
+    },
+    {
+      "function": "tau_85_energy",
+      "model": "tau_85",
+      "task": "energy",
+      "outputs": [
+        "W"
+      ],
+      "operation_counts": {
+        "before_cse": 7,
+        "after_cse": 4,
+        "temporaries": 0
+      }
+    },
+    {
+      "function": "tau_85_gradient",
+      "model": "tau_85",
+      "task": "gradient",
+      "outputs": [
+        "W1",
+        "W2"
+      ],
+      "operation_counts": {
+        "before_cse": 2,
+        "after_cse": 0,
+        "temporaries": 0
+      }
+    },
+    {
+      "function": "tau_85_gradient_hessian",
+      "model": "tau_85",
+      "task": "gradient_hessian",
+      "outputs": [
+        "W1",
+        "W2",
+        "W11",
+        "W12",
+        "W22"
+      ],
+      "operation_counts": {
+        "before_cse": 2,
+        "after_cse": 0,
+        "temporaries": 0
+      }
+    }
+  ],
+  "validation": [
+    {
+      "kernel": "unpruned_energy",
+      "points": 32768,
+      "max_abs_error_numpy": 3.552713678800501e-15,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 1.7763568394002505e-15
+    },
+    {
+      "kernel": "unpruned_gradient",
+      "points": 32768,
+      "max_abs_error_numpy": 1.1102230246251565e-16,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 5.551115123125783e-17
+    },
+    {
+      "kernel": "unpruned_gradient_hessian",
+      "points": 32768,
+      "max_abs_error_numpy": 1.1102230246251565e-16,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 5.551115123125783e-17
+    },
+    {
+      "kernel": "tau_02_energy",
+      "points": 32768,
+      "max_abs_error_numpy": 0.0,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 8.881784197001252e-16
+    },
+    {
+      "kernel": "tau_02_gradient",
+      "points": 32768,
+      "max_abs_error_numpy": 1.1102230246251565e-16,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 1.3877787807814457e-17
+    },
+    {
+      "kernel": "tau_02_gradient_hessian",
+      "points": 32768,
+      "max_abs_error_numpy": 1.1102230246251565e-16,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 1.3877787807814457e-17
+    },
+    {
+      "kernel": "tau_15_energy",
+      "points": 32768,
+      "max_abs_error_numpy": 0.0,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 4.440892098500626e-16
+    },
+    {
+      "kernel": "tau_15_gradient",
+      "points": 32768,
+      "max_abs_error_numpy": 5.551115123125783e-17,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 5.551115123125783e-17
+    },
+    {
+      "kernel": "tau_15_gradient_hessian",
+      "points": 32768,
+      "max_abs_error_numpy": 5.551115123125783e-17,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 5.551115123125783e-17
+    },
+    {
+      "kernel": "tau_85_energy",
+      "points": 32768,
+      "max_abs_error_numpy": 0.0,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 4.440892098500626e-16
+    },
+    {
+      "kernel": "tau_85_gradient",
+      "points": 32768,
+      "max_abs_error_numpy": 0.0,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 0.0
+    },
+    {
+      "kernel": "tau_85_gradient_hessian",
+      "points": 32768,
+      "max_abs_error_numpy": 0.0,
+      "high_precision_points": 17,
+      "max_abs_error_40_digit": 0.0
+    }
+  ],
+  "assembly_audit": {
+    "timed_function": "evaluate",
+    "scalar_output_reads_verified": true,
+    "packed_output_loads_and_arithmetic_absent": true,
+    "disassembly": "simulation/gel_pruning_tolerance/benchmark_disassembly.txt"
+  },
+  "sources": {
+    "figs/data/gel_pruning_tolerance.json": "53eb351af274e471efddb13b8e9576ab7c36de1bfb217189cdc8fb1c29a87af7",
+    "figs/data/fig3_yohsuke_predictions.csv": "3176405ed58f926495ed33abd6bbd946e5a0e2778bd9e8fdfa367c7dbd55ceb2",
+    "scripts/benchmark_gel_pruning.py": "788f6c949cf79e341187d00a388e16a8fdb5c63b42d8d6f82b88d60216d31d6c",
+    "simulation/gel_pruning_tolerance/kernels.c": "4626a7c3e48ff2330d8e29bca2eb3278bcc96a2b46741808c618a43bb0a7ee79",
+    "simulation/gel_pruning_tolerance/driver.c": "c5d60261702340757f5a1a54ab90fd5bf4c4fc938ed9994f0de412e828b38429",
+    "simulation/gel_pruning_tolerance/inputs.bin": "fa36d3a4e422ae4b651242e83e60dda7cbdb3284eb03acc6144ace90944ecd13",
+    "simulation/gel_pruning_tolerance/benchmark": "4fb329e19b0c58332ea6866575e47f328db55e72b2c90340b48ba5a399500b9c",
+    "simulation/gel_pruning_tolerance/benchmark_disassembly.txt": "eae207cc05c8f40f0d6ca4370dbe7b256e37887e46d2cbc17f0106db9b49e03d",
+    "simulation/gel_pruning_tolerance/timing_trials.csv": "2db687e4f9a3181ac9fddbc8b11c6e0d976e6e6c0eee63870b4c846e5dcba563"
+  },
+  "summary": {
+    "unpruned_energy": {
+      "model": "unpruned",
+      "task": "energy",
+      "median_ns": 2.2018987972405113,
+      "q1_ns": 2.175250306146266,
+      "q3_ns": 2.211134988090564,
+      "min_ns": 2.137870303312303,
+      "max_ns": 2.2323181368015557,
+      "raw_ns": [
+        2.137870303312303,
+        2.2163849146543493,
+        2.210980122165149,
+        2.1577538264513114,
+        2.1744488288151222,
+        2.177677464569594,
+        2.196549863781452,
+        2.211289854015979,
+        2.2127413800242834,
+        2.2018987972405113,
+        2.2323181368015557,
+        2.176051783477409,
+        2.162417543229389,
+        2.207977618429825,
+        2.203962831531109
+      ],
+      "speedup_vs_unpruned": 1.0
+    },
+    "unpruned_gradient": {
+      "model": "unpruned",
+      "task": "gradient",
+      "median_ns": 2.24830924406179,
+      "q1_ns": 2.222377062057752,
+      "q3_ns": 2.27280196801419,
+      "min_ns": 2.195822403570169,
+      "max_ns": 2.3327936694224793,
+      "raw_ns": [
+        2.227751727595931,
+        2.2203363392920252,
+        2.253457819506616,
+        2.3327936694224793,
+        2.2887511659629984,
+        2.297876934513227,
+        2.24830924406179,
+        2.2201968342732914,
+        2.2127033045474205,
+        2.224417784823479,
+        2.195822403570169,
+        2.2345905115784737,
+        2.3032104492187226,
+        2.249205995568144,
+        2.2568527700653815
+      ],
+      "speedup_vs_unpruned": 1.0
+    },
+    "unpruned_gradient_hessian": {
+      "model": "unpruned",
+      "task": "gradient_hessian",
+      "median_ns": 3.0659839976918417,
+      "q1_ns": 3.0385383929628977,
+      "q3_ns": 3.115480143229184,
+      "min_ns": 2.995837254379943,
+      "max_ns": 3.340108161695439,
+      "raw_ns": [
+        3.0443708200167126,
+        3.1385549464371456,
+        3.0770490056820923,
+        3.0158208303739404,
+        3.167777247573274,
+        3.0327059659090825,
+        3.0659839976918417,
+        3.075076941287942,
+        2.995837254379943,
+        3.225659734552771,
+        3.03258604107513,
+        3.0529860617897966,
+        3.060628218217151,
+        3.340108161695439,
+        3.092405340021222
+      ],
+      "speedup_vs_unpruned": 1.0
+    },
+    "tau_02_energy": {
+      "model": "tau_02",
+      "task": "energy",
+      "median_ns": 2.1821345028990944,
+      "q1_ns": 2.169456732726867,
+      "q3_ns": 2.1999646487120756,
+      "min_ns": 2.137991142933023,
+      "max_ns": 2.2419895053322247,
+      "raw_ns": [
+        2.212413431451396,
+        2.2419895053322247,
+        2.1594375821545815,
+        2.157713048598492,
+        2.150107413427218,
+        2.1821345028990944,
+        2.179475883299152,
+        2.2042779625492352,
+        2.1956513348749165,
+        2.1921706150149096,
+        2.137991142933023,
+        2.1794829055100537,
+        2.1832840599404375,
+        2.2346123296084093,
+        2.1819839213547323
+      ],
+      "speedup_vs_unpruned": 1.009057321771485
+    },
+    "tau_02_gradient": {
+      "model": "tau_02",
+      "task": "gradient",
+      "median_ns": 2.206938808673632,
+      "q1_ns": 2.1877984141522075,
+      "q3_ns": 2.2241939721702324,
+      "min_ns": 2.1535377953676353,
+      "max_ns": 2.278800179895329,
+      "raw_ns": [
+        2.2256827940173474,
+        2.206938808673632,
+        2.278800179895329,
+        2.190777765609091,
+        2.1848190626953246,
+        2.2072795558999205,
+        2.2265268452499924,
+        2.2227051503231174,
+        2.1988043607202044,
+        2.204001068309338,
+        2.221635452284106,
+        2.1535377953676353,
+        2.180863162623033,
+        2.274368466627954,
+        2.175144990430034
+      ],
+      "speedup_vs_unpruned": 1.018745619600129
+    },
+    "tau_02_gradient_hessian": {
+      "model": "tau_02",
+      "task": "gradient_hessian",
+      "median_ns": 2.6267614103616603,
+      "q1_ns": 2.6015060746042455,
+      "q3_ns": 2.659714981882292,
+      "min_ns": 2.5721887849508756,
+      "max_ns": 2.702484805458465,
+      "raw_ns": [
+        2.6165233090049234,
+        2.6656177721525265,
+        2.702484805458465,
+        2.662197458367497,
+        2.5721887849508756,
+        2.581409976356812,
+        2.6828132388468915,
+        2.5820812345803428,
+        2.6572325053970873,
+        2.6217733925270865,
+        2.5864888402035677,
+        2.6267614103616603,
+        2.6540464381167443,
+        2.6516375732424526,
+        2.6204731830794863
+      ],
+      "speedup_vs_unpruned": 1.1672106897861378
+    },
+    "tau_15_energy": {
+      "model": "tau_15",
+      "task": "energy",
+      "median_ns": 2.1760432015001285,
+      "q1_ns": 2.1502169353861644,
+      "q3_ns": 2.224400788965349,
+      "min_ns": 2.129457715531576,
+      "max_ns": 2.2409795841699736,
+      "raw_ns": [
+        2.1760432015001285,
+        2.2409795841699736,
+        2.1623821527187856,
+        2.22454562657306,
+        2.129457715531576,
+        2.1898698941083423,
+        2.148600108187086,
+        2.145516811961694,
+        2.2329167379461916,
+        2.186651444770657,
+        2.146674894950688,
+        2.1518337625852433,
+        2.2242559513576383,
+        2.2379778203831604,
+        2.161163867359451
+      ],
+      "speedup_vs_unpruned": 1.0118819312606286
+    },
+    "tau_15_gradient": {
+      "model": "tau_15",
+      "task": "gradient",
+      "median_ns": 2.2179233493585984,
+      "q1_ns": 2.208279254058432,
+      "q3_ns": 2.2426791195324176,
+      "min_ns": 2.1734058795720785,
+      "max_ns": 2.3818711854377606,
+      "raw_ns": [
+        2.198181557803,
+        2.195858599761507,
+        2.2744592577086573,
+        2.2347604026827605,
+        2.207595541373761,
+        2.2142797559634047,
+        2.2413288721265063,
+        2.208962966743104,
+        2.256001934528012,
+        2.1734058795720785,
+        2.2440293669383293,
+        2.2179233493585984,
+        2.3818711854377606,
+        2.2280947040728503,
+        2.209360803514519
+      ],
+      "speedup_vs_unpruned": 1.0137001554683929
+    },
+    "tau_15_gradient_hessian": {
+      "model": "tau_15",
+      "task": "gradient_hessian",
+      "median_ns": 2.501147398656498,
+      "q1_ns": 2.4650350765308504,
+      "q3_ns": 2.536079484589081,
+      "min_ns": 2.425738805654116,
+      "max_ns": 2.836629345952241,
+      "raw_ns": [
+        2.555495094766378,
+        2.4301767154615974,
+        2.836629345952241,
+        2.5523525315885123,
+        2.476281582579123,
+        2.534616587113022,
+        2.4541867003149846,
+        2.493912988779433,
+        2.50820574079227,
+        2.501147398656498,
+        2.4758834527467157,
+        2.5169647216796225,
+        2.4432691924428047,
+        2.425738805654116,
+        2.53754238206514
+      ],
+      "speedup_vs_unpruned": 1.2258309923432533
+    },
+    "tau_85_energy": {
+      "model": "tau_85",
+      "task": "energy",
+      "median_ns": 2.204254123502931,
+      "q1_ns": 2.169142695355612,
+      "q3_ns": 2.224808290456343,
+      "min_ns": 2.118567701163216,
+      "max_ns": 2.2852202159192405,
+      "raw_ns": [
+        2.1540730615018413,
+        2.204254123502931,
+        2.2852202159192405,
+        2.1755797533211294,
+        2.2534376236834506,
+        2.118567701163216,
+        2.227976418381741,
+        2.1300975379439917,
+        2.1862731126963455,
+        2.1753263902035043,
+        2.221640162530944,
+        2.2061460251323237,
+        2.16295900050772,
+        2.2778381347654024,
+        2.211117755368894
+      ],
+      "speedup_vs_unpruned": 0.9989314633747053
+    },
+    "tau_85_gradient": {
+      "model": "tau_85",
+      "task": "gradient",
+      "median_ns": 2.1887331401749517,
+      "q1_ns": 2.1698469584912363,
+      "q3_ns": 2.2254505608815904,
+      "min_ns": 2.151104030224656,
+      "max_ns": 2.3726388060345798,
+      "raw_ns": [
+        2.2288440166076517,
+        2.1633809496705756,
+        2.2523155379569677,
+        2.178740251492588,
+        2.1819286296285694,
+        2.2049076170588746,
+        2.2238986711561415,
+        2.151104030224656,
+        2.210368685508899,
+        2.227002450607039,
+        2.176312967311897,
+        2.1887331401749517,
+        2.1589646736433195,
+        2.3726388060345798,
+        2.152264233119922
+      ],
+      "speedup_vs_unpruned": 1.0272194461687896
+    },
+    "tau_85_gradient_hessian": {
+      "model": "tau_85",
+      "task": "gradient_hessian",
+      "median_ns": 2.220569828578339,
+      "q1_ns": 2.203978266034725,
+      "q3_ns": 2.256253365107786,
+      "min_ns": 2.179630061558236,
+      "max_ns": 2.289727592468169,
+      "raw_ns": [
+        2.2726543426512844,
+        2.2138504845754623,
+        2.2022177015031463,
+        2.220569828578339,
+        2.2398523875642877,
+        2.2057388305663035,
+        2.218061964852547,
+        2.2363812582833154,
+        2.2756487982613285,
+        2.1878764561243997,
+        2.179630061558236,
+        2.276623725891197,
+        2.182849529811502,
+        2.235777119227755,
+        2.289727592468169
+      ],
+      "speedup_vs_unpruned": 1.3807194703959194
+    }
+  },
+  "raw_timing_file": "simulation/gel_pruning_tolerance/timing_trials.csv"
+}

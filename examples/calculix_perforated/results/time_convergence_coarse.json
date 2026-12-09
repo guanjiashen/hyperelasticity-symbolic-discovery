@@ -1,0 +1,20 @@
+{
+  "coarse": "coarse_SR_n200",
+  "fine": "coarse_SR_n400",
+  "force_definition": "total_top_constraint_force_N",
+  "force_curve_normalized_RMS_difference": 0.00031016757831525617,
+  "force_curve_max_abs_difference_N": 0.011752612295364173,
+  "20N_path_direct_RMS_difference": 0.00016743214222484154,
+  "20N_path_direct_max_abs_difference": 0.00041766268460863287,
+  "common_path_samples": 458,
+  "predeclared_acceptance": {
+    "force_curve_normalized_RMS_below": 0.005,
+    "20N_path_direct_RMS_below": 0.002
+  },
+  "passed": true,
+  "interpretation": "Temporal sensitivity is judged by numerical response changes, not experimental RMSE.",
+  "20N_path_projected_RMS_difference": 0.00017336896780720278,
+  "20N_grip_displacement_difference_mm": 0.020450954218716788,
+  "dt_s": 0.0009,
+  "reference_dt_s": 0.00045
+}

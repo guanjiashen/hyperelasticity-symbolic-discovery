@@ -1,0 +1,195 @@
+{
+  "treloar": {
+    "run": "archived/Treloar_1944/SR_output_simple_16",
+    "raw_expression": "(-0.658692232026443*I1 + (I1**2 + I2)*(4.4198347e-9*I1**4 + 0.1646727))/I1",
+    "final_expression": "4.22720303025e-9*I1**5 + 0.168860300112*I1 - 0.689062831427909 + 0.182480903882*I2/I1",
+    "criterion": "selection_score",
+    "tolerance": 0.02,
+    "pareto": [
+      {
+        "term_count": 4,
+        "expression": "(-0.658692232026443*I1 + (I1**2 + I2)*(4.4198347e-9*I1**4 + 0.1646727))/I1",
+        "removed_term": null,
+        "stress_rmse": 0.068232190516041,
+        "selection_score": 0.03195126449113847,
+        "accepted": true
+      },
+      {
+        "term_count": 3,
+        "expression": "4.22720303025e-9*I1**5 + 0.168860300112*I1 - 0.689062831427909 + 0.182480903882*I2/I1",
+        "removed_term": "4.4198347e-9*I1**3*I2",
+        "stress_rmse": 0.0637057916536711,
+        "selection_score": 0.029831675978001567,
+        "accepted": true
+      },
+      {
+        "term_count": 2,
+        "expression": "4.00556328721e-9*I1**5 + 0.178452794563*I1 - 0.535359357042116",
+        "removed_term": "0.1646727*I2/I1",
+        "stress_rmse": 0.13027510745131626,
+        "selection_score": 0.061004261819938496,
+        "accepted": false
+      }
+    ],
+    "term_contributions": [
+      {
+        "term": "0.1646727*I1",
+        "coefficient": 0.1646727,
+        "energy_rms": 3.2064611902664732,
+        "stress_rms": 1.2759831425798922,
+        "normalized_energy_contribution": 0.8625891614669989,
+        "normalized_stress_contribution": 0.5975079294166814
+      },
+      {
+        "term": "4.4198347e-9*I1**5",
+        "coefficient": 4.4198347e-09,
+        "energy_rms": 0.4517643646486778,
+        "stress_rms": 0.9867561610334533,
+        "normalized_energy_contribution": 0.1215318138469624,
+        "normalized_stress_contribution": 0.46207086202264325
+      },
+      {
+        "term": "0.1646727*I2/I1",
+        "coefficient": 0.1646727,
+        "energy_rms": 0.4146030065263159,
+        "stress_rms": 0.1121254821987118,
+        "normalized_energy_contribution": 0.11153481627248713,
+        "normalized_stress_contribution": 0.05250528981749811
+      },
+      {
+        "term": "4.4198347e-9*I1**3*I2",
+        "coefficient": 4.4198347e-09,
+        "energy_rms": 0.017402514631577305,
+        "stress_rms": 0.02145722367649801,
+        "normalized_energy_contribution": 0.004681553779299583,
+        "normalized_stress_contribution": 0.010047829679044662
+      }
+    ]
+  },
+  "yohsuke": {
+    "run": "archived/Yohsuke_2011/SR_output_simple_12",
+    "raw_expression": "-20.0454938422784 + (0.041056108*I1**2 + 4.312995*I1 + 0.041056108*I2)**2/I1**2",
+    "final_expression": "0.00107000483731*I1**2 + 0.361326319648*I1 + 0.00730114075446*I2 - 1.4258440870152 + 0.310331662272*I2/I1",
+    "criterion": "selection_score",
+    "tolerance": 0.02,
+    "pareto": [
+      {
+        "term_count": 5,
+        "expression": "-20.0454938422784 + (0.041056108*I1**2 + 4.312995*I1 + 0.041056108*I2)**2/I1**2",
+        "removed_term": null,
+        "stress_rmse": 0.03915757071503174,
+        "selection_score": 0.020148816954446064,
+        "accepted": true
+      },
+      {
+        "term_count": 4,
+        "expression": "0.00107000483731*I1**2 + 0.361326319648*I1 + 0.00730114075446*I2 - 1.4258440870152 + 0.310331662272*I2/I1",
+        "removed_term": "0.00168560400410766*I2**2/I1**2",
+        "stress_rmse": 0.029245085050834438,
+        "selection_score": 0.015048274311875744,
+        "accepted": true
+      },
+      {
+        "term_count": 3,
+        "expression": "0.380734521513*I1 + 0.0108337467907*I2 - 1.43095190087475 + 0.256247095962*I2/I1",
+        "removed_term": "0.00168560400410766*I1**2",
+        "stress_rmse": 0.0445213649222388,
+        "selection_score": 0.022908796843107693,
+        "accepted": false
+      }
+    ],
+    "term_contributions": [
+      {
+        "term": "0.00168560400410766*I1**2",
+        "coefficient": 0.0016856040041076641,
+        "energy_rms": 0.22801650635204526,
+        "stress_rms": 0.19508098921657807,
+        "normalized_energy_contribution": 0.07000674891753345,
+        "normalized_stress_contribution": 0.10038036250058298
+      },
+      {
+        "term": "0.00337120800821533*I2",
+        "coefficient": 0.0033712080082153283,
+        "energy_rms": 0.09251845491763748,
+        "stress_rms": 0.06612100535477045,
+        "normalized_energy_contribution": 0.02840547093400849,
+        "normalized_stress_contribution": 0.034023051211034196
+      },
+      {
+        "term": "0.35414957704692*I1",
+        "coefficient": 0.35414957704692,
+        "energy_rms": 2.6247288982840637,
+        "stress_rms": 1.6017395613387313,
+        "normalized_energy_contribution": 0.8058571719148632,
+        "normalized_stress_contribution": 0.8241869104949319
+      },
+      {
+        "term": "0.00168560400410766*I2**2/I1**2",
+        "coefficient": 0.0016856040041076641,
+        "energy_rms": 0.011328238211035561,
+        "stress_rms": 0.00817531277981687,
+        "normalized_energy_contribution": 0.003478051395514074,
+        "normalized_stress_contribution": 0.004206667516344169
+      },
+      {
+        "term": "0.35414957704692*I2/I1",
+        "coefficient": 0.35414957704692,
+        "energy_rms": 0.447008785352103,
+        "stress_rms": 0.213538694084012,
+        "normalized_energy_contribution": 0.13724283518211872,
+        "normalized_stress_contribution": 0.1098779107392011
+      }
+    ]
+  },
+  "brain": {
+    "run": "archived/output/SR_output-brainCX",
+    "raw_expression": "(I1 - 1.636408)*(1.1462871*I1*I2 - 19.059301) + 11.9214990958232",
+    "final_expression": "(I1 - 1.636408)*(1.1462871*I1*I2 - 19.059301) + 11.9214990958232",
+    "criterion": "selection_score",
+    "tolerance": 0.02,
+    "pareto": [
+      {
+        "term_count": 3,
+        "expression": "(I1 - 1.636408)*(1.1462871*I1*I2 - 19.059301) + 11.9214990958232",
+        "removed_term": null,
+        "stress_rmse": 0.018854155641453523,
+        "selection_score": 0.05531987111701758,
+        "accepted": true
+      },
+      {
+        "term_count": 2,
+        "expression": "0.564241343809*I1**2*I2 - 14.4601379266*I1 + 28.1458974969113",
+        "removed_term": "-1.8757933807368*I1*I2",
+        "stress_rmse": 0.02691745383734215,
+        "selection_score": 0.07897834861435574,
+        "accepted": false
+      }
+    ],
+    "term_contributions": [
+      {
+        "term": "-19.059301*I1",
+        "coefficient": -19.059301,
+        "energy_rms": 0.29485922327171893,
+        "stress_rms": 5.745051813257466,
+        "normalized_energy_contribution": 20.911511222569477,
+        "normalized_stress_contribution": 16.856523936358563
+      },
+      {
+        "term": "1.1462871*I1**2*I2",
+        "coefficient": 1.1462871,
+        "energy_rms": 0.48391128063478706,
+        "stress_rms": 9.508124472725383,
+        "normalized_energy_contribution": 34.31914411033077,
+        "normalized_stress_contribution": 27.897734080399207
+      },
+      {
+        "term": "-1.8757933807368*I1*I2",
+        "coefficient": -1.8757933807368,
+        "energy_rms": 0.17540633280022921,
+        "stress_rms": 3.441767243195651,
+        "normalized_energy_contribution": 12.439873700276287,
+        "normalized_stress_contribution": 10.098469744767524
+      }
+    ]
+  }
+}

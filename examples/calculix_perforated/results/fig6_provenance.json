@@ -1,0 +1,79 @@
+{
+  "solver": "CalculiX",
+  "integration": "implicit dynamic Newmark average acceleration",
+  "model": "two-term Laurent SR",
+  "same_model_as_Fig3_BC": true,
+  "coefficients_refitted": false,
+  "elements": 2962,
+  "nodes": 2589,
+  "state_selection": {
+    "type": "time-domain kinematic interpolation between accepted dynamic states",
+    "force_definition": "total_top_constraint_force_N",
+    "target_force_N": 20.0,
+    "force_description": "Independently reconstructed moving-grip force: printed internal RF plus full-mass boundary-row acceleration term; not a directly output native constraint reaction.",
+    "bracket_time_s": [
+      0.1377000000000001,
+      0.13860000000000008
+    ],
+    "bracket_force_N": [
+      19.928632688700933,
+      20.06153636610581
+    ],
+    "upper_weight": 0.5369852263880894,
+    "time_s": 0.13818328670374935,
+    "grip_displacement_mm": 56.64658105183795,
+    "note": "Not a saved static equilibrium or an independently solved exact-force dynamic state.",
+    "field_interpolation": "Interpolate nodal U between first force-crossing accepted states; then differentiate C3D6 interpolation and/or apply separately named LS/area recovery."
+  },
+  "projected_path_RMSE": 0.06883993505230807,
+  "path_legend_labels": [
+    "Experiment",
+    "Prediction"
+  ],
+  "displayed_recovery": "LS + reference-front-triangle-area nodal projection for both the field and path; no direct-gradient comparison curve.",
+  "experimental_points": 28,
+  "independent_path_check_max_abs_difference": 0.0,
+  "surface": {
+    "front_faces": 1481,
+    "triangles": 1481,
+    "stretch_min_max": [
+      1.0109763431652123,
+      2.5249594742523827
+    ],
+    "colorbar_limits": [
+      1.0,
+      2.6
+    ],
+    "rendering": "Reference-area-weighted nodal maximum principal stretch from all-six-node LS gradients, displayed on the deformed coarse front triangles with Gouraud interpolation."
+  },
+  "field_scale": {
+    "saved_width_in": 1.7594235509015088,
+    "saved_height_in": 2.775,
+    "in_per_mm": 0.01941104389155371,
+    "specimen_bottom_from_pdf_bottom_in": 0.03700980392156869,
+    "deformed_height_mm": 139.14658105183798,
+    "deformed_top_mm": 56.64658105183797,
+    "deformed_bottom_mm": -82.5,
+    "stretch_definition": "element all-six-node LS maximum stretch, reference-front-triangle-area projection to nodes",
+    "source": "simulation/calculix_matched_mesh_20261123/analysis/coarse_SR_n200/selected_state.npz",
+    "display_gauge_height_cm": 6.433604,
+    "display_scaling": "Independent aspect-preserving scaling to the photograph display height for qualitative shape comparison; no photo pixel-to-mm calibration.",
+    "tikz_height_cm": 6.609915107803992,
+    "tikz_south_west_y_cm": 1.9118444460980035
+  },
+  "source_sha256": {
+    "simulation/calculix_matched_mesh_20261123/cases/radioss_coarse_SR_n200/mesh_arrays.npz": "22d592061296aabe010f0fbb7a82a41ed6134dbe1a23ba1582703a40b9c71eb7",
+    "simulation/calculix_matched_mesh_20261123/matched_postprocess.py": "f53012c8b39fc11689c835b6dae4ffa41675e0166bde6aabc12a36608d4f4bc9",
+    "simulation/calculix_matched_mesh_20261123/analysis/coarse_SR_n200/selected_state.npz": "b8a42829644b1e9e6acaf245ec3aded00630dc7630c6e5cefaa4a7da57b119d8",
+    "simulation/calculix_matched_mesh_20261123/analysis/coarse_SR_n200/path.csv": "2818d0ac03cfccdf55faf30006a8bf49d4192708147596336afe801d375f0152",
+    "simulation/calculix_matched_mesh_20261123/analysis/coarse_SR_n200/experimental_points.csv": "b45a34390e49152c79bc46a0c22dce1ce4ed4537c65d3a30583edd1e5f409303",
+    "simulation/calculix_matched_mesh_20261123/analysis/coarse_SR_n200/summary.json": "7c827d348bbda78d5a8183a9b2ed2c73bf4e6fc409b6990717635d0dbef0e9bf",
+    "simulation/figure10_two_term_laurent/coarse/two_term_laurent.flat": "8b8c676aac1dcb24a23bf4eeab93144bbb2d92c1be04d575fb3d4a970acee361",
+    "simulation/calculix_accuracy_20261123/plot_manuscript_update.py": "7cb94327717dc84e80a7f751e2ee049bc8abe1ef98c51b78d91b859b4c2bf18c"
+  },
+  "output_sha256": {
+    "figs/fig3_calculix_field.pdf": "ec59202862c9ea366629b4e1fa3bab58abcef26c0e3766cee1cd8709871c2565",
+    "figs/fig3_calculix_validation.pdf": "ea038cb1170ec33939bf251be6fd4efb3f6cf6f20f08dfeec5ba847b5eca0219",
+    "figs/fig3-workflow.tex": "349e31a4741772bb4e88b4be8577b6a5e8d8db00407cdcf64d3e0d969fbc20b0"
+  }
+}

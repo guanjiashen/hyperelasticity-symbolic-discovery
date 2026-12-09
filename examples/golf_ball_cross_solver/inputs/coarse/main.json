@@ -1,0 +1,30 @@
+{
+  "mesh": "coarse",
+  "units": "g, mm, ms, N, MPa",
+  "ball_nodes": 10770,
+  "outer_nodes": 4795,
+  "rigid_shells": 8160,
+  "ball_tetrahedra": 49739,
+  "core_tetrahedra": 17924,
+  "cover_tetrahedra": 31815,
+  "source_geometry_sha256": "f3e860c05b1dc2933bba54c3ddc56931c3e5b5be2997406977f1e4b9bf0d78f1",
+  "deck_sha256": "2e5d7bb8aefdd8b544fde13c4d57185f8eb6cb18cf9770f758ca2b6ccaa89ca1",
+  "mass_g": 45.93000000000001,
+  "density_g_mm3": 0.0011344752384678106,
+  "velocity_mm_ms": [
+    0,
+    8.17207069137557,
+    -66.55617474446048
+  ],
+  "core_g_MPa": 14.058507654443375,
+  "cover_g_MPa": 48.78314053835557,
+  "material_n": 25,
+  "material_g_mapping": "energy",
+  "stiffness_scale": 0.01,
+  "contact_soft": 1,
+  "contact_type": "thickness",
+  "core_k_MPa": 1436.1156136765403,
+  "cover_k_MPa": 483.3333333333334,
+  "control_dt_ns": 25,
+  "stop_ms": 1.0
+}

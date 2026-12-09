@@ -1,0 +1,757 @@
+{
+  "scope": "Offline local material evaluation on frozen NN8 accepted states, same F and K for NN8 and SR; no FE solve.",
+  "models": {
+    "1": "SR",
+    "2": "NN8"
+  },
+  "bulk_modulus_MPa": 33.20945143009221,
+  "mesh_elements": 2962,
+  "integration": "Native C3D6 two-point quadrature; no field smoothing",
+  "negative_tolerance_MPa": 1e-08,
+  "acoustic_definition": "a.Q(N).a = d2 W(F+t*a outer N)/dt2; Q includes material and PK2 prestress terms, unit a and N in spatial/reference coordinates respectively.",
+  "isochoric_definition": "Restrict polarization a to a dot F^-T N=0; rank-one determinant then stays exactly constant.",
+  "directional_search": "256 deterministic Fibonacci hemisphere directions + 3 reference axes + 3 exact principal reference directions at each point; local BFGS refinement of sampled worst point only. Not an exhaustive sphere proof.",
+  "interpretation": [
+    "A verified negative curvature establishes a local rank-one/strong-ellipticity violation at that sampled point and direction for the finite-bulk energy.",
+    "Nonnegative finite directional samples do not prove strong ellipticity for all directions or deformations.",
+    "Mandel tangent eigenvalues and invariant Hessian eigenvalues are auxiliary curvature diagnostics, not equivalent to F-space strong ellipticity.",
+    "Material-point diagnostics do not by themselves identify the cause of global Newton nonconvergence; failed Newton trial states and global effective stiffness are outside this scan."
+  ],
+  "records": [
+    {
+      "time_s": 0.11340000000000007,
+      "points": 5924,
+      "J": {
+        "min": 0.9667004902201469,
+        "q01": 0.9861999814858649,
+        "q05": 0.991977370857445,
+        "median": 1.0030836187895922,
+        "q95": 1.018070953989386,
+        "max": 1.0414958773146392,
+        "negative_points": 0,
+        "negative_reference_volume_fraction": 0.0
+      },
+      "I1bar_range": [
+        3.000188241049484,
+        6.961415999617713
+      ],
+      "I2bar_range": [
+        3.0001890720541944,
+        5.127797539704139
+      ],
+      "models": {
+        "SR": {
+          "energy_density_range_MPa": [
+            3.573272580152824e-05,
+            0.7501668017614648
+          ],
+          "acoustic_sampled_minimum_MPa": {
+            "min": 0.25720130440127636,
+            "q01": 0.28155415259041466,
+            "q05": 0.2892944606967479,
+            "median": 0.3190412720534842,
+            "q95": 0.35698938728772117,
+            "max": 0.46755883531252707,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "isochoric_rank_one_sampled_minimum_MPa": {
+            "min": 0.2572013044012761,
+            "q01": 0.28155415259041466,
+            "q05": 0.28929446069674775,
+            "median": 0.3190836227609454,
+            "q95": 0.3570072409782256,
+            "max": 0.4675588353125273,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "mandel_material_tangent_minimum_eigenvalue_MPa": {
+            "min": -3.844653624465078,
+            "q01": -0.9217108839117943,
+            "q05": -0.22855251338106602,
+            "median": 0.22160427764834578,
+            "q95": 0.8238116938853023,
+            "max": 1.6305164380284167,
+            "negative_points": 1136,
+            "negative_reference_volume_fraction": 0.19316667655275727
+          },
+          "invariant_hessian_minimum_eigenvalue_MPa": {
+            "min": -0.177411629094854,
+            "q01": -0.1772326787148792,
+            "q05": -0.17605019555648155,
+            "median": -0.15403060667335455,
+            "q95": -0.057970381155673475,
+            "max": -0.027280975172200583,
+            "negative_points": 5924,
+            "negative_reference_volume_fraction": 1.0
+          },
+          "invariant_W1_MPa": {
+            "min": 0.058518218696402335,
+            "q01": 0.05857481592282423,
+            "q05": 0.0589530469447088,
+            "median": 0.06678180712892387,
+            "q95": 0.13826328267879567,
+            "max": 0.225331533002818,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "invariant_W2_MPa": {
+            "min": 0.03445680681214655,
+            "q01": 0.046599922004878766,
+            "q05": 0.057411171978735,
+            "median": 0.11423418568603946,
+            "q95": 0.12600222052699392,
+            "max": 0.12672489253558628,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "fixed_acoustic_directions_per_point": 262,
+          "acoustic_worst_point_direction_check": {
+            "curvature_MPa": 0.257201304401275,
+            "independent_60digit_energy_derivative_MPa": 0.257201304401281,
+            "scaled_error": 5.995204332975845e-15,
+            "polarization_a": [
+              -0.33625239006249513,
+              0.9411396614633468,
+              0.0345031563471416
+            ],
+            "reference_direction_N": [
+              0.9889856684931926,
+              0.13829549129169094,
+              -0.052741867652395295
+            ],
+            "isochoric_rank_one": false,
+            "determinant_directional_relative_derivative": -1.8340054366676461e-10,
+            "F": [
+              [
+                1.0004392627555048,
+                -0.34223964617566643,
+                -0.015529917548915383
+              ],
+              [
+                0.15297410522682853,
+                1.366119354457803,
+                0.02011906327865276
+              ],
+              [
+                -0.026416260280423563,
+                0.01989778925156495,
+                0.7317143235726026
+              ]
+            ],
+            "element_id": 6851,
+            "integration_point": 2,
+            "flattened_point_index": 5665,
+            "reference_point_mm": [
+              -59.45205208097334,
+              -2.550251293214333,
+              0.6900907427704613
+            ],
+            "J": 1.0375298972612315,
+            "I1bar": 3.4588282310505756,
+            "I2bar": 3.451256903622445,
+            "local_refinement": {
+              "method": "local unconstrained normalized-direction BFGS",
+              "success": false,
+              "message": "Desired error not necessarily achieved due to precision loss.",
+              "evaluations": 132
+            }
+          },
+          "isochoric_rank_one_worst_point_direction_check": {
+            "curvature_MPa": 0.25720130440127575,
+            "independent_60digit_energy_derivative_MPa": 0.2572013044012809,
+            "scaled_error": 5.162537064506978e-15,
+            "polarization_a": [
+              -0.33625241309927095,
+              0.9411396531772167,
+              -0.03450315786106788
+            ],
+            "reference_direction_N": [
+              0.9889856652163524,
+              0.13829552507929396,
+              0.05274184050269
+            ],
+            "isochoric_rank_one": true,
+            "determinant_directional_relative_derivative": -7.37257477290143e-18,
+            "F": [
+              [
+                1.0004392627555052,
+                -0.34223964617566544,
+                0.01552991754890888
+              ],
+              [
+                0.15297410522682764,
+                1.366119354457807,
+                -0.020119063278659866
+              ],
+              [
+                0.026416260280448932,
+                -0.019897789251567564,
+                0.7317143235725998
+              ]
+            ],
+            "element_id": 6852,
+            "integration_point": 1,
+            "flattened_point_index": 5666,
+            "reference_point_mm": [
+              -59.452052080973345,
+              -2.5502512932143335,
+              1.0599092572295388
+            ],
+            "J": 1.0375298972612306,
+            "I1bar": 3.458828231050585,
+            "I2bar": 3.4512569036224545,
+            "local_refinement": {
+              "method": "local unconstrained normalized-direction BFGS",
+              "success": false,
+              "message": "Desired error not necessarily achieved due to precision loss.",
+              "evaluations": 256
+            }
+          }
+        },
+        "NN8": {
+          "energy_density_range_MPa": [
+            3.6194460167825393e-05,
+            0.7409299438600883
+          ],
+          "acoustic_sampled_minimum_MPa": {
+            "min": 0.16468082914878565,
+            "q01": 0.27176616609550996,
+            "q05": 0.27963514563037073,
+            "median": 0.32507752839614984,
+            "q95": 0.3653112807293659,
+            "max": 0.4074656252901162,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "isochoric_rank_one_sampled_minimum_MPa": {
+            "min": 0.17845008960952896,
+            "q01": 0.27228616479289575,
+            "q05": 0.2800329631817673,
+            "median": 0.3252774935041979,
+            "q95": 0.36532132506618864,
+            "max": 0.4074656252901161,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "mandel_material_tangent_minimum_eigenvalue_MPa": {
+            "min": -2.8190881300080517,
+            "q01": -0.8314289603694539,
+            "q05": -0.22503006572078404,
+            "median": 0.21724446814196957,
+            "q95": 0.8493760485493239,
+            "max": 1.6699154770909221,
+            "negative_points": 1204,
+            "negative_reference_volume_fraction": 0.20470811635959058
+          },
+          "invariant_hessian_minimum_eigenvalue_MPa": {
+            "min": -2.2574645321546285,
+            "q01": -0.8620750457581213,
+            "q05": -0.8566587611897638,
+            "median": -0.7617102624827159,
+            "q95": -0.5360129816629999,
+            "max": -0.36675717731647284,
+            "negative_points": 5924,
+            "negative_reference_volume_fraction": 1.0
+          },
+          "invariant_W1_MPa": {
+            "min": 0.027936349426197715,
+            "q01": 0.07868031555513594,
+            "q05": 0.08049990853410716,
+            "median": 0.10049526348065974,
+            "q95": 0.10538769264568533,
+            "max": 0.1263611749675757,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "invariant_W2_MPa": {
+            "min": 0.06549906542125772,
+            "q01": 0.07759034048600683,
+            "q05": 0.0815120694907332,
+            "median": 0.08384139404887891,
+            "q95": 0.13207917506110034,
+            "max": 0.4678959557762319,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "fixed_acoustic_directions_per_point": 262,
+          "acoustic_worst_point_direction_check": {
+            "curvature_MPa": 0.16462766887893926,
+            "independent_60digit_energy_derivative_MPa": 0.1646276688789312,
+            "scaled_error": 8.049116928532385e-15,
+            "polarization_a": [
+              -0.2970478567948648,
+              -0.9313526556392072,
+              0.21058205433363464
+            ],
+            "reference_direction_N": [
+              -0.49638237903919075,
+              0.848688581488115,
+              0.18257115169457755
+            ],
+            "isochoric_rank_one": false,
+            "determinant_directional_relative_derivative": -0.01978079719959415,
+            "F": [
+              [
+                0.6705055198625112,
+                -0.19708894712138725,
+                0.01805677425077601
+              ],
+              [
+                -0.19762883903446493,
+                2.488025241836127,
+                0.001268140247322691
+              ],
+              [
+                -0.03489416878453329,
+                -0.025736709863667634,
+                0.6341108563089395
+              ]
+            ],
+            "element_id": 5868,
+            "integration_point": 2,
+            "flattened_point_index": 3699,
+            "reference_point_mm": [
+              -58.03635772016667,
+              -22.564468973683333,
+              1.5650907427704615
+            ],
+            "J": 1.03483689111314,
+            "I1bar": 6.961303684368946,
+            "I2bar": 5.127797539704139,
+            "local_refinement": {
+              "method": "local unconstrained normalized-direction BFGS",
+              "success": false,
+              "message": "Desired error not necessarily achieved due to precision loss.",
+              "evaluations": 175
+            }
+          },
+          "isochoric_rank_one_worst_point_direction_check": {
+            "curvature_MPa": 0.1783242232363175,
+            "independent_60digit_energy_derivative_MPa": 0.17832422323630828,
+            "scaled_error": 9.2148511043888e-15,
+            "polarization_a": [
+              0.30778279773858763,
+              0.9266745728627812,
+              -0.2157405511854213
+            ],
+            "reference_direction_N": [
+              -0.5061022609884566,
+              0.8418782057978663,
+              0.18735417802904092
+            ],
+            "isochoric_rank_one": true,
+            "determinant_directional_relative_derivative": 6.938893903907228e-18,
+            "F": [
+              [
+                0.6705055198625112,
+                -0.19708894712138725,
+                0.01805677425077601
+              ],
+              [
+                -0.19762883903446493,
+                2.488025241836127,
+                0.001268140247322691
+              ],
+              [
+                -0.03489416878453329,
+                -0.025736709863667634,
+                0.6341108563089395
+              ]
+            ],
+            "element_id": 5868,
+            "integration_point": 2,
+            "flattened_point_index": 3699,
+            "reference_point_mm": [
+              -58.03635772016667,
+              -22.564468973683333,
+              1.5650907427704615
+            ],
+            "J": 1.03483689111314,
+            "I1bar": 6.961303684368946,
+            "I2bar": 5.127797539704139,
+            "local_refinement": {
+              "method": "local unconstrained normalized-direction BFGS",
+              "success": false,
+              "message": "Desired error not necessarily achieved due to precision loss.",
+              "evaluations": 261
+            }
+          }
+        }
+      }
+    },
+    {
+      "time_s": 0.11430000000000008,
+      "points": 5924,
+      "J": {
+        "min": 0.9663955675024403,
+        "q01": 0.9860710878859349,
+        "q05": 0.9918827642875894,
+        "median": 1.0031203129617763,
+        "q95": 1.0183055609921485,
+        "max": 1.0419352844195913,
+        "negative_points": 0,
+        "negative_reference_volume_fraction": 0.0
+      },
+      "I1bar_range": [
+        3.000193138636307,
+        7.191743498947435
+      ],
+      "I2bar_range": [
+        3.0001940024568863,
+        5.2183758584872875
+      ],
+      "models": {
+        "SR": {
+          "energy_density_range_MPa": [
+            3.6664476220032e-05,
+            0.8063239283405335
+          ],
+          "acoustic_sampled_minimum_MPa": {
+            "min": 0.2569838059039333,
+            "q01": 0.2813186953305229,
+            "q05": 0.2891145083486146,
+            "median": 0.31869793269611624,
+            "q95": 0.3572799846118142,
+            "max": 0.48196893763368903,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "isochoric_rank_one_sampled_minimum_MPa": {
+            "min": 0.2569838059039366,
+            "q01": 0.2813186953305232,
+            "q05": 0.28911450834861935,
+            "median": 0.3188940605425489,
+            "q95": 0.35729880926284857,
+            "max": 0.4819689376336889,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "mandel_material_tangent_minimum_eigenvalue_MPa": {
+            "min": -3.8871686623624835,
+            "q01": -0.9431196336421128,
+            "q05": -0.23617037981395245,
+            "median": 0.21788768356228067,
+            "q95": 0.8248296913531364,
+            "max": 1.6368608224099646,
+            "negative_points": 1152,
+            "negative_reference_volume_fraction": 0.19595361224405633
+          },
+          "invariant_hessian_minimum_eigenvalue_MPa": {
+            "min": -0.17741045260902227,
+            "q01": -0.17722811266302357,
+            "q05": -0.1760206217475684,
+            "median": -0.15348000947548718,
+            "q95": -0.057299281889793816,
+            "max": -0.02579409198486193,
+            "negative_points": 5924,
+            "negative_reference_volume_fraction": 1.0
+          },
+          "invariant_W1_MPa": {
+            "min": 0.05851859143396964,
+            "q01": 0.05857626451342697,
+            "q05": 0.05896096304399953,
+            "median": 0.067005816575676,
+            "q95": 0.13949029871285218,
+            "max": 0.233500263804202,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "invariant_W2_MPa": {
+            "min": 0.033182889434569166,
+            "q01": 0.046232856959749324,
+            "q05": 0.056984639225882934,
+            "median": 0.11392084076940975,
+            "q95": 0.12598651956415485,
+            "max": 0.1267242663862216,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "fixed_acoustic_directions_per_point": 262,
+          "acoustic_worst_point_direction_check": {
+            "curvature_MPa": 0.25698380590392933,
+            "independent_60digit_energy_derivative_MPa": 0.25698380590393793,
+            "scaled_error": 8.604228440844963e-15,
+            "polarization_a": [
+              -0.33660796325217035,
+              0.9410134841028569,
+              -0.03447755518924528
+            ],
+            "reference_direction_N": [
+              0.9891311570137716,
+              0.13713621536887355,
+              0.05303972717595218
+            ],
+            "isochoric_rank_one": false,
+            "determinant_directional_relative_derivative": -3.3478263564146182e-12,
+            "F": [
+              [
+                1.0003324978461585,
+                -0.3452980920173226,
+                0.015865592862818356
+              ],
+              [
+                0.15451426166094073,
+                1.3696907467152037,
+                -0.02046705237811608
+              ],
+              [
+                0.026646032316935096,
+                -0.019966614741716054,
+                0.7296673073285926
+              ]
+            ],
+            "element_id": 6852,
+            "integration_point": 1,
+            "flattened_point_index": 5666,
+            "reference_point_mm": [
+              -59.452052080973345,
+              -2.5502512932143335,
+              1.0599092572295388
+            ],
+            "J": 1.0378326824541813,
+            "I1bar": 3.467112492612615,
+            "I2bar": 3.4595011843049908,
+            "local_refinement": {
+              "method": "local unconstrained normalized-direction BFGS",
+              "success": false,
+              "message": "Desired error not necessarily achieved due to precision loss.",
+              "evaluations": 274
+            }
+          },
+          "isochoric_rank_one_worst_point_direction_check": {
+            "curvature_MPa": 0.25698380590393466,
+            "independent_60digit_energy_derivative_MPa": 0.256983805903938,
+            "scaled_error": 3.3306690738754696e-15,
+            "polarization_a": [
+              -0.33660796188818454,
+              0.9410134845940683,
+              -0.03447755509910222
+            ],
+            "reference_direction_N": [
+              0.9891311572332003,
+              0.13713621336786042,
+              0.05303972825754959
+            ],
+            "isochoric_rank_one": true,
+            "determinant_directional_relative_derivative": -9.280770596475918e-17,
+            "F": [
+              [
+                1.0003324978461585,
+                -0.3452980920173226,
+                0.015865592862818356
+              ],
+              [
+                0.15451426166094073,
+                1.3696907467152037,
+                -0.02046705237811608
+              ],
+              [
+                0.026646032316935096,
+                -0.019966614741716054,
+                0.7296673073285926
+              ]
+            ],
+            "element_id": 6852,
+            "integration_point": 1,
+            "flattened_point_index": 5666,
+            "reference_point_mm": [
+              -59.452052080973345,
+              -2.5502512932143335,
+              1.0599092572295388
+            ],
+            "J": 1.0378326824541813,
+            "I1bar": 3.467112492612615,
+            "I2bar": 3.4595011843049908,
+            "local_refinement": {
+              "method": "local unconstrained normalized-direction BFGS",
+              "success": false,
+              "message": "Desired error not necessarily achieved due to precision loss.",
+              "evaluations": 127
+            }
+          }
+        },
+        "NN8": {
+          "energy_density_range_MPa": [
+            3.713773096878271e-05,
+            0.7899809766013373
+          ],
+          "acoustic_sampled_minimum_MPa": {
+            "min": -0.13558682091628696,
+            "q01": 0.27133359004433705,
+            "q05": 0.27958591337916505,
+            "median": 0.3243944382374271,
+            "q95": 0.36539129935840076,
+            "max": 0.4065670269023144,
+            "negative_points": 4,
+            "negative_reference_volume_fraction": 0.0007161477293274447
+          },
+          "isochoric_rank_one_sampled_minimum_MPa": {
+            "min": -0.12403425862746015,
+            "q01": 0.27184861459374565,
+            "q05": 0.2799387899389198,
+            "median": 0.3245568743351517,
+            "q95": 0.3654056155832974,
+            "max": 0.4065670269023143,
+            "negative_points": 4,
+            "negative_reference_volume_fraction": 0.0007161477293274447
+          },
+          "mandel_material_tangent_minimum_eigenvalue_MPa": {
+            "min": -2.8678771196825057,
+            "q01": -0.8489527076394857,
+            "q05": -0.23049661844416072,
+            "median": 0.21443329778863063,
+            "q95": 0.8500148806114335,
+            "max": 1.6762226082867657,
+            "negative_points": 1222,
+            "negative_reference_volume_fraction": 0.20774575240865475
+          },
+          "invariant_hessian_minimum_eigenvalue_MPa": {
+            "min": -2.6378967727703575,
+            "q01": -0.8621751836599516,
+            "q05": -0.8566016123221756,
+            "median": -0.7604912479562861,
+            "q95": -0.5357616007352372,
+            "max": -0.3642554340260774,
+            "negative_points": 5924,
+            "negative_reference_volume_fraction": 1.0
+          },
+          "invariant_W1_MPa": {
+            "min": -0.0116591651074347,
+            "q01": 0.07871602312455488,
+            "q05": 0.08049682215531684,
+            "median": 0.100371518139444,
+            "q95": 0.10538772334660518,
+            "max": 0.126085232844658,
+            "negative_points": 4,
+            "negative_reference_volume_fraction": 0.0007161477293274447
+          },
+          "invariant_W2_MPa": {
+            "min": 0.0651374703292178,
+            "q01": 0.07748878180754167,
+            "q05": 0.08150502844108942,
+            "median": 0.0839185136587175,
+            "q95": 0.13295484921305736,
+            "max": 0.5572154904282396,
+            "negative_points": 0,
+            "negative_reference_volume_fraction": 0.0
+          },
+          "fixed_acoustic_directions_per_point": 262,
+          "acoustic_worst_point_direction_check": {
+            "curvature_MPa": -0.13575582308683196,
+            "independent_60digit_energy_derivative_MPa": -0.13575582308683012,
+            "scaled_error": 1.8318679906315083e-15,
+            "polarization_a": [
+              -0.28634628652073124,
+              -0.9328272708836891,
+              0.2187214824645155
+            ],
+            "reference_direction_N": [
+              -0.48800958633723146,
+              0.8513982985694468,
+              0.19226955254541866
+            ],
+            "isochoric_rank_one": false,
+            "determinant_directional_relative_derivative": -0.018159808249906435,
+            "F": [
+              [
+                0.6637991424488212,
+                -0.20322207212076,
+                0.018220314814045402
+              ],
+              [
+                -0.20717710696749947,
+                2.5368182591183297,
+                0.0011693688891227794
+              ],
+              [
+                -0.03298865123481205,
+                -0.024492192373302097,
+                0.6295949450135927
+              ]
+            ],
+            "element_id": 5868,
+            "integration_point": 2,
+            "flattened_point_index": 3699,
+            "reference_point_mm": [
+              -58.03635772016667,
+              -22.564468973683333,
+              1.5650907427704615
+            ],
+            "J": 1.0353349997333587,
+            "I1bar": 7.190311394642585,
+            "I2bar": 5.2183758584872875,
+            "local_refinement": {
+              "method": "local unconstrained normalized-direction BFGS",
+              "success": false,
+              "message": "Desired error not necessarily achieved due to precision loss.",
+              "evaluations": 88
+            }
+          },
+          "isochoric_rank_one_worst_point_direction_check": {
+            "curvature_MPa": -0.12412943743548782,
+            "independent_60digit_energy_derivative_MPa": -0.12412943743548462,
+            "scaled_error": 3.2057689836051395e-15,
+            "polarization_a": [
+              0.2961166453060331,
+              0.9285737695010474,
+              -0.2237536300651163
+            ],
+            "reference_direction_N": [
+              -0.49685501159855966,
+              0.8451862591855019,
+              0.1969651866026392
+            ],
+            "isochoric_rank_one": true,
+            "determinant_directional_relative_derivative": -7.632783294297951e-17,
+            "F": [
+              [
+                0.6637991424488212,
+                -0.20322207212076,
+                0.018220314814045402
+              ],
+              [
+                -0.20717710696749947,
+                2.5368182591183297,
+                0.0011693688891227794
+              ],
+              [
+                -0.03298865123481205,
+                -0.024492192373302097,
+                0.6295949450135927
+              ]
+            ],
+            "element_id": 5868,
+            "integration_point": 2,
+            "flattened_point_index": 3699,
+            "reference_point_mm": [
+              -58.03635772016667,
+              -22.564468973683333,
+              1.5650907427704615
+            ],
+            "J": 1.0353349997333587,
+            "I1bar": 7.190311394642585,
+            "I2bar": 5.2183758584872875,
+            "local_refinement": {
+              "method": "local unconstrained normalized-direction BFGS",
+              "success": false,
+              "message": "Desired error not necessarily achieved due to precision loss.",
+              "evaluations": 236
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sources": {
+    "simulation/nn8_failure_diagnosis_20261204/material_scan/scan_material.py": "d8035bdea8cfe1f8ae24bf1e4ed55efadb6a2daebd67c1dd03d7e6383a57ad0c",
+    "simulation/neural_symbolic_comparison_20261125/fe/runs/state_coarse_NN8_n200/accepted_states.bin": "e7a10b73e646641f2a478e515e7b588ad08d59770f1908931b4db8c7c4dc341d",
+    "simulation/neural_symbolic_comparison_20261125/fe/cases/radioss_coarse_NN8_n200/mesh_arrays.npz": "22d592061296aabe010f0fbb7a82a41ed6134dbe1a23ba1582703a40b9c71eb7",
+    "simulation/neural_symbolic_comparison_20261125/kernel/build/libcomparison.so": "1df30206e45450a037a3b4fedb51a35f1832fe90485379dcc61adbb6f8a703b2",
+    "release/github-checkout/examples/neural_timing/NN8.json": "845169745af6191ab9c409b754ed96ead0d8971b4a9946d79e310c4ca812620f",
+    "simulation/calculix_matched_mesh_20261123/matched_postprocess.py": "f53012c8b39fc11689c835b6dae4ffa41675e0166bde6aabc12a36608d4f4bc9",
+    "simulation/calculix_dynamic_20261123/postprocess_dynamic.py": "ff0e29bfedf8ea8fe7d8f089a5e08b90fa34e55f00dac52ff87ea03f8c7fb69e",
+    "simulation/neural_symbolic_comparison_20261125/kernel/material_kernel.f90": "37ccedc1e6361c8945d6ee2fb6341cb02504c93f59bc181553c7009bccd3ce1f",
+    "simulation/neural_symbolic_comparison_20261125/kernel/invariant_models.f90": "fcc2b78d98cc2f0512691926500562e009097c7a94a2ee6f9f2ece4172c2b640"
+  }
+}

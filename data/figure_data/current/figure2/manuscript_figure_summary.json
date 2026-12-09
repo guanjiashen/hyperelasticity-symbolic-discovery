@@ -1,0 +1,426 @@
+{
+  "energy": "a*(I1**2-9)-b*(I1/I2**3-1/9)",
+  "a_mpa": 0.01679225654297866,
+  "b_mpa": 1.1407400035997406,
+  "discovery_method": "measured-stress sparse Laurent regression",
+  "term_diagnostics": {
+    "term_stress_rms47_mpa": [
+      0.4520219174641573,
+      0.06797094701821928
+    ],
+    "rmse47_mpa": 0.014004106517083016,
+    "relative_tolerance": 0.02,
+    "refitted_error_budget_mpa": 0.014284188647424676,
+    "single_retained_term_trials": [
+      {
+        "retained_exponents": [
+          2,
+          0
+        ],
+        "refitted_coefficient_mpa": 0.01834471652423873,
+        "rmse47_mpa": 0.05540553040101232
+      },
+      {
+        "retained_exponents": [
+          1,
+          -3
+        ],
+        "refitted_coefficient_mpa": -5.804867029911534,
+        "rmse47_mpa": 0.35677016264681377
+      }
+    ]
+  },
+  "field_scale": {
+    "saved_width_in": 1.7704520704403501,
+    "saved_height_in": 2.775,
+    "in_per_mm": 0.019585435408613176,
+    "specimen_bottom_from_pdf_bottom_in": 0.03700980392156858,
+    "deformed_height_mm": 137.9076,
+    "deformed_top_mm": 55.4076,
+    "deformed_bottom_mm": -82.5,
+    "stretch_definition": "largest singular value of reconstructed full 3D F",
+    "source": "simulation/figure10_two_term_laurent/coarse/selected_state.vtk"
+  },
+  "von_mises": {
+    "coarse": {
+      "front_surface_von_mises_min_mpa": 0.0263081,
+      "front_surface_von_mises_max_mpa": 3.04686,
+      "color_limit_mpa": [
+        0,
+        2.6
+      ],
+      "clipped_front_surface_faces": 3
+    },
+    "fine": {
+      "front_surface_von_mises_min_mpa": 0.0153111,
+      "front_surface_von_mises_max_mpa": 3.81098,
+      "color_limit_mpa": [
+        0,
+        2.6
+      ],
+      "clipped_front_surface_faces": 9
+    }
+  },
+  "stretch_definition": "largest singular value of reconstructed full 3D F",
+  "mesh_cases": {
+    "coarse": {
+      "metadata": {
+        "geometry_mm": {
+          "x_range": [
+            -62.0,
+            0.0
+          ],
+          "y_range": [
+            -82.5,
+            0.0
+          ],
+          "thickness": 1.75,
+          "hole_diameter": 20.0,
+          "hole_centers": [
+            [
+              -47.5,
+              -21.2
+            ],
+            [
+              -14.0,
+              -23.0
+            ],
+            [
+              -31.5,
+              -40.5
+            ],
+            [
+              -47.5,
+              -59.0
+            ],
+            [
+              -14.5,
+              -58.0
+            ]
+          ],
+          "cut_width": 1.5
+        },
+        "nodes": 2589,
+        "tetrahedra": 0,
+        "prisms": 2962,
+        "bottom_nodes": 78,
+        "top_nodes": 78,
+        "top_node_ids": [
+          4,
+          5,
+          14,
+          15,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          1128,
+          1129,
+          1130,
+          1131,
+          1132,
+          1133,
+          1134,
+          1135,
+          1136,
+          1137,
+          1138,
+          1139,
+          1140,
+          1141,
+          1142,
+          1143,
+          1144,
+          1145,
+          1146,
+          1147,
+          1148,
+          1149,
+          1150,
+          1151
+        ],
+        "master_node_id": 2590,
+        "maximum_prescribed_displacement_mm": 65.0,
+        "load_duration_s": 0.18,
+        "analysis_end_time_s": 0.18,
+        "animation_dt_s": 0.0025,
+        "material_mode": "train",
+        "copied_original_analysis_end_time_s": 0.18,
+        "validation_material": "two_term_Laurent"
+      },
+      "state": {
+        "target_force_N": 20.0,
+        "selected_animation_index": 55,
+        "selected_animation_time_s": 0.135,
+        "history_sample_time_s": 0.135,
+        "moving_grip_reaction_N": 19.998737646205655,
+        "uniform_top_displacement_mm": 55.40760962887963,
+        "reaction_source": "local slope d(EXTERNAL WORK)/d(grip displacement)",
+        "force_range_N": [
+          0.03928121017798772,
+          23.66677542324421
+        ],
+        "internal_energy": 570.3592,
+        "kinetic_energy": 0.2072569,
+        "kinetic_internal_energy_ratio_percent": 0.03633796035901586
+      },
+      "cell_stretch_max": 2.686091735016156,
+      "path_stretch_max": 2.4761106869015768,
+      "path_stretch_max_s": 57.01747508451856
+    },
+    "fine": {
+      "metadata": {
+        "geometry_mm": {
+          "x_range": [
+            -62.0,
+            0.0
+          ],
+          "y_range": [
+            -82.5,
+            0.0
+          ],
+          "thickness": 1.75,
+          "hole_diameter": 20.0,
+          "hole_centers": [
+            [
+              -47.5,
+              -21.2
+            ],
+            [
+              -14.0,
+              -23.0
+            ],
+            [
+              -31.5,
+              -40.5
+            ],
+            [
+              -47.5,
+              -59.0
+            ],
+            [
+              -14.5,
+              -58.0
+            ]
+          ],
+          "cut_width": 1.5
+        },
+        "nodes": 6387,
+        "tetrahedra": 0,
+        "prisms": 7706,
+        "bottom_nodes": 126,
+        "top_nodes": 129,
+        "top_node_ids": [
+          4,
+          5,
+          14,
+          15,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          425,
+          426,
+          427,
+          428,
+          429,
+          430,
+          431,
+          432,
+          433,
+          434,
+          435,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466,
+          467,
+          2554,
+          2555,
+          2556,
+          2557,
+          2558,
+          2559,
+          2560,
+          2561,
+          2562,
+          2563,
+          2564,
+          2565,
+          2566,
+          2567,
+          2568,
+          2569,
+          2570,
+          2571,
+          2572,
+          2573,
+          2574,
+          2575,
+          2576,
+          2577,
+          2578,
+          2579,
+          2580,
+          2581,
+          2582,
+          2583,
+          2584,
+          2585,
+          2586,
+          2587,
+          2588,
+          2589,
+          2590,
+          2591,
+          2592,
+          2593,
+          2594
+        ],
+        "master_node_id": 6388,
+        "maximum_prescribed_displacement_mm": 65.0,
+        "load_duration_s": 0.18,
+        "analysis_end_time_s": 0.18,
+        "animation_dt_s": 0.0025,
+        "material_mode": "package",
+        "copied_original_analysis_end_time_s": 0.155,
+        "validation_material": "two_term_Laurent"
+      },
+      "state": {
+        "target_force_N": 20.0,
+        "selected_animation_index": 57,
+        "selected_animation_time_s": 0.14,
+        "history_sample_time_s": 0.14,
+        "moving_grip_reaction_N": 19.881401494611445,
+        "uniform_top_displacement_mm": 57.32103604649858,
+        "reaction_source": "local slope d(EXTERNAL WORK)/d(grip displacement)",
+        "force_range_N": [
+          0.03877786342173477,
+          22.751466085680438
+        ],
+        "internal_energy": 582.0652,
+        "kinetic_energy": 0.170364,
+        "kinetic_internal_energy_ratio_percent": 0.029268886028575494
+      },
+      "cell_stretch_max": 2.947724122519813,
+      "path_stretch_max": 2.523500726872568,
+      "path_stretch_max_s": 57.01747508451856
+    }
+  },
+  "source_sha256": {
+    "simulation/figure10_two_term_laurent/coarse/two_term_laurent.flat": "8b8c676aac1dcb24a23bf4eeab93144bbb2d92c1be04d575fb3d4a970acee361",
+    "simulation/figure10_two_term_laurent/coarse/selected_state.vtk": "60ae71534c639c41740b97d2802f95cc162dbdafd9be9da3e221f0c5951f234f",
+    "simulation/figure10_two_term_laurent/fine/selected_state.vtk": "f55493078e4324d4c808714a7bb2eddd40a0d314090532324b34ab3b470e642e",
+    "simulation/figure10_cann_csr/simpler_model_exploration/sparse_search/results.json": "193b0f7e3d9aa0bca34e7faf564a1796d91743f069beab5c34cefdb9bfcbbd96"
+  }
+}

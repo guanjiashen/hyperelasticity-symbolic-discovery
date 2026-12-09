@@ -1,0 +1,409 @@
+{
+  "description": "Reproduced experimental deletion-and-refit diagnostics; archived pruning decisions and final laws unchanged.",
+  "sources": {
+    "figs/data/fig3_experiments.json": "1ee3ca86bc02348ec771da95fb6a2ecbf9fb18063aeedddb5dae6b2c701e6a2d",
+    "figs/data/fig3_treloar_predictions.csv": "9da5ed454c1bad9efffb969a13a9737591e821975c404965b8d3a7f25a3f3f00",
+    "figs/data/fig3_yohsuke_predictions.csv": "3176405ed58f926495ed33abd6bbd946e5a0e2778bd9e8fdfa367c7dbd55ceb2",
+    "figs/data/fig3_brain_predictions.csv": "6ab6d13ed8bb94e3f982a3c1f5c5fdd8e64443b2da055f20257c5a14fa8e5754",
+    "scripts/collect_data_to_energy_deletions.py": "8e7ee02798cc41efa3205505c0821efeb3c78669774d9d1a2c2c8eefd2131871"
+  },
+  "method": {
+    "fit": "Unconstrained pooled ordinary least squares, equal weight per measured stress sample.",
+    "coordinates": "Saved CSV invariants reproduce the original float32 preprocessing; stress factors use saved stretches in float64.",
+    "normalization": "The complete design matrix and target are divided by target RMS before numpy.linalg.lstsq(rcond=None); this common factor does not alter the least-squares objective.",
+    "removed_rows": "Error at the archived accepted deletion step, with all other currently active coefficients jointly refitted.",
+    "retained_rows": "Error on further deletion from the final retained support, with all remaining coefficients jointly refitted.",
+    "budget": "Fixed original SR-expression RMSE times (1+tolerance), matching the archived experimental pruning runs. Full-support refit RMSE is diagnostic only.",
+    "validation": "All archived accepted/rejected candidate RMSEs and final-law RMSEs reproduced within absolute tolerance 1e-8; retained trials exceed the fixed budget."
+  },
+  "cases": {
+    "treloar": {
+      "unit": "MPa",
+      "sample_count": 56,
+      "sample_counts_by_mode": {
+        "ET": 17,
+        "PS": 14,
+        "UT": 25
+      },
+      "peak_stress": 6.317599773406982,
+      "metric": "deletion_refit_rmse",
+      "budget": 0.06959683432636182,
+      "relative_tolerance": 0.02,
+      "budget_reference": "archived_unpruned_SR_coefficients",
+      "pre_pruning_rmse": 0.068232190516041,
+      "final_rmse": 0.0637057916536711,
+      "full_support_refit_rmse": 0.060330091635289025,
+      "full_support_refitted_coefficients": {
+        "I1": 0.16867615237259828,
+        "I1**5": 4.199840188485423e-09,
+        "I2/I1": 0.14580650714431115,
+        "I1**3*I2": 6.92373472162229e-09
+      },
+      "final_support_refit_rmse": 0.06370579165367109,
+      "final_support_refitted_coefficients": {
+        "I1": 0.16886030011199424,
+        "I1**5": 4.2272030302494554e-09,
+        "I2/I1": 0.18248090388160457
+      },
+      "rows": [
+        {
+          "basis": "I1",
+          "deletion_rmse": 0.8073584092959315,
+          "removed": false,
+          "active_basis": [
+            "I1",
+            "I1**5",
+            "I2/I1"
+          ],
+          "retained_basis": [
+            "I1**5",
+            "I2/I1"
+          ],
+          "refitted_coefficients": {
+            "I1**5": 8.496773567449653e-09,
+            "I2/I1": 0.702487243713665
+          },
+          "stage": "further_deletion_from_final_support"
+        },
+        {
+          "basis": "I1**5",
+          "deletion_rmse": 0.6119196563962264,
+          "removed": false,
+          "active_basis": [
+            "I1",
+            "I1**5",
+            "I2/I1"
+          ],
+          "retained_basis": [
+            "I1",
+            "I2/I1"
+          ],
+          "refitted_coefficients": {
+            "I1": 0.2663804545292772,
+            "I2/I1": -0.09195119505664799
+          },
+          "stage": "further_deletion_from_final_support"
+        },
+        {
+          "basis": "I2/I1",
+          "deletion_rmse": 0.13027510745131626,
+          "removed": false,
+          "active_basis": [
+            "I1",
+            "I1**5",
+            "I2/I1"
+          ],
+          "retained_basis": [
+            "I1",
+            "I1**5"
+          ],
+          "refitted_coefficients": {
+            "I1": 0.17845279456341123,
+            "I1**5": 4.005563287206509e-09
+          },
+          "stage": "further_deletion_from_final_support"
+        },
+        {
+          "basis": "I1**3*I2",
+          "deletion_rmse": 0.06370579165367109,
+          "removed": true,
+          "active_basis": [
+            "I1",
+            "I1**5",
+            "I2/I1",
+            "I1**3*I2"
+          ],
+          "retained_basis": [
+            "I1",
+            "I1**5",
+            "I2/I1"
+          ],
+          "refitted_coefficients": {
+            "I1": 0.16886030011199424,
+            "I1**5": 4.2272030302494554e-09,
+            "I2/I1": 0.18248090388160457
+          },
+          "stage": "accepted_deletion_step_1"
+        }
+      ],
+      "archived_trace_verification": [
+        {
+          "step": 1,
+          "basis": "I1**3*I2",
+          "accepted": true,
+          "archived_rmse": 0.0637057916536711,
+          "recomputed_rmse": 0.06370579165367109
+        },
+        {
+          "step": 2,
+          "basis": "I2/I1",
+          "accepted": false,
+          "archived_rmse": 0.13027510745131626,
+          "recomputed_rmse": 0.13027510745131626
+        }
+      ],
+      "source_csv": "figs/data/fig3_treloar_predictions.csv"
+    },
+    "yohsuke": {
+      "unit": "kPa",
+      "sample_count": 63,
+      "sample_counts_by_mode": {
+        "ET": 21,
+        "PS": 21,
+        "UT": 21
+      },
+      "peak_stress": 3.710200071334839,
+      "metric": "deletion_refit_rmse",
+      "budget": 0.03994072212933235,
+      "relative_tolerance": 0.02,
+      "budget_reference": "archived_unpruned_SR_coefficients",
+      "pre_pruning_rmse": 0.03915757071503171,
+      "final_rmse": 0.02924508505083443,
+      "full_support_refit_rmse": 0.025596013223477147,
+      "full_support_refitted_coefficients": {
+        "I1**2": 0.0013659596894432563,
+        "I2": 0.019926699111035687,
+        "I1": 0.34688719959391945,
+        "I2**2/I1**2": -0.05504497047293663,
+        "I2/I1": 0.3646219797439645
+      },
+      "final_support_refit_rmse": 0.02924508505083444,
+      "final_support_refitted_coefficients": {
+        "I1**2": 0.001070004837308674,
+        "I2": 0.00730114075445841,
+        "I1": 0.36132631964802264,
+        "I2/I1": 0.3103316622720072
+      },
+      "rows": [
+        {
+          "basis": "I1**2",
+          "deletion_rmse": 0.04452136492223881,
+          "removed": false,
+          "active_basis": [
+            "I1**2",
+            "I2",
+            "I1",
+            "I2/I1"
+          ],
+          "retained_basis": [
+            "I2",
+            "I1",
+            "I2/I1"
+          ],
+          "refitted_coefficients": {
+            "I2": 0.010833746790662685,
+            "I1": 0.38073452151351195,
+            "I2/I1": 0.25624709596227535
+          },
+          "stage": "further_deletion_from_final_support"
+        },
+        {
+          "basis": "I2",
+          "deletion_rmse": 0.048026307615970924,
+          "removed": false,
+          "active_basis": [
+            "I1**2",
+            "I2",
+            "I1",
+            "I2/I1"
+          ],
+          "retained_basis": [
+            "I1**2",
+            "I1",
+            "I2/I1"
+          ],
+          "refitted_coefficients": {
+            "I1**2": 0.0017367445688605718,
+            "I1": 0.35458252111649063,
+            "I2/I1": 0.4792532699613353
+          },
+          "stage": "further_deletion_from_final_support"
+        },
+        {
+          "basis": "I1",
+          "deletion_rmse": 0.5559948673111588,
+          "removed": false,
+          "active_basis": [
+            "I1**2",
+            "I2",
+            "I1",
+            "I2/I1"
+          ],
+          "retained_basis": [
+            "I1**2",
+            "I2",
+            "I2/I1"
+          ],
+          "refitted_coefficients": {
+            "I1**2": 0.016792927762777875,
+            "I2": -0.02164505155461463,
+            "I2/I1": 0.6702376315252839
+          },
+          "stage": "further_deletion_from_final_support"
+        },
+        {
+          "basis": "I2**2/I1**2",
+          "deletion_rmse": 0.02924508505083444,
+          "removed": true,
+          "active_basis": [
+            "I1**2",
+            "I2",
+            "I1",
+            "I2**2/I1**2",
+            "I2/I1"
+          ],
+          "retained_basis": [
+            "I1**2",
+            "I2",
+            "I1",
+            "I2/I1"
+          ],
+          "refitted_coefficients": {
+            "I1**2": 0.001070004837308674,
+            "I2": 0.00730114075445841,
+            "I1": 0.36132631964802264,
+            "I2/I1": 0.3103316622720072
+          },
+          "stage": "accepted_deletion_step_1"
+        },
+        {
+          "basis": "I2/I1",
+          "deletion_rmse": 0.06969280283259473,
+          "removed": false,
+          "active_basis": [
+            "I1**2",
+            "I2",
+            "I1",
+            "I2/I1"
+          ],
+          "retained_basis": [
+            "I1**2",
+            "I2",
+            "I1"
+          ],
+          "refitted_coefficients": {
+            "I1**2": 0.00040776824843114634,
+            "I2": 0.018259963373360513,
+            "I1": 0.36676609400443444
+          },
+          "stage": "further_deletion_from_final_support"
+        }
+      ],
+      "archived_trace_verification": [
+        {
+          "step": 1,
+          "basis": "I2**2/I1**2",
+          "accepted": true,
+          "archived_rmse": 0.029245085050834438,
+          "recomputed_rmse": 0.02924508505083444
+        },
+        {
+          "step": 2,
+          "basis": "I1**2",
+          "accepted": false,
+          "archived_rmse": 0.0445213649222388,
+          "recomputed_rmse": 0.04452136492223881
+        }
+      ],
+      "source_csv": "figs/data/fig3_yohsuke_predictions.csv"
+    },
+    "brain": {
+      "unit": "kPa",
+      "sample_count": 68,
+      "sample_counts_by_mode": {
+        "SN": 17,
+        "SS": 17,
+        "UC": 17,
+        "UT": 17
+      },
+      "peak_stress": 1.1483999490737915,
+      "metric": "deletion_refit_rmse",
+      "budget": 0.01923123875428262,
+      "relative_tolerance": 0.02,
+      "budget_reference": "archived_unpruned_SR_coefficients",
+      "pre_pruning_rmse": 0.018854155641453547,
+      "final_rmse": 0.018854155641453547,
+      "full_support_refit_rmse": 0.018756614434154738,
+      "full_support_refitted_coefficients": {
+        "I1": -18.633464072127293,
+        "I1**2*I2": 1.1111127905119202,
+        "I1*I2": -1.7869461378521871
+      },
+      "final_support_refit_rmse": 0.018756614434154738,
+      "final_support_refitted_coefficients": {
+        "I1": -18.633464072127293,
+        "I1**2*I2": 1.1111127905119202,
+        "I1*I2": -1.7869461378521871
+      },
+      "rows": [
+        {
+          "basis": "I1",
+          "deletion_rmse": 0.07527921811759972,
+          "removed": false,
+          "active_basis": [
+            "I1",
+            "I1**2*I2",
+            "I1*I2"
+          ],
+          "retained_basis": [
+            "I1**2*I2",
+            "I1*I2"
+          ],
+          "refitted_coefficients": {
+            "I1**2*I2": -0.8281778604265684,
+            "I1*I2": 3.9200974954093217
+          },
+          "stage": "further_deletion_from_final_support"
+        },
+        {
+          "basis": "I1**2*I2",
+          "deletion_rmse": 0.042951104415445904,
+          "removed": false,
+          "active_basis": [
+            "I1",
+            "I1**2*I2",
+            "I1*I2"
+          ],
+          "retained_basis": [
+            "I1",
+            "I1*I2"
+          ],
+          "refitted_coefficients": {
+            "I1": -9.498248762589899,
+            "I1*I2": 1.7358701799039937
+          },
+          "stage": "further_deletion_from_final_support"
+        },
+        {
+          "basis": "I1*I2",
+          "deletion_rmse": 0.026917453837342224,
+          "removed": false,
+          "active_basis": [
+            "I1",
+            "I1**2*I2",
+            "I1*I2"
+          ],
+          "retained_basis": [
+            "I1",
+            "I1**2*I2"
+          ],
+          "refitted_coefficients": {
+            "I1": -14.460137926584286,
+            "I1**2*I2": 0.5642413438089444
+          },
+          "stage": "further_deletion_from_final_support"
+        }
+      ],
+      "archived_trace_verification": [
+        {
+          "step": 1,
+          "basis": "I1*I2",
+          "accepted": false,
+          "archived_rmse": 0.02691745383734215,
+          "recomputed_rmse": 0.026917453837342224
+        }
+      ],
+      "source_csv": "figs/data/fig3_brain_predictions.csv"
+    }
+  }
+}

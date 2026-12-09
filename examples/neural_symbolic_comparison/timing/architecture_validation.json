@@ -1,0 +1,683 @@
+{
+  "status": "PASS",
+  "models_checked": 51,
+  "records": [
+    {
+      "name": "SR",
+      "id": 1,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.291378062355871e-11,
+        "invariant_hessian_fd_scaled": 2.4270687819037598e-11,
+        "stress_energy_fd_scaled": 7.457199094340616e-11,
+        "material_tangent_fd_scaled": 2.0863067490632173e-09,
+        "numpy_energy_scaled": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "NN8",
+      "id": 2,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.0453480111467345e-09,
+        "invariant_hessian_fd_scaled": 3.5146355773797104e-10,
+        "stress_energy_fd_scaled": 7.969219519531057e-09,
+        "material_tangent_fd_scaled": 1.0325871628350745e-09,
+        "numpy_energy_scaled": 8.43769498715119e-15
+      },
+      "passed": true
+    },
+    {
+      "name": "NN4x2",
+      "id": 3,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.7503110490334808e-10,
+        "invariant_hessian_fd_scaled": 1.0397198222683465e-10,
+        "stress_energy_fd_scaled": 2.434921644086513e-09,
+        "material_tangent_fd_scaled": 2.20972622793095e-09,
+        "numpy_energy_scaled": 3.552713678800501e-15
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W8_S1729",
+      "id": 4,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 6.664346989616772e-11,
+        "invariant_hessian_fd_scaled": 5.665390073936944e-12,
+        "stress_energy_fd_scaled": 6.296220489421245e-10,
+        "material_tangent_fd_scaled": 2.0187840653981218e-09,
+        "numpy_energy_scaled": 7.977312178212996e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W8_S2718",
+      "id": 5,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.8924496463703447e-11,
+        "invariant_hessian_fd_scaled": 6.757651255948355e-12,
+        "stress_energy_fd_scaled": 2.9461296249810864e-10,
+        "material_tangent_fd_scaled": 2.131178539298578e-09,
+        "numpy_energy_scaled": 4.039432002038409e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W8_S3141",
+      "id": 6,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 3.9134700162198496e-11,
+        "invariant_hessian_fd_scaled": 4.5728082207105515e-12,
+        "stress_energy_fd_scaled": 2.6486001239445223e-10,
+        "material_tangent_fd_scaled": 1.8471848560515317e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W16_S1729",
+      "id": 7,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 3.546143846260378e-11,
+        "invariant_hessian_fd_scaled": 5.291736009946793e-12,
+        "stress_energy_fd_scaled": 3.4757439634769405e-10,
+        "material_tangent_fd_scaled": 2.145401658368749e-09,
+        "numpy_energy_scaled": 8.131491219289575e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W16_S2718",
+      "id": 8,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 4.911350742119549e-11,
+        "invariant_hessian_fd_scaled": 4.524803852558639e-12,
+        "stress_energy_fd_scaled": 4.896714839164318e-10,
+        "material_tangent_fd_scaled": 1.5870198318403586e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W16_S3141",
+      "id": 9,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 3.116909203325781e-11,
+        "invariant_hessian_fd_scaled": 5.763982966038129e-12,
+        "stress_energy_fd_scaled": 3.0813009088692667e-10,
+        "material_tangent_fd_scaled": 2.0846211039807092e-09,
+        "numpy_energy_scaled": 9.43689570931383e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W32_S1729",
+      "id": 10,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.2838671807401688e-11,
+        "invariant_hessian_fd_scaled": 2.272096537497729e-12,
+        "stress_energy_fd_scaled": 1.6803559932387913e-10,
+        "material_tangent_fd_scaled": 2.0370586948062876e-09,
+        "numpy_energy_scaled": 3.885780586188048e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W32_S2718",
+      "id": 11,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.2937444546109443e-11,
+        "invariant_hessian_fd_scaled": 3.85985244785701e-12,
+        "stress_energy_fd_scaled": 2.338771676324569e-10,
+        "material_tangent_fd_scaled": 2.1729582941648978e-09,
+        "numpy_energy_scaled": 5.551115123125783e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W32_S3141",
+      "id": 12,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 3.034854865724045e-11,
+        "invariant_hessian_fd_scaled": 2.360942838462128e-12,
+        "stress_energy_fd_scaled": 7.303925797508271e-10,
+        "material_tangent_fd_scaled": 2.138290244469518e-09,
+        "numpy_energy_scaled": 1.1102230246251565e-15
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W64_S1729",
+      "id": 13,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 3.477210794505324e-11,
+        "invariant_hessian_fd_scaled": 6.3195636781435964e-12,
+        "stress_energy_fd_scaled": 1.3811872999480723e-10,
+        "material_tangent_fd_scaled": 2.149810310491063e-09,
+        "numpy_energy_scaled": 6.661338147750939e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W64_S2718",
+      "id": 14,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.9440573821242805e-11,
+        "invariant_hessian_fd_scaled": 4.79855733482712e-12,
+        "stress_energy_fd_scaled": 3.446692688202635e-10,
+        "material_tangent_fd_scaled": 2.0835621485810507e-09,
+        "numpy_energy_scaled": 1.7763568394002505e-15
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L1_W64_S3141",
+      "id": 15,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 3.916767281854105e-11,
+        "invariant_hessian_fd_scaled": 2.5317241145154163e-12,
+        "stress_energy_fd_scaled": 1.7586608731801068e-10,
+        "material_tangent_fd_scaled": 2.0715627816630456e-09,
+        "numpy_energy_scaled": 5.551115123125783e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W8_S1729",
+      "id": 16,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.2873354433074706e-11,
+        "invariant_hessian_fd_scaled": 3.0753473700242218e-12,
+        "stress_energy_fd_scaled": 7.025577342112399e-11,
+        "material_tangent_fd_scaled": 2.230847935906513e-09,
+        "numpy_energy_scaled": 4.04482822567267e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W8_S2718",
+      "id": 17,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.991407360026286e-11,
+        "invariant_hessian_fd_scaled": 2.311702171391945e-12,
+        "stress_energy_fd_scaled": 1.679756091166329e-10,
+        "material_tangent_fd_scaled": 2.0716640148482116e-09,
+        "numpy_energy_scaled": 0.0
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W8_S3141",
+      "id": 18,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 5.3555471029041836e-11,
+        "invariant_hessian_fd_scaled": 7.555194942101184e-12,
+        "stress_energy_fd_scaled": 3.558796451974544e-10,
+        "material_tangent_fd_scaled": 1.4009969754260378e-09,
+        "numpy_energy_scaled": 6.661338147750939e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W16_S1729",
+      "id": 19,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.0387213756140687e-11,
+        "invariant_hessian_fd_scaled": 2.309187555322876e-12,
+        "stress_energy_fd_scaled": 1.6255257556663238e-10,
+        "material_tangent_fd_scaled": 2.0255660462830557e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W16_S2718",
+      "id": 20,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.7657443352597334e-11,
+        "invariant_hessian_fd_scaled": 3.6910261306300094e-12,
+        "stress_energy_fd_scaled": 4.372394599161389e-10,
+        "material_tangent_fd_scaled": 2.094385743946581e-09,
+        "numpy_energy_scaled": 5.7503805979335515e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W16_S3141",
+      "id": 21,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 5.0325309211315885e-11,
+        "invariant_hessian_fd_scaled": 4.504043000013757e-12,
+        "stress_energy_fd_scaled": 7.273272921437535e-10,
+        "material_tangent_fd_scaled": 2.1722526575823005e-09,
+        "numpy_energy_scaled": 1.2187293106025808e-15
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W32_S1729",
+      "id": 22,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.242737189771605e-11,
+        "invariant_hessian_fd_scaled": 4.1006277831871554e-12,
+        "stress_energy_fd_scaled": 3.00905203531876e-10,
+        "material_tangent_fd_scaled": 2.0375727861883892e-09,
+        "numpy_energy_scaled": 8.881784197001252e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W32_S2718",
+      "id": 23,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 3.8221076785730604e-11,
+        "invariant_hessian_fd_scaled": 3.356863853250812e-12,
+        "stress_energy_fd_scaled": 2.6536315592823323e-10,
+        "material_tangent_fd_scaled": 2.1414636967084164e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W32_S3141",
+      "id": 24,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.68672011121463e-11,
+        "invariant_hessian_fd_scaled": 2.7911014522988413e-12,
+        "stress_energy_fd_scaled": 4.1360168068216296e-10,
+        "material_tangent_fd_scaled": 1.9925743253812715e-09,
+        "numpy_energy_scaled": 1.2212453270876722e-15
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W64_S1729",
+      "id": 25,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 7.699650783402308e-11,
+        "invariant_hessian_fd_scaled": 3.729994760438164e-12,
+        "stress_energy_fd_scaled": 6.028713049610612e-10,
+        "material_tangent_fd_scaled": 2.155323115037383e-09,
+        "numpy_energy_scaled": 2.220446049250313e-15
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W64_S2718",
+      "id": 26,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.6476988974826032e-11,
+        "invariant_hessian_fd_scaled": 1.8991069386540283e-12,
+        "stress_energy_fd_scaled": 2.805408405581744e-10,
+        "material_tangent_fd_scaled": 2.153144430206044e-09,
+        "numpy_energy_scaled": 2.7755575615628914e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L2_W64_S3141",
+      "id": 27,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 3.561126758375645e-11,
+        "invariant_hessian_fd_scaled": 3.693979514056625e-12,
+        "stress_energy_fd_scaled": 8.30685270569731e-10,
+        "material_tangent_fd_scaled": 2.093173580954298e-09,
+        "numpy_energy_scaled": 2.220446049250313e-15
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W8_S1729",
+      "id": 28,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.477764603611116e-11,
+        "invariant_hessian_fd_scaled": 3.725780879971511e-12,
+        "stress_energy_fd_scaled": 2.5123710750696304e-10,
+        "material_tangent_fd_scaled": 2.0948945611908783e-09,
+        "numpy_energy_scaled": 8.881784197001252e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W8_S2718",
+      "id": 29,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.4923920251176292e-11,
+        "invariant_hessian_fd_scaled": 2.098045760198097e-12,
+        "stress_energy_fd_scaled": 2.284695072019005e-10,
+        "material_tangent_fd_scaled": 2.0671744321049725e-09,
+        "numpy_energy_scaled": 5.551115123125783e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W8_S3141",
+      "id": 30,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.3903512749658102e-11,
+        "invariant_hessian_fd_scaled": 1.749057998204166e-12,
+        "stress_energy_fd_scaled": 7.049106242294767e-11,
+        "material_tangent_fd_scaled": 2.1391683312664338e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W16_S1729",
+      "id": 31,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.5821256946799386e-11,
+        "invariant_hessian_fd_scaled": 2.7675361976068715e-12,
+        "stress_energy_fd_scaled": 5.299980176953767e-10,
+        "material_tangent_fd_scaled": 2.107320085379534e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W16_S2718",
+      "id": 32,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.3052129688480458e-11,
+        "invariant_hessian_fd_scaled": 2.0572765778964698e-12,
+        "stress_energy_fd_scaled": 1.9717561502811953e-10,
+        "material_tangent_fd_scaled": 2.0688321646073368e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W16_S3141",
+      "id": 33,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.5428413101172338e-11,
+        "invariant_hessian_fd_scaled": 1.2741160024908768e-12,
+        "stress_energy_fd_scaled": 8.368003512337907e-11,
+        "material_tangent_fd_scaled": 2.084404657281135e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W32_S1729",
+      "id": 34,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.463962918722447e-11,
+        "invariant_hessian_fd_scaled": 1.1482105475597806e-12,
+        "stress_energy_fd_scaled": 1.211680131230075e-10,
+        "material_tangent_fd_scaled": 2.0777953167282875e-09,
+        "numpy_energy_scaled": 2.220446049250313e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W32_S2718",
+      "id": 35,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.0779244390776617e-11,
+        "invariant_hessian_fd_scaled": 1.841314017676356e-12,
+        "stress_energy_fd_scaled": 2.715540260104371e-10,
+        "material_tangent_fd_scaled": 2.0830728393482203e-09,
+        "numpy_energy_scaled": 6.106226635438361e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W32_S3141",
+      "id": 36,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.3213900681856855e-11,
+        "invariant_hessian_fd_scaled": 1.9460543753561132e-12,
+        "stress_energy_fd_scaled": 1.6316373252500682e-10,
+        "material_tangent_fd_scaled": 2.0461305986577167e-09,
+        "numpy_energy_scaled": 1.6653345369377348e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W64_S1729",
+      "id": 37,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.9241016024513583e-11,
+        "invariant_hessian_fd_scaled": 6.67530295256822e-13,
+        "stress_energy_fd_scaled": 3.9051987945487587e-10,
+        "material_tangent_fd_scaled": 2.0882666164177257e-09,
+        "numpy_energy_scaled": 6.661338147750939e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W64_S2718",
+      "id": 38,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.9745316388435134e-11,
+        "invariant_hessian_fd_scaled": 2.010615427920846e-12,
+        "stress_energy_fd_scaled": 2.5840573431024083e-10,
+        "material_tangent_fd_scaled": 2.0551734487520127e-09,
+        "numpy_energy_scaled": 7.216449660063518e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L4_W64_S3141",
+      "id": 39,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.3343968637246215e-11,
+        "invariant_hessian_fd_scaled": 8.5296281596975e-13,
+        "stress_energy_fd_scaled": 4.288261291202078e-10,
+        "material_tangent_fd_scaled": 2.1190664917627633e-09,
+        "numpy_energy_scaled": 3.3306690738754696e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W8_S1729",
+      "id": 40,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.5049456595014715e-11,
+        "invariant_hessian_fd_scaled": 2.1039203716557562e-13,
+        "stress_energy_fd_scaled": 1.2536891707062847e-10,
+        "material_tangent_fd_scaled": 2.08774950220781e-09,
+        "numpy_energy_scaled": 3.3306690738754696e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W8_S2718",
+      "id": 41,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.1624592572059714e-11,
+        "invariant_hessian_fd_scaled": 3.2029218253757644e-13,
+        "stress_energy_fd_scaled": 2.0189494520650442e-10,
+        "material_tangent_fd_scaled": 2.101983135034397e-09,
+        "numpy_energy_scaled": 2.220446049250313e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W8_S3141",
+      "id": 42,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.2801147245053197e-11,
+        "invariant_hessian_fd_scaled": 1.9799099307183652e-13,
+        "stress_energy_fd_scaled": 1.3474614479758174e-10,
+        "material_tangent_fd_scaled": 2.0825670536003566e-09,
+        "numpy_energy_scaled": 6.661338147750939e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W16_S1729",
+      "id": 43,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.3471462739969271e-11,
+        "invariant_hessian_fd_scaled": 4.997641875547995e-13,
+        "stress_energy_fd_scaled": 1.0893496174557704e-10,
+        "material_tangent_fd_scaled": 2.0890795984992668e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W16_S2718",
+      "id": 44,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 3.244780043796436e-11,
+        "invariant_hessian_fd_scaled": 5.350868980274495e-13,
+        "stress_energy_fd_scaled": 6.173415355303913e-10,
+        "material_tangent_fd_scaled": 2.094699608370161e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W16_S3141",
+      "id": 45,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.319681855866878e-11,
+        "invariant_hessian_fd_scaled": 1.852259356949269e-13,
+        "stress_energy_fd_scaled": 2.084255480878927e-10,
+        "material_tangent_fd_scaled": 2.086276639399678e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W32_S1729",
+      "id": 46,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.7674785015260797e-11,
+        "invariant_hessian_fd_scaled": 2.1616527484799913e-13,
+        "stress_energy_fd_scaled": 2.937088489085582e-10,
+        "material_tangent_fd_scaled": 2.0822979022162202e-09,
+        "numpy_energy_scaled": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W32_S2718",
+      "id": 47,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.8290748353726876e-11,
+        "invariant_hessian_fd_scaled": 1.7736889836028695e-13,
+        "stress_energy_fd_scaled": 5.568879246631298e-10,
+        "material_tangent_fd_scaled": 2.0909614937478567e-09,
+        "numpy_energy_scaled": 8.881784197001252e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W32_S3141",
+      "id": 48,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 3.1768628274426694e-11,
+        "invariant_hessian_fd_scaled": 2.759663565347387e-13,
+        "stress_energy_fd_scaled": 4.075453585716815e-10,
+        "material_tangent_fd_scaled": 2.087865393504341e-09,
+        "numpy_energy_scaled": 7.216449660063518e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W64_S1729",
+      "id": 49,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.0523281998660172e-11,
+        "invariant_hessian_fd_scaled": 1.7450306274480334e-13,
+        "stress_energy_fd_scaled": 1.948277251334618e-10,
+        "material_tangent_fd_scaled": 2.0827933774132984e-09,
+        "numpy_energy_scaled": 9.43689570931383e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W64_S2718",
+      "id": 50,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 2.2376089152359307e-11,
+        "invariant_hessian_fd_scaled": 1.270600018449232e-13,
+        "stress_energy_fd_scaled": 6.712585834400819e-10,
+        "material_tangent_fd_scaled": 2.08319155391134e-09,
+        "numpy_energy_scaled": 6.661338147750939e-16
+      },
+      "passed": true
+    },
+    {
+      "name": "NN_L8_W64_S3141",
+      "id": 51,
+      "errors": {
+        "frozen_output_scaled": 0.0,
+        "invariant_gradient_fd_scaled": 1.7748392054203442e-11,
+        "invariant_hessian_fd_scaled": 1.4317063814409728e-13,
+        "stress_energy_fd_scaled": 2.6419211610062554e-10,
+        "material_tangent_fd_scaled": 2.077590644687868e-09,
+        "numpy_energy_scaled": 7.216449660063518e-16
+      },
+      "passed": true
+    }
+  ],
+  "finite_difference_scope": "Validation only; production evaluation uses analytic derivatives",
+  "frozen_reference": "Original source independently compiled with the same flags",
+  "material_direction": [
+    0.11,
+    -0.07,
+    0.05,
+    0.03,
+    -0.02,
+    0.04
+  ],
+  "material_fd_step": 1e-06,
+  "invariant_fd_step": 2e-05,
+  "tolerance_scaled_fd": 2e-06,
+  "all_common_states_finite_check": "Every timed call checks ierr and consumes all outputs"
+}

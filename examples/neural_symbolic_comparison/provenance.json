@@ -1,0 +1,122 @@
+{
+  "diagnostics/accepted_alignment.json": {
+    "source": "simulation/nn8_failure_diagnosis_20261204/material_scan/accepted_trial_alignment.json",
+    "source_sha256": "d6203c9c2599009e967dc74ebed834d7e9ab5a9a2325a19ddcdd1ae8b5003a2a",
+    "release_sha256": "d6203c9c2599009e967dc74ebed834d7e9ab5a9a2325a19ddcdd1ae8b5003a2a"
+  },
+  "diagnostics/accepted_points.csv": {
+    "source": "simulation/nn8_failure_diagnosis_20261204/material_scan/state_0.1143.npz",
+    "source_sha256": "2e310cdb432ef77407824bbfe725595c26f78dcd30316c39828ee16a48b13dff",
+    "release_sha256": "12fc95bdc1de9261c208430c0fe65bd2c6b7ede5cd716e96e8076f8eb7178d85",
+    "extraction": "All 5924 accepted-state integration points. Only plotted/diagnostic fields are exported."
+  },
+  "diagnostics/accepted_witness.json": {
+    "source": "simulation/nn8_failure_diagnosis_20261204/trial_trace/accepted_witness.json",
+    "source_sha256": "f9b673e49467e84c2f5e1d2ec723745cb383d6160ab561de9282cd22056406bc",
+    "release_sha256": "f9b673e49467e84c2f5e1d2ec723745cb383d6160ab561de9282cd22056406bc"
+  },
+  "diagnostics/material_scan.json": {
+    "source": "simulation/nn8_failure_diagnosis_20261204/material_scan/summary.json",
+    "source_sha256": "1af2db9ad136df3c27ffb844ca080c546a1f387cd803558cf102cc7a7b347244",
+    "release_sha256": "1af2db9ad136df3c27ffb844ca080c546a1f387cd803558cf102cc7a7b347244"
+  },
+  "diagnostics/projected_mode.json": {
+    "source": "simulation/nn8_failure_diagnosis_20261204/tangent/projected_mode.json",
+    "source_sha256": "aa2a6ce8bb7ab5215ed484e3780cc6f85449e08651c4e35b03d7aca38e3cc756",
+    "release_sha256": "aa2a6ce8bb7ab5215ed484e3780cc6f85449e08651c4e35b03d7aca38e3cc756"
+  },
+  "diagnostics/tangent_spectra.json": {
+    "source": "simulation/nn8_failure_diagnosis_20261204/tangent/spectra.json",
+    "source_sha256": "8930502c8b4a598c88b7477e0fcc78332e6cbbb7b1350e574bbfe20303c95694",
+    "release_sha256": "8930502c8b4a598c88b7477e0fcc78332e6cbbb7b1350e574bbfe20303c95694"
+  },
+  "diagnostics/tracked_mode.json": {
+    "source": "simulation/nn8_failure_diagnosis_20261204/tangent/tracked_mode.json",
+    "source_sha256": "a280b19b9e88f5650ba98d3ca28eaf9c9f0c4a1a2a51a4ef2f2696aefd062a47",
+    "release_sha256": "a280b19b9e88f5650ba98d3ca28eaf9c9f0c4a1a2a51a4ef2f2696aefd062a47"
+  },
+  "diagnostics/trial_passes.csv": {
+    "source": "simulation/nn8_failure_diagnosis_20261204/material_scan/pass_overview.csv",
+    "source_sha256": "c5fde565241818f7fb7f3b0586ed0faed7afaa9035312132a271a01f40149192",
+    "release_sha256": "c5fde565241818f7fb7f3b0586ed0faed7afaa9035312132a271a01f40149192"
+  },
+  "fe/iteration_history.csv": {
+    "source": "simulation/neural_symbolic_comparison_20261125/fe/iteration_history.csv",
+    "source_sha256": "bbaade8ab2b844f0f1a3993b2ece4eb36c7e17b16c152dccb7264b86d80992df",
+    "release_sha256": "9c4667627d623b8ffd391ebabe00b253b1ffcf81ffedada76124d2ff8e25cace",
+    "extraction": "Only the two models displayed in Figure 7 are retained."
+  },
+  "fe/nn8.cvg": {
+    "source": "simulation/neural_symbolic_comparison_20261125/fe/runs/native_coarse_NN8_n200/job.cvg",
+    "source_sha256": "903377a93f0aac240f735042d1b4927c8afb8b92a65d2460ed1550573f88893e",
+    "release_sha256": "903377a93f0aac240f735042d1b4927c8afb8b92a65d2460ed1550573f88893e"
+  },
+  "fe/nn8.sta": {
+    "source": "simulation/neural_symbolic_comparison_20261125/fe/runs/native_coarse_NN8_n200/job.sta",
+    "source_sha256": "f8364e1d48abf8d6edf7a70109c7d9d7f0f8b7ba497b0441e3b7f221d4aa9586",
+    "release_sha256": "f8364e1d48abf8d6edf7a70109c7d9d7f0f8b7ba497b0441e3b7f221d4aa9586"
+  },
+  "fe/nn8_history.csv": {
+    "source": "simulation/neural_symbolic_comparison_20261125/fe/analysis/NN8/history.csv",
+    "source_sha256": "cd8e161e9a8be0bfabe6408aa8f90766f4dcaa75005dbbb8cf154ba37a405ca1",
+    "release_sha256": "cd8e161e9a8be0bfabe6408aa8f90766f4dcaa75005dbbb8cf154ba37a405ca1"
+  },
+  "fe/nn8_job.inp": {
+    "source": "simulation/neural_symbolic_comparison_20261125/fe/cases/radioss_coarse_NN8_n200/job.inp",
+    "source_sha256": "274a84dcf43524e7e7f62831863ab1f52ec8ca0f6190b76918db709d10801740",
+    "release_sha256": "274a84dcf43524e7e7f62831863ab1f52ec8ca0f6190b76918db709d10801740"
+  },
+  "fe/sr.cvg": {
+    "source": "simulation/calculix_matched_mesh_20261123/runs/native_coarse_SR_n200/job.cvg",
+    "source_sha256": "337b7639df8a0420aa2813d77fe5e5cdac9ea9dffc94191b3ce3c426ce619ef1",
+    "release_sha256": "337b7639df8a0420aa2813d77fe5e5cdac9ea9dffc94191b3ce3c426ce619ef1"
+  },
+  "fe/sr.sta": {
+    "source": "simulation/calculix_matched_mesh_20261123/runs/native_coarse_SR_n200/job.sta",
+    "source_sha256": "5cb793fa8f3a5b1f6108c9a15d882400d3f209653e0e39bef5e79fd31aa1bcb8",
+    "release_sha256": "5cb793fa8f3a5b1f6108c9a15d882400d3f209653e0e39bef5e79fd31aa1bcb8"
+  },
+  "fe/sr_history.csv": {
+    "source": "simulation/calculix_matched_mesh_20261123/analysis/coarse_SR_n200/history.csv",
+    "source_sha256": "c2cbf7052662023b612cc08de0e506cc386b79c11ed4ac77535ccda21cb93d25",
+    "release_sha256": "c2cbf7052662023b612cc08de0e506cc386b79c11ed4ac77535ccda21cb93d25"
+  },
+  "fe/summary.json": {
+    "source": "simulation/neural_symbolic_comparison_20261125/fe/comparison_summary.json",
+    "source_sha256": "e148da1535f5b5054f0596823e263719d9d93673933d682d7a78721a78d0470a",
+    "release_sha256": "9085ddac752818e84463083d5739f7de1471e6c81fb586fd5b60ddf93e0fa029",
+    "extraction": "Selected shared conditions and outcomes for the two displayed models."
+  },
+  "timing/architecture_summary.json": {
+    "source": "simulation/neural_symbolic_comparison_20261125/kernel_heatmap_8to64_20261204/results.json",
+    "source_sha256": "68bd5909449c02cffc0340e1b53ea8f1cdac0d2ee84f9bed116eaef6f5655e22",
+    "release_sha256": "15d71cd358bdb571ed35c8085beaad3ea4cedb5799f21f678ea0700063d4b184",
+    "extraction": "Reported measurements and environment. Filesystem-specific command and build records omitted."
+  },
+  "timing/architecture_trials.csv": {
+    "source": "simulation/neural_symbolic_comparison_20261125/kernel_heatmap_8to64_20261204/raw_trials.csv",
+    "source_sha256": "f9584e3cc3a78c1d72b7924af4478686334c736836e6cb11bb8e11963be25ec2",
+    "release_sha256": "f9584e3cc3a78c1d72b7924af4478686334c736836e6cb11bb8e11963be25ec2"
+  },
+  "timing/architecture_validation.json": {
+    "source": "simulation/neural_symbolic_comparison_20261125/kernel_heatmap_8to64_20261204/validation.json",
+    "source_sha256": "150674cd7e1058f3a58023974f6e29ee26143dae8f4bf7556f5a5d9ea2cba16c",
+    "release_sha256": "150674cd7e1058f3a58023974f6e29ee26143dae8f4bf7556f5a5d9ea2cba16c"
+  },
+  "timing/evaluation_summary.json": {
+    "source": "simulation/neural_symbolic_comparison_20261125/kernel/results.json",
+    "source_sha256": "e7f39eb864cbc03d370eacd46ebf5aab3d149c37f54af42469fbac7aafa0d78d",
+    "release_sha256": "7c6b6e7a4a631566629faeece1250506502ed71d4bab0010fb7c23b9834cbdbd",
+    "extraction": "Reported measurements and environment. Filesystem-specific command and build records omitted."
+  },
+  "timing/evaluation_trials.csv": {
+    "source": "simulation/neural_symbolic_comparison_20261125/kernel/raw_trials.csv",
+    "source_sha256": "25f2557edd4a0bdce148927ddd9fe789d36d1bf884a1d654afef0a773fee418e",
+    "release_sha256": "25f2557edd4a0bdce148927ddd9fe789d36d1bf884a1d654afef0a773fee418e"
+  },
+  "timing/evaluation_validation.json": {
+    "source": "simulation/neural_symbolic_comparison_20261125/kernel/validation.json",
+    "source_sha256": "7c0fcaa0c6b28e666d496639defacccfaab2b35e6aadc97118e52ba1b2c2e531",
+    "release_sha256": "7c0fcaa0c6b28e666d496639defacccfaab2b35e6aadc97118e52ba1b2c2e531"
+  }
+}

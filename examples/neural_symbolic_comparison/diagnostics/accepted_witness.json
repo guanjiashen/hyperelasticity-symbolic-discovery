@@ -1,0 +1,90 @@
+{
+  "element_id": 5868,
+  "integration_point": 2,
+  "isochoric_invariants": [
+    7.190311394642586,
+    5.2183758584872875
+  ],
+  "isochoric_principal_stretches": [
+    2.529677123331368,
+    0.6391922939431618,
+    0.6184482659852787
+  ],
+  "signed_distance_to_most_violated_calibration_hull_plane": 1.4026328982497,
+  "calibration_path_distances": {
+    "UT": {
+      "stretch_range": [
+        1.05,
+        2.17
+      ],
+      "nearest_continuous_path_stretch": 2.169996391312177,
+      "nearest_continuous_path_invariants": [
+        5.6305448571950105,
+        4.552357310643181
+      ],
+      "invariant_plane_distance": 1.6960107185432438
+    },
+    "PS": {
+      "stretch_range": [
+        1.02,
+        2.07
+      ],
+      "nearest_continuous_path_stretch": 2.0699936218787442,
+      "nearest_continuous_path_invariants": [
+        5.518252707891915,
+        5.518252707891915
+      ],
+      "invariant_plane_distance": 1.6987367002414535
+    },
+    "ET": {
+      "stretch_range": [
+        1.05,
+        1.95
+      ],
+      "nearest_continuous_path_stretch": 1.5227419353256078,
+      "nearest_continuous_path_invariants": [
+        4.823478218682303,
+        6.2391054034758255
+      ],
+      "invariant_plane_distance": 2.577554671939811
+    }
+  },
+  "curvature_decomposition": {
+    "SR": {
+      "gradient_MPa": [
+        0.23345560179522007,
+        0.033182889434569166
+      ],
+      "gradient_times_invariant_curvature_MPa": [
+        0.4562263495697007,
+        0.024802589047933733
+      ],
+      "invariant_hessian_contribution_MPa": 0.4664642863568708,
+      "total_curvature_MPa": 0.9474932249745053
+    },
+    "NN8": {
+      "gradient_MPa": [
+        -0.009832154592984477,
+        0.554091680962149
+      ],
+      "gradient_times_invariant_curvature_MPa": [
+        -0.019214308690253572,
+        0.41415646714194654
+      ],
+      "invariant_hessian_contribution_MPa": -0.5190715958871803,
+      "total_curvature_MPa": -0.12412943743548738
+    },
+    "NN4x2": {
+      "gradient_MPa": [
+        0.2219570136552146,
+        0.22678214970730812
+      ],
+      "gradient_times_invariant_curvature_MPa": [
+        0.43375544353026574,
+        0.16950857982661324
+      ],
+      "invariant_hessian_contribution_MPa": 1.2264794786110484,
+      "total_curvature_MPa": 1.8297435019679273
+    }
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "schema": "calculix_dynamic_two_time_newton_mapping_c3d6_v1",
+  "physical_dt_s": 0.0009,
+  "mesh_elements": 2962,
+  "mesh_nodes": 2589,
+  "element_type": "C3D6",
+  "mesh_type": "C3D6",
+  "mesh_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+  "mesh_identical_to_structural_production": true,
+  "input_identity": {
+    "executed_input_sha256": "5cc9dcf6ee28a83fef2a3cfae8389fb48c24ebcad11c565a749a9baf88c64412",
+    "production_input_sha256": "b8fbe5730a7af8a62597f4dce49bc6fb995a9e89d9c4582b2908cf5f1892f8c1",
+    "source_input_sha256": "b8fbe5730a7af8a62597f4dce49bc6fb995a9e89d9c4582b2908cf5f1892f8c1",
+    "source_input_byte_identical_to_structural_production": true,
+    "all_executed_inputs_byte_identical_to_trace": true,
+    "raw_input_byte_identical": false,
+    "input_byte_identical_to_structural_production": false,
+    "input_contents_identical_after_line_ending_normalization": true,
+    "line_ending_note": "The archived native input uses CRLF; the diagnostic runner writes LF. Only line endings differ, and the executed mesh is byte-identical."
+  },
+  "structural_production": "simulation\\calculix_matched_mesh_20261123\\runs\\native_coarse_SR_n200",
+  "material": "frozen two-term SR",
+  "free_equations": 7299,
+  "reference_length_mm": 82.5,
+  "residual_definition": "Untruncated native calcresidual effective free mechanical equation vector; includes native Mff acceleration contribution, not a reconstructed full-mass residual on all prescribed accelerations.",
+  "mapping_definition": "e1(epsilon)=L2 norm over free mechanical displacements of one full Newton update from u_star+epsilon*d minus u_star. Newmark-consistent present velocity and acceleration; fixed prior accepted history, boundary values, dt and target time.",
+  "direction": "dY=sin(pi*(referenceY-ymin)/(ymax-ymin)) on free Y DOFs, dX=dZ=0; epsilon in mm; identical direction for both times.",
+  "prespecified_epsilons_mm": [
+    0.0,
+    0.001,
+    0.002,
+    0.004
+  ],
+  "slope_definition": "p_epsilon=log(e1(2epsilon)/e1(epsilon))/log(2); all adjacent nonzero epsilon pairs reported.",
+  "reference_definition": "Same production history through prior increment; independent target increment with 0.2mm initial predictor perturbation and at least eight full Newton updates. Last updates measure arithmetic plateau.",
+  "production_output_equality": {
+    "dat": true,
+    "sta": true,
+    "cvg": true
+  },
+  "references": [
+    {
+      "time_s": 0.09,
+      "dt_s": 0.0009,
+      "nk": 2589,
+      "mt": 4,
+      "reference_source": "runs\\sr_c3d6_n200_reference_t090_a02_min8\\dynamic_state.bin",
+      "reference_source_sha256": "87af5991012fcb983298f10b3dc6cf84e058d663f0b3da586c7800c0b3bdf94d",
+      "production_state_source": "runs\\sr_c3d6_n200_trace\\dynamic_state.bin",
+      "production_state_sha256": "25e2101faea195868ed7aeb1b495c258c819004cf0e81d17a42278466134cc21",
+      "prior_accepted_states_byte_identical_to_production": true,
+      "prior_accepted_states": 99,
+      "prior_accepted_state_bytes": 24607440,
+      "reference": "references\\sr_t090.bin",
+      "sha256": "ce90ee6689a979848d22227360714252ae54700b7145bcd9d3d4b744b4fb1f0c"
+    },
+    {
+      "time_s": 0.135,
+      "dt_s": 0.0009,
+      "nk": 2589,
+      "mt": 4,
+      "reference_source": "runs\\sr_c3d6_n200_reference_t135_a02_min8\\dynamic_state.bin",
+      "reference_source_sha256": "5d0d8313f43cad8b3dd7ec802b6f832f58d0232c037e0e79d1fb227780cf6d5d",
+      "production_state_source": "runs\\sr_c3d6_n200_trace\\dynamic_state.bin",
+      "production_state_sha256": "25e2101faea195868ed7aeb1b495c258c819004cf0e81d17a42278466134cc21",
+      "prior_accepted_states_byte_identical_to_production": true,
+      "prior_accepted_states": 149,
+      "prior_accepted_state_bytes": 37035440,
+      "reference": "references\\sr_t135.bin",
+      "sha256": "f310b1ff64a0cdb2087e4566aeb06f5d4a364ce3487229347c4a5e56fa0c454e"
+    }
+  ],
+  "times": [
+    {
+      "time_s": 0.09,
+      "increment": 100,
+      "production_residuals_N": [
+        0.5096863359366297,
+        0.0005081950407565288,
+        1.5433511279523027e-08
+      ],
+      "production_updates": 2,
+      "production_vector_audit": {
+        "vector_norm_max_scaled_error": 9.992007221626409e-16,
+        "post_equals_next_pre_exact": true,
+        "first_update_error_from_reference_and_correction_mm": null
+      },
+      "reference_sha256": "ce90ee6689a979848d22227360714252ae54700b7145bcd9d3d4b744b4fb1f0c",
+      "scales": [
+        {
+          "epsilon_mm": 0.0,
+          "initial_error_mm": 0.0,
+          "first_update_error_mm": 1.3320614166457076e-13,
+          "all_post_reference_errors_mm": [
+            1.3320614166457076e-13,
+            1.1315804426394198e-13,
+            1.2370022080866054e-13,
+            1.1150371555232927e-13,
+            1.254410779752951e-13,
+            1.1566120822011321e-13
+          ],
+          "first_post_residual_N": 2.464987662202072e-12,
+          "trace_sha256": "536b2856acd64a9f0a80d99c650279b52f25ca64363a9d9179e922543d322ef9",
+          "input_sha256": "5cc9dcf6ee28a83fef2a3cfae8389fb48c24ebcad11c565a749a9baf88c64412",
+          "mesh_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+          "prior_dat_byte_identical_to_production": true,
+          "vector_audit": {
+            "vector_norm_max_scaled_error": 1.2705494208814505e-21,
+            "post_equals_next_pre_exact": true,
+            "first_update_error_from_reference_and_correction_mm": 1.3320614166457086e-13
+          },
+          "tag": "mapping_t090_e000000"
+        },
+        {
+          "epsilon_mm": 0.001,
+          "initial_error_mm": 0.03380526337975849,
+          "first_update_error_mm": 6.6903800158730855e-06,
+          "all_post_reference_errors_mm": [
+            6.6903800158730855e-06,
+            1.7929951833705283e-13,
+            1.4015611413879967e-13,
+            1.2191843676885194e-13,
+            1.2801052749082218e-13,
+            1.1849769388003203e-13
+          ],
+          "first_post_residual_N": 4.435801846748016e-07,
+          "trace_sha256": "d9b9f930c47fc1b6a1e04e4a3367c991746ce57e546779c030c00c7fc9d7af7a",
+          "input_sha256": "5cc9dcf6ee28a83fef2a3cfae8389fb48c24ebcad11c565a749a9baf88c64412",
+          "mesh_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+          "prior_dat_byte_identical_to_production": true,
+          "vector_audit": {
+            "vector_norm_max_scaled_error": 5.578767262555107e-15,
+            "post_equals_next_pre_exact": true,
+            "first_update_error_from_reference_and_correction_mm": 6.690380015873081e-06
+          },
+          "tag": "mapping_t090_e001000"
+        },
+        {
+          "epsilon_mm": 0.002,
+          "initial_error_mm": 0.0676105267595157,
+          "first_update_error_mm": 2.6761752933277395e-05,
+          "all_post_reference_errors_mm": [
+            2.6761752933277395e-05,
+            1.460346154038479e-12,
+            1.5531383815838734e-13,
+            1.4719551631198865e-13,
+            1.2578049839872758e-13,
+            1.1951507133215393e-13
+          ],
+          "first_post_residual_N": 1.774156225817894e-06,
+          "trace_sha256": "554ae2321a50a4633b1e49410a626c278fd638d726d9eb71aacd43ff9fd65d52",
+          "input_sha256": "5cc9dcf6ee28a83fef2a3cfae8389fb48c24ebcad11c565a749a9baf88c64412",
+          "mesh_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+          "prior_dat_byte_identical_to_production": true,
+          "vector_audit": {
+            "vector_norm_max_scaled_error": 3.2259077646375026e-15,
+            "post_equals_next_pre_exact": true,
+            "first_update_error_from_reference_and_correction_mm": 2.6761752933277395e-05
+          },
+          "tag": "mapping_t090_e002000"
+        },
+        {
+          "epsilon_mm": 0.004,
+          "initial_error_mm": 0.13522105351903696,
+          "first_update_error_mm": 0.00010704945401930564,
+          "all_post_reference_errors_mm": [
+            0.00010704945401930564,
+            2.322039228397757e-11,
+            1.632914947477868e-13,
+            1.3169308650032957e-13,
+            1.3304235680557348e-13,
+            1.2131931342959875e-13
+          ],
+          "first_post_residual_N": 7.095437117740133e-06,
+          "trace_sha256": "7d3e7305e96a13ab86ac02115e0f0c61d7f5b8a0af723aa075f3d2a12997f024",
+          "input_sha256": "5cc9dcf6ee28a83fef2a3cfae8389fb48c24ebcad11c565a749a9baf88c64412",
+          "mesh_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+          "prior_dat_byte_identical_to_production": true,
+          "vector_audit": {
+            "vector_norm_max_scaled_error": 3.6559459213731155e-15,
+            "post_equals_next_pre_exact": true,
+            "first_update_error_from_reference_and_correction_mm": 0.00010704945401932697
+          },
+          "tag": "mapping_t090_e004000"
+        }
+      ],
+      "reference_raw_post_residuals_N": [
+        0.020179280164595508,
+        0.0020329028546777453,
+        1.5790536381280927e-09,
+        2.8446127233589717e-12,
+        2.4399737472052426e-12,
+        2.4403704520859345e-12,
+        2.44982433144328e-12,
+        2.294701187001483e-12
+      ],
+      "measured_residual_plateau_N": [
+        2.4403704520859345e-12,
+        2.44982433144328e-12,
+        2.294701187001483e-12
+      ],
+      "reference_prior_dat_byte_identical": true,
+      "zero_perturbation_error_floor_mm": 1.3320614166457076e-13,
+      "epsilon_doubling_orders": [
+        2.000012553794462,
+        2.000032914828101
+      ],
+      "smallest_nonzero_error_to_zero_floor_ratio": 50225762.35801706
+    },
+    {
+      "time_s": 0.135,
+      "increment": 150,
+      "production_residuals_N": [
+        0.7345535368377314,
+        0.001535639461367655,
+        3.407853317925989e-07
+      ],
+      "production_updates": 2,
+      "production_vector_audit": {
+        "vector_norm_max_scaled_error": 3.1405246274547876e-15,
+        "post_equals_next_pre_exact": true,
+        "first_update_error_from_reference_and_correction_mm": null
+      },
+      "reference_sha256": "f310b1ff64a0cdb2087e4566aeb06f5d4a364ce3487229347c4a5e56fa0c454e",
+      "scales": [
+        {
+          "epsilon_mm": 0.0,
+          "initial_error_mm": 0.0,
+          "first_update_error_mm": 1.9188972151813575e-13,
+          "all_post_reference_errors_mm": [
+            1.9188972151813575e-13,
+            1.7194387854249022e-13,
+            1.9150443633551635e-13,
+            1.7987822101374784e-13,
+            1.929647783057786e-13,
+            1.7732519041152418e-13
+          ],
+          "first_post_residual_N": 3.103083323353576e-12,
+          "trace_sha256": "96ce4a7299ca3da2ecfe4d9e4f8b4b4ca05ca4389f59b5b5e5ea3e3baf481cb0",
+          "input_sha256": "5cc9dcf6ee28a83fef2a3cfae8389fb48c24ebcad11c565a749a9baf88c64412",
+          "mesh_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+          "prior_dat_byte_identical_to_production": true,
+          "vector_audit": {
+            "vector_norm_max_scaled_error": 2.541098841762901e-21,
+            "post_equals_next_pre_exact": true,
+            "first_update_error_from_reference_and_correction_mm": 1.9188972151813596e-13
+          },
+          "tag": "mapping_t135_e000000"
+        },
+        {
+          "epsilon_mm": 0.001,
+          "initial_error_mm": 0.03380526337975774,
+          "first_update_error_mm": 5.722907121484865e-06,
+          "all_post_reference_errors_mm": [
+            5.722907121484865e-06,
+            2.5980981088531873e-13,
+            2.296957623819045e-13,
+            1.9240036333578584e-13,
+            1.8859123839048948e-13,
+            1.8539221608217476e-13
+          ],
+          "first_post_residual_N": 4.1410796350959203e-07,
+          "trace_sha256": "8a76af71c77b8ae5c682dedb675357b60ea83f24cfe77efdfbd603cf6d1e8885",
+          "input_sha256": "5cc9dcf6ee28a83fef2a3cfae8389fb48c24ebcad11c565a749a9baf88c64412",
+          "mesh_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+          "prior_dat_byte_identical_to_production": true,
+          "vector_audit": {
+            "vector_norm_max_scaled_error": 5.927457686918214e-15,
+            "post_equals_next_pre_exact": true,
+            "first_update_error_from_reference_and_correction_mm": 5.722907121484857e-06
+          },
+          "tag": "mapping_t135_e001000"
+        },
+        {
+          "epsilon_mm": 0.002,
+          "initial_error_mm": 0.06761052675951734,
+          "first_update_error_mm": 2.2891654483279287e-05,
+          "all_post_reference_errors_mm": [
+            2.2891654483279287e-05,
+            1.1089990901602517e-12,
+            2.4642944824540596e-13,
+            2.058525930148183e-13,
+            1.8520222764420938e-13,
+            1.814445713582927e-13
+          ],
+          "first_post_residual_N": 1.6562778432147636e-06,
+          "trace_sha256": "47a1c3d32d3f4917bbd7074f96adefe9be9ec54ee5b63540e9ee5a8a4a3bf815",
+          "input_sha256": "5cc9dcf6ee28a83fef2a3cfae8389fb48c24ebcad11c565a749a9baf88c64412",
+          "mesh_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+          "prior_dat_byte_identical_to_production": true,
+          "vector_audit": {
+            "vector_norm_max_scaled_error": 2.8913182551531204e-15,
+            "post_equals_next_pre_exact": true,
+            "first_update_error_from_reference_and_correction_mm": 2.2891654483279334e-05
+          },
+          "tag": "mapping_t135_e002000"
+        },
+        {
+          "epsilon_mm": 0.004,
+          "initial_error_mm": 0.13522105351903102,
+          "first_update_error_mm": 9.156727070446176e-05,
+          "all_post_reference_errors_mm": [
+            9.156727070446176e-05,
+            1.7222356345140864e-11,
+            2.763148631612783e-13,
+            2.202482305942057e-13,
+            1.9111077388793155e-13,
+            1.9521232429208919e-13
+          ],
+          "first_post_residual_N": 6.623975024568019e-06,
+          "trace_sha256": "6c5f9e250e5a3fdfdc7f658debddd3ffd3a3a0a01eb64443b235741a33ff7fca",
+          "input_sha256": "5cc9dcf6ee28a83fef2a3cfae8389fb48c24ebcad11c565a749a9baf88c64412",
+          "mesh_sha256": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+          "prior_dat_byte_identical_to_production": true,
+          "vector_audit": {
+            "vector_norm_max_scaled_error": 2.4406935836167276e-15,
+            "post_equals_next_pre_exact": true,
+            "first_update_error_from_reference_and_correction_mm": 9.156727070446194e-05
+          },
+          "tag": "mapping_t135_e004000"
+        }
+      ],
+      "reference_raw_post_residuals_N": [
+        0.020109089665666116,
+        0.0016233009393584936,
+        1.0886664529111669e-09,
+        4.546118989234586e-12,
+        3.67840038071606e-12,
+        3.3254894106169353e-12,
+        3.271160920384155e-12,
+        3.2605198009135533e-12
+      ],
+      "measured_residual_plateau_N": [
+        3.3254894106169353e-12,
+        3.271160920384155e-12,
+        3.2605198009135533e-12
+      ],
+      "reference_prior_dat_byte_identical": true,
+      "zero_perturbation_error_floor_mm": 1.9188972151813575e-13,
+      "epsilon_doubling_orders": [
+        2.0000016384248056,
+        2.000010284824821
+      ],
+      "smallest_nonzero_error_to_zero_floor_ratio": 29823937.812865008
+    }
+  ],
+  "interpretation": "The scale sweep tests the local Newton map around a converged dynamic iterate on the same C3D6 mesh as the structural comparison. The original predictor histories are reported separately and do not by themselves establish an asymptotic iteration order."
+}

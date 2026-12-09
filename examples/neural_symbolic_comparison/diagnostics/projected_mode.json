@@ -1,0 +1,191 @@
+[
+  {
+    "model": "NN8",
+    "increment": 125,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": 0.4475956498992312,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.4440367273537273
+  },
+  {
+    "model": "NN8",
+    "increment": 125,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": 0.4455046894894661,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.44194576694396276
+  },
+  {
+    "model": "NN8",
+    "increment": 126,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": 0.3667241224148499,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.36316519986934725
+  },
+  {
+    "model": "NN8",
+    "increment": 126,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": 0.35698933270719924,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.3534304101616955
+  },
+  {
+    "model": "NN8",
+    "increment": 127,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": 0.2254375854162386,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.22187866287073432
+  },
+  {
+    "model": "NN8",
+    "increment": 127,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": 0.16428744865727615,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.16072852611177318
+  },
+  {
+    "model": "NN8",
+    "increment": 127,
+    "update": 3,
+    "effective_modal_stiffness_N_per_mm": 0.134768799455823,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.13120987691031896
+  },
+  {
+    "model": "NN8",
+    "increment": 128,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": -0.5726846539669921,
+    "constitutive_geometric_modal_stiffness_N_per_mm": -0.5762435765124959
+  },
+  {
+    "model": "NN8",
+    "increment": 128,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": -0.1261121708788841,
+    "constitutive_geometric_modal_stiffness_N_per_mm": -0.12967109342438837
+  },
+  {
+    "model": "NN8",
+    "increment": 128,
+    "update": 3,
+    "effective_modal_stiffness_N_per_mm": 0.20509646891142502,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.2015375463659213
+  },
+  {
+    "model": "NN8",
+    "increment": 128,
+    "update": 4,
+    "effective_modal_stiffness_N_per_mm": -0.411914903655225,
+    "constitutive_geometric_modal_stiffness_N_per_mm": -0.41547382620072854
+  },
+  {
+    "model": "NN4x2",
+    "increment": 125,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": 1.3281365700352685,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 1.3245776474897646
+  },
+  {
+    "model": "NN4x2",
+    "increment": 125,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": 1.3272067320923029,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 1.3236478095467978
+  },
+  {
+    "model": "NN4x2",
+    "increment": 126,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": 1.344722850832052,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 1.3411639282865475
+  },
+  {
+    "model": "NN4x2",
+    "increment": 126,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": 1.3455221863377944,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 1.3419632637922905
+  },
+  {
+    "model": "NN4x2",
+    "increment": 127,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": 1.3650919003078545,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 1.361532977762351
+  },
+  {
+    "model": "NN4x2",
+    "increment": 127,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": 1.3639430600341922,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 1.360384137488688
+  },
+  {
+    "model": "NN4x2",
+    "increment": 128,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": 1.3813930940329786,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 1.3778341714874758
+  },
+  {
+    "model": "NN4x2",
+    "increment": 128,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": 1.3823568460915219,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 1.3787979235460175
+  },
+  {
+    "model": "SR",
+    "increment": 125,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": 0.9060444719387601,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.902485549393257
+  },
+  {
+    "model": "SR",
+    "increment": 125,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": 0.9056719612245724,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.9021130386790688
+  },
+  {
+    "model": "SR",
+    "increment": 126,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": 0.9123622650649954,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.9088033425194919
+  },
+  {
+    "model": "SR",
+    "increment": 126,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": 0.9127052422024733,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.9091463196569696
+  },
+  {
+    "model": "SR",
+    "increment": 127,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": 0.9205753712335747,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.9170164486880714
+  },
+  {
+    "model": "SR",
+    "increment": 127,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": 0.9201133972511575,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.916554474705654
+  },
+  {
+    "model": "SR",
+    "increment": 128,
+    "update": 1,
+    "effective_modal_stiffness_N_per_mm": 0.9274154400835877,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.923856517538084
+  },
+  {
+    "model": "SR",
+    "increment": 128,
+    "update": 2,
+    "effective_modal_stiffness_N_per_mm": 0.9278121661749821,
+    "constitutive_geometric_modal_stiffness_N_per_mm": 0.9242532436294786
+  }
+]
