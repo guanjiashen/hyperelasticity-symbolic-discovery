@@ -9,7 +9,6 @@ import figstyle as fs
 from data_to_energy_pruning import draw_pruning
 
 from paths import FIGURE4, ROOT
-
 ANALYSIS = FIGURE4 / "gel_pruning_tolerance.json"
 EFFICIENCY = FIGURE4 / "gel_pruning_efficiency.json"
 COLORS = ("#2f6db3", "#765197", "#a46719")
@@ -60,7 +59,7 @@ def draw_gel_panels(fig, bg):
     column_records = []
     for index, (run, x) in enumerate(zip(displayed_runs, (.100, .430))):
         center = x+column_width/2
-        text(center, 2.62, rf"$\tau={run['tolerance_percent']:g}\%$", ha="center",
+        text(center, 2.62, rf"Pruning tolerance $\tau={run['tolerance_percent']:g}\%$", ha="center",
              fontsize=7.4, weight="bold")
         rows = {row["basis"]: row for row in run["diagnostic_rows"]}
         entry = dict(rows=[rows[key] for key in BASIS_ORDER], xscale="linear",
@@ -121,7 +120,7 @@ def draw_gel_panels(fig, bg):
            xlabel="Number of terms")
     ax.set_title(r"$\Psi_{,i},\;\Psi_{,ij}$", fontsize=7, pad=5)
     style(ax)
-    legend_labels = ["Unpruned", r"$\tau=2\%$", r"$\tau=15\%$", r"$\tau=85\%$"]
+    legend_labels = ["Raw SR", r"$\tau=2\%$", r"$\tau=15\%$", r"$\tau=85\%$"]
     # Matplotlib fills columns first; retain the bar order when read by rows.
     legend_order = [0, 2, 1, 3]
     fig.legend([bars[i] for i in legend_order], [legend_labels[i] for i in legend_order],

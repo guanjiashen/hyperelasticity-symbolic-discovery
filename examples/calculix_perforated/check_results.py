@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from postprocess import REC, cell_stretches, front_geometry, load_mesh, path_recovery
+from run import CASES
 
 HERE = Path(__file__).resolve().parent
 PROJECTION = "explicit_style_LS_area_triangles"
@@ -21,7 +22,8 @@ def csv_rows(path):
 
 def load_case(case):
     result = HERE / "results" / case
-    mesh = load_mesh(HERE / "inputs" / ("coarse" if case == "coarse_half_dt" else case))
+    mesh_name, increments, duration = CASES[case]
+    mesh = load_mesh(HERE / "inputs" / mesh_name)
     with np.load(result / "selected_state.npz") as state:
         np.testing.assert_array_equal(mesh["node_ids"], state["node_ids"])
         displacements = state["U"]
@@ -31,10 +33,13 @@ def load_case(case):
     np.testing.assert_allclose([row[PROJECTION] for row in path_rows],
                                [float(row[PROJECTION]) for row in archived_path],
                                rtol=0, atol=1e-12, equal_nan=True)
-    assert metrics[PROJECTION]["points"] == 28
-    np.testing.assert_allclose(metrics[PROJECTION]["rmse"], summary["metrics"][PROJECTION]["rmse"],
-                               rtol=0, atol=1e-12)
+    for name in (PROJECTION, "direct_gradient"):
+        assert metrics[name]["points"] == 28
+        np.testing.assert_allclose(metrics[name]["rmse"], summary["metrics"][name]["rmse"],
+                                   rtol=0, atol=1e-12)
     history = csv_rows(result / "history.csv")
+    assert len(history) == increments + 1
+    np.testing.assert_allclose(float(history[-1]["time_s"]), duration, rtol=0, atol=1e-12)
     force = np.array([float(row["total_top_constraint_force_N"]) for row in history])
     displacement = np.array([float(row["grip_displacement_mm"]) for row in history])
     bracket = np.flatnonzero((force[:-1] < 20) & (force[1:] >= 20))[0]
@@ -43,6 +48,40 @@ def load_case(case):
                                rtol=0, atol=1e-12)
     print(f"{case}: 20 N grip displacement {grip:.8f} mm, path RMSE {metrics[PROJECTION]['rmse']:.10f}")
     return mesh, displacements, path_rows, experimental_rows
+
+
+def verify_loading_controls(cases):
+    records = HERE / "results"
+
+    def read_history(case):
+        return np.genfromtxt(records / case / "history.csv", names=True, delimiter=",")
+
+    history, finer = (read_history(case) for case in ("coarse", "coarse_half_dt"))
+    force_key = "total_top_constraint_force_N"
+    finer_force = np.interp(history["time_s"], finer["time_s"], finer[force_key])
+    normalized_force = 100 * np.linalg.norm(history[force_key] - finer_force) / np.linalg.norm(finer_force)
+
+    path, finer_path = (cases[case][2] for case in ("coarse", "coarse_half_dt"))
+    np.testing.assert_array_equal([row["s_mm"] for row in path], [row["s_mm"] for row in finer_path])
+    difference = np.array([a[PROJECTION] - b[PROJECTION] for a, b in zip(path, finer_path)])
+    difference = difference[np.isfinite(difference)]
+    path_rms = np.sqrt(np.mean(difference**2))
+    expected = json.loads((records / "time_convergence_coarse.json").read_text())
+    assert len(difference) == expected["common_recovered_path_samples"]
+    np.testing.assert_allclose(normalized_force, expected["normalized_force_RMS_percent_of_half_step_force_RMS"])
+    np.testing.assert_allclose(path_rms, expected["20N_recovered_path_RMS"], rtol=0, atol=1e-12)
+    print(f"Half step: force RMS {normalized_force:.6f}%, recovered path RMS {path_rms:.10f}")
+
+    crossover = json.loads((records / "fig6_provenance.json").read_text())["archived_case_records"]
+    for case, key in (("coarse", "coarse"), ("coarse_slower", "slower")):
+        data = read_history(case)
+        upper = np.flatnonzero(data[force_key] >= 20)[0]
+        force = data[force_key][upper - 1:upper + 1]
+        kinetic = np.interp(20, force, data["kinetic_energy_Nmm"][upper - 1:upper + 1])
+        strain = np.interp(20, force, data["strain_energy_Nmm"][upper - 1:upper + 1])
+        percent = 100 * kinetic / strain
+        np.testing.assert_allclose(percent, crossover[key]["kinetic_percent_of_strain"])
+        print(f"{case}: kinetic/strain energy at 20 N {percent:.6f}%")
 
 
 def verify_newton():
@@ -105,7 +144,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plot", type=Path, help="Output path for the numerical panels.")
     args = parser.parse_args()
-    cases = {case: load_case(case) for case in ("coarse", "fine", "coarse_half_dt")}
+    cases = {case: load_case(case) for case in CASES}
+    verify_loading_controls(cases)
     newton = verify_newton()
     if args.plot:
         plot(cases, newton, args.plot)

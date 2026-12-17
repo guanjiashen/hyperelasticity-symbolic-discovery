@@ -1,65 +1,131 @@
 {
-  "diagnostics/accepted_alignment.json": {
-    "source": "simulation/nn8_failure_diagnosis_20261204/material_scan/accepted_trial_alignment.json",
-    "source_sha256": "d6203c9c2599009e967dc74ebed834d7e9ab5a9a2325a19ddcdd1ae8b5003a2a",
-    "release_sha256": "d6203c9c2599009e967dc74ebed834d7e9ab5a9a2325a19ddcdd1ae8b5003a2a"
+  "diagnostics/accepted.json": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/accepted.json",
+    "source_sha256": "80ebbbfb1e3c95fd48e1534e9b80e93cb15006974b3bab9490fc1bd11ff6a16b",
+    "release_sha256": "981359011a8ac13fad338f0010280d4ad43712168648a6496842ddd920465377",
+    "extraction": "Last accepted state of NN8. The archived SR column for the earlier symbolic law is superseded by sr_accepted.json."
   },
   "diagnostics/accepted_points.csv": {
-    "source": "simulation/nn8_failure_diagnosis_20261204/material_scan/state_0.1143.npz",
-    "source_sha256": "2e310cdb432ef77407824bbfe725595c26f78dcd30316c39828ee16a48b13dff",
-    "release_sha256": "12fc95bdc1de9261c208430c0fe65bd2c6b7ede5cd716e96e8076f8eb7178d85",
-    "extraction": "All 5924 accepted-state integration points. Only plotted/diagnostic fields are exported."
+    "source": "r3_checks/quadratic_neural_main/diagnostics/accepted_points.csv",
+    "source_sha256": "5b50e1ba844c1c4b7b5bee94beb06a473a08478cf2e65746608ffcf7eae3f3df",
+    "release_sha256": "5b50e1ba844c1c4b7b5bee94beb06a473a08478cf2e65746608ffcf7eae3f3df"
   },
-  "diagnostics/accepted_witness.json": {
-    "source": "simulation/nn8_failure_diagnosis_20261204/trial_trace/accepted_witness.json",
-    "source_sha256": "f9b673e49467e84c2f5e1d2ec723745cb383d6160ab561de9282cd22056406bc",
-    "release_sha256": "f9b673e49467e84c2f5e1d2ec723745cb383d6160ab561de9282cd22056406bc"
+  "diagnostics/calibration_invariants.csv": {
+    "source": "release/github-checkout/data/discovery/meunier/SR_output/experiment_predictions.csv",
+    "source_sha256": "3637c5779f6f96368fb424465910adcdf75e3868fd3b58eee95fc4a66e408b8c",
+    "release_sha256": "a79a3c43a3b287f9f59b5fcc86cd7d6a333de8f7a047e79639f497be6b4f22f1",
+    "extraction": "Invariant coordinates only, projected from the already archived nominal-stress calibration rows."
   },
-  "diagnostics/material_scan.json": {
-    "source": "simulation/nn8_failure_diagnosis_20261204/material_scan/summary.json",
-    "source_sha256": "1af2db9ad136df3c27ffb844ca080c546a1f387cd803558cf102cc7a7b347244",
-    "release_sha256": "1af2db9ad136df3c27ffb844ca080c546a1f387cd803558cf102cc7a7b347244"
-  },
-  "diagnostics/projected_mode.json": {
-    "source": "simulation/nn8_failure_diagnosis_20261204/tangent/projected_mode.json",
-    "source_sha256": "aa2a6ce8bb7ab5215ed484e3780cc6f85449e08651c4e35b03d7aca38e3cc756",
-    "release_sha256": "aa2a6ce8bb7ab5215ed484e3780cc6f85449e08651c4e35b03d7aca38e3cc756"
-  },
-  "diagnostics/tangent_spectra.json": {
-    "source": "simulation/nn8_failure_diagnosis_20261204/tangent/spectra.json",
-    "source_sha256": "8930502c8b4a598c88b7477e0fcc78332e6cbbb7b1350e574bbfe20303c95694",
-    "release_sha256": "8930502c8b4a598c88b7477e0fcc78332e6cbbb7b1350e574bbfe20303c95694"
+  "diagnostics/sr_accepted.json": {
+    "source": "simulation/meunier_pysr_primary/checks/curvature.json",
+    "source_sha256": "f0241ca082e1ee3615000eaf7963870023ecf2c187a12c4b6a710e4ebc30ef99",
+    "release_sha256": "f0241ca082e1ee3615000eaf7963870023ecf2c187a12c4b6a710e4ebc30ef99"
   },
   "diagnostics/tracked_mode.json": {
-    "source": "simulation/nn8_failure_diagnosis_20261204/tangent/tracked_mode.json",
-    "source_sha256": "a280b19b9e88f5650ba98d3ca28eaf9c9f0c4a1a2a51a4ef2f2696aefd062a47",
-    "release_sha256": "a280b19b9e88f5650ba98d3ca28eaf9c9f0c4a1a2a51a4ef2f2696aefd062a47"
+    "source": "r3_checks/quadratic_neural_main/diagnostics/tracked_mode.json",
+    "source_sha256": "eaece7bf36a0197c9c9c7a5a3b4e72f0029a3564a39abef8331108fa8d7f54db",
+    "release_sha256": "eaece7bf36a0197c9c9c7a5a3b4e72f0029a3564a39abef8331108fa8d7f54db"
   },
-  "diagnostics/trial_passes.csv": {
-    "source": "simulation/nn8_failure_diagnosis_20261204/material_scan/pass_overview.csv",
-    "source_sha256": "c5fde565241818f7fb7f3b0586ed0faed7afaa9035312132a271a01f40149192",
-    "release_sha256": "c5fde565241818f7fb7f3b0586ed0faed7afaa9035312132a271a01f40149192"
+  "diagnostics/trial_01.json": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_01.json",
+    "source_sha256": "36532c41decb959ac3132f34299ec85f67973512d19732c9ec44e9c7a8972442",
+    "release_sha256": "36532c41decb959ac3132f34299ec85f67973512d19732c9ec44e9c7a8972442"
   },
-  "fe/iteration_history.csv": {
-    "source": "simulation/neural_symbolic_comparison_20261125/fe/iteration_history.csv",
-    "source_sha256": "bbaade8ab2b844f0f1a3993b2ece4eb36c7e17b16c152dccb7264b86d80992df",
-    "release_sha256": "9c4667627d623b8ffd391ebabe00b253b1ffcf81ffedada76124d2ff8e25cace",
-    "extraction": "Only the two models displayed in Figure 7 are retained."
+  "diagnostics/trial_01_points.csv": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_01_points.csv",
+    "source_sha256": "9b1e7d45b7f2d775cde8b96b44a726f652c50b620c8bbded647da2b3331fab97",
+    "release_sha256": "9b1e7d45b7f2d775cde8b96b44a726f652c50b620c8bbded647da2b3331fab97"
+  },
+  "diagnostics/trial_02.json": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_02.json",
+    "source_sha256": "761d7ce43e1466ab53219f8affc0fa8f0e56de7ad04827f919b7fae72e6c436a",
+    "release_sha256": "761d7ce43e1466ab53219f8affc0fa8f0e56de7ad04827f919b7fae72e6c436a"
+  },
+  "diagnostics/trial_02_points.csv": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_02_points.csv",
+    "source_sha256": "f344678ca17982ca6dbec20cab2f05a0ce800c1b3d6b091985d787e5341c58c9",
+    "release_sha256": "f344678ca17982ca6dbec20cab2f05a0ce800c1b3d6b091985d787e5341c58c9"
+  },
+  "diagnostics/trial_03.json": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_03.json",
+    "source_sha256": "22808aa9bea37ab6844724204d36c903c92c152d67ad7079859f7c09763171f4",
+    "release_sha256": "22808aa9bea37ab6844724204d36c903c92c152d67ad7079859f7c09763171f4"
+  },
+  "diagnostics/trial_03_points.csv": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_03_points.csv",
+    "source_sha256": "6682270ec16d7c2afe5b3b2d8dde46c0f0b2c261866a880bb563db3a5248dd44",
+    "release_sha256": "6682270ec16d7c2afe5b3b2d8dde46c0f0b2c261866a880bb563db3a5248dd44"
+  },
+  "diagnostics/trial_04.json": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_04.json",
+    "source_sha256": "e5cdac948dedf0d4c16ee1baee1a1220d37e35eb0c4fa3e13efeb2eb0d88310a",
+    "release_sha256": "e5cdac948dedf0d4c16ee1baee1a1220d37e35eb0c4fa3e13efeb2eb0d88310a"
+  },
+  "diagnostics/trial_04_points.csv": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_04_points.csv",
+    "source_sha256": "4b3800d1b84f8115d30bd20f0154321b2fde8c5710c7c1ae5d0ee3e8a28de21b",
+    "release_sha256": "4b3800d1b84f8115d30bd20f0154321b2fde8c5710c7c1ae5d0ee3e8a28de21b"
+  },
+  "diagnostics/trial_05.json": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_05.json",
+    "source_sha256": "9885d0204c17df1903b1c7271f3bf0a1d196118642b9942055f79200822081d8",
+    "release_sha256": "9885d0204c17df1903b1c7271f3bf0a1d196118642b9942055f79200822081d8"
+  },
+  "diagnostics/trial_05_points.csv": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_05_points.csv",
+    "source_sha256": "32dc4b8bb73338afe26291b72593ae2dd6c5ee9c70c7f637b3453fad3f5707d8",
+    "release_sha256": "32dc4b8bb73338afe26291b72593ae2dd6c5ee9c70c7f637b3453fad3f5707d8"
+  },
+  "diagnostics/trial_06.json": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_06.json",
+    "source_sha256": "f480a9f10246e7fd4f45ace30f5511c6ee3525ea96d27e4d1343818832ac8dac",
+    "release_sha256": "f480a9f10246e7fd4f45ace30f5511c6ee3525ea96d27e4d1343818832ac8dac"
+  },
+  "diagnostics/trial_06_points.csv": {
+    "source": "r3_checks/quadratic_neural_main/diagnostics/trial_06_points.csv",
+    "source_sha256": "290b20f5f1d284a4b01abed874168db2cc3b2ef4cb8439f76802c0295e160b32",
+    "release_sha256": "290b20f5f1d284a4b01abed874168db2cc3b2ef4cb8439f76802c0295e160b32"
+  },
+  "fe/nn4x2.cvg": {
+    "source": "r3_checks/quadratic_neural_main/fe/NN4x2/job.cvg",
+    "source_sha256": "d024571ae663ccdaa2d5ad2db37ff7bb120714c663472dd1e32d2d2c7f288796",
+    "release_sha256": "d024571ae663ccdaa2d5ad2db37ff7bb120714c663472dd1e32d2d2c7f288796"
+  },
+  "fe/nn4x2.sta": {
+    "source": "r3_checks/quadratic_neural_main/fe/NN4x2/job.sta",
+    "source_sha256": "5cb793fa8f3a5b1f6108c9a15d882400d3f209653e0e39bef5e79fd31aa1bcb8",
+    "release_sha256": "5cb793fa8f3a5b1f6108c9a15d882400d3f209653e0e39bef5e79fd31aa1bcb8"
+  },
+  "fe/nn4x2_history.csv": {
+    "source": "r3_checks/quadratic_neural_main/fe/NN4x2/history.csv",
+    "source_sha256": "6b9152df86d00c800160056fe9d8d72b2da1b99cd3e954451e8580d6725679c9",
+    "release_sha256": "6b9152df86d00c800160056fe9d8d72b2da1b99cd3e954451e8580d6725679c9"
+  },
+  "fe/nn4x2_job.inp": {
+    "source": "simulation/neural_symbolic_comparison_20261125/fe/cases/radioss_coarse_NN4x2_n200/job.inp",
+    "source_sha256": "67a1bca47209d2381f8799abb6cea2ebef176f3f05ac790d3d7f9b54eee76ef3",
+    "release_sha256": "67a1bca47209d2381f8799abb6cea2ebef176f3f05ac790d3d7f9b54eee76ef3"
+  },
+  "fe/nn4x2_predictions_20n.csv": {
+    "source": "r3_checks/quadratic_neural_main/fe/NN4x2/experimental_points.csv",
+    "source_sha256": "ee0d5311c86e375b75e6098876486bc8c2f62ab49259a404a3888cc56f5c0349",
+    "release_sha256": "c53f05a1f26ef07c86140f3eb3815f8a1461e1409053b51255b3c20d3af03103",
+    "extraction": "Author-generated stretch predictions on the 28 covered positions. Reference stretches are in the existing specimen data."
   },
   "fe/nn8.cvg": {
-    "source": "simulation/neural_symbolic_comparison_20261125/fe/runs/native_coarse_NN8_n200/job.cvg",
-    "source_sha256": "903377a93f0aac240f735042d1b4927c8afb8b92a65d2460ed1550573f88893e",
-    "release_sha256": "903377a93f0aac240f735042d1b4927c8afb8b92a65d2460ed1550573f88893e"
+    "source": "r3_checks/quadratic_neural_main/fe/NN8/job.cvg",
+    "source_sha256": "6cd18d6ab4e89d00a1b917b4eeb1248c1d809cdbde2cac566acf87524a227433",
+    "release_sha256": "6cd18d6ab4e89d00a1b917b4eeb1248c1d809cdbde2cac566acf87524a227433"
   },
   "fe/nn8.sta": {
-    "source": "simulation/neural_symbolic_comparison_20261125/fe/runs/native_coarse_NN8_n200/job.sta",
-    "source_sha256": "f8364e1d48abf8d6edf7a70109c7d9d7f0f8b7ba497b0441e3b7f221d4aa9586",
-    "release_sha256": "f8364e1d48abf8d6edf7a70109c7d9d7f0f8b7ba497b0441e3b7f221d4aa9586"
+    "source": "r3_checks/quadratic_neural_main/fe/NN8/job.sta",
+    "source_sha256": "bfba7d012248c21b03ef3ada4ded12188248aebcb8c93dc5d7666c2a954df73c",
+    "release_sha256": "bfba7d012248c21b03ef3ada4ded12188248aebcb8c93dc5d7666c2a954df73c"
   },
   "fe/nn8_history.csv": {
-    "source": "simulation/neural_symbolic_comparison_20261125/fe/analysis/NN8/history.csv",
-    "source_sha256": "cd8e161e9a8be0bfabe6408aa8f90766f4dcaa75005dbbb8cf154ba37a405ca1",
-    "release_sha256": "cd8e161e9a8be0bfabe6408aa8f90766f4dcaa75005dbbb8cf154ba37a405ca1"
+    "source": "r3_checks/quadratic_neural_main/fe/NN8/history.csv",
+    "source_sha256": "8b6f1fa3b2847929395065c695d20cf8a187a2791c8ba6f4974b33c670a58498",
+    "release_sha256": "8b6f1fa3b2847929395065c695d20cf8a187a2791c8ba6f4974b33c670a58498"
   },
   "fe/nn8_job.inp": {
     "source": "simulation/neural_symbolic_comparison_20261125/fe/cases/radioss_coarse_NN8_n200/job.inp",
@@ -67,56 +133,67 @@
     "release_sha256": "274a84dcf43524e7e7f62831863ab1f52ec8ca0f6190b76918db709d10801740"
   },
   "fe/sr.cvg": {
-    "source": "simulation/calculix_matched_mesh_20261123/runs/native_coarse_SR_n200/job.cvg",
-    "source_sha256": "337b7639df8a0420aa2813d77fe5e5cdac9ea9dffc94191b3ce3c426ce619ef1",
-    "release_sha256": "337b7639df8a0420aa2813d77fe5e5cdac9ea9dffc94191b3ce3c426ce619ef1"
+    "source": "native SR solver archive/coarse/job.cvg",
+    "source_sha256": "b2f0a9119644d874b564ca6dc440e53027565399a7d8df530ee4d1e4f2240e55",
+    "release_sha256": "b2f0a9119644d874b564ca6dc440e53027565399a7d8df530ee4d1e4f2240e55"
   },
   "fe/sr.sta": {
-    "source": "simulation/calculix_matched_mesh_20261123/runs/native_coarse_SR_n200/job.sta",
+    "source": "native SR solver archive/coarse/job.sta",
     "source_sha256": "5cb793fa8f3a5b1f6108c9a15d882400d3f209653e0e39bef5e79fd31aa1bcb8",
     "release_sha256": "5cb793fa8f3a5b1f6108c9a15d882400d3f209653e0e39bef5e79fd31aa1bcb8"
   },
   "fe/sr_history.csv": {
-    "source": "simulation/calculix_matched_mesh_20261123/analysis/coarse_SR_n200/history.csv",
-    "source_sha256": "c2cbf7052662023b612cc08de0e506cc386b79c11ed4ac77535ccda21cb93d25",
-    "release_sha256": "c2cbf7052662023b612cc08de0e506cc386b79c11ed4ac77535ccda21cb93d25"
+    "source": "simulation/meunier_pysr_primary/coarse/history.csv",
+    "source_sha256": "9bf51959a10c99b14bffec77074b03acaf177c916b130d41a1aa58dc0fa2200f",
+    "release_sha256": "9bf51959a10c99b14bffec77074b03acaf177c916b130d41a1aa58dc0fa2200f"
+  },
+  "fe/sr_predictions_20n.csv": {
+    "source": "simulation/meunier_pysr_primary/coarse/experimental_points.csv",
+    "source_sha256": "cdbd83f81111b12bb2540746c3eafa5bb5fe07e98a2af3f6bce5a1c7adb87f06",
+    "release_sha256": "b9242faf5d0f4078ac34c44e79edd1ec9e1850f30bce65d36cc87f44265e569c",
+    "extraction": "Author-generated stretch predictions on the 28 covered positions. Reference stretches are in the existing specimen data."
   },
   "fe/summary.json": {
-    "source": "simulation/neural_symbolic_comparison_20261125/fe/comparison_summary.json",
-    "source_sha256": "e148da1535f5b5054f0596823e263719d9d93673933d682d7a78721a78d0470a",
-    "release_sha256": "9085ddac752818e84463083d5739f7de1471e6c81fb586fd5b60ddf93e0fa029",
-    "extraction": "Selected shared conditions and outcomes for the two displayed models."
+    "source": "simulation/meunier_pysr_primary/coarse/summary.json",
+    "source_sha256": "8290455ed1ff7cd06e7543d26bb5e76e96757e7e56422c1b09c8e21816a0df8b",
+    "release_sha256": "10bc45a7c65d3c4266a1258500c1c6e2757dc5bf270d534ac34844be5a5e671f",
+    "extraction": "Shared solver conditions and model summaries assembled from the archived per-model execution, status and postprocessing records; each history and status file is indexed separately."
   },
   "timing/architecture_summary.json": {
-    "source": "simulation/neural_symbolic_comparison_20261125/kernel_heatmap_8to64_20261204/results.json",
-    "source_sha256": "68bd5909449c02cffc0340e1b53ea8f1cdac0d2ee84f9bed116eaef6f5655e22",
-    "release_sha256": "15d71cd358bdb571ed35c8085beaad3ea4cedb5799f21f678ea0700063d4b184",
-    "extraction": "Reported measurements and environment. Filesystem-specific command and build records omitted."
+    "source": "simulation/meunier_pysr_primary/checks/timing/architecture/results.json",
+    "source_sha256": "824fc73677e14749ff80384a39f30e712fd8da435343af4ba08b6523f7f5bdd6",
+    "release_sha256": "d5d092bd634f7a6a7681a213e9b213a4ee43ee3e1a29b238760d9ec157b79659",
+    "extraction": "Subset of the benchmark report containing published statistics, workload, hardware and compilation metadata. Local build paths and command records are omitted."
   },
   "timing/architecture_trials.csv": {
-    "source": "simulation/neural_symbolic_comparison_20261125/kernel_heatmap_8to64_20261204/raw_trials.csv",
-    "source_sha256": "f9584e3cc3a78c1d72b7924af4478686334c736836e6cb11bb8e11963be25ec2",
-    "release_sha256": "f9584e3cc3a78c1d72b7924af4478686334c736836e6cb11bb8e11963be25ec2"
+    "source": "simulation/meunier_pysr_primary/checks/timing/architecture/raw_trials.csv",
+    "source_sha256": "bad17c978953551852478de445abf70cd1ed002ae3d4159e4fc429000b497258",
+    "release_sha256": "bad17c978953551852478de445abf70cd1ed002ae3d4159e4fc429000b497258"
   },
   "timing/architecture_validation.json": {
-    "source": "simulation/neural_symbolic_comparison_20261125/kernel_heatmap_8to64_20261204/validation.json",
-    "source_sha256": "150674cd7e1058f3a58023974f6e29ee26143dae8f4bf7556f5a5d9ea2cba16c",
-    "release_sha256": "150674cd7e1058f3a58023974f6e29ee26143dae8f4bf7556f5a5d9ea2cba16c"
+    "source": "simulation/meunier_pysr_primary/checks/timing/architecture/validation.json",
+    "source_sha256": "85da23f64a499774dde648fd6beb0ad4f6634304c6e3a32ea0450168101e752d",
+    "release_sha256": "85da23f64a499774dde648fd6beb0ad4f6634304c6e3a32ea0450168101e752d"
   },
   "timing/evaluation_summary.json": {
-    "source": "simulation/neural_symbolic_comparison_20261125/kernel/results.json",
-    "source_sha256": "e7f39eb864cbc03d370eacd46ebf5aab3d149c37f54af42469fbac7aafa0d78d",
-    "release_sha256": "7c6b6e7a4a631566629faeece1250506502ed71d4bab0010fb7c23b9834cbdbd",
-    "extraction": "Reported measurements and environment. Filesystem-specific command and build records omitted."
+    "source": "simulation/meunier_pysr_primary/checks/timing/evaluation/results.json",
+    "source_sha256": "49995c06ad81e96ea2f900e74b86fc3a75f449318e9eb85804468f8c861c18fe",
+    "release_sha256": "bf6da59fdf6e038f4d845baaeb8cdbe948e138bafbe738ce906ea57ba536248a",
+    "extraction": "Subset of the benchmark report containing published statistics, workload, hardware and compilation metadata. Local build paths and command records are omitted."
   },
   "timing/evaluation_trials.csv": {
-    "source": "simulation/neural_symbolic_comparison_20261125/kernel/raw_trials.csv",
-    "source_sha256": "25f2557edd4a0bdce148927ddd9fe789d36d1bf884a1d654afef0a773fee418e",
-    "release_sha256": "25f2557edd4a0bdce148927ddd9fe789d36d1bf884a1d654afef0a773fee418e"
+    "source": "simulation/meunier_pysr_primary/checks/timing/evaluation/raw_trials.csv",
+    "source_sha256": "6d2fb2ba124ad68f5b71197cd1b26f8e8943cf0cbf64c46ece86ba97b9ef07e3",
+    "release_sha256": "6d2fb2ba124ad68f5b71197cd1b26f8e8943cf0cbf64c46ece86ba97b9ef07e3"
   },
   "timing/evaluation_validation.json": {
-    "source": "simulation/neural_symbolic_comparison_20261125/kernel/validation.json",
-    "source_sha256": "7c0fcaa0c6b28e666d496639defacccfaab2b35e6aadc97118e52ba1b2c2e531",
-    "release_sha256": "7c0fcaa0c6b28e666d496639defacccfaab2b35e6aadc97118e52ba1b2c2e531"
+    "source": "simulation/meunier_pysr_primary/checks/timing/evaluation/validation.json",
+    "source_sha256": "58beccf600a1eaa0fba61a2331c944a13998f98ecb2d4fe5b27c9a005dce87ca",
+    "release_sha256": "58beccf600a1eaa0fba61a2331c944a13998f98ecb2d4fe5b27c9a005dce87ca"
+  },
+  "timing/figure_metrics.json": {
+    "source": "simulation/meunier_pysr_primary/checks/timing/figure_metrics.json",
+    "source_sha256": "8e531ff91bf9e80c8b8ee5e89e3c1b2e3a23563d9559bdaefb2eb2cfc4e7b835",
+    "release_sha256": "8e531ff91bf9e80c8b8ee5e89e3c1b2e3a23563d9559bdaefb2eb2cfc4e7b835"
   }
 }

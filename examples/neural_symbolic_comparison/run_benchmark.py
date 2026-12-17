@@ -20,6 +20,7 @@ from pathlib import Path
 import platform
 import statistics
 import subprocess
+import sys
 import time
 
 import numpy as np
@@ -79,6 +80,18 @@ def physical_states(count=4096):
         e = (c - np.eye(3)) / 2
         states.append([e[a, b] for a, b in PAIRS])
     return np.array(states)
+
+
+def material_invariants(e):
+    c = np.eye(3)
+    for value, (a, b) in zip(e, PAIRS):
+        c[a, b] += 2*value
+        if a != b:
+            c[b, a] += 2*value
+    j = np.sqrt(np.linalg.det(c))
+    i1 = np.trace(c)
+    i2 = (i1*i1 - np.sum(c*c.T))/2
+    return j, i1/j**(2/3), i2/j**(4/3)
 
 
 def nn_energy(model, x, y, audit=False):
@@ -157,13 +170,18 @@ end program constitutive_benchmark
 """
 
 
-def prepare():
+def prepare(energy):
     HERE.mkdir(parents=True, exist_ok=True)
     BUILD.mkdir(exist_ok=True)
     (HERE / "models").mkdir(exist_ok=True)
-    spec = importlib.util.spec_from_file_location("frozen_generator", OLD / "generate_material.py")
+    generator_source = OLD / "generate_material.py"
+    spec = importlib.util.spec_from_file_location("frozen_generator", generator_source)
     generator = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(generator)
+    frozen = OLD
+    if energy == "pysr":
+        frozen = HERE / "frozen"
+        execute([sys.executable, str(generator_source), "--energy", energy, "--output", str(frozen)])
     models = [{"id": 1, "name": "SR", "kind": "frozen", "hidden_depth": 0,
                "width": 0, "parameters": 2, "model": None}]
     for mid, name in ((2, "NN8"), (3, "NN4x2")):
@@ -182,7 +200,7 @@ def prepare():
                                "width": width, "seed": seed,
                                "parameters": (depth-1)*width*width+(depth+3)*width+1,
                                "model": model})
-    code = (OLD / "invariant_models.f90").read_text()
+    code = (frozen / "invariant_models.f90").read_text()
     cases, routines = [], []
     for entry in models:
         if entry["model"] is None:
@@ -203,7 +221,7 @@ def prepare():
     assert code.count(marker) == 1
     code = code.replace(marker, "".join(routines) + marker)
     (HERE / "invariant_models.f90").write_text(code, encoding="utf8")
-    (HERE / "material_kernel.f90").write_bytes((OLD / "material_kernel.f90").read_bytes())
+    (HERE / "material_kernel.f90").write_bytes((frozen / "material_kernel.f90").read_bytes())
     (HERE / "benchmark_driver.f90").write_text(DRIVER, encoding="utf8")
     for source in ("invariant_models.f90", "material_kernel.f90", "benchmark_driver.f90"):
         execute(["gfortran", *FLAGS, "-I", str(BUILD), "-J", str(BUILD), "-c", str(HERE/source),
@@ -215,11 +233,11 @@ def prepare():
     reference = BUILD / "reference"
     reference.mkdir(exist_ok=True)
     for source in ("invariant_models.f90", "material_kernel.f90"):
-        execute(["gfortran", *FLAGS, "-I", str(reference), "-J", str(reference), "-c", str(OLD/source),
+        execute(["gfortran", *FLAGS, "-I", str(reference), "-J", str(reference), "-c", str(frozen/source),
                  "-o", str(reference/(Path(source).stem+".o"))], cwd=reference)
     execute(["gfortran", "-shared", "-fno-lto", "invariant_models.o", "material_kernel.o",
              "-o", "libreference.so"], cwd=reference)
-    return models
+    return models, frozen
 
 
 class Library:
@@ -252,7 +270,7 @@ def scaled_error(actual, expected):
     return float(np.linalg.norm(np.asarray(actual)-np.asarray(expected)) / max(1, np.linalg.norm(expected)))
 
 
-def validate(models):
+def validate(models, energy):
     lib = Library(BUILD / "libcomparison.so")
     reference = Library(BUILD / "reference/libreference.so")
     states = physical_states()
@@ -262,6 +280,8 @@ def validate(models):
         errors = {"frozen_output_scaled": 0., "invariant_gradient_fd_scaled": 0.,
                   "invariant_hessian_fd_scaled": 0., "stress_energy_fd_scaled": 0.,
                   "material_tangent_fd_scaled": 0., "numpy_energy_scaled": 0.}
+        if energy == "pysr":
+            errors["quadratic_energy_scaled"] = 0.
         for index in (0, 823, 2048, 4095):
             e = states[index]
             w, s, d = lib.material(mid, e)
@@ -269,6 +289,11 @@ def validate(models):
                 wr, sr, dr = reference.material(mid, e)
                 errors["frozen_output_scaled"] = max(errors["frozen_output_scaled"],
                     scaled_error([w, *s, *d.flatten()], [wr, *sr, *dr.flatten()]))
+            if energy == "pysr":
+                j, x, y = material_invariants(e)
+                iso, _, _ = lib.invariant(mid, x, y)
+                errors["quadratic_energy_scaled"] = max(errors["quadratic_energy_scaled"],
+                    scaled_error(w, iso + K*(j-1)**2/2))
             direction = np.array([.11, -.07, .05, .03, -.02, .04])
             step = 1.e-6
             wp, sp, _ = lib.material(mid, e+step*direction)
@@ -291,8 +316,13 @@ def validate(models):
             if entry["model"] is not None:
                 expected = nn_energy(entry["model"], x, y)-nn_energy(entry["model"], 3, 3)
                 errors["numpy_energy_scaled"] = max(errors["numpy_energy_scaled"], scaled_error(w, expected))
+            elif energy == "pysr":
+                expected = 0.017142607*(x*x-9) - 1.0762817*(x*x/y**4-1/9)
+                errors["numpy_energy_scaled"] = max(errors["numpy_energy_scaled"], scaled_error(w, expected))
         assert errors["frozen_output_scaled"] < 1.e-13, (entry["name"], errors)
         assert errors["numpy_energy_scaled"] < 2.e-12, (entry["name"], errors)
+        if energy == "pysr":
+            assert errors["quadratic_energy_scaled"] < 2.e-12, (entry["name"], errors)
         assert max(errors.values()) < 2.e-6, (entry["name"], errors)
         records.append({"name": entry["name"], "id": mid, "errors": errors, "passed": True})
     # Record activation paths over the actual common state set; no artificial
@@ -303,14 +333,8 @@ def validate(models):
         totals = {"linear": 0, "nonlinear": 0, "preactivation_min": float("inf"),
                   "preactivation_max": -float("inf")}
         for e in states[::16]:
-            c = np.eye(3)
-            for value, (a, b) in zip(e, PAIRS):
-                c[a, b] += 2*value
-                if a != b:
-                    c[b, a] += 2*value
-            jac = np.sqrt(np.linalg.det(c)); i1 = np.trace(c)
-            i2 = (i1*i1 - np.sum(c*c.T))/2
-            audit = nn_energy(entry["model"], i1/jac**(2/3), i2/jac**(4/3), audit=True)
+            _, x, y = material_invariants(e)
+            audit = nn_energy(entry["model"], x, y, audit=True)
             for key in ("linear", "nonlinear"):
                 totals[key] += audit[key]
             totals["preactivation_min"] = min(totals["preactivation_min"], audit["preactivation_min"])
@@ -442,6 +466,9 @@ def main():
     parser.add_argument("--protocol", choices=PROTOCOLS, default="architecture",
                         help="Figure 7B evaluation batch or Figure 7C architecture batch")
     parser.add_argument("--output", type=Path, required=True, help="new directory for regenerated benchmarks")
+    parser.add_argument("--energy", choices=("pysr", "laurent"), default="laurent",
+                        help="pysr for the current Fig. 7; laurent for the earlier frozen benchmark")
+    parser.add_argument("--cpu", type=int, help="logical CPU to pin the compiled workload to")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--validate-only", action="store_true")
     modes.add_argument("--prepare-only", action="store_true")
@@ -455,25 +482,28 @@ def main():
     if any(HERE.iterdir()):
         parser.error("choose an empty output directory for a new run")
     started = time.monotonic()
-    models = prepare()
+    models, frozen = prepare(args.energy)
     print(f"Compiled {len(models)} models; checking correctness", flush=True)
     if args.prepare_only:
         return
-    validation = validate(models)
+    validation = validate(models, args.energy)
     manifest = [{k: v for k, v in entry.items() if k != "model"} for entry in models]
     save(HERE/"models_manifest.json", manifest)
     print("All frozen-output, energy, gradient and Hessian checks passed", flush=True)
     if args.validate_only:
         return
     affinity = sorted(os.sched_getaffinity(0))
-    cpu = 1 if 1 in affinity else affinity[0]
+    if args.cpu is not None and args.cpu not in affinity:
+        parser.error("requested CPU is outside this process's CPU affinity")
+    cpu = args.cpu if args.cpu is not None else (1 if 1 in affinity else affinity[0])
     measured = measure(models, cpu)
     all_sources = [Path(__file__), HERE/"invariant_models.f90", HERE/"material_kernel.f90",
-                   HERE/"benchmark_driver.f90", OLD/"generate_material.py", OLD/"invariant_models.f90",
-                   OLD/"material_kernel.f90", BUILD/"libcomparison.so", BUILD/"benchmark_driver",
+                   HERE/"benchmark_driver.f90", OLD/"generate_material.py", frozen/"invariant_models.f90",
+                   frozen/"material_kernel.f90", BUILD/"libcomparison.so", BUILD/"benchmark_driver",
                    BUILD/"reference/libreference.so", PUBLIC/"NN8.json", PUBLIC/"NN4x2.json"]
     all_sources += list((HERE/"models").glob("*.json"))
     result = {"schema": "compiled_material_workload_and_architecture_cost_v1", "status": "PASS",
+              "energy_configuration": args.energy,
               "completed_utc": datetime.now(timezone.utc).isoformat(), "elapsed_wall_s": time.monotonic()-started,
               "scope": "Complete energy + PK2 stress + consistent material tangent at a material point",
               "calls_are_not_flops": True, "state_count": 4096,

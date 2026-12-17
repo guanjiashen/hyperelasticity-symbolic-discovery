@@ -10,7 +10,12 @@ from subprocess import STDOUT, run
 from time import perf_counter
 
 HERE = Path(__file__).resolve().parent
-CASE_STEPS = {"coarse": 200, "fine": 200, "coarse_half_dt": 400}
+CASES = {
+    "coarse": ("coarse", 200, 0.18),
+    "fine": ("fine", 200, 0.18),
+    "coarse_half_dt": ("coarse", 400, 0.18),
+    "coarse_slower": ("coarse", 200, 0.36),
+}
 THREAD_VARIABLES = (
     "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "CCX_NPROC",
     "CCX_NPROC_RESULTS", "CCX_NPROC_STIFFNESS", "NUMBER_OF_CPUS",
@@ -21,7 +26,8 @@ def run_case(solver, case, work, timeout, states=False, diagnostics=None):
     solver = solver.resolve(strict=True)
     work.mkdir(parents=True, exist_ok=False)
     input_dir = HERE / "inputs" / case
-    mesh_dir = HERE / "inputs" / ("coarse" if case == "coarse_half_dt" else case)
+    mesh_case, increments, duration = CASES[case]
+    mesh_dir = HERE / "inputs" / mesh_case
     copyfile(input_dir / "job.inp", work / "job.inp")
     copyfile(mesh_dir / "mesh.inp", work / "mesh.inp")
     env = os.environ.copy()
@@ -46,7 +52,7 @@ def run_case(solver, case, work, timeout, states=False, diagnostics=None):
               "job_finished": "Job finished" in output and "*ERROR" not in output}
     (work / "execution.json").write_text(json.dumps(record, indent=2) + "\n")
     if not (record["job_finished"] and process.returncode == 0 and
-            len(accepted) == CASE_STEPS[case] and final_time == 0.18):
+            len(accepted) == increments and final_time == duration):
         raise RuntimeError(f"The solver did not complete the prescribed loading; see {work / 'stdout.log'}")
     if states and not (work / "accepted_states.bin").is_file():
         raise RuntimeError("Accepted states are missing. Link a solver with --instrumentation accepted_states.")
@@ -56,7 +62,7 @@ def run_case(solver, case, work, timeout, states=False, diagnostics=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--solver", required=True, type=Path)
-    parser.add_argument("--case", choices=CASE_STEPS, default="coarse")
+    parser.add_argument("--case", choices=CASES, default="coarse")
     parser.add_argument("--work", required=True, type=Path, help="New output directory.")
     parser.add_argument("--timeout", type=float, default=1800)
     parser.add_argument("--accepted-states", action="store_true")

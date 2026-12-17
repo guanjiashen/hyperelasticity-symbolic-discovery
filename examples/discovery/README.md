@@ -7,8 +7,8 @@ symbolic search are separate workflows under [`src/nn_invariant`](../../src/nn_i
 
 | Figure | Frozen records |
 | --- | --- |
-| [2](../../data/figure_data/current/figure2) | Synthetic stresses, experimental stress samples, neural predictions, symbolic candidates, trial deletions, and refitted energies for six materials. The silicone files include the selected two-term Laurent law and the neural-target search used to identify its support. |
-| [3](../../data/figure_data/current/figure3) | The compressed original study contains 245 clean runs on a 7 × 7 coefficient grid and 20 additional noisy runs. The 6% reanalysis contains the same 25 baseline runs, including five clean runs already in the grid. The figure shows the clean baseline and the 0.5%, 1%, and 2% levels. The compressed CSV contains the input stresses for all 25 baseline runs. |
+| [2](../../data/figure_data/current/figure2) | Synthetic and experimental stresses, frozen neural predictions, selected expressions, and trial deletions for six materials. The [silicone archive](../../data/figure_data/current/figure2/silicone_pysr) includes the primary PySR tree, the hall of fame, and nine search-sensitivity runs. The two consecutive squares in its raw tree are drawn as a single fourth power. |
+| [3](../../data/figure_data/current/figure3) | Reanalysis of 245 clean runs on a 7 × 7 coefficient grid and 20 noisy runs under the initial-expression RMSE ceiling. The 6% analysis shares all 25 baseline candidates and stresses, including five clean runs already in the grid. The figure shows the clean baseline and the 0.5%, 1%, and 2% levels. The numerical records also cover the supplementary 5% level. |
 | [4](../../data/figure_data/current/figure4) | The same five-term gel candidate, trial terms and refits at 2%, 15%, and 85%, and individual timing trials for energy and its invariant derivatives. |
 
 ## Recreate the figures
@@ -24,16 +24,20 @@ support, plus `dvipng` for the PNG previews.
 
 PDFs, PNGs, and their provenance JSON files are written under
 `examples/discovery/output/`. The rendering workflow checks the neural-energy
-calculation for the Arruda–Boyce fit, the silicone Laurent coefficients, and
+calculation for the Arruda–Boyce fit, the algebra of the displayed silicone tree, and
 the Mooney–Rivlin cohort statistics against the frozen records.
 
 ## Refit and validate
 
 These commands replay the deletion diagnostics for vulcanized rubber, polymer
 gel, and brain cortex, recompute the gel sensitivity results, and verify both
-Mooney–Rivlin pruning tolerances from the same saved candidate and stresses.
+Mooney–Rivlin pruning tolerances from the same saved candidates and stresses.
+Figure 2 regeneration also recomputes the silicone single-term deletion
+trials from the 47 measured and reference rows. Both trial errors exceed the
+fixed 2% ceiling, so the silicone law retains the original PySR coefficients.
 
     python examples/discovery/collect_data_to_energy_deletions.py
+    python examples/discovery/replay_full_basis.py
     python examples/discovery/gel_pruning_tolerance.py
     python examples/discovery/replay_mr_noise.py
 
@@ -48,14 +52,35 @@ Figure 4B reports timings for the first and second invariant derivatives. The
 benchmark does not include finite-element kinematics, assembly, or solver
 overhead.
 
+## Rerun the silicone search from frozen neural targets
+
+The search uses the 96 bundled neural predictions. The primary run used
+seed 42, 180 iterations, and a 16-node limit. The [archive](../../data/figure_data/current/figure2/silicone_pysr)
+records the search settings and versions for all ten runs. It contains CSV
+results and configuration records. The PySR environment for the primary
+search used PySR 2.0.0a2, Julia 1.11.9, and SymbolicRegression.jl 2.0.0-alpha.9.
+With a compatible Python and Julia environment, rerun the primary search with
+
+    python examples/discovery/run_silicone_search.py --group original --seed 42
+
+The command writes results under `examples/discovery/output/silicone_pysr/`.
+A rerun from this checkout reproduced the primary selected tree, loss, and
+hall-of-fame CSV exactly in the archived PySR and Julia environment.
+A search with different versions can select a different expression.
+
 ## Record provenance
 
-The archived JSON manifests retain source paths and checksums from the study
-workspace. The files are grouped by figure here, and private absolute source
-paths are replaced with relative provenance labels. The compressed
-Mooney–Rivlin summaries keep the original summary checksum as provenance and
-link the paired reanalysis to the packaged summary. The data in these records
-and the recorded fit and timing values come from the frozen study.
+The archived JSON manifests record source checksums and relative provenance
+labels. The compressed Mooney–Rivlin paired summaries share a checksum for the
+packaged 2% record, and `summary_integrity.json` records the hashes of the
+original uncompressed study files. The run index and reuse audit identify all
+265 records, including 45 reused clean runs.
+
+The earlier silicone Laurent model and Figure 2 records are available in
+[commit `dd5de64`](https://github.com/guanjiashen/hyperelasticity-symbolic-discovery/tree/dd5de64f1f155ec46583bf78da17bc4641b9aa99/examples/discovery).
+The older activation-study and Laurent candidate artifacts retained in the
+data directory are historical references. The current renderer uses the
+archived neural samples and the seed-42 PySR selection listed above.
 
 The four experimental inputs are attributed and documented in
 [`data/README.md`](../../data/README.md).

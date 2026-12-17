@@ -1,0 +1,8 @@
+{
+  "selected_complexity": 13,
+  "raw_expression": "I1**2*0.016588422 + 0.33993632/(I1**2/I2**2 - I2)",
+  "raw_tree": "(square(I1) * 0.016588422) + (0.33993632 / (square(I1 / I2) - I2))",
+  "loss": 7.880417e-05,
+  "fit_seconds": 102.49333420700002,
+  "finished_epoch": 1797329827.1962595
+}

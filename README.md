@@ -1,26 +1,24 @@
-# Hyperelasticity Symbolic Discovery
+# From neural material learning to executable constitutive laws
 
-Code, processed data and finite-element examples for discovering compact
-hyperelastic strain-energy functions from stress measurements. An
-invariant-based neural energy provides targets for symbolic regression.
-Candidate terms are tested by refitting to the measured stresses under a
-fixed error budget. The selected equations supply the stress and, in
-implicit analysis, the consistent material tangent.
+This repository accompanies the manuscript of the same title. It contains
+code, processed stress data, and finite-element examples for learning compact
+hyperelastic strain-energy laws and deploying them in native material
+routines. An invariant-based neural energy supplies symbolic-regression
+targets. Candidate deletions are tested by refitting to the measured stresses
+within a fixed error budget based on the initial symbolic expression.
 
 ## Manuscript figures
 
-| Figures | Data and commands |
+| Figures | Reproduction files |
 | --- | --- |
-| 2?4 ? Constitutive discovery | [Six case studies, Mooney?Rivlin recovery and noise study, and polymer-gel simplification](examples/discovery). |
-| 5 ? Explicit golf-ball impact | [OpenRadioss two-term law and LS-DYNA Arruda?Boyce reference](examples/golf_ball_cross_solver), with both meshes, response histories, field snapshots and wall times. |
-| 6 ? Implicit perforated specimen | [CalculiX model and experimental comparison](examples/calculix_perforated), with the C3D6 mesh inputs, 20 N validation, and Newton checks. |
-| 7 ? Neural and symbolic comparison | [Matched CalculiX loading histories, material evaluation timings and convergence diagnosis](examples/neural_symbolic_comparison). |
+| 2–4 · Constitutive discovery | [Six material cases, Mooney–Rivlin recovery under stress noise, and polymer-gel pruning](examples/discovery). Includes the seed-42 PySR selection, the search-sensitivity archive, and the six-case full-basis control. |
+| 5, S2–S3 · Golf-ball impact | [Quadratic-volume OpenRadioss runs and archived LS-DYNA Arruda–Boyce reference](examples/golf_ball_cross_solver). Includes both meshes, response histories, field snapshots, verified input preparation, and the native execution command. |
+| 6, S4 · Perforated specimen | [Quadratic-volume CalculiX run with the primary PySR silicone law](examples/calculix_perforated). Includes mesh and step-size checks, the 20 N stretch profiles, and local Newton diagnostics. |
+| 7, S5 · Neural and symbolic models | [Matched CalculiX jobs, material-point timings, and failure-increment localization](examples/neural_symbolic_comparison). Includes frozen records for the symbolic law, NN8, and NN4x2. |
 
-The example guides give the commands for frozen-data checks and distinguish
-these from solver reruns. The frozen configurations preserve the equations
-and coefficients used in the figures. A fresh stochastic discovery run
-can produce another candidate. See [the verification record](VERIFICATION.md)
-for the checks carried out and their scope.
+The example guides give separate commands for frozen-data replay and fresh
+solver execution. The [verification record](VERIFICATION.md) lists the tests,
+their outcomes, and the scope of the figures.
 
 ## Installation and material implementations
 
@@ -48,7 +46,9 @@ units and attribution. [Component licenses](LICENSES/README.md) documents
 the scope of the upstream licenses. [MANIFEST.json](MANIFEST.json) lists
 file sizes and SHA-256 checksums.
 
-The [older OpenRadioss golf comparison](examples/golf_ball_impact),
+The [immutable earlier companion snapshot](https://github.com/guanjiashen/hyperelasticity-symbolic-discovery/tree/dd5de64f1f155ec46583bf78da17bc4641b9aa99)
+preserves the preceding manuscript code and artifacts. The
+[older OpenRadioss golf comparison](examples/golf_ball_impact),
 [explicit perforated specimen](examples/perforated_specimen), and
 [explicit neural timing](examples/neural_timing) remain available to
 document those solver tests and their input configurations.

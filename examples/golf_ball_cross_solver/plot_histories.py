@@ -10,8 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FormatStrFormatter
 
 
-HERE = Path(__file__).resolve().parent
-from compare import FIELDS_COLUMNS, HISTORY_COLUMNS, read_numeric_csv
+from compare import FIELDS_COLUMNS, HISTORY_COLUMNS, read_numeric_csv, response_paths
 
 
 MODELS = ("LS-DYNA AB", "OpenRadioss SR")
@@ -25,15 +24,10 @@ AXES = (
 MAIN_TICKS = ((0, 10, 20), (-50, 0, 50), (0, 50, 100))
 
 
-def load_curves(mesh):
+def load_curves(mesh, volumetric="miehe"):
     """Return time and response pairs in model and panel order."""
-    results = HERE / "results" / mesh
-    paths = (
-        (results / "lsdyna_history.csv", results / "lsdyna_fields.csv"),
-        (results / "radioss_history.csv", results / "radioss_fields.csv"),
-    )
     runs = []
-    for history_path, fields_path in paths:
+    for history_path, fields_path in response_paths(mesh, volumetric):
         t, force, velocity, energy, _ = read_numeric_csv(history_path, HISTORY_COLUMNS).T
         field_time, diameter = read_numeric_csv(fields_path, FIELDS_COLUMNS).T
         runs.append((
@@ -63,7 +57,7 @@ def style_axis(axis, ordinate_ticks, limits):
 
 
 def plot_main(output, fine):
-    """Match the aspect ratio and panel order of manuscript Fig. 4C."""
+    """Match the aspect ratio and panel order of manuscript Fig. 5C."""
     with plt.rc_context({
         "font.serif": ["cmr10"],
         "axes.formatter.use_mathtext": True,
@@ -130,6 +124,7 @@ def save_plot(output, fig, name, title):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--volumetric", choices=("quadratic", "miehe"), default="quadratic")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({
@@ -139,7 +134,7 @@ if __name__ == "__main__":
         "axes.linewidth": .64,
         "pdf.fonttype": 42,
     })
-    fine = load_curves("fine")
-    coarse = load_curves("coarse")
+    fine = load_curves("fine", args.volumetric)
+    coarse = load_curves("coarse", args.volumetric)
     plot_main(args.output, fine)
     plot_si(args.output, fine, coarse)

@@ -4,9 +4,9 @@ The material module evaluates the isochoric energy, second Piola–Kirchhoff
 stress and consistent tangent. The CalculiX adapter accepts Green–Lagrange
 strain components in tensorial convention. Each `USER` material card supplies
 two constants, a model ID and a bulk modulus in MPa. ID 1 selects the
-two-term Laurent energy. ID 2 selects the fitted eight-neuron model, and ID 3
-is retained for the archived two-hidden-layer model. All use the volumetric
-energy `K*(J - 1 - log(J))`.
+two-term symbolic energy. IDs 2 and 3 select the fitted NN8 and NN4x2
+models. The current manuscript build uses the [frozen PySR coefficients](pysr_primary.json)
+and the quadratic volumetric energy `K*(J - 1)**2/2` for all three models.
 
 ## Build and link
 
@@ -26,22 +26,23 @@ CCX_CORE=/path/to/CalculiX/ccx_2.23/src
 BUILD="$(mktemp -d)"
 
 make -C "$CCX_CORE" -f "$REPO/src/calculix/Makefile.local" -j4 ccx_2.23_local
+python3 src/calculix/generate_material.py --energy pysr --output "$BUILD/generated"
 python3 src/calculix/link_native.py --core-dir "$CCX_CORE" \
-  --sources src/calculix/invariant_models.f90 \
-            src/calculix/material_kernel.f90 src/calculix/umat_user.f90 \
+  --sources "$BUILD/generated/invariant_models.f90" \
+            "$BUILD/generated/material_kernel.f90" src/calculix/umat_user.f90 \
   --output "$BUILD/ccx_native"
 ```
 
-The linker places the compiled user routine before the upstream archive.
-The official source files stay intact. The build records compiler commands
-and SHA-256 hashes alongside the executable.
-
-To regenerate the frozen invariant derivatives with SymPy, run
-`python3 src/calculix/generate_material.py --output "$BUILD/generated"` and pass
-the generated `invariant_models.f90` in place of the checked-in file. The
-generator uses the public symbolic-expression parser and the archived neural
-weights under `examples/neural_timing`. Solver material calls evaluate
+Use both generated Fortran files together. The build records compiler commands
+and SHA-256 hashes alongside the executable. It places the compiled user
+routine before the upstream archive and leaves official source files intact.
+The generator uses the public symbolic-expression parser and the archived
+neural weights under `examples/neural_timing`. Solver material calls evaluate
 compiled analytic derivatives.
+
+The checked-in Fortran pair and the generator's `--energy laurent` default
+support earlier examples using the Laurent energy and
+`K*(J - 1 - log(J))`.
 
 ## Diagnostics
 

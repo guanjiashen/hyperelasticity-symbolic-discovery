@@ -1,95 +1,94 @@
-# Figure 7. Neural and symbolic constitutive comparison
+# Figures 7 and S5. Neural and symbolic constitutive comparison
 
-Figure 7 compares the frozen two-term silicone-rubber law (SR) and the frozen
-eight-neuron network (NN8). The two finite-element jobs use the same CalculiX
-2.23 native executable, 2,962-element C3D6 mesh, loading, fixed 0.9 ms step,
-33.209451430092209 MPa bulk modulus, and consistent tangent implementation.
+The current runs use the two-term PySR silicone law and the quadratic volumetric
+energy $K(J-1)^2/2$, with $K=33.209451430092209$ MPa. The two frozen neural
+models use that same volumetric term. The CalculiX 2.23 jobs share the
+2,962-element C3D6 mesh, loading, fixed 0.9 ms step and consistent tangent
+formulation. The neural weights are the frozen `NN8.json` and `NN4x2.json`
+in [the neural model archive](../neural_timing).
 
-From the repository root, verify the archived arrays and regenerate the
-three panels in a standalone format:
+From the repository root, verify the data and reproduce the panels with Python,
+NumPy, mpmath and Matplotlib:
 
 ```sh
-python examples/neural_symbolic_comparison/reproduce.py --plot figure7.pdf
+python examples/neural_symbolic_comparison/reproduce.py \
+  --plot figure7.pdf --plot-si figureS5.pdf
 ```
 
-Omit `--plot` for the numerical checks alone. The verification reconstructs
-the timing statistics from the raw trial rows, checks the recorded solver
-outcomes, and independently differentiates the archived worst constant-volume
-rank-one witness using the frozen network weights.
+Omit both plot options for the numerical checks alone. The script verifies the
+file checksums, solver outcomes, 20 N stretch errors, timing statistics and
+directional curvature by independent differentiation of the archived energy
+witnesses. [Provenance](provenance.json) lists the source records and hashes.
 
-## A. Structural response
+## Structural response and native replay
 
-- `fe/sr_history.csv` and `fe/nn8_history.csv` contain all accepted states,
-  including the undeformed reference. Displacement is in mm. The plotted
-  grip force `total_top_constraint_force_N` includes the consistent-mass
-  boundary inertia contribution.
-- `fe/summary.json`, `fe/iteration_history.csv`, and the solver `.sta` and
-  `.cvg` files document the matched settings and completion. SR completed
-  200 increments in 400 Newton updates. NN8 accepted 127 increments, reached
-  15.9323 N at 0.1143 s, and did not converge at the requested 0.1152 s.
-- `fe/nn8_job.inp` shares `mesh.inp` with the
-  [Figure 6 coarse case](../calculix_perforated/inputs/coarse).
+The accepted-state histories contain the undeformed reference. They report grip
+displacement in mm and `total_top_constraint_force_N`, which includes the
+consistent-mass boundary inertia contribution. SR and NN4x2 complete all 200
+increments in 400 Newton updates. NN8 accepts 126 increments, reaches
+15.77518 N at 0.1134 s and stops during increment 127, which targets 0.1143 s.
+The 28-position path stretch RMSE at 20 N is 0.07644 for SR and 0.06562 for
+NN4x2 with area projection. Figure 7 plots SR and NN8.
 
-Use the [CalculiX source and linking instructions](../../src/calculix) to
-build the native solver with the SR and NN8 material routines, then run:
+`fe/summary.json`, the histories, and the archived `.sta` and `.cvg` logs
+record the outcomes for all three runs. `fe/*_predictions_20n.csv` stores the
+simulated stretches at the covered positions. The [specimen example](../calculix_perforated)
+defines the reconstruction and data provenance.
+
+Use the [CalculiX source and linking instructions](../../src/calculix) to build
+the executable with the `generate_material.py --energy pysr` sources. Then run:
 
 ```sh
 python examples/neural_symbolic_comparison/run_fe.py \
-  --solver /path/to/ccx_native --work /tmp/figure7-fe
+  --solver /path/to/ccx_native_pysr --work /tmp/figure7-fe
 ```
 
-This checks the fresh completion and iteration counts against the archived
-cases. The figure script reads the archived, inertia-corrected histories
-directly. The load extraction relies on accepted-state data and the mass and
-grip-force conventions described in the [Figure 6 example](../calculix_perforated).
+The runner checks the completion, failed increment and Newton update counts.
+It reads the same coarse mesh and load deck as Figure 6 and substitutes only
+the neural model selector and heading for the two neural jobs.
 
-## B and C. Compiled material timing
+## Complete material-kernel timing
 
-Each call evaluates energy, second Piola–Kirchhoff stress, and the complete
-consistent material tangent at a common material state. The compiled
-timers exclude global finite-element assembly and solver time.
+Each timed call evaluates energy, second Piola–Kirchhoff stress and the
+consistent material tangent at one of 4,096 common states with positive $J$.
+The CPU times are measured in the compiled material-point loop, excluding
+compilation, setup, I/O and finite-element assembly and solution. Figure 7B
+uses medians of five trials and bars spanning their minima and maxima. The
+NN8/SR ratio over the six measured workloads is 1.827–2.509.
 
-- `timing/evaluation_trials.csv` is the measured workload batch for panel B.
-  Each point summarizes five trials. Bars span their minimum and maximum.
-- `timing/architecture_trials.csv` is the separate batch for panel C, with
-  depths 1, 2, 4, and 8, widths 8, 16, 32, and 64, and three fixed weight
-  realizations per topology. Each cell uses the median across the three
-  five-trial seed medians, divided by SR's median from the same batch
-  (0.131955 μs per call). The architecture probes are untrained.
-- The timing summaries retain workload, measurements, compiler, CPU model,
-  and flags. The validation reports retain analytic/finite-difference
-  cross-checks at common states.
+Figure 7C uses three untrained weight realizations per topology. Each cell
+takes the median of the three five-trial seed medians and divides it by the SR
+median measured in that batch (0.132764 μs per call). The raw trial files and
+their summary and validation reports record workload, compiler, CPU and flags.
 
-Generate, compile, and time fresh runs under Linux or WSL with GNU Fortran
-and the repository Python dependencies:
+Generate and validate the current kernels, then optionally collect fresh
+timings under Linux or WSL with GNU Fortran:
 
 ```sh
 python examples/neural_symbolic_comparison/run_benchmark.py \
-  --protocol evaluation --output /tmp/figure7-evaluation
+  --protocol evaluation --energy pysr --output /tmp/figure7-evaluation
 python examples/neural_symbolic_comparison/run_benchmark.py \
-  --protocol architecture --output /tmp/figure7-architecture
+  --protocol architecture --energy pysr --output /tmp/figure7-architecture
 ```
 
-Add `--validate-only` to compile and check numerical outputs without
-collecting new timings. The input weights are the frozen `NN8.json` and
-`NN4x2.json` in [the earlier benchmark directory](../neural_timing), reused
-here as model inputs. The runner deterministically regenerates the controlled
-networks from the recorded seeds. Actual timing depends on the system used.
+`--validate-only` compiles and checks the kernels without timing. `--cpu` pins
+the timed workload to a given logical CPU in the process affinity mask.
+The earlier Laurent/logarithmic-volume benchmark is available via the
+historical `--energy laurent` configuration.
 
-## Local stability diagnosis
+## Figure S5. Failure-increment localization
 
-`diagnostics/accepted_points.csv` reports the minimum sampled acoustic
-curvature for all 5,924 integration points at NN8's last accepted state.
-The four negative points belong to adjacent elements 5867 and 5868.
-`material_scan.json` includes the deformation gradient and directions for
-independent direct-energy verification. `accepted_witness.json` relates
-the worst constant-volume witness to the measured calibration paths.
-`tracked_mode.json`, `projected_mode.json`, and `tangent_spectra.json` retain
-the effective Newton tangent diagnostics from the archived run, including
-the negative mode in updates 1, 2, and 4 of the failed increment.
-`trial_passes.csv` summarizes the separate material-call replay.
+`diagnostics/accepted_points.csv` contains NN8's 5,924 last-accepted-state
+integration points. Their sampled minima are positive. The companion
+`sr_accepted.json` records the current PySR law evaluated at those same
+states. The six trial-state evaluations of the failed increment contain
+2, 4, 4, 4, 4 and 4 affected integration points. The four points plotted in
+Figure S5A come from evaluation five and belong to elements 5867 and 5868.
+Its minimum curvatures are −0.34415 MPa without the volume constraint and
+−0.33486 MPa with it. Each trial JSON contains the deformation gradient and
+rank-one directions used to check the recorded minima.
 
-The directional scans describe the sampled states and directions of these
-particular fitted laws. `provenance.json` identifies the original archived
-inputs and SHA-256 checksums, including when the release retains selected
-columns or records from those inputs.
+The effective Newton matrix has a negative mode on updates three and five.
+The six nodes of element 5868 contain 42.5% and 49.3% of the respective
+squared mode norms (Figure S5B). The curvature scans and effective-tangent
+spectra describe the sampled states of this comparison.

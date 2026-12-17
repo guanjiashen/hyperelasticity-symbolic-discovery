@@ -1,0 +1,101 @@
+{
+  "input_sha256": {
+    "SR_FINE_SCALED_0000.rad": "3a0c231aa7feabce325746d7045e1d225128bfbdd7bd751af05d3c01067364f2",
+    "SR_FINE_SCALED_0001.rad": "ea46de19b782029d9c6e2db95d3fe0cd0391bc59ae6d1c8ce8a419928f053ae5",
+    "core.meta": "c2b57031d51afe05b6736cda2112299e18b816d2c618c8ec9c3edd7aeb2f7320",
+    "cover.meta": "53c5d439f7988adfdb9c1f4d314d694857affe0dae90d960ab9f46dd7e26c60f"
+  },
+  "animation_sha256": {
+    "SR_FINE_SCALEDA001": "869a97af20405581d644488f420a7d0fba35defe6f7d6d6b52a14fc0cb4b0191",
+    "SR_FINE_SCALEDA006": "f401ff62806ada40cb0d4fdef0a55d27bfb61ceb952fb315b990a0c1831567c6",
+    "SR_FINE_SCALEDA010": "2256a81fa645b428d1432c23e55f7f6202dd04470b0a12c77042a5536198a4a6",
+    "SR_FINE_SCALEDA012": "41338fdc5dc512ec5bdb256b205e55221e4ef1899fe9bbd105544f7440b42d39",
+    "SR_FINE_SCALEDA022": "ecec2ed6d58ae6cd3cb063ca34bc432835b1715a74a487a396709c01c8dcb54f",
+    "SR_FINE_SCALEDA028": "f6b6aaddbd07d428cbd5f2002e9de3b53aa5191a6f25c7cbcdf5c09206612a6e"
+  },
+  "raw_history_sha256": "b837ac9c605fbc82804845d8e1f603b49cb172458ae8417c12e6e7e62481fb9d",
+  "engine_log_sha256": "b06471852af8307f068486f21cd5e4c83e9232fefec5a594ba6a1661b9646804",
+  "engine_sha256": "01370e02c37d13a61e585ab0ec9864a217dec44ad83c86132bd6412912378b60",
+  "library_sha256": "322654f4eaaf49f004054038aeddb821a1d0fee09d3838d24ba2c041614aa6c9",
+  "runtime": {
+    "source": "SR_FINE_SCALED_0001.out",
+    "normal_termination": true,
+    "cycles": 40002,
+    "threads": 4,
+    "domains": 1,
+    "engine_elapsed_s": 583.98,
+    "starter_elapsed_s": 1.6,
+    "cpu_user_s": {
+      "contact_sorting": 12.68,
+      "contact_forces": 4.702,
+      "element_forces": 2056.0,
+      "kinematic_conditions": 6.323,
+      "integration": 19.2,
+      "io": 5.332,
+      "t0": 3.435,
+      "assembling": 205.6,
+      "resol": 2327.0
+    },
+    "elapsed_s": {
+      "contact_sorting": 3.238,
+      "contact_forces": 1.246,
+      "element_forces": 514.3,
+      "kinematic_conditions": 1.595,
+      "integration": 4.879,
+      "io": 2.26,
+      "t0": 1.031,
+      "assembling": 51.84,
+      "resol": 583.9
+    },
+    "engine_ms_per_cycle": 14.598770061496925,
+    "element_wall_ms_per_cycle": 12.85685715714214,
+    "element_cpu_ms_per_cycle": 51.397430128493575,
+    "last_printed_monitor": {
+      "cycle": 40000,
+      "time_s": 0.001,
+      "time_step_s": 2.5e-08,
+      "energy_error_percent": -0.8
+    },
+    "max_abs_printed_monitor_energy_error_percent": 0.9
+  },
+  "field_times_ms": [
+    0.0,
+    0.125,
+    0.225025,
+    0.525,
+    0.675025
+  ],
+  "history_samples": 1000,
+  "saved_frames": 41,
+  "J_range_five_frames": {
+    "core": [
+      0.8938754779455816,
+      1.0910579027470357
+    ],
+    "cover": [
+      0.7408346744427345,
+      1.1138740284276607
+    ]
+  },
+  "peak_compression_time_ms": 0.27502499999999996,
+  "reference_volume_weighted_at_peak": {
+    "core": {
+      "Jmin": 0.8925983162010772,
+      "Jmax": 1.0890664857232268,
+      "J01": 0.9521355373422553,
+      "J99": 1.0453919200907968
+    },
+    "cover": {
+      "Jmin": 0.7456339023882368,
+      "Jmax": 1.139793655770465,
+      "J01": 0.9192791502093475,
+      "J99": 1.0429534654182433
+    },
+    "whole_ball": {
+      "Jmin": 0.7456339023882368,
+      "Jmax": 1.139793655770465,
+      "J01": 0.9427492590006429,
+      "J99": 1.0450939183663637
+    }
+  }
+}

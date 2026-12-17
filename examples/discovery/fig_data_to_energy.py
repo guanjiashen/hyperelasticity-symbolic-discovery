@@ -15,18 +15,22 @@ matplotlib.use("Agg")
 
 import figstyle as fs
 from arruda_boyce_network import network
+from data_to_energy_pruning import SILICONE_RUN, SILICONE_SCORE, selected_silicone_model
 
 from paths import FIGURE2 as DATA, HERE, OUTPUT, ROOT
 
 OUT = OUTPUT / "fig_data_to_energy"
 SOURCES = [
     DATA / "fig2_benchmarks.json", DATA / "fig3_experiments.json",
-    DATA / "mooney_rivlin_neural.json", DATA / "ffbp_weights.txt",
-    DATA / "activation_study_predictions.csv", DATA / "nn_loadcase_samples.csv",
-    DATA / "experiment_predictions.csv", DATA / "two_term_laurent.flat",
+    DATA / "mooney_rivlin_neural.json",
+    DATA / "ffbp_weights.txt",
+    DATA / "treloar_nn.csv",
+    DATA / "nn_loadcase_samples.csv",
+    DATA / "experiment_predictions.csv",
     DATA / "brain_nn.csv",
+    DATA / "yohsuke_nn.csv",
     *[DATA / f"fig3_{key}_predictions.csv" for key in ("treloar", "yohsuke", "brain")],
-    DATA / "silicone_laurent_search.json", DATA / "predictions.csv",
+    SILICONE_RUN / "selection.json", SILICONE_SCORE,
 ]
 I1, I2 = sp.symbols("I1 I2")
 
@@ -65,7 +69,6 @@ def prepare():
                   for m, d in data.items()}
         cases.append(dict(key=key, title=title, source="Synthetic data", unit="MPa",
                           data=data, nn=nn, trace=record, final=record["final_expression"]))
-    activation = read_rows(DATA / "activation_study_predictions.csv")
     for key, title, unit, source in (
         ("treloar", "Vulcanized\nrubber", "MPa", "Treloar"),
         ("meunier", "Unfilled silicone\nrubber", "MPa", "Meunier et al."),
@@ -78,18 +81,10 @@ def prepare():
             nn = pairs(read_rows(folder / "nn_loadcase_samples.csv"), mode_key="mode_id",
                        y_key="nominal_stress", mapping={"1": "UT", "2": "PS", "3": "ET"})
             nn = {m: np.vstack(([1., 0.], d)) for m, d in nn.items()}
-            flat = SOURCES[7].read_text().splitlines()
-            coeff = [list(map(float, line.split())) for line in flat[3:6]]
-            final = sum(c * I1**int(p) * I2**int(q) for c, p, q in coeff)
-            rerun = json.loads((DATA / "silicone_laurent_search.json").read_text(
-                encoding="utf-8"))["selected_model"]
-            fitted = dict(zip(map(tuple, rerun["terms"]),
-                              rerun["after_measured_coefficient_refit"]["coefficients_mpa"]))
-            exported = {(int(p), int(q)): c for c, p, q in coeff if p or q}
-            assert fitted.keys() == exported.keys()
-            assert all(abs(fitted[t]-exported[t]) < 1e-12 for t in fitted)
-            trace = dict(raw_expression=str(final), final_expression=str(final),
-                         pareto=[dict(term_count=2, accepted=True)])
+            selected = selected_silicone_model()
+            final = selected["retained"]["energy"]
+            trace = dict(raw_expression=selected["raw"]["energy"],
+                         raw_term_count=selected["raw"]["terms"])
         else:
             data = pairs(read_rows(DATA / f"fig3_{key}_predictions.csv"))
             trace = traces[key]
@@ -101,10 +96,10 @@ def prepare():
                 # Isotropic invariant energies give an odd shear response.
                 nn["SS"] = np.vstack((-nn["SS"][::-1], nn["SS"]))
             else:
-                dataset = {"treloar": "Treloar_1944", "yohsuke": "Yohsuke_2011"}[key]
-                rows = [r for r in activation if r["dataset"] == dataset and
-                        r["activation"] == "softplus" and r["series"] == "prediction"]
-                nn = pairs(rows, y_key="stress_mpa")
+                nn = pairs(read_rows(DATA / f"{key}_nn.csv"),
+                           mode_key="mode_id", y_key="nominal_stress",
+                           mapping={"1": "UT", "2": "PS", "3": "ET"})
+                nn = {m: np.vstack(([1., 0.], d)) for m, d in nn.items()}
         cases.append(dict(key=key, title=title, source=source, unit=unit,
                           data=data, nn=nn, trace=trace, final=str(final)))
     for case in cases:
@@ -113,7 +108,9 @@ def prepare():
         case["final_expr"] = sp.expand(sp.sympify(case["final"]))
         case["terms"] = [t for t in case["raw"].as_ordered_terms() if t.has(I1, I2)]
         case["final_terms"] = [t for t in case["final_expr"].as_ordered_terms() if t.has(I1, I2)]
-        assert len(case["terms"]) == case["trace"]["pareto"][0]["term_count"]
+        trace = case["trace"]
+        expected_count = trace["raw_term_count"] if "raw_term_count" in trace else trace["pareto"][0]["term_count"]
+        assert len(case["terms"]) == expected_count
         case["basis"] = {t.as_coeff_Mul()[1] for t in case["terms"]}
         case["kept"] = {t.as_coeff_Mul()[1] for t in case["final_terms"]}
         assert abs(float(case["final_expr"].subs({I1: 3, I2: 3}))) < 1e-7
@@ -128,9 +125,9 @@ def draw():
     cases = prepare()
     graphical_records = render(cases, OUT)
     manifest = dict(
-        description="Frozen six-case data-to-energy workflow; no new training, search, fitting, or FE solution.",
+        description="Six-case data-to-energy workflow using archived neural predictions and selected symbolic models. Deletion tests use measured-stress refits.",
         sources={str(p.relative_to(ROOT)).replace("\\", "/"):
-                 hashlib.sha256(p.read_bytes()).hexdigest() for p in [*SOURCES, *PRUNING_SOURCES]},
+                 hashlib.sha256(p.read_bytes()).hexdigest() for p in dict.fromkeys([*SOURCES, *PRUNING_SOURCES])},
         drawing_sources={str(p.relative_to(ROOT)).replace("\\", "/"):
                          hashlib.sha256(p.read_bytes()).hexdigest()
                          for p in [HERE / name for name in
@@ -140,19 +137,19 @@ def draw():
         graphical_records=graphical_records,
         cases=[dict(key=c["key"], peak_stress=c["peak"], unit=c["unit"],
                     selected_symbolic_term_count=len(c["basis"]),
-                    initial_polynomial_term_count=5 if c["key"] == "meunier" else len(c["basis"]),
                     final_term_count=len(c["kept"]),
                     final_expression=c["final"],
                     data_points={m: len(a) for m, a in c["data"].items()},
                     neural_points={m: len(a) for m, a in c["nn"].items()}) for c in cases],
         notes=["Pmax is each case's maximum absolute input stress.",
                "All pruning bars are deletion-and-refit RMSE: accepted deletion steps for removed terms, and further deletions from final support for retained terms.",
-               "Experimental deletion diagnostics are recomputed from archived measured-data rows by collect_data_to_energy_deletions.py; recorded pruning budgets and final laws are preserved.",
+               "Experimental deletion diagnostics use the archived measured stresses. The red lines use the raw initial symbolic RMSE for all cases.",
                "Brain abscissae are lambda1-1 for tension/compression and gamma for shear.",
-               "Gel stress_mpa column in archived activation CSV is in kPa, matching original input units.",
-               "Silicone: polynomial search precedes supplemental Laurent search against the same neural energy/stress targets; measured-stress coefficient refitting and fixed-budget selection retain two terms.",
-               "The neural-target rerun reproduces the displayed/deployed two-term law after coefficient refitting; the silicone tree shows those refitted coefficients."])
-    (OUTPUT / "data_to_energy_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
+               "Rubber and gel use the archived neural targets from SR_output_division with a zero anchor.",
+               "Silicone uses the best tree from the prespecified original-budget PySR run (seed 42). Both single-term deletion trials exceed its fixed budget, so its two original terms and coefficients are retained."])
+    (OUTPUT / "data_to_energy_manifest.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     print("Saved", OUT)
 
 

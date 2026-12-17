@@ -1,11 +1,11 @@
 {
   "description": "Reproduced experimental deletion-and-refit diagnostics; archived pruning decisions and final laws unchanged.",
   "sources": {
-    "figs/data/fig3_experiments.json": "1ee3ca86bc02348ec771da95fb6a2ecbf9fb18063aeedddb5dae6b2c701e6a2d",
-    "figs/data/fig3_treloar_predictions.csv": "9da5ed454c1bad9efffb969a13a9737591e821975c404965b8d3a7f25a3f3f00",
-    "figs/data/fig3_yohsuke_predictions.csv": "3176405ed58f926495ed33abd6bbd946e5a0e2778bd9e8fdfa367c7dbd55ceb2",
-    "figs/data/fig3_brain_predictions.csv": "6ab6d13ed8bb94e3f982a3c1f5c5fdd8e64443b2da055f20257c5a14fa8e5754",
-    "scripts/collect_data_to_energy_deletions.py": "8e7ee02798cc41efa3205505c0821efeb3c78669774d9d1a2c2c8eefd2131871"
+    "data/figure_data/current/figure2/fig3_experiments.json": "837d453277636a50082a2363d3365bf8e1eb028800fdcf9fb0ed3fb419e10446",
+    "data/figure_data/current/figure2/fig3_treloar_predictions.csv": "9da5ed454c1bad9efffb969a13a9737591e821975c404965b8d3a7f25a3f3f00",
+    "data/figure_data/current/figure2/fig3_yohsuke_predictions.csv": "3176405ed58f926495ed33abd6bbd946e5a0e2778bd9e8fdfa367c7dbd55ceb2",
+    "data/figure_data/current/figure2/fig3_brain_predictions.csv": "6ab6d13ed8bb94e3f982a3c1f5c5fdd8e64443b2da055f20257c5a14fa8e5754",
+    "examples/discovery/collect_data_to_energy_deletions.py": "9607c14be647bdf919762bc6a71be360b480a2215c6d3a06d68577c3d24f51ed"
   },
   "method": {
     "fit": "Unconstrained pooled ordinary least squares, equal weight per measured stress sample.",
@@ -142,7 +142,7 @@
           "recomputed_rmse": 0.13027510745131626
         }
       ],
-      "source_csv": "figs/data/fig3_treloar_predictions.csv"
+      "source_csv": "data/figure_data/current/figure2/fig3_treloar_predictions.csv"
     },
     "yohsuke": {
       "unit": "kPa",
@@ -305,7 +305,7 @@
           "recomputed_rmse": 0.04452136492223881
         }
       ],
-      "source_csv": "figs/data/fig3_yohsuke_predictions.csv"
+      "source_csv": "data/figure_data/current/figure2/fig3_yohsuke_predictions.csv"
     },
     "brain": {
       "unit": "kPa",
@@ -403,7 +403,7 @@
           "recomputed_rmse": 0.026917453837342224
         }
       ],
-      "source_csv": "figs/data/fig3_brain_predictions.csv"
+      "source_csv": "data/figure_data/current/figure2/fig3_brain_predictions.csv"
     }
   }
 }

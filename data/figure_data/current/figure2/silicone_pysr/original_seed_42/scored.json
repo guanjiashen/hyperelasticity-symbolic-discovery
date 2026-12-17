@@ -1,0 +1,886 @@
+{
+  "run": "original_seed_42",
+  "historical_ceiling_MPa": 0.019617381428528962,
+  "selection": {
+    "selected_complexity": 10,
+    "raw_expression": "I1**2*(-1*(-0.017142607) - 1.0762817/I2**4)",
+    "raw_tree": "square(I1) * ((-1.0762817 / square(square(I2))) - -0.017142607)",
+    "loss": 0.000118190546,
+    "fit_seconds": 101.936216603,
+    "finished_epoch": 1797329826.633369
+  },
+  "candidates": [
+    {
+      "complexity": 1,
+      "selected_by_PySR": false,
+      "equation": "1.0184289",
+      "neural_joint_loss": 0.26363304,
+      "raw": {
+        "terms": 0,
+        "basis": [],
+        "coefficients": [],
+        "energy": "0",
+        "rmse47_MPa": 0.49691029144580035,
+        "rmse44_MPa": 0.5135711063011108,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 0,
+        "basis": [],
+        "coefficients": [],
+        "energy": "0",
+        "rmse47_MPa": 0.49691029144580035,
+        "rmse44_MPa": 0.5135711063011108,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.5068484972747164,
+      "deletion_trace": [],
+      "retained": {
+        "terms": 0,
+        "basis": [],
+        "coefficients": [],
+        "energy": "0",
+        "rmse47_MPa": 0.49691029144580035,
+        "rmse44_MPa": 0.5135711063011108,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "0",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 3,
+      "selected_by_PySR": false,
+      "equation": "I1 * 0.18913352",
+      "neural_joint_loss": 0.004885797,
+      "raw": {
+        "terms": 1,
+        "basis": [
+          "I1"
+        ],
+        "coefficients": [
+          0.18913352
+        ],
+        "energy": "0.18913352*I1 - 0.56740056",
+        "rmse47_MPa": 0.06650428335306771,
+        "rmse44_MPa": 0.06873409338337863,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 1,
+        "basis": [
+          "I1"
+        ],
+        "coefficients": [
+          0.19031489408401595
+        ],
+        "energy": "0.19031489408401595*I1 - 0.57094468225204784",
+        "rmse47_MPa": 0.0664339919161991,
+        "rmse44_MPa": 0.06866144515769773,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.06783436902012907,
+      "deletion_trace": [],
+      "retained": {
+        "terms": 1,
+        "basis": [
+          "I1"
+        ],
+        "coefficients": [
+          0.18913352
+        ],
+        "energy": "0.18913352*I1 - 0.56740056",
+        "rmse47_MPa": 0.06650428335306771,
+        "rmse44_MPa": 0.06873409338337863,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "0.18913352*I1 - 0.56740056",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 4,
+      "selected_by_PySR": false,
+      "equation": "square(I1 * 0.13675429)",
+      "neural_joint_loss": 0.0035609347,
+      "raw": {
+        "terms": 1,
+        "basis": [
+          "I1**2"
+        ],
+        "coefficients": [
+          0.0187017358334041
+        ],
+        "energy": "0.0187017358334041*I1**2 - 0.1683156225006369",
+        "rmse47_MPa": 0.05623284515133648,
+        "rmse44_MPa": 0.058118265996873454,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 1,
+        "basis": [
+          "I1**2"
+        ],
+        "coefficients": [
+          0.018344716524238726
+        ],
+        "energy": "0.018344716524238726*I1**2 - 0.16510244871814853",
+        "rmse47_MPa": 0.05540553040101231,
+        "rmse44_MPa": 0.05726321236063867,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.05735750205436321,
+      "deletion_trace": [],
+      "retained": {
+        "terms": 1,
+        "basis": [
+          "I1**2"
+        ],
+        "coefficients": [
+          0.0187017358334041
+        ],
+        "energy": "0.0187017358334041*I1**2 - 0.1683156225006369",
+        "rmse47_MPa": 0.05623284515133648,
+        "rmse44_MPa": 0.058118265996873454,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "0.0187017358334041*I1**2 - 0.168315622500637",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 6,
+      "selected_by_PySR": false,
+      "equation": "square(I1 + 4.10467) * 0.010446347",
+      "neural_joint_loss": 0.0010397065,
+      "raw": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1"
+        ],
+        "coefficients": [
+          0.010446347,
+          0.08575761428097999
+        ],
+        "energy": "0.010446347*I1**2 + 0.085757614280979985*I1 - 0.35128996584293995",
+        "rmse47_MPa": 0.033017244539557025,
+        "rmse44_MPa": 0.0341242737312961,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1"
+        ],
+        "coefficients": [
+          0.010441350062941106,
+          0.08401721097499745
+        ],
+        "energy": "0.010441350062941106*I1**2 + 0.084017210974997453*I1 - 0.34602378349146231",
+        "rmse47_MPa": 0.03269027883241389,
+        "rmse44_MPa": 0.03378634525037966,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.03367758943034817,
+      "deletion_trace": [
+        {
+          "removed_basis": "I1",
+          "best_trial_rmse47_MPa": 0.05540553040101231,
+          "accepted": false
+        }
+      ],
+      "retained": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1"
+        ],
+        "coefficients": [
+          0.010446347,
+          0.08575761428097999
+        ],
+        "energy": "0.010446347*I1**2 + 0.085757614280979985*I1 - 0.35128996584293995",
+        "rmse47_MPa": 0.033017244539557025,
+        "rmse44_MPa": 0.0341242737312961,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "0.010446347*(I1 + 4.10467)**2 - 0.527293319148295",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 7,
+      "selected_by_PySR": false,
+      "equation": "I1 * ((I2 * 0.0021538513) - -0.1584654)",
+      "neural_joint_loss": 0.0009756006,
+      "raw": {
+        "terms": 2,
+        "basis": [
+          "I1",
+          "I1*I2"
+        ],
+        "coefficients": [
+          0.1584654,
+          0.0021538513
+        ],
+        "energy": "0.0021538513000000001*I1*I2 + 0.15846540000000001*I1 - 0.49478086170000002",
+        "rmse47_MPa": 0.035579721886988325,
+        "rmse44_MPa": 0.036772667916014586,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 2,
+        "basis": [
+          "I1",
+          "I1*I2"
+        ],
+        "coefficients": [
+          0.16304290127616822,
+          0.0020175064904785975
+        ],
+        "energy": "0.0020175064904785975*I1*I2 + 0.16304290127616822*I1 - 0.50728626224281203",
+        "rmse47_MPa": 0.03465808600441321,
+        "rmse44_MPa": 0.03582013067142719,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.03629131632472809,
+      "deletion_trace": [
+        {
+          "removed_basis": "I1*I2",
+          "best_trial_rmse47_MPa": 0.0664339919161991,
+          "accepted": false
+        }
+      ],
+      "retained": {
+        "terms": 2,
+        "basis": [
+          "I1",
+          "I1*I2"
+        ],
+        "coefficients": [
+          0.1584654,
+          0.0021538513
+        ],
+        "energy": "0.0021538513000000001*I1*I2 + 0.15846540000000001*I1 - 0.49478086170000002",
+        "rmse47_MPa": 0.035579721886988325,
+        "rmse44_MPa": 0.036772667916014586,
+        "passes_historical_ceiling": false,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "I1*(0.0021538513*I2 + 0.1584654) - 0.4947808617",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 8,
+      "selected_by_PySR": false,
+      "equation": "(square(I1) * 0.015877144) - (0.68570316 / I2)",
+      "neural_joint_loss": 0.00018220674,
+      "raw": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "1/I2"
+        ],
+        "coefficients": [
+          0.015877144,
+          -0.68570316
+        ],
+        "energy": "0.015877143999999999*I1**2 + 0.085673423999999999 - 0.68570315999999998/I2",
+        "rmse47_MPa": 0.01683503127991217,
+        "rmse44_MPa": 0.01739948998416215,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "1/I2"
+        ],
+        "coefficients": [
+          0.01584150656838287,
+          -0.7010823769944662
+        ],
+        "energy": "0.01584150656838287*I1**2 + 0.091120566549376229 - 0.70108237699446618/I2",
+        "rmse47_MPa": 0.016787123478873796,
+        "rmse44_MPa": 0.01734997589116934,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.017171731905510412,
+      "deletion_trace": [
+        {
+          "removed_basis": "1/I2",
+          "best_trial_rmse47_MPa": 0.05540553040101231,
+          "accepted": false
+        }
+      ],
+      "retained": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "1/I2"
+        ],
+        "coefficients": [
+          0.015877144,
+          -0.68570316
+        ],
+        "energy": "0.015877143999999999*I1**2 + 0.085673423999999999 - 0.68570315999999998/I2",
+        "rmse47_MPa": 0.01683503127991217,
+        "rmse44_MPa": 0.01739948998416215,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "0.015877144*I1**2 + 0.085673424 - 0.68570316/I2",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 10,
+      "selected_by_PySR": true,
+      "equation": "square(I1) * ((-1.0762817 / square(square(I2))) - -0.017142607)",
+      "neural_joint_loss": 0.000118190546,
+      "raw": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.017142607,
+          -1.0762817
+        ],
+        "energy": "0.017142607000000001*I1**2 - 1.0762817*I1**2/I2**4 - 0.03469660744444445",
+        "rmse47_MPa": 0.014323923929616475,
+        "rmse44_MPa": 0.014804188171877435,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.017046220259478412,
+          -1.0966212637789943
+        ],
+        "energy": "0.017046220259478412*I1**2 - 1.0966212637789943*I1**2/I2**4 - 0.031569175248750787",
+        "rmse47_MPa": 0.014156259589132289,
+        "rmse44_MPa": 0.014630902244191833,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.014610402408208805,
+      "deletion_trace": [
+        {
+          "removed_basis": "I1**2/I2**4",
+          "best_trial_rmse47_MPa": 0.05540553040101231,
+          "accepted": false
+        }
+      ],
+      "retained": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.017142607,
+          -1.0762817
+        ],
+        "energy": "0.017142607000000001*I1**2 - 1.0762817*I1**2/I2**4 - 0.03469660744444445",
+        "rmse47_MPa": 0.014323923929616475,
+        "rmse44_MPa": 0.014804188171877435,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false,
+        "source_generation": {
+          "generated_C_Fortran_gradient_hessian": true,
+          "sampled_domain": {
+            "I1": [
+              3.0,
+              7.674161434173584
+            ],
+            "I2": [
+              3.0,
+              14.984978675842285
+            ]
+          },
+          "initial_shear_modulus_MPa": 0.36516042474074073
+        }
+      },
+      "normalized_tree": "0.017142607*I1**2 - 1.0762817*I1**2/I2**4 - 0.0346966074444445",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 11,
+      "selected_by_PySR": false,
+      "equation": "((-1.0762819 / square(square(I2))) - -0.01714265) * (I1 * I1)",
+      "neural_joint_loss": 0.00011819054,
+      "raw": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.01714265,
+          -1.0762819
+        ],
+        "energy": "0.017142649999999999*I1**2 - 1.0762818999999999*I1**2/I2**4 - 0.034696972222222223",
+        "rmse47_MPa": 0.014324081440820284,
+        "rmse44_MPa": 0.014804350964245773,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.017046220259478412,
+          -1.0966212637789943
+        ],
+        "energy": "0.017046220259478412*I1**2 - 1.0966212637789943*I1**2/I2**4 - 0.031569175248750787",
+        "rmse47_MPa": 0.014156259589132289,
+        "rmse44_MPa": 0.014630902244191833,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.014610563069636689,
+      "deletion_trace": [
+        {
+          "removed_basis": "I1**2/I2**4",
+          "best_trial_rmse47_MPa": 0.05540553040101231,
+          "accepted": false
+        }
+      ],
+      "retained": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.01714265,
+          -1.0762819
+        ],
+        "energy": "0.017142649999999999*I1**2 - 1.0762818999999999*I1**2/I2**4 - 0.034696972222222223",
+        "rmse47_MPa": 0.014324081440820284,
+        "rmse44_MPa": 0.014804350964245773,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "0.01714265*I1**2 - 1.0762819*I1**2/I2**4 - 0.0346969722222222",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 12,
+      "selected_by_PySR": false,
+      "equation": "(square(I1 + 0.33273888) * 0.016214486) - square(I1 / square(I2))",
+      "neural_joint_loss": 9.549905e-05,
+      "raw": {
+        "terms": 3,
+        "basis": [
+          "I1**2",
+          "I1",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.016214486,
+          0.010790379822831361,
+          -1.0
+        ],
+        "energy": "0.016214486*I1**2 - 1.0*I1**2/I2**4 + 0.010790379822831361*I1 - 0.067190402357382974",
+        "rmse47_MPa": 0.013821434846591825,
+        "rmse44_MPa": 0.014284851223708497,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 3,
+        "basis": [
+          "I1**2",
+          "I1",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.016117394811620927,
+          0.011081953310408586,
+          -1.0006517099916237
+        ],
+        "energy": "0.016117394811620927*I1**2 - 1.0006517099916237*I1**2/I2**4 + 0.011081953310408586*I1 - 0.06711888990341147",
+        "rmse47_MPa": 0.013695257558716816,
+        "rmse44_MPa": 0.014154443360479304,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.014097863543523662,
+      "deletion_trace": [
+        {
+          "removed_basis": "I1",
+          "best_trial_rmse47_MPa": 0.014156259589132289,
+          "accepted": false
+        }
+      ],
+      "retained": {
+        "terms": 3,
+        "basis": [
+          "I1**2",
+          "I1",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.016214486,
+          0.010790379822831361,
+          -1.0
+        ],
+        "energy": "0.016214486*I1**2 - 1.0*I1**2/I2**4 + 0.010790379822831361*I1 - 0.067190402357382974",
+        "rmse47_MPa": 0.013821434846591825,
+        "rmse44_MPa": 0.014284851223708497,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "-I1**2/I2**4 + 0.016214486*(I1 + 0.33273888)**2 - 0.0689855918058947",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 13,
+      "selected_by_PySR": false,
+      "equation": "((I1 * (0.015933191 - (0.9514154 / square(square(I2))))) + 0.014441431) * I1",
+      "neural_joint_loss": 9.3030416e-05,
+      "raw": {
+        "terms": 3,
+        "basis": [
+          "I1**2",
+          "I1",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.015933191,
+          0.014441431,
+          -0.9514154
+        ],
+        "energy": "0.015933190999999999*I1**2 - 0.95141540000000002*I1**2/I2**4 + 0.014441430999999999*I1 - 0.081010189777777767",
+        "rmse47_MPa": 0.013914900039625649,
+        "rmse44_MPa": 0.014381450194213547,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 3,
+        "basis": [
+          "I1**2",
+          "I1",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.016117394811620927,
+          0.011081953310408586,
+          -1.0006517099916237
+        ],
+        "energy": "0.016117394811620927*I1**2 - 1.0006517099916237*I1**2/I2**4 + 0.011081953310408586*I1 - 0.06711888990341147",
+        "rmse47_MPa": 0.013695257558716816,
+        "rmse44_MPa": 0.014154443360479304,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.014193198040418162,
+      "deletion_trace": [
+        {
+          "removed_basis": "I1",
+          "best_trial_rmse47_MPa": 0.014156259589132289,
+          "accepted": true
+        },
+        {
+          "removed_basis": "I1**2/I2**4",
+          "best_trial_rmse47_MPa": 0.05540553040101231,
+          "accepted": false
+        }
+      ],
+      "retained": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.017046220259478412,
+          -1.0966212637789943
+        ],
+        "energy": "0.017046220259478412*I1**2 - 1.0966212637789943*I1**2/I2**4 - 0.031569175248750787",
+        "rmse47_MPa": 0.014156259589132289,
+        "rmse44_MPa": 0.014630902244191833,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "0.015933191*I1**2 - 0.9514154*I1**2/I2**4 + 0.014441431*I1 - 0.0810101897777778",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 14,
+      "selected_by_PySR": false,
+      "equation": "((0.015933191 - (0.9514154 / square(square(I2)))) * square(I1)) + (I1 * 0.014441431)",
+      "neural_joint_loss": 9.303041e-05,
+      "raw": {
+        "terms": 3,
+        "basis": [
+          "I1**2",
+          "I1",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.015933191,
+          0.014441431,
+          -0.9514154
+        ],
+        "energy": "0.015933190999999999*I1**2 - 0.95141540000000002*I1**2/I2**4 + 0.014441430999999999*I1 - 0.081010189777777767",
+        "rmse47_MPa": 0.013914900039625649,
+        "rmse44_MPa": 0.014381450194213547,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 3,
+        "basis": [
+          "I1**2",
+          "I1",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.016117394811620927,
+          0.011081953310408586,
+          -1.0006517099916237
+        ],
+        "energy": "0.016117394811620927*I1**2 - 1.0006517099916237*I1**2/I2**4 + 0.011081953310408586*I1 - 0.06711888990341147",
+        "rmse47_MPa": 0.013695257558716816,
+        "rmse44_MPa": 0.014154443360479304,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.014193198040418162,
+      "deletion_trace": [
+        {
+          "removed_basis": "I1",
+          "best_trial_rmse47_MPa": 0.014156259589132289,
+          "accepted": true
+        },
+        {
+          "removed_basis": "I1**2/I2**4",
+          "best_trial_rmse47_MPa": 0.05540553040101231,
+          "accepted": false
+        }
+      ],
+      "retained": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.017046220259478412,
+          -1.0966212637789943
+        ],
+        "energy": "0.017046220259478412*I1**2 - 1.0966212637789943*I1**2/I2**4 - 0.031569175248750787",
+        "rmse47_MPa": 0.014156259589132289,
+        "rmse44_MPa": 0.014630902244191833,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "0.015933191*I1**2 - 0.9514154*I1**2/I2**4 + 0.014441431*I1 - 0.0810101897777778",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 15,
+      "selected_by_PySR": false,
+      "equation": "(I1 + 0.020883063) * (((0.015950086 - square(square(0.9860329 / I2))) * I1) + 0.013907982)",
+      "neural_joint_loss": 9.294516e-05,
+      "raw": {
+        "terms": 4,
+        "basis": [
+          "I1**2",
+          "I1",
+          "I1**2/I2**4",
+          "I1/I2**4"
+        ],
+        "coefficients": [
+          0.015950086,
+          0.014241068650793417,
+          -0.945291218549718,
+          -0.01974057607032053
+        ],
+        "energy": "0.015950085999999999*I1**2 - 0.94529121854971798*I1**2/I2**4 + 0.014241068650793417*I1 - 0.01974057607032053*I1/I2**4 - 0.080510489888695998",
+        "rmse47_MPa": 0.01390820498946334,
+        "rmse44_MPa": 0.014374530666931078,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 4,
+        "basis": [
+          "I1**2",
+          "I1",
+          "I1**2/I2**4",
+          "I1/I2**4"
+        ],
+        "coefficients": [
+          0.01626881996703807,
+          0.009244520772494439,
+          -0.9292654909512068,
+          -0.21565275915978369
+        ],
+        "energy": "0.016268819967038071*I1**2 - 0.92926549095120681*I1**2/I2**4 + 0.0092445207724944391*I1 - 0.21565275915978369*I1/I2**4 - 0.062914081575885068",
+        "rmse47_MPa": 0.013652568286579082,
+        "rmse44_MPa": 0.01411032276749425,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.014186369089252606,
+      "deletion_trace": [
+        {
+          "removed_basis": "I1/I2**4",
+          "best_trial_rmse47_MPa": 0.013695257558716816,
+          "accepted": true
+        },
+        {
+          "removed_basis": "I1",
+          "best_trial_rmse47_MPa": 0.014156259589132289,
+          "accepted": true
+        },
+        {
+          "removed_basis": "I1**2/I2**4",
+          "best_trial_rmse47_MPa": 0.05540553040101231,
+          "accepted": false
+        }
+      ],
+      "retained": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.017046220259478412,
+          -1.0966212637789943
+        ],
+        "energy": "0.017046220259478412*I1**2 - 1.0966212637789943*I1**2/I2**4 - 0.031569175248750787",
+        "rmse47_MPa": 0.014156259589132289,
+        "rmse44_MPa": 0.014630902244191833,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "(I1 + 0.020883063)*(I1*(0.015950086 - 0.945291218549718/I2**4) + 0.013907982) - 0.0808009311530049",
+      "raw_tree_matches_laurent_pair": false
+    },
+    {
+      "complexity": 16,
+      "selected_by_PySR": false,
+      "equation": "(((I1 * -0.00012376613) + 0.018286923) - square(square(0.974335 / I2))) * (square(I1) + 0.732123)",
+      "neural_joint_loss": 9.0846945e-05,
+      "raw": {
+        "terms": 5,
+        "basis": [
+          "I1**2",
+          "I1**3",
+          "I2**(-4)",
+          "I1",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.018286923,
+          -0.00012376613,
+          -0.6598075256961559,
+          -9.061203039399e-05,
+          -0.901224965881629
+        ],
+        "energy": "-0.00012376613*I1**3 + 0.018286923*I1**2 - 0.90122496588162904*I1**2/I2**4 - 9.0612030393989997e-5*I1 - 0.052686906156462263 - 0.65980752569615586/I2**4",
+        "rmse47_MPa": 0.013974594179229466,
+        "rmse44_MPa": 0.014443145807775556,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "full_stress_refit": {
+        "terms": 5,
+        "basis": [
+          "I1**2",
+          "I1**3",
+          "I2**(-4)",
+          "I1",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.012443567348192157,
+          0.0002130377963449235,
+          -0.08215088561893812,
+          0.03196458529790893,
+          -0.9374535045904543
+        ],
+        "energy": "0.0002130377963449235*I1**3 + 0.012443567348192157*I1**2 - 0.93745350459045429*I1**2/I2**4 + 0.03196458529790893*I1 - 0.10846217355428732 - 0.082150885618938116/I2**4",
+        "rmse47_MPa": 0.013517395646173628,
+        "rmse44_MPa": 0.0139706179481944,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "candidate_ceiling_MPa": 0.014254086062814055,
+      "deletion_trace": [
+        {
+          "removed_basis": "I2**(-4)",
+          "best_trial_rmse47_MPa": 0.013518598063715755,
+          "accepted": true
+        },
+        {
+          "removed_basis": "I1**3",
+          "best_trial_rmse47_MPa": 0.013695257558716816,
+          "accepted": true
+        },
+        {
+          "removed_basis": "I1",
+          "best_trial_rmse47_MPa": 0.014156259589132289,
+          "accepted": true
+        },
+        {
+          "removed_basis": "I1**2/I2**4",
+          "best_trial_rmse47_MPa": 0.05540553040101231,
+          "accepted": false
+        }
+      ],
+      "retained": {
+        "terms": 2,
+        "basis": [
+          "I1**2",
+          "I1**2/I2**4"
+        ],
+        "coefficients": [
+          0.017046220259478412,
+          -1.0966212637789943
+        ],
+        "energy": "0.017046220259478412*I1**2 - 1.0966212637789943*I1**2/I2**4 - 0.031569175248750787",
+        "rmse47_MPa": 0.014156259589132289,
+        "rmse44_MPa": 0.014630902244191833,
+        "passes_historical_ceiling": true,
+        "matches_laurent_pair": false
+      },
+      "normalized_tree": "(-0.0660751830839913*I2**4 - (I1**2 + 0.732123)*(I2**4*(0.00012376613*I1 - 0.018286923) + 0.901224965881629))/I2**4",
+      "raw_tree_matches_laurent_pair": false
+    }
+  ],
+  "unassessed_complexities": [],
+  "raw_pair_complexities": [],
+  "retained_pair_complexities": [],
+  "measurement_sha256": "3637c5779f6f96368fb424465910adcdf75e3868fd3b58eee95fc4a66e408b8c",
+  "hof_sha256": "263fe23572ae54c9c747cd50469ccb0946265cfec2285d1fc38a04db636f5d6a"
+}

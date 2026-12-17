@@ -157,7 +157,7 @@ def render(cases, destination):
     stage("B","NN",.665)
     stage("C","SR",.434)
     stage("D","Prune",.277)
-    stage("E","Refit",.158)
+    stage("E","Final",.143)
     for x,case in zip(xs,cases):
         stress_panel(case,x,.848,"data")
     network()
@@ -166,36 +166,36 @@ def render(cases, destination):
     symbolic_icon()
     tree_records={}
     for x,cx,case in zip(xs,centers,cases):
-        ax=fig.add_axes([x-.002,.347,width+.004,.150],zorder=3)
+        ax=fig.add_axes([x-.002,.368,width+.004,.129],zorder=3)
         tree_records[case["key"]]=draw_case_tree(ax,case["key"])
-        arrow((cx,.339),(cx,.321))
+        text(cx,.355,"Raw SR",fontsize=5.6)
     pruning=load_pruning_data(cases)
     for x,cx,case in zip(xs,centers,cases):
         # Left inset accommodates term labels without touching the previous column.
-        ax=fig.add_axes([x+.030,.246,width-.034,.072],zorder=3)
+        ax=fig.add_axes([x+.030,.236,width-.034,.082],zorder=3)
         draw_pruning(ax,case,pruning)
-        arrow((cx,.216),(cx,.201))
-        stress_panel(case,x,.116,"final")
+        arrow((cx,.196),(cx,.181))
+        stress_panel(case,x,.098,"final")
 
     order={"mooney_rivlin":[I1,I2],"arruda_boyce":[I1,I1**3],
-           "treloar":[I1**5,I1,I2/I1],"meunier":[I1**2,I1/I2**3],
+           "treloar":[I1**5,I1,I2/I1],"meunier":[I1**2,I1**2/I2**4],
            "yohsuke":[I1**2,I1,I2,I2/I1],"brain":[I1**2*I2,I1*I2,I1]}
     def basis_tex(t):
         if t==I2/I1: return "I_2/I_1"
-        if t==I1/I2**3: return "I_1/I_2^3"
+        if t==I1**2/I2**4: return "I_1^2/I_2^4"
         return sp.latex(t).replace("I_{1}","I_1").replace("I_{2}","I_2")
     for x,cx,case in zip(xs,centers,cases):
         # Mathematical results only; the reference shift is defined in the caption.
         coefficients=case["final_expr"].as_coefficients_dict()
         n=len(order[case["key"]])
-        text(x,.080,r"$\Psi=$",ha="left",fontsize=6.2,color="black")
+        text(x,.064,r"$\Psi=$",ha="left",fontsize=6.2,color="black")
         for k,t in enumerate(order[case["key"]]):
             c=float(coefficients[t]); sign="-" if c<0 else ("+" if k else "")
             if abs(c)<.01:
                 mantissa,exponent=f"{abs(c):.3e}".split("e")
                 number=rf"{mantissa}\times10^{{{int(exponent)}}}"
             else: number=f"{abs(c):.4f}"
-            text(x,.065-k*.014,rf"${sign}{number}\,\Delta({basis_tex(t)})$",
+            text(x,.051-k*.0125,rf"${sign}{number}\,\Delta({basis_tex(t)})$",
                  fontsize=5.8,ha="left")
     fs.prepare_latex_text(fig)
     fig.canvas.draw()

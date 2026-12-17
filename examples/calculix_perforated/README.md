@@ -1,19 +1,20 @@
 # Implicit deformation of a perforated silicone-rubber plate
 
-This example supports main-text Fig. 6 and the corresponding SI mesh and
-time-step comparison. The two-term Laurent energy was calibrated against
-homogeneous stress data and kept fixed for the plate test. CalculiX 2.23
-uses the native stress and consistent tangent from the [material sources](../../src/calculix).
+This example supports main-text Fig. 6 and Fig. S4. The two-term PySR
+energy was identified from homogeneous stress data and held fixed in the
+plate analysis. CalculiX 2.23 uses the [generated material](../../src/calculix)
+with quadratic volumetric energy and the consistent stress tangent.
 
 | Input case | C3D6 elements | Nodes | Step size (ms) | Increments |
 | --- | ---: | ---: | ---: | ---: |
 | `coarse` | 2,962 | 2,589 | 0.9 | 200 |
 | `fine` | 7,706 | 6,387 | 0.9 | 200 |
 | `coarse_half_dt` | 2,962 | 2,589 | 0.45 | 400 |
+| `coarse_slower` | 2,962 | 2,589 | 1.8 | 200 |
 
-All cases cover physical time 0.18 s with implicit average-acceleration
-Newmark integration, prescribed upper-grip vertical motion, and a fixed lower
-grip. Six-node wedges have native two-point integration and consistent mass.
+The slower ramp covers 0.36 s. The other cases cover 0.18 s. Each uses
+implicit average-acceleration Newmark integration with prescribed upper-grip
+vertical motion and a fixed lower grip. Six-node wedges have native two-point integration and consistent mass.
 The reference specimen height is 82.5 mm.
 
 ## Inspect the archived results
@@ -24,16 +25,20 @@ From the repository root, run:
 python3 examples/calculix_perforated/check_results.py --plot figures-calculix.pdf
 ```
 
-The checker recovers the numerical field and path from the archived
-displacement at the first increasing 20 N crossing. Its plot includes the
-coarse and fine fields, the path comparison and both Newton diagnostics. The
-coarse result gives a 56.646581 mm grip displacement and path RMSE
-0.0688399351 at 28 experimental locations. The reported grip displacement in
-the experiment was 57.3 mm. The native coarse run took 28.759 s on one
-thread, recorded in [execution.json](results/coarse/execution.json).
-The [archived temporal check](results/time_convergence_coarse.json) records
-a 0.0310% normalized RMS difference for the force history and an RMS
-difference of 0.0001734 for the projected stretch path when halving the time step.
+The checker recovers the numerical field and path from archived displacements at
+the first increasing 20 N crossing. The measured grip displacement was 57.3 mm.
+
+| Case | Grip displacement (mm) | Projected path RMSE | Direct path RMSE |
+| --- | ---: | ---: | ---: |
+| Coarse | 57.8027 | 0.0764 | 0.0888 |
+| Fine | 59.5725 | 0.0863 | 0.1002 |
+| Half time step | 57.8051 | 0.0764 | 0.0888 |
+| Doubled ramp duration | 57.7561 | 0.0761 | 0.0885 |
+
+Halving the time step gives a normalized force-history RMS difference of
+0.0334% and a recovered-path RMS difference of 9.74e-5. Doubling the ramp
+duration lowers the kinetic-to-strain energy ratio at the crossing from
+0.0280% to 0.0070%. The time step and duration controls use the coarse mesh.
 
 Each case's results include the grip history, path and pointwise comparison
 CSVs, the selected nodal displacement, and the analysis summary. Inputs
@@ -52,9 +57,10 @@ by the fixed comparison mask.
 
 ## Rerun
 
-Build the native executable following the [CalculiX instructions](../../src/calculix).
-Build a second executable named `ccx_trace` with
-`--instrumentation accepted_states` to reproduce the same postprocessing.
+Generate both native material sources with `--energy pysr` and link them
+following the [CalculiX instructions](../../src/calculix). Build the executable
+named `ccx_trace` with `--instrumentation accepted_states` to reproduce the
+same postprocessing.
 
 ```sh
 CASE=examples/calculix_perforated
@@ -62,13 +68,13 @@ WORK="$(mktemp -d)"
 python3 "$CASE/run.py" --solver "$BUILD/ccx_trace" --case coarse \
   --accepted-states --work "$WORK/coarse"
 python3 "$CASE/postprocess.py" --run "$WORK/coarse" --mesh "$CASE/inputs/coarse" \
-  --states "$WORK/coarse/accepted_states.bin" --output "$WORK/analysis"
+  --energy pysr --states "$WORK/coarse/accepted_states.bin" --output "$WORK/analysis"
 python3 "$CASE/postprocess.py" --self-check
 ```
 
 Choose `fine` in the runner and `inputs/fine` in the postprocessor for the
-fine mesh. Choose `coarse_half_dt` in the runner and `inputs/coarse` in the
-postprocessor for the time-step check. The native executable can run the
+fine mesh. Choose `coarse_half_dt` or `coarse_slower` in the runner and
+`inputs/coarse` in the postprocessor for the loading controls. The native executable can run the
 same decks with `--accepted-states` omitted. Use the traced executable and
 unrounded state output for the paper's grip-force definition.
 
@@ -98,3 +104,19 @@ reference solution at that increment and records the error after one full
 Newton update. Raw solver files from the two-time replay can occupy several
 gigabytes. Compiler and library versions can affect roundoff in the smallest
 errors.
+
+
+## Independent material check
+
+On Linux or WSL with GNU Fortran and PyTorch, regenerate the independent
+stress, tangent, rotation and directional finite-difference check.
+
+```sh
+python3 "$CASE/verify_material.py" --generated "$BUILD/generated" \
+  --output "$WORK/material-check.json"
+```
+
+[Archived check](results/independent_material_check.json) records the five
+deformation states and componentwise differences. The
+[earlier Laurent example](https://github.com/guanjiashen/hyperelasticity-symbolic-discovery/tree/dd5de64f1f155ec46583bf78da17bc4641b9aa99/examples/calculix_perforated)
+is available at the previous commit.

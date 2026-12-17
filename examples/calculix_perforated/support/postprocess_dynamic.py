@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from functools import cache
 import hashlib
 import importlib.util
 import json
@@ -119,7 +120,14 @@ def nn_energy_and_gradient(name, values):
     return energy-reference, gradient[..., 0], gradient[..., 1]
 
 
-def constitutive(model, F):
+@cache
+def primary_coefficients():
+    model = json.loads((ROOT / 'src/calculix/pysr_primary.json').read_text(encoding='utf-8'))
+    return (float(model['coefficient_I1_squared_MPa']),
+            float(model['coefficient_I1_squared_over_I2_fourth_MPa']))
+
+
+def constitutive(model, F, energy_case='laurent'):
     C = np.einsum('...ji,...jk->...ik', F, F)
     jac = np.linalg.det(F)
     if np.any(jac <= 0):
@@ -128,25 +136,35 @@ def constitutive(model, F):
     i1 = np.trace(C, axis1=-2, axis2=-1)
     i2 = .5*(i1*i1-np.einsum('...ij,...ji->...', C, C))
     x, y = i1*jac**(-2/3), i2*jac**(-4/3)
-    if model == 'SR':
+    quadratic = energy_case == 'pysr'
+    if model == 'SR' and quadratic:
+        a, b = primary_coefficients()
+        energy = a*(x*x-9)+b*(x*x/y**4-1/9)
+        wx, wy = 2*x*(a+b/y**4), -4*b*x*x/y**5
+    elif model == 'SR':
         a, b = .01679225654297866, 1.1407400035997406
         energy = a*(x*x-9)-b*(x/y**3-1/9)
         wx, wy = 2*a*x-b/y**3, 3*b*x/y**4
     else:
         energy, wx, wy = nn_energy_and_gradient(model, np.stack((x, y), axis=-1))
-    energy += K*(jac-1-np.log(jac))
+    if quadratic:
+        energy += K*(jac-1)**2/2
+        volume_stress = K*jac*(jac-1)
+    else:
+        energy += K*(jac-1-np.log(jac))
+        volume_stress = K*(jac-1)
     identity = np.eye(3)
     S = 2*(wx*jac**(-2/3))[..., None, None]*(identity-i1[..., None, None]*inverse/3)
     S += 2*(wy*jac**(-4/3))[..., None, None]*(i1[..., None, None]*identity-C-2*i2[..., None, None]*inverse/3)
-    S += (K*(jac-1))[..., None, None]*inverse
+    S += volume_stress[..., None, None]*inverse
     return energy, np.einsum('...ij,...jk->...ik', F, S), jac
 
 
-def integrated_state(mesh, cache, U, V=None, A=None, model='SR'):
+def integrated_state(mesh, cache, U, V=None, A=None, model='SR', energy_case='laurent'):
     geo = cache['stiffness']
     Ue = U[mesh['indices']]
     F = np.eye(3)+np.einsum('eai,egaj->egij', Ue, geo['gradients'])
-    energy, P, jac = constitutive(model, F)
+    energy, P, jac = constitutive(model, F, energy_case)
     local = np.einsum('egij,egaj,eg->eai', P, geo['gradients'], geo['weights'])
     result = {'strain_energy_Nmm': float(np.sum(energy*geo['weights'])),
               'J_gauss_min': float(jac.min()), 'J_gauss_max': float(jac.max())}
@@ -273,7 +291,8 @@ def path_recovery(mesh, U):
     return rows, points, metrics, {'J_min': float(np.nanmin(field['J'])), 'J_max': float(np.nanmax(field['J']))}
 
 
-def analyze_run(run, mesh_path, model, output, state_file=None, target_force=20.):
+def analyze_run(run, mesh_path, model, output, state_file=None, target_force=20.,
+                energy_case='laurent'):
     run, output = Path(run), Path(output)
     output.mkdir(parents=True, exist_ok=True)
     mesh = PP.load_mesh(mesh_path)
@@ -291,7 +310,8 @@ def analyze_run(run, mesh_path, model, output, state_file=None, target_force=20.
     for i, (time, U) in enumerate(zip(times, displacements)):
         top = lookup_time(series['top_force'], time)
         bottom = lookup_time(series['bottom_force'], time) if series['bottom_force'] else None
-        integrated = integrated_state(mesh, cache, U, None if V is None else V[i], None if A is None else A[i], model)
+        integrated = integrated_state(mesh, cache, U, None if V is None else V[i],
+                                      None if A is None else A[i], model, energy_case)
         row = {'time_s': float(time), 'grip_displacement_mm': float(U[cache['boundary']['top'], 1].mean()),
                'internal_top_force_N': top, 'internal_bottom_force_N': bottom, **integrated}
         if A is not None:
@@ -354,7 +374,8 @@ def analyze_run(run, mesh_path, model, output, state_file=None, target_force=20.
                    'mass_integration': '27-point reference consistent mass, no diagonal lumping',
                    'interpretation': 'The full-mass reconstruction is independent of native printed RF. Native calcresidual uses active free accelerations with the condensed M_ff and omits M_fb*a_b; this separately quantified coupling contributes to full-mass global momentum imbalance. Remaining corrected imbalance includes finite Newton stopping and printed-force rounding.'}
     internal_delta = np.array([row['independent_internal_top_force_N']-row['internal_top_force_N'] for row in history])
-    report = {'tag': run.name, 'model': model, 'elements': len(mesh['Xe']), 'nodes': len(mesh['X']),
+    report = {'tag': run.name, 'model': model, 'energy_case': energy_case,
+              'elements': len(mesh['Xe']), 'nodes': len(mesh['X']),
               'state_selection': crossing, 'metrics': metrics, 'direct_path_J_range': jrange,
               'force_definition': force_key,
               'force_description': 'Independently reconstructed moving-grip force: printed internal RF plus full-mass boundary-row acceleration term. Native prescribed-motion mass condensation is separately audited; this is not a directly output solver reaction.',
@@ -416,7 +437,9 @@ if __name__ == '__main__':
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--mesh', type=Path, required=True)
     parser.add_argument('--model', choices=['SR', 'NN8', 'NN4x2'], required=True)
+    parser.add_argument('--energy', choices=('laurent', 'pysr'), default='laurent')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--states', type=Path)
     args = parser.parse_args()
-    print(json.dumps(analyze_run(args.run, args.mesh, args.model, args.output, args.states), indent=2))
+    print(json.dumps(analyze_run(args.run, args.mesh, args.model, args.output,
+                                args.states, energy_case=args.energy), indent=2))

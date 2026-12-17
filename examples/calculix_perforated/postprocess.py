@@ -277,7 +277,8 @@ def validations():
             'exterior_point_not_extrapolated': True}
 
 
-def analyze_run(run, mesh_path, model, output, state_file=None, target_force=20.):
+def analyze_run(run, mesh_path, model, output, state_file=None, target_force=20.,
+                energy_case='laurent'):
     validation = validations()
     # Reuse only generic history/state parsing and time-domain bookkeeping;
     # inject all mesh-specific operations into this private imported module.
@@ -285,7 +286,7 @@ def analyze_run(run, mesh_path, model, output, state_file=None, target_force=20.
                                  align_displacements=align_displacements)
     DYNAMIC.precompute = precompute
     DYNAMIC.path_recovery = path_recovery
-    report = DYNAMIC.analyze_run(run, mesh_path, model, output, state_file, target_force)
+    report = DYNAMIC.analyze_run(run, mesh_path, model, output, state_file, target_force, energy_case)
     report['element_type'] = 'C3D6'
     report['element_interpolation'] = 'Six-node first-order isoparametric wedge; exact imported Radioss node coordinates and topology.'
     report['quadrature'] = 'Native CalculiX two-point wedge rule (one triangle centroid x two thickness points), for constitutive/stiffness and consistent mass alike.'
@@ -311,6 +312,7 @@ if __name__ == '__main__':
     parser.add_argument('--run', type=Path)
     parser.add_argument('--mesh', type=Path)
     parser.add_argument('--model', choices=['SR', 'NN8', 'NN4x2'], default='SR')
+    parser.add_argument('--energy', choices=('laurent', 'pysr'), default='laurent')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--states', type=Path)
     parser.add_argument('--target-force', type=float, default=20.)
@@ -322,4 +324,4 @@ if __name__ == '__main__':
         if any(value is None for value in (args.run, args.mesh, args.output)):
             parser.error('--run, --mesh and --output are required')
         print(json.dumps(analyze_run(args.run, args.mesh, args.model, args.output,
-                                    args.states, args.target_force), indent=2))
+                                    args.states, args.target_force, args.energy), indent=2))

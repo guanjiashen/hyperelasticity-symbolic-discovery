@@ -169,7 +169,7 @@ def main():
         cases=cases,
     )
     OUT.mkdir(exist_ok=True)
-    OUTPUT.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
     for key, case in cases.items():
         print(f"{key}: {len(case['rows'])} deletion trials; archived trace verified; budget={case['budget']:.12g} {case['unit']}")
     print("Saved", OUTPUT.relative_to(ROOT))

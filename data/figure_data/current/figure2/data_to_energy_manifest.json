@@ -1,30 +1,30 @@
 {
-  "description": "Frozen six-case data-to-energy workflow; no new training, search, fitting, or FE solution.",
+  "description": "Six-case data-to-energy workflow using archived neural predictions and selected symbolic models. Deletion tests use measured-stress refits.",
   "sources": {
-    "figs/data/fig2_benchmarks.json": "956da05743eebc753c5e2b1b09cad6469873fe4b9f46fa53903b788bb6e76b55",
-    "figs/data/fig3_experiments.json": "1ee3ca86bc02348ec771da95fb6a2ecbf9fb18063aeedddb5dae6b2c701e6a2d",
-    "simulation/mr_robustness_20261130/baseline_neural_artifacts.json": "1b903a31cb2718cec2f98e77f8bc07dd7621b70a18ea3e3df7bb53cce80538e0",
-    "figs/data/ab_workflow_sources/ffbp_weights.txt": "bf7836f52e5ebb5de5e77d1a559d2dce010da5067883b8ccd17ee9dba195cd8a",
-    "notes/activation_study_predictions.csv": "faefd9bdaaf445fe2a8e524e9e50de218b8c0d93c382aea74edf7592f4a01899",
-    "simulation/figure10_cann_csr/nn_cache/output/SR_output/nn_loadcase_samples.csv": "5b82dde169916431b8ac39f48c8e02a40fe8e4927f0b1f8f1066e918b1412c7b",
-    "simulation/figure10_cann_csr/nn_cache/output/SR_output/experiment_predictions.csv": "3637c5779f6f96368fb424465910adcdf75e3868fd3b58eee95fc4a66e408b8c",
-    "simulation/figure10_two_term_laurent/coarse/two_term_laurent.flat": "8b8c676aac1dcb24a23bf4eeab93144bbb2d92c1be04d575fb3d4a970acee361",
-    "figs/data/data_to_energy_sources/brain_nn.csv": "4e8e65593ccb9f46b9d168f44be79e2d558270a181ba9718b69f3ef889925199",
-    "figs/data/fig3_treloar_predictions.csv": "9da5ed454c1bad9efffb969a13a9737591e821975c404965b8d3a7f25a3f3f00",
-    "figs/data/fig3_yohsuke_predictions.csv": "3176405ed58f926495ed33abd6bbd946e5a0e2778bd9e8fdfa367c7dbd55ceb2",
-    "figs/data/fig3_brain_predictions.csv": "6ab6d13ed8bb94e3f982a3c1f5c5fdd8e64443b2da055f20257c5a14fa8e5754",
-    "simulation/figure10_cann_csr/simpler_model_exploration/neural_target_search_20261202/results.json": "47c61a92c7d0c8228cbbbf211ce3a9c1b5b33695702991328a183bbfbdade2d0",
-    "figs/data/fig2_prune_ledger.json": "c1cf5361083434e305d65ab6f4707d2be58b26591ad08351f794c647426f37c9",
-    "figs/data/data_to_energy_deletions.json": "9b63ffc119b728205b49204357fe517b38a83fc2465b394c84eb09f3a255665d",
-    "simulation/figure10_two_term_laurent/manuscript_figure_summary.json": "0d51a0210cbf6458db655adb8be4f4dc2e1451c8803363058ff5864f3bc57ef9"
+    "data/figure_data/current/figure2/fig2_benchmarks.json": "956da05743eebc753c5e2b1b09cad6469873fe4b9f46fa53903b788bb6e76b55",
+    "data/figure_data/current/figure2/fig3_experiments.json": "837d453277636a50082a2363d3365bf8e1eb028800fdcf9fb0ed3fb419e10446",
+    "data/figure_data/current/figure2/mooney_rivlin_neural.json": "c728e7333413de34464b92bd08fddd20155258953042a8bf4b2c48d9b96d615f",
+    "data/figure_data/current/figure2/ffbp_weights.txt": "bf7836f52e5ebb5de5e77d1a559d2dce010da5067883b8ccd17ee9dba195cd8a",
+    "data/figure_data/current/figure2/treloar_nn.csv": "19c50eb4a76513c4f9e506f80a2cc1c026574dbca32d7c7bcdc014df0f632393",
+    "data/figure_data/current/figure2/nn_loadcase_samples.csv": "5b82dde169916431b8ac39f48c8e02a40fe8e4927f0b1f8f1066e918b1412c7b",
+    "data/figure_data/current/figure2/experiment_predictions.csv": "3637c5779f6f96368fb424465910adcdf75e3868fd3b58eee95fc4a66e408b8c",
+    "data/figure_data/current/figure2/brain_nn.csv": "4e8e65593ccb9f46b9d168f44be79e2d558270a181ba9718b69f3ef889925199",
+    "data/figure_data/current/figure2/yohsuke_nn.csv": "e4753bd119333398f049282823d068de68cecf6b00de6ad56713a267a4b9979e",
+    "data/figure_data/current/figure2/fig3_treloar_predictions.csv": "9da5ed454c1bad9efffb969a13a9737591e821975c404965b8d3a7f25a3f3f00",
+    "data/figure_data/current/figure2/fig3_yohsuke_predictions.csv": "3176405ed58f926495ed33abd6bbd946e5a0e2778bd9e8fdfa367c7dbd55ceb2",
+    "data/figure_data/current/figure2/fig3_brain_predictions.csv": "6ab6d13ed8bb94e3f982a3c1f5c5fdd8e64443b2da055f20257c5a14fa8e5754",
+    "data/figure_data/current/figure2/silicone_pysr/original_seed_42/selection.json": "442fd28ff893bd21cfe4ec7e80419f7e9c17d9db8f9a296f881d1ab48b798f85",
+    "data/figure_data/current/figure2/silicone_pysr/original_seed_42/scored.json": "297de8f0c26ff4856951a3ecc12f9ca8d2a3813f21952964d8c4d6d35840ba2b",
+    "data/figure_data/current/figure2/fig2_prune_ledger.json": "c1cf5361083434e305d65ab6f4707d2be58b26591ad08351f794c647426f37c9",
+    "data/figure_data/current/figure2/data_to_energy_deletions.json": "23b81b8115b5354cbab9d7d3a42997a028b75427edfd65440cbe3de95b012283"
   },
   "drawing_sources": {
-    "scripts/fig_data_to_energy.py": "857def3c1e88f835c17afce52a206f67d3aeb30a296cf82c121532099a169c21",
-    "scripts/data_to_energy_layout.py": "6f730065be196a177c8dd74a5d059a73e10fc9eed8816cee0f8c78fe57e76334",
-    "scripts/data_to_energy_trees.py": "62dbf461e564f5ef8b0dd925b6f4377ebf23a004309ab695d797754a1d7de77b",
-    "scripts/data_to_energy_pruning.py": "f0e4c68942feabdf9ec2c7906b84090e1399ce5103eb4e384d37f5c86126ee8d",
-    "scripts/collect_data_to_energy_deletions.py": "8e7ee02798cc41efa3205505c0821efeb3c78669774d9d1a2c2c8eefd2131871",
-    "scripts/figstyle.py": "4cc45fa8a4c44e5137bc280f06d901aa0bf55d9ec56424c05f9fcfa0510006b2"
+    "examples/discovery/fig_data_to_energy.py": "205fe33430e180269874f3cd12d43e26983e370cedfb5f7f7c4dd9a00d22e1ca",
+    "examples/discovery/data_to_energy_layout.py": "3faf8bc9899198f6b448d547271bbd265f1ae2080ff17ec750db406d44585c88",
+    "examples/discovery/data_to_energy_trees.py": "1d05fbcb4159a2bec0392317b6fff3332e4eb9a44af69a4522a65e8807364267",
+    "examples/discovery/data_to_energy_pruning.py": "a37fd83c7b9253a54a6f03c02eb6c83422a731881a4e61784d39c1b9d8ba1e46",
+    "examples/discovery/collect_data_to_energy_deletions.py": "9607c14be647bdf919762bc6a71be360b480a2215c6d3a06d68577c3d24f51ed",
+    "examples/discovery/figstyle.py": "4cc45fa8a4c44e5137bc280f06d901aa0bf55d9ec56424c05f9fcfa0510006b2"
   },
   "graphical_records": {
     "trees": {
@@ -58,12 +58,12 @@
         }
       },
       "meunier": {
-        "symbolic_expression": "I1**2*a - I1*b/I2**3",
-        "numeric_expression": "839612827148933*I1**2/50000000000000000 - 5703700017998703*I1/(5000000000000000*I2**3)",
-        "reference_shift": "24381419597947873/1000000000000000000",
+        "symbolic_expression": "I1**2*(-b + a/I2**4)",
+        "numeric_expression": "17142607*I1**2/1000000000 - 10762817*I1**2/(10000000*I2**4)",
+        "reference_shift": "0",
         "coefficients": {
-          "a": "0.01679225654297866",
-          "b": "1.1407400035997406"
+          "a": "-1.0762817",
+          "b": "-0.017142607"
         }
       },
       "yohsuke": {
@@ -108,7 +108,7 @@
         "budget_percent": 0.01092297623226224,
         "peak_stress": 2.1570370197296143,
         "xscale": "log",
-        "source": "figs/data/fig2_prune_ledger.json"
+        "source": "data/figure_data/current/figure2/fig2_prune_ledger.json"
       },
       "arruda_boyce": {
         "metric": "deletion_refit_rmse",
@@ -143,7 +143,7 @@
         "budget_percent": 0.4013262478942918,
         "peak_stress": 13.6385498046875,
         "xscale": "log",
-        "source": "figs/data/fig2_prune_ledger.json"
+        "source": "data/figure_data/current/figure2/fig2_prune_ledger.json"
       },
       "treloar": {
         "metric": "deletion_refit_rmse",
@@ -182,7 +182,7 @@
         "budget_percent": 1.1016341145781279,
         "peak_stress": 6.317599773406982,
         "xscale": "linear",
-        "source": "figs/data/data_to_energy_deletions.json"
+        "source": "data/figure_data/current/figure2/data_to_energy_deletions.json"
       },
       "meunier": {
         "metric": "deletion_refit_rmse",
@@ -190,30 +190,30 @@
         "rows": [
           {
             "basis": "I1**2",
-            "value": 0.35677016264681377,
-            "removed": false,
             "retained_basis": [
-              "I1/I2**3"
+              "I1**2/I2**4"
             ],
+            "value": 0.38454330704731066,
+            "removed": false,
             "stage": "final_support_deletion",
-            "value_percent": 35.31328797732962
+            "value_percent": 38.06228761052377
           },
           {
-            "basis": "I1/I2**3",
-            "value": 0.05540553040101232,
-            "removed": false,
+            "basis": "I1**2/I2**4",
             "retained_basis": [
               "I1**2"
             ],
+            "value": 0.05540553040101231,
+            "removed": false,
             "stage": "final_support_deletion",
-            "value_percent": 5.484066930015492
+            "value_percent": 5.48406693001549
           }
         ],
-        "budget": 0.014284188647424676,
-        "budget_percent": 1.41385609011358,
+        "budget": 0.014610402408208805,
+        "budget_percent": 1.4461448902511116,
         "peak_stress": 1.0103000402450562,
         "xscale": "linear",
-        "source": "simulation/figure10_two_term_laurent/manuscript_figure_summary.json"
+        "source": "data/figure_data/current/figure2/silicone_pysr/original_seed_42/scored.json"
       },
       "yohsuke": {
         "metric": "deletion_refit_rmse",
@@ -259,7 +259,7 @@
         "budget_percent": 1.0765112759798598,
         "peak_stress": 3.710200071334839,
         "xscale": "linear",
-        "source": "figs/data/data_to_energy_deletions.json"
+        "source": "data/figure_data/current/figure2/data_to_energy_deletions.json"
       },
       "brain": {
         "metric": "deletion_refit_rmse",
@@ -291,7 +291,7 @@
         "budget_percent": 1.6746115993642299,
         "peak_stress": 1.1483999490737915,
         "xscale": "linear",
-        "source": "figs/data/data_to_energy_deletions.json"
+        "source": "data/figure_data/current/figure2/data_to_energy_deletions.json"
       }
     }
   },
@@ -301,7 +301,6 @@
       "peak_stress": 2.1570370197296143,
       "unit": "MPa",
       "selected_symbolic_term_count": 2,
-      "initial_polynomial_term_count": 2,
       "final_term_count": 2,
       "final_expression": "0.17999133*I1 + 0.020017272*I2 - 0.600025806",
       "data_points": {
@@ -320,7 +319,6 @@
       "peak_stress": 13.6385498046875,
       "unit": "MPa",
       "selected_symbolic_term_count": 4,
-      "initial_polynomial_term_count": 4,
       "final_term_count": 2,
       "final_expression": "5.84212220435e-5*I1**3 + 0.53247614097*I1 - 1.599005795904",
       "data_points": {
@@ -339,7 +337,6 @@
       "peak_stress": 6.317599773406982,
       "unit": "MPa",
       "selected_symbolic_term_count": 4,
-      "initial_polynomial_term_count": 4,
       "final_term_count": 3,
       "final_expression": "4.22720303025e-9*I1**5 + 0.168860300112*I1 - 0.689062831427909 + 0.182480903882*I2/I1",
       "data_points": {
@@ -348,9 +345,9 @@
         "ET": 17
       },
       "neural_points": {
-        "UT": 241,
-        "PS": 241,
-        "ET": 241
+        "UT": 33,
+        "PS": 33,
+        "ET": 33
       }
     },
     {
@@ -358,9 +355,8 @@
       "peak_stress": 1.0103000402450562,
       "unit": "MPa",
       "selected_symbolic_term_count": 2,
-      "initial_polynomial_term_count": 5,
       "final_term_count": 2,
-      "final_expression": "0.0167922565429787*I1**2 - 1.14074000359974*I1/I2**3 - 0.0243814195979479",
+      "final_expression": "0.017142607000000001*I1**2 - 1.0762817*I1**2/I2**4 - 0.03469660744444445",
       "data_points": {
         "UT": 17,
         "PS": 17,
@@ -377,7 +373,6 @@
       "peak_stress": 3.710200071334839,
       "unit": "kPa",
       "selected_symbolic_term_count": 5,
-      "initial_polynomial_term_count": 5,
       "final_term_count": 4,
       "final_expression": "0.00107000483731*I1**2 + 0.361326319648*I1 + 0.00730114075446*I2 - 1.4258440870152 + 0.310331662272*I2/I1",
       "data_points": {
@@ -386,9 +381,9 @@
         "ET": 21
       },
       "neural_points": {
-        "UT": 241,
-        "PS": 241,
-        "ET": 241
+        "UT": 33,
+        "PS": 33,
+        "ET": 33
       }
     },
     {
@@ -396,7 +391,6 @@
       "peak_stress": 1.1483999490737915,
       "unit": "kPa",
       "selected_symbolic_term_count": 3,
-      "initial_polynomial_term_count": 3,
       "final_term_count": 3,
       "final_expression": "(I1 - 1.636408)*(1.1462871*I1*I2 - 19.059301) + 11.9214990958232",
       "data_points": {
@@ -414,10 +408,9 @@
   "notes": [
     "Pmax is each case's maximum absolute input stress.",
     "All pruning bars are deletion-and-refit RMSE: accepted deletion steps for removed terms, and further deletions from final support for retained terms.",
-    "Experimental deletion diagnostics are recomputed from archived measured-data rows by collect_data_to_energy_deletions.py; recorded pruning budgets and final laws are preserved.",
+    "Experimental deletion diagnostics use the archived measured stresses. The red lines use the raw initial symbolic RMSE for all cases.",
     "Brain abscissae are lambda1-1 for tension/compression and gamma for shear.",
-    "Gel stress_mpa column in archived activation CSV is in kPa, matching original input units.",
-    "Silicone: polynomial search precedes supplemental Laurent search against the same neural energy/stress targets; measured-stress coefficient refitting and fixed-budget selection retain two terms.",
-    "The neural-target rerun reproduces the displayed/deployed two-term law after coefficient refitting; the silicone tree shows those refitted coefficients."
+    "Rubber and gel use the archived neural targets from SR_output_division with a zero anchor.",
+    "Silicone uses the best tree from the prespecified original-budget PySR run (seed 42). Both single-term deletion trials exceed its fixed budget, so its two original terms and coefficients are retained."
   ]
 }

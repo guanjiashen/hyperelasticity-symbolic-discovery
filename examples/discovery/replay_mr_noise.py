@@ -80,18 +80,16 @@ def _lstsq(matrix: np.ndarray, target: np.ndarray) -> tuple[np.ndarray, int, np.
 
 def refit_and_prune_expression(expression: str | sp.Expr,
                                measured_mode_data: dict[str, dict],
-                               rmse_tolerance: float = .02,
-                               error_floor_fraction: float = 1e-12) -> dict:
+                               rmse_tolerance: float = .02) -> dict:
     """Refit/prune only terms present in the discovered expression.
 
-    All linear coefficients are first jointly fitted to measured stresses.
-    This freezes E0 and the single budget max((1+tau)*E0, floor*Ppeak).
+    The selected PySR expression's original coefficients determine the
+    fixed budget (1+tau)*raw_RMSE. The full-support refit is diagnostic.
     Every trial deletion refits all survivors, and the final survivors are
     jointly refitted again. No model name or true coefficients are accepted.
-    The 1e-12 floor avoids meaningless clean-data rounding comparisons.
     """
-    if rmse_tolerance < 0 or error_floor_fraction < 0:
-        raise ValueError("Pruning tolerance and floor must be nonnegative")
+    if rmse_tolerance < 0:
+        raise ValueError("Pruning tolerance must be nonnegative")
     expanded = sp.expand(parse_expression(expression))
     terms, initial_coefficients = [], []
     for term in sp.Add.make_args(expanded):
@@ -118,15 +116,13 @@ def refit_and_prune_expression(expression: str | sp.Expr,
                 raise ValueError(f"Nonfinite discovered-term stresses on {mode}")
             blocks.append(block)
     target = np.concatenate(targets)
-    peak = float(np.max(np.abs(target)))
-    floor = error_floor_fraction * peak
     if not terms:
         rmse = float(np.sqrt(np.mean(target ** 2)))
         return {"raw_expression": str(expression), "refitted_expression": "0",
                 "final_expression": "0", "terms": [], "removed_terms": [],
                 "raw_rmse_MPa": rmse, "full_refit_rmse_MPa": rmse,
                 "final_rmse_MPa": rmse, "rmse_tolerance": rmse_tolerance,
-                "rmse_floor_MPa": floor, "rmse_limit_MPa": max((1 + rmse_tolerance) * rmse, floor),
+                "rmse_floor_MPa": 0.0, "rmse_limit_MPa": (1 + rmse_tolerance) * rmse,
                 "trace": [], "no_true_terms_supplied": True}
     matrix = np.vstack(blocks)
     initial = np.array(initial_coefficients)
@@ -149,7 +145,7 @@ def refit_and_prune_expression(expression: str | sp.Expr,
     raw_rmse = float(np.sqrt(np.mean((matrix @ initial - target) ** 2)))
     full_coefficient, e0 = fitted(active)
     full_expression = text(active, full_coefficient)
-    limit = max((1 + rmse_tolerance) * e0, floor)
+    limit = (1 + rmse_tolerance) * raw_rmse
     trace = [{"stage": "joint_full_refit", "active_indices": active.copy(),
               "term_count": len(active), "stress_rmse_MPa": e0,
               "expression": full_expression, "accepted": True}]
@@ -184,7 +180,7 @@ def refit_and_prune_expression(expression: str | sp.Expr,
         "final_coefficients": final_coefficients.tolist(), "removed_terms": removed_terms,
         "raw_rmse_MPa": raw_rmse, "full_refit_rmse_MPa": e0,
         "final_rmse_MPa": final_error, "rmse_tolerance": rmse_tolerance,
-        "rmse_floor_MPa": floor, "rmse_limit_MPa": limit, "trace": trace,
+        "rmse_floor_MPa": 0.0, "rmse_limit_MPa": limit, "trace": trace,
         "no_true_terms_supplied": True,
     }
 
@@ -211,6 +207,7 @@ def main():
     measured = load_measured()
     assert measured.keys() == reanalysis.keys()
     counts = {tau: {} for tau in (.02, .06)}
+    recovered = {tau: dict.fromkeys((0., .005, .01, .02, .05), 0) for tau in counts}
     for identifier, dataset in measured.items():
         raw = original[identifier]["raw_expression"]
         assert raw == reanalysis[identifier]["raw_expression"]
@@ -218,18 +215,28 @@ def main():
         for tau, archived in ((.02, original), (.06, reanalysis)):
             result = refit_and_prune_expression(raw, dataset, rmse_tolerance=tau)
             reference = archived[identifier]["pruning"]
-            keys = ["full_refit_rmse_MPa", "final_rmse_MPa", "rmse_limit_MPa"]
+            keys = ["raw_rmse_MPa", "full_refit_rmse_MPa", "final_rmse_MPa", "rmse_limit_MPa"]
             np.testing.assert_allclose([result[key] for key in keys],
                                        [reference[key] for key in keys],
                                        rtol=1e-10, atol=1e-12, err_msg=identifier)
             active = result["active_indices"]
-            assert [result["terms"][i] for i in active] == [
-                reference["terms"][i] for i in reference["active_indices"]]
+            surviving = [result["terms"][i] for i in active]
+            assert surviving == [reference["terms"][i] for i in reference["active_indices"]]
+            coefficients = sp.expand(parse_expression(reference["final_expression"])).as_coefficients_dict()
             np.testing.assert_allclose(result["final_coefficients"],
-                                       reference["final_coefficients"], rtol=1e-9, atol=1e-12)
+                                       [float(coefficients[parse_expression(term)]) for term in surviving],
+                                       rtol=1e-9, atol=1e-12)
             counts[tau][sigma] = counts[tau].get(sigma, 0) + 1
+            recovered[tau][sigma] += set(surviving) == {"I1", "I2"}
     assert all(counts[tau] == {level: 5 for level in (0., .005, .01, .02, .05)}
                for tau in counts)
+    for tau, cohorts in recovered.items():
+        archive = original if tau == .02 else reanalysis
+        for sigma, successes in cohorts.items():
+            matching = [archive[identifier] for identifier in measured
+                        if archive[identifier]["noise_fraction"] == sigma]
+            assert successes == sum(run["strict_structure_success"] for run in matching)
+        print(f"tau={tau:g}: support recoveries {cohorts}")
     print("Reproduced both pruning tolerances for all 25 baseline runs.")
 
 

@@ -125,15 +125,47 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def quadratic_kernel(source):
+    """Change the volumetric energy and its two derivatives together."""
+    replacements = {
+        "w=wi+kbulk*(jac-1d0-logj)": "w=wi+0.5d0*kbulk*(jac-1d0)**2",
+        "+kbulk*(jac-1d0)*vi(i)": "+kbulk*(jac*(jac-1d0))*vi(i)",
+        "+kbulk*(jac*lprod+(jac-1d0)*lij)":
+            "+kbulk*((jac*(2d0*jac-1d0))*lprod+(jac*(jac-1d0))*lij)",
+    }
+    for original, replacement in replacements.items():
+        if source.count(original) != 1:
+            raise ValueError(f"Expected one occurrence of {original!r} in the material kernel")
+        source = source.replace(original, replacement)
+    return source
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path, help="Directory for the generated Fortran and checksum manifest.")
+    parser.add_argument("--energy", choices=("laurent", "pysr"), default="laurent",
+                        help="Use pysr for the current manuscript and laurent for the earlier examples.")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     cg, source = load_codegen()
-    expression = cg.parse_expression(
-        "a*(I1**2-9)-b*(I1/I2**3-1/9)",
-        {"a": "0.01679225654297866", "b": "1.1407400035997406"})
+    kernel_template = HERE / "material_kernel.f90"
+    template = kernel_template.read_text(encoding="utf-8")
+    inputs = [source, kernel_template]
+    if args.energy == "pysr":
+        parameters = HERE / "pysr_primary.json"
+        model = json.loads(parameters.read_text(encoding="utf-8"))
+        expression = cg.parse_expression(
+            "I1**2*(a+b/I2**4)",
+            {"a": model["coefficient_I1_squared_MPa"],
+             "b": model["coefficient_I1_squared_over_I2_fourth_MPa"]})
+        template = quadratic_kernel(template)
+        bulk_energy = "K*(J-1)**2/2"
+        inputs.append(parameters)
+    else:
+        expression = cg.parse_expression(
+            "a*(I1**2-9)-b*(I1/I2**3-1/9)",
+            {"a": "0.01679225654297866", "b": "1.1407400035997406"})
+        bulk_energy = "K*(J-1-log(J))"
     x, y = cg.I1, cg.I2
     energy = expression-expression.subs({x: 3, y: 3})
     exprs = [energy, sp.diff(energy,x), sp.diff(energy,y),
@@ -200,14 +232,16 @@ end subroutine eval_invariants
     code += NN_RUNTIME+"end module invariant_models\n"
     target=args.output/"invariant_models.f90"
     target.write_text(code, encoding="utf-8", newline="\n")
+    kernel = args.output / kernel_template.name
+    kernel.write_text(template, encoding="utf-8", newline="\n")
     metadata={"schema":"calculix_native_material_generation_v1",
               "model_ids":{"SR":1,"NN8":2,"NN4x2":3},
-              "isochoric_energy":str(energy), "bulk_energy":"K*(J-1-log(J))",
+              "isochoric_energy":str(energy), "bulk_energy":bulk_energy,
               "K_MPa":33.209451430092209, "sr_combined_cse":counts,
               "runtime_derivatives":"analytic/SymPy generated; no Python or finite differences",
-              "inputs":{str(p.relative_to(ROOT)):sha(p) for p in [source,
+              "inputs":{str(p.relative_to(ROOT)):sha(p) for p in [*inputs,
                   ROOT/"examples/neural_timing/NN8.json",ROOT/"examples/neural_timing/NN4x2.json"]},
-              "outputs":{target.name:sha(target)}}
+              "outputs":{p.name:sha(p) for p in (target, kernel)}}
     (args.output/"generation.json").write_text(json.dumps(metadata,indent=2)+"\n")
     print(json.dumps(metadata,indent=2))
 

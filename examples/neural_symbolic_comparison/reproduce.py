@@ -1,4 +1,4 @@
-"""Verify the frozen Figure 7 sources and optionally recreate its three panels."""
+"""Verify the final Figure 7 and Figure S5 archives and optionally plot them."""
 
 import argparse
 from collections import defaultdict
@@ -11,11 +11,14 @@ from statistics import median
 import mpmath as mp
 import numpy as np
 
+from run_fe import read_status
+
 
 HERE = Path(__file__).resolve().parent
 MODELS = ("SR", "NN8")
 DEPTHS = (1, 2, 4, 8)
 WIDTHS = (8, 16, 32, 64)
+OBSERVATIONS = HERE.parent / "perforated_specimen/inputs/coarse/zhan_fig11_experiment.csv"
 
 
 def load_json(name):
@@ -36,13 +39,15 @@ def verify_hashes():
 
 
 def histories():
-    models = {row["model"]: row for row in load_json("fe/summary.json")["models"]}
-    iterations = load_csv("fe/iteration_history.csv")
+    models = {}
     histories = {}
-    for model in MODELS:
+    observations = np.genfromtxt(OBSERVATIONS, delimiter=",", names=True)
+    observed = dict(zip(observations["path_position_mm"], observations["maximum_principal_stretch"]))
+    for summary in load_json("fe/summary.json")["models"]:
+        model = summary["model"]
+        models[model] = summary
         data = np.genfromtxt(HERE / f"fe/{model.lower()}_history.csv", delimiter=",", names=True)
         histories[model] = data
-        summary = models[model]
         assert np.all(np.diff(data["time_s"]) > 0)
         assert len(data) == summary["accepted_increments"] + 1
         np.testing.assert_allclose(
@@ -52,12 +57,31 @@ def histories():
              summary["final_force_N"]],
             rtol=0, atol=1e-10,
         )
-        rows = [row for row in iterations if row["model"] == model]
-        assert sum(int(row["accepted"]) for row in rows) == summary["accepted_increments"]
-        assert sum(int(row["Newton_updates"]) for row in rows) == summary["Newton_updates_all_attempts"]
-        assert bool(int(rows[-1]["accepted"])) == summary["completed"]
-    assert models["SR"]["completed"] and models["SR"]["accepted_increments"] == 200
-    assert not models["NN8"]["completed"] and models["NN8"]["accepted_increments"] == 127
+        status = read_status(HERE / f"fe/{model.lower()}.sta")
+        assert all(value == summary[key] for key, value in status.items())
+        if summary["completed"]:
+            assert status["failed_increment"] is None
+            force = data["total_top_constraint_force_N"]
+            upper = np.flatnonzero(force >= 20)[0]
+            assert upper > 0
+            bracket = slice(upper - 1, upper + 1)
+            selected = summary["state_selection_20N"]
+            np.testing.assert_allclose(force[bracket], selected["bracket_force_N"], rtol=0, atol=1e-10)
+            weight = (20 - force[upper - 1]) / (force[upper] - force[upper - 1])
+            grip = data["grip_displacement_mm"][bracket] @ [1 - weight, weight]
+            np.testing.assert_allclose(grip, selected["grip_displacement_mm"], rtol=0, atol=1e-10)
+            points = np.genfromtxt(HERE / f"fe/{model.lower()}_predictions_20n.csv", delimiter=",", names=True)
+            assert len(points) == 28
+            measured = np.array([observed[s] for s in points["s_mm"]])
+            for method, metrics in summary["path_metrics_20N"].items():
+                rmse = np.sqrt(np.mean((points[method] - measured)**2))
+                np.testing.assert_allclose(rmse, metrics["rmse"], rtol=1e-13, atol=0)
+        else:
+            assert status["failed_increment"] is not None
+    assert set(models) == {"SR", "NN8", "NN4x2"}
+    assert all(models[model]["completed"] and models[model]["accepted_increments"] == 200
+               for model in ("SR", "NN4x2"))
+    assert not models["NN8"]["completed"] and models["NN8"]["accepted_increments"] == 126
     return histories, models
 
 
@@ -86,13 +110,14 @@ def architecture_timing():
     trials = defaultdict(list)
     for row in load_csv("timing/architecture_trials.csv"):
         if row["phase"] == "architecture":
-            trials[row["model"]].append(float(row["cpu_seconds"]) * 1e9 / int(row["evaluations"]))
+            trials[row["model"], int(row["evaluations"])].append(float(row["cpu_seconds"]))
     costs = defaultdict(list)
     reference = None
     for archived in load_json("timing/architecture_summary.json")["architecture_costs"]:
-        series = trials[archived["name"]]
+        count = archived["evaluations_per_trial"]
+        series = trials[archived["name"], count]
         assert len(series) == archived["trials"] == 5
-        cost = median(series)
+        cost = median(series) * 1e9 / count
         np.testing.assert_allclose(cost, archived["cpu_ns_per_evaluation_median"], rtol=1e-13, atol=0)
         if archived["name"] == "SR":
             reference = cost
@@ -109,23 +134,8 @@ def architecture_timing():
     return medians / reference, reference
 
 
-def verify_diagnosis():
-    accepted = np.genfromtxt(HERE / "diagnostics/accepted_points.csv", delimiter=",", names=True)
-    assert len(accepted) == 5924
-    negative = accepted[accepted["NN8_sampled_minimum_MPa"] < 0]
-    assert set(zip(negative["element"], negative["point"])) == {
-        (element, point) for element in (5867, 5868) for point in (1, 2)
-    }
-    assert np.all(accepted["SR_sampled_minimum_MPa"] > 0)
-    tangent = load_json("diagnostics/tracked_mode.json")
-    assert len(tangent) == 4 and [row["update"] for row in tangent
-                                 if row["effective_min_eigenvalue_N_per_mm"] < 0] == [1, 2, 4]
-
-    # Independent energy-only verification along the archived constant-J direction.
-    scan = load_json("diagnostics/material_scan.json")
-    state = scan["records"][-1]
-    witness = state["models"]["NN8"]["isochoric_rank_one_worst_point_direction_check"]
-    model = load_json("../neural_timing/NN8.json")
+def verify_witness(witness, bulk, network=None):
+    """Differentiate the scalar energy along one archived rank-one direction."""
     with mp.workdps(60):
         deformation = mp.matrix(witness["F"])
         outer = mp.matrix(witness["polarization_a"]) * mp.matrix(witness["reference_direction_N"]).T
@@ -136,20 +146,79 @@ def verify_diagnosis():
             volume = mp.det(current)
             tr = sum(tensor[i, i] for i in range(3))
             second = (tr**2 - sum(value**2 for value in tensor)) / 2
-            layer_input = [tr / volume**(mp.mpf(2) / 3), second / volume**(mp.mpf(4) / 3)]
-            for i, layer in enumerate(model["layers"]):
-                layer_input = [mp.mpf(bias) + sum(mp.mpf(w) * value
-                                                 for w, value in zip(weights, layer_input))
-                               for weights, bias in zip(layer["weight"], layer["bias"])]
-                if i < len(model["layers"]) - 1:
-                    layer_input = [value if value > model["threshold"] else mp.log1p(mp.exp(value))
-                                   for value in layer_input]
-            return layer_input[0] + scan["bulk_modulus_MPa"] * (volume - 1 - mp.log(volume))
+            x, y = tr / volume**(mp.mpf(2) / 3), second / volume**(mp.mpf(4) / 3)
+            if network is None:
+                isochoric = mp.mpf("0.017142607") * (x*x - 9) - mp.mpf("1.0762817") * (x*x/y**4 - mp.mpf(1)/9)
+            else:
+                values = [x, y]
+                for i, layer in enumerate(network["layers"]):
+                    values = [mp.mpf(bias) + sum(mp.mpf(w) * v for w, v in zip(weights, values))
+                              for weights, bias in zip(layer["weight"], layer["bias"])]
+                    if i < len(network["layers"]) - 1:
+                        values = [value if value > network["threshold"] else mp.log1p(mp.exp(value))
+                                  for value in values]
+                isochoric = values[0]
+            return isochoric + bulk * (volume - 1)**2 / 2
 
         curvature = float(mp.diff(energy, 0, 2))
     np.testing.assert_allclose(curvature, witness["curvature_MPa"], atol=2e-10, rtol=0)
-    assert curvature < 0
     return curvature
+
+
+def verify_diagnosis():
+    accepted = load_json("diagnostics/accepted.json")
+    points = np.genfromtxt(HERE / "diagnostics/accepted_points.csv", delimiter=",", names=True)
+    assert len(points) == accepted["points"] == 5924
+    assert accepted["directions"] == 262
+    assert np.all(points["NN8_sampled_minimum_MPa"] > 0)
+    assert np.all(points["NN8_constant_volume_minimum_MPa"] > 0)
+    neural = accepted["models"]["NN8"]
+    np.testing.assert_allclose(points["NN8_sampled_minimum_MPa"].min(), neural["sampled_min_MPa"])
+    sr = load_json("diagnostics/sr_accepted.json")
+    assert sr["points"] == len(points) and sr["sampled_directions"] == accepted["directions"]
+    for name in ("J_range", "I1bar_range", "I2bar_range"):
+        np.testing.assert_allclose(sr[name], accepted[name], rtol=1e-13, atol=0)
+
+    bulk = load_json("fe/summary.json")["controls"]["bulk_modulus_MPa"]
+    model = load_json("../neural_timing/NN8.json")
+    trials = []
+    curvatures = []
+    counts = []
+    for index in range(1, 7):
+        label = f"trial_{index:02d}"
+        trial = load_json(f"diagnostics/{label}.json")["models"]["NN8"]
+        affected = load_csv(f"diagnostics/{label}_points.csv")
+        assert len(affected) == trial["negative_points"]
+        assert {int(row["element_id"]) for row in affected} <= {5867, 5868}
+        assert all(float(row["NN8_sampled_minimum_MPa"]) < -1e-8 for row in affected)
+        counts.append(len(affected))
+        trials.append(affected)
+        curvatures.append(trial["all"]["curvature_MPa"])
+        for direction in ("all", "constant_volume"):
+            assert verify_witness(trial[direction], bulk, model) < 0
+    assert counts == [2, 4, 4, 4, 4, 4]
+    worst = int(np.argmin(curvatures))
+    assert worst == 4
+    critical = trials[worst]
+    assert {(int(row["element_id"]), int(row["integration_point"])) for row in critical} == {
+        (element, point) for element in (5867, 5868) for point in (1, 2)
+    }
+    for direction in ("all", "constant_volume"):
+        assert verify_witness(neural[direction], bulk, model) > 0
+        assert sr[direction]["negative_points"] == 0
+        assert verify_witness(sr[direction]["witness"], bulk) > 0
+
+    calibration = load_csv("diagnostics/calibration_invariants.csv")
+    max_difference = max(float(row["I1"]) - float(row["I2"]) for row in calibration)
+    assert all(float(row["I1bar"]) - float(row["I2bar"]) > max_difference for row in critical)
+    tangent = load_json("diagnostics/tracked_mode.json")
+    assert [row["update"] for row in tangent] == [1, 2, 3, 4, 5]
+    assert all(row["increment"] == 127 for row in tangent)
+    assert [row["update"] for row in tangent if row["minimum_N_per_mm"] < 0] == [3, 5]
+    assert [row["negative_eigenvalues"] for row in tangent] == [0, 0, 1, 0, 1]
+    assert [row["update"] for row in tangent
+            if row["element_5868_mode_squared_norm_fraction"] is not None] == [3, 5]
+    return calibration, critical, max_difference, tangent
 
 
 def plot(history, models, timing, ratios, output):
@@ -184,7 +253,7 @@ def plot(history, models, timing, ratios, output):
     for i, j in np.ndindex(ratios.shape):
         value = ratios[i, j]
         ax_c.text(j, i, f"{value:.1f}" if value < 10 else f"{value:.0f}",
-                  ha="center", va="center", color="white", fontsize=8)
+                  ha="center", va="center", color="black" if mesh.norm(value) > .68 else "white", fontsize=8)
     ax_c.set(xlabel="Neurons per hidden layer", ylabel="Hidden layers",
              xticks=range(len(WIDTHS)), xticklabels=WIDTHS,
              yticks=range(len(DEPTHS)), yticklabels=DEPTHS, title="C  Architecture cost")
@@ -193,21 +262,68 @@ def plot(history, models, timing, ratios, output):
     plt.close(fig)
 
 
+def plot_si(calibration, critical, max_difference, tangent, output):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import PercentFormatter
+
+    fig, (states, modes) = plt.subplots(1, 2, figsize=(7.2, 2.7), layout="constrained")
+    for mode, color in zip(("UT", "PS", "ET"), ("#245784", "#168176", "#94601f")):
+        x, y = np.array([(float(row["I1"]), float(row["I2"])) for row in calibration
+                         if row["mode"] == mode]).T
+        states.plot(x, y, "o-", ms=2.7, lw=1, color=color, label=mode)
+    line = np.array([3., 8.5])
+    states.plot(line, line - max_difference, ls="--", color="#4d5664", lw=.8)
+    x, y = np.array([(float(row["I1bar"]), float(row["I2bar"])) for row in critical]).T
+    states.scatter(x, y, s=35, marker="x", color="#ba312d", label=f"{len(critical)} trial points")
+    states.set(xlabel=r"$\bar{I}_1$", ylabel=r"$\bar{I}_2$", ylim=(2, 16),
+               title="A  Calibration and critical trial states")
+    states.legend(frameon=False, loc="upper left", ncol=2, fontsize="small")
+
+    for row in tangent:
+        index = row["update"]
+        fraction = row["element_5868_mode_squared_norm_fraction"]
+        if fraction is None:
+            modes.text(index, .025, "None", ha="center", fontsize="small")
+        else:
+            modes.bar(index, fraction, width=.6, color="#35689a")
+            modes.text(index, fraction + .025, f"{fraction:.1%}", ha="center", fontsize="small")
+    modes.set(xlabel="Newton update", ylabel="Squared mode norm share", xticks=range(1, 6),
+              xlim=(.4, 5.6), ylim=(0, .6), title="B  Nodes of element 5868")
+    modes.yaxis.set_major_formatter(PercentFormatter(1))
+    fig.savefig(output, dpi=240)
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--plot", type=Path, help="optional plot output (.pdf or .png)")
+    parser.add_argument("--plot", type=Path, help="optional Figure 7 output (.pdf or .png)")
+    parser.add_argument("--plot-si", type=Path, help="optional Figure S5 output (.pdf or .png)")
     args = parser.parse_args()
     verify_hashes()
     history, models = histories()
     timing = workload_timing()
     ratios, reference = architecture_timing()
-    curvature = verify_diagnosis()
+    localization = verify_diagnosis()
+    measured = load_json("timing/figure_metrics.json")
+    for model in MODELS:
+        np.testing.assert_array_equal(timing[model][:, 0], measured["evaluations"])
+        path = HERE / f"fe/{model.lower()}_history.csv"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == measured["curve_sha256"][model]
+    timing_ratios = timing["NN8"][:, 1] / timing["SR"][:, 1]
+    np.testing.assert_allclose(timing_ratios, measured["NN8_to_SR_median_ratios"], rtol=1e-13, atol=0)
+    np.testing.assert_allclose(reference / 1000, measured["architecture_SR_cpu_us"], rtol=1e-13, atol=0)
+    for row in measured["architecture"]:
+        ratio = ratios[DEPTHS.index(row["depth"]), WIDTHS.index(row["width"])]
+        np.testing.assert_allclose(ratio, row["ratio_to_SR"], rtol=1e-13, atol=0)
     if args.plot:
         plot(history, models, timing, ratios, args.plot)
-    timing_ratios = timing["NN8"][:, 1] / timing["SR"][:, 1]
+    if args.plot_si:
+        plot_si(*localization, args.plot_si)
     print(f"Verified: NN8 last accepted force {models['NN8']['final_force_N']:.5f} N, "
           f"kernel CPU ratios {min(timing_ratios):.3f}–{max(timing_ratios):.3f}, "
-          f"same-batch SR {reference/1000:.6f} us, constant-J curvature {curvature:.6f} MPa.")
+          f"same-batch SR {reference/1000:.6f} us, negative Newton modes in updates 3 and 5.")
 
 
 if __name__ == "__main__":

@@ -1,79 +1,17 @@
 {
-  "schema": "c3d6_newton_publication_verification_v1",
-  "date": "2026-12-03",
-  "status": "PASS",
-  "mesh_elements": 2962,
-  "mesh_nodes": 2589,
-  "mesh_type": "C3D6",
-  "free_equations": 7299,
-  "production_updates": [
-    2,
-    2
-  ],
-  "orders_by_time": {
-    "0.09": [
-      2.000012553794462,
-      2.000032914828101
-    ],
-    "0.135": [
-      2.0000016384248056,
-      2.000010284824821
-    ]
-  },
-  "checks": {
-    "all_native_output_equality": true,
-    "mesh_same_as_structural_production": true,
-    "eight_mapping_cases": true,
-    "no_undefined_references": true,
-    "no_latex_errors": true,
-    "no_overfull_boxes": true,
-    "old_newton_mesh_absent_from_pdf": true,
-    "visual_review": true,
-    "redundant_newton_mesh_description_removed": true,
-    "rounded_measured_order_in_pdf": true
-  },
-  "visual_review_artifacts": [
-    "tmp/pdfs/newton-wording/page7.png",
-    "tmp/pdfs/newton-c3d6/figure5.png"
-  ],
-  "main_pdf_pages": 10,
-  "changed_result_page": 7,
-  "backup": "backup/20261203-newton-c3d6",
-  "audit_sha256": "90864cf086609a90bdf416bb240a2b0e99bfe8ce11ab5166ade627246fa8956e",
-  "source_summary_sha256": "9c5aef48c20c14e066c1f899d64d38c92a9f4311d24306b47b388ad7868cdca5",
-  "files_sha256": {
-    "pnas-main.tex": "2f26276b8fb5eff36e684f4c1789114610103809d3c3a5e52cec777a2795e540",
-    "pnas-main.pdf": "4f435167f623e80f5d5075b4bfc733bbdbc6fe52e007e10c5aad012601fff1f7",
-    "pnas-main-updated.pdf": "4f435167f623e80f5d5075b4bfc733bbdbc6fe52e007e10c5aad012601fff1f7",
-    "output/pdf/pnas-main.pdf": "4f435167f623e80f5d5075b4bfc733bbdbc6fe52e007e10c5aad012601fff1f7",
-    "output/pdf/figure5-calculix-deployment.pdf": "fc1062c93de282a7aa960dd5a80f242bae24f68b1a52c37d3b4e3d19871cf26b",
-    "figs/fig3_newton_residuals.pdf": "84f1c17089fe2449cc3be1613b90fb10092983c3bb75184085906038a3a7a86d",
-    "figs/fig3_newton_residuals.png": "e940a301f7fbe38588498e26bf3ddae36e1a2fb6aea527d60d19dcc96f1ca883",
-    "figs/fig3_newton_scaling.pdf": "b6a12bf477e4c6a92acc47b39f5f990dd4585268668ea1cbb8d518bf8ec4062b",
-    "figs/fig3_newton_scaling.png": "3236c9d202f16abbfd203131c374fb68372b85ee66a137184f06e9a0b4ad1ca9",
-    "simulation/neural_symbolic_comparison_20261125/plot_comparison.py": "7d982ff636c371ad039622958847551aabf77f3e26bbfef59518ab2b48d70ba2",
-    "simulation/neural_symbolic_comparison_20261125/plot_provenance.json": "fe90fc7163e266b5091fbcfd031efe674d125e5a096da6133f568624472d788a",
-    "simulation/neural_symbolic_comparison_20261125/fe/README.md": "139a96e58054c67b485d2ff79ea78e44e8695a9104efd536cb7093b27d298101",
-    "simulation/neural_symbolic_comparison_20261125/fe/assemble_comparison.py": "19d8694308c310fdbd8fa498640a1d1fd75a30648f96f4b744b64b715a9401be",
-    "simulation/neural_symbolic_comparison_20261125/fe/comparison_summary.json": "e148da1535f5b5054f0596823e263719d9d93673933d682d7a78721a78d0470a"
-  },
-  "wording_revision": {
-    "date": "2026-12-03",
-    "request": "Omit repeated mesh information and report the measured order as 2.",
-    "backup": "backup/20261203-newton-wording",
-    "numerical_data_unchanged": true
-  },
-  "editorial_revisions": [
-    {
-      "date": "2026-12-03",
-      "request": "Open neural-symbolic comparison with the reason to compare, followed by the concrete comparison.",
-      "status": "PASS",
-      "backup": "backup/20261203-comparison-motivation",
-      "numerical_results_unchanged": true,
-      "visual_review_artifacts": [
-        "tmp/pdfs/comparison-motivation/page-07.png",
-        "tmp/pdfs/comparison-motivation/page-08.png"
-      ]
-    }
-  ]
+  "coarse_accepted_states_sha256": "77d3840a89b69a859480571819bc2593aaddec0faa3946991246744f5885908a",
+  "mapping_binary_sha256": "24a13e898e90a33eada10293e3b72bd749e898d91888ee9781d42459ff8b4a02",
+  "trace_sha256": {
+    "map_0.09_0.0": "9bd0289f9b87ae593ffcd8b28a155793e6b07b6cc015538f2c7cb2dbc2184855",
+    "map_0.09_0.001": "72b97e610e2ae9c74dbc3931fd69f46d557a30185e6a3741f017dc89a83b7f31",
+    "map_0.09_0.002": "2124b76fdf0ecae1b9be19af15d66683d49b039930d53d94a86f599436ac1498",
+    "map_0.09_0.004": "d4e87c64eba51410b29c36052822d81a0fa8f77c312df63bbe3c5006846eeb29",
+    "map_0.135_0.0": "6f7a79299c92c9ed6134ed1f7bb7a39b7c57bb11ebc088a2fe098092213ddf5e",
+    "map_0.135_0.001": "47224016fe1d4a6cb8c4407d0ee33b22fb30169d0c8ef226c1e462d129106375",
+    "map_0.135_0.002": "55d7ae72b4d632b0dbe5a18ca45adab24b2e9dc6d70543d6c8d55eae5adf8762",
+    "map_0.135_0.004": "ae0c38daaecbcae3dbb7badbf9dd98de86dac89320889de9939dd7eb51f798b6",
+    "refined_0.09": "b558124f324f46b49d8864685b09d9d50be1734cb97f3a46fcb625da612dc63f",
+    "refined_0.135": "59406b4c948e0d10069450ca4a049ed1f36d3a1bc2adcfc815de3eeabc16a4db",
+    "unperturbed": "f9e91523d07b4144a0e44142495de147ae04ba1937cf2e34caeabd40f1c87d3e"
+  }
 }

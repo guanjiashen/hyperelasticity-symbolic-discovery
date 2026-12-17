@@ -1,6 +1,6 @@
 {
   "treloar": {
-    "run": "archived/Treloar_1944/SR_output_simple_16",
+    "run": "study/SR_output_simple_16",
     "raw_expression": "(-0.658692232026443*I1 + (I1**2 + I2)*(4.4198347e-9*I1**4 + 0.1646727))/I1",
     "final_expression": "4.22720303025e-9*I1**5 + 0.168860300112*I1 - 0.689062831427909 + 0.182480903882*I2/I1",
     "criterion": "selection_score",
@@ -67,7 +67,7 @@
     ]
   },
   "yohsuke": {
-    "run": "archived/Yohsuke_2011/SR_output_simple_12",
+    "run": "study/SR_output_simple_12",
     "raw_expression": "-20.0454938422784 + (0.041056108*I1**2 + 4.312995*I1 + 0.041056108*I2)**2/I1**2",
     "final_expression": "0.00107000483731*I1**2 + 0.361326319648*I1 + 0.00730114075446*I2 - 1.4258440870152 + 0.310331662272*I2/I1",
     "criterion": "selection_score",
@@ -142,7 +142,7 @@
     ]
   },
   "brain": {
-    "run": "archived/output/SR_output-brainCX",
+    "run": "study/SR_output-brainCX",
     "raw_expression": "(I1 - 1.636408)*(1.1462871*I1*I2 - 19.059301) + 11.9214990958232",
     "final_expression": "(I1 - 1.636408)*(1.1462871*I1*I2 - 19.059301) + 11.9214990958232",
     "criterion": "selection_score",

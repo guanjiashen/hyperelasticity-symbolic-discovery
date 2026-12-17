@@ -1,0 +1,21 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "versions": {
+    "pysr": "2.0.0a2",
+    "juliacall": "0.9.28",
+    "numpy": "2.4.6",
+    "sympy": "1.14.0"
+  },
+  "julia": "1.11.9",
+  "symbolic_regression_jl": "2.0.0-alpha.9",
+  "design_sha256": "52b81fb1ad985f56b810bb56c985e425c2b1aa5d084340677e7a0e107b81ed1b",
+  "input_sha256": "5b82dde169916431b8ac39f48c8e02a40fe8e4927f0b1f8f1066e918b1412c7b",
+  "worker_sha256": "e3597093d9246d70b7ee60166bf4415cb89a358235e0041df4eb84a38b4f4f5b",
+  "loss_builder_sha256": "1cc8ffe6bb4c6975efd87d1924330d1efa046f8ae7cd6fd5c460eb537549d7d1",
+  "seed": 45,
+  "budget": {
+    "iterations": 600,
+    "maxsize": 24
+  },
+  "start_epoch": 1797329833.9290702
+}

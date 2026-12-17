@@ -2,12 +2,18 @@
 
 import argparse
 import csv
+import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 
 import numpy as np
 
+from run_quadratic import input_decks
+
+
+ARCHIVE = Path(__file__).resolve().parent / 'results'
 
 HISTORY_COLUMNS = (
     'time_ms', 'normal_force_N', 'normal_velocity_m_s',
@@ -21,9 +27,12 @@ COMPARISON_METRICS = (
 
 
 def read_radioss_history(path, expected_sha256):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != expected_sha256:
+    contents = path.read_bytes()
+    if path.suffix == '.gz':
+        contents = gzip.decompress(contents)
+    if hashlib.sha256(contents).hexdigest() != expected_sha256:
         raise ValueError(f'{path}: differs from the manuscript history')
-    with path.open(newline='') as file:
+    with io.StringIO(contents.decode('utf-8')) as file:
         header = next(csv.reader(file))
         data = np.loadtxt(file, delimiter=',')
     offset = data.shape[1] - len(header)
@@ -85,39 +94,66 @@ def calculate_metrics(history, fields):
     }
 
 
-def compare(root):
-    example = Path(__file__).resolve().parent
-    archive = example / 'results'
-    provenance = json.loads((archive / 'provenance.json').read_text(encoding='utf-8'))
+def response_paths(mesh, volumetric):
+    results = ARCHIVE / mesh
+    reference = results / 'lsdyna_history.csv', results / 'lsdyna_fields.csv'
+    if volumetric == 'quadratic':
+        source = ARCHIVE / 'quadratic' / mesh
+        symbolic = source / 'history.csv', source / 'fields.csv'
+    else:
+        symbolic = results / 'radioss_history.csv', results / 'radioss_fields.csv'
+    return reference, symbolic
+
+
+def compare(root, volumetric='miehe'):
+    provenance = json.loads((ARCHIVE / 'provenance.json').read_text(encoding='utf-8'))
     rows = []
     for mesh in ('coarse', 'fine'):
-        results = archive / mesh
         records = provenance[mesh]
-        deck = example / 'inputs' / mesh / 'main.k'
+        deck = ARCHIVE.parent / 'inputs' / mesh / 'main.k'
         if hashlib.sha256(deck.read_bytes()).hexdigest() != records['LS-DYNA']['deck_sha256']:
             raise ValueError(f'{deck}: unexpected deck hash')
 
-        ref = records['OpenRadioss']
-        rebuilt = read_radioss_history(root / ref['source_archive'], ref['history_sha256'])
-        saved = read_numeric_csv(results / 'radioss_history.csv', HISTORY_COLUMNS)
+        reference, symbolic = response_paths(mesh, volumetric)
+        if volumetric == 'quadratic':
+            name, _ = input_decks(mesh)
+            source = symbolic[0].parent
+            run = json.loads((source / 'run.json').read_text())
+            rebuilt = read_radioss_history(source / f'{name}T01.csv.gz', run['raw_history_sha256'])
+        else:
+            ref = records['OpenRadioss']
+            rebuilt = read_radioss_history(root / ref['source_archive'], ref['history_sha256'])
+        saved = read_numeric_csv(symbolic[0], HISTORY_COLUMNS)
         np.testing.assert_allclose(rebuilt, saved, rtol=1e-12, atol=1e-12)
-        metrics = {}
-        for model in ('lsdyna', 'radioss'):
-            history = read_numeric_csv(results / f'{model}_history.csv', HISTORY_COLUMNS)
-            fields = read_numeric_csv(results / f'{model}_fields.csv', FIELDS_COLUMNS)
-            metrics[model] = calculate_metrics(history, fields)
+        ab_metrics = calculate_metrics(read_numeric_csv(reference[0], HISTORY_COLUMNS),
+                                       read_numeric_csv(reference[1], FIELDS_COLUMNS))
+        sr_fields = read_numeric_csv(symbolic[1], FIELDS_COLUMNS)
+        sr_metrics = calculate_metrics(saved, sr_fields)
+        mesh_rows = []
         for key in COMPARISON_METRICS:
-            ab = metrics['lsdyna'][key]
-            sr = metrics['radioss'][key]
-            rows.append((mesh, key, ab, sr, 100 * (sr / ab - 1)))
+            ab = ab_metrics[key]
+            sr = sr_metrics[key]
+            mesh_rows.append((key, ab, sr, 100 * (sr / ab - 1)))
+        if volumetric == 'quadratic':
+            if len(saved) != run['history_samples'] or len(sr_fields) != run['saved_frames']:
+                raise ValueError(f'{mesh}: incomplete quadratic archive')
+            with (source / 'comparison.csv').open(newline='') as file:
+                expected = list(csv.reader(file))[1:]
+            if tuple(row[0] for row in expected) != COMPARISON_METRICS:
+                raise ValueError(f'{mesh}: unexpected metrics in the archived table')
+            np.testing.assert_allclose([row[1:] for row in mesh_rows],
+                                       np.array([row[1:] for row in expected], dtype=float),
+                                       rtol=1e-12, atol=1e-12)
+        rows.extend((mesh, *row) for row in mesh_rows)
     return rows
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, help='Write the recomputed table as CSV')
+    parser.add_argument('--volumetric', choices=('quadratic', 'miehe'), default='quadratic')
     args = parser.parse_args()
-    rows = compare(Path(__file__).resolve().parents[2])
+    rows = compare(Path(__file__).resolve().parents[2], args.volumetric)
     header = ('mesh', 'quantity', 'lsdyna_ab', 'openradioss_sr', 'sr_vs_ab_percent')
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

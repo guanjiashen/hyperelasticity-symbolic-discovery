@@ -1,0 +1,83 @@
+{
+  "clean_runs_without_deletion": 142,
+  "clean_runs_without_deletion_but_coefficients_changed_in_final_refit": 142,
+  "raw_reference_below_legacy_error_floor": 0,
+  "clean_support_successes": 245,
+  "max_clean_cell_mean_max_coefficient_error_percent": 1.3646491344350883e-13,
+  "noise": {
+    "0.02": [
+      {
+        "noise_fraction": 0.0,
+        "strict_support_successes": 5,
+        "support_successes": 5,
+        "max_C10_absolute_relative_error_percent": 3.0839528461809903e-14,
+        "max_C01_absolute_relative_error_percent": 8.673617379884035e-14
+      },
+      {
+        "noise_fraction": 0.005,
+        "strict_support_successes": 4,
+        "support_successes": 4,
+        "max_C10_absolute_relative_error_percent": 0.4099084570911694,
+        "max_C01_absolute_relative_error_percent": 2.981765064288197
+      },
+      {
+        "noise_fraction": 0.01,
+        "strict_support_successes": 3,
+        "support_successes": 3,
+        "max_C10_absolute_relative_error_percent": 0.8338780806192252,
+        "max_C01_absolute_relative_error_percent": 3.885475129183566
+      },
+      {
+        "noise_fraction": 0.02,
+        "strict_support_successes": 3,
+        "support_successes": 3,
+        "max_C10_absolute_relative_error_percent": 1.6396338283649552,
+        "max_C01_absolute_relative_error_percent": 33.04629836940303
+      },
+      {
+        "noise_fraction": 0.05,
+        "strict_support_successes": 3,
+        "support_successes": 3,
+        "max_C10_absolute_relative_error_percent": 18.083115425759324,
+        "max_C01_absolute_relative_error_percent": 12.715769498744047
+      }
+    ],
+    "0.06": [
+      {
+        "noise_fraction": 0.0,
+        "strict_support_successes": 5,
+        "support_successes": 5,
+        "max_C10_absolute_relative_error_percent": 3.0839528461809903e-14,
+        "max_C01_absolute_relative_error_percent": 8.673617379884035e-14
+      },
+      {
+        "noise_fraction": 0.005,
+        "strict_support_successes": 5,
+        "support_successes": 5,
+        "max_C10_absolute_relative_error_percent": 0.16719676354456925,
+        "max_C01_absolute_relative_error_percent": 0.3486441350342324
+      },
+      {
+        "noise_fraction": 0.01,
+        "strict_support_successes": 5,
+        "support_successes": 5,
+        "max_C10_absolute_relative_error_percent": 0.3343935270891385,
+        "max_C01_absolute_relative_error_percent": 0.6972882700683435
+      },
+      {
+        "noise_fraction": 0.02,
+        "strict_support_successes": 5,
+        "support_successes": 5,
+        "max_C10_absolute_relative_error_percent": 0.6687870541782616,
+        "max_C01_absolute_relative_error_percent": 1.3945765401367216
+      },
+      {
+        "noise_fraction": 0.05,
+        "strict_support_successes": 4,
+        "support_successes": 4,
+        "max_C10_absolute_relative_error_percent": 18.083115425759324,
+        "max_C01_absolute_relative_error_percent": 6.434500983526406
+      }
+    ]
+  }
+}

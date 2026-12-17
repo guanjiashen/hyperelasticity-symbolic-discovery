@@ -1,0 +1,62 @@
+[
+  {
+    "case": "mooney_rivlin",
+    "unit": "MPa",
+    "scored_rows": 123,
+    "original_terms": 2,
+    "retained_terms": 2,
+    "reference_rmse": 0.00023099278528056045,
+    "full_refit_rmse": 3.5899946031793785e-08,
+    "retained_rmse": 0.00023099278528056045
+  },
+  {
+    "case": "arruda_boyce",
+    "unit": "MPa",
+    "scored_rows": 123,
+    "original_terms": 4,
+    "retained_terms": 2,
+    "reference_rmse": 0.053661843331712374,
+    "full_refit_rmse": 0.02641501234957071,
+    "retained_rmse": 0.031136377937035914
+  },
+  {
+    "case": "treloar",
+    "unit": "MPa",
+    "scored_rows": 56,
+    "original_terms": 4,
+    "retained_terms": 3,
+    "reference_rmse": 0.068232190516041,
+    "full_refit_rmse": 0.06033009163528894,
+    "retained_rmse": 0.06370579165367113
+  },
+  {
+    "case": "meunier",
+    "unit": "MPa",
+    "scored_rows": 47,
+    "original_terms": 2,
+    "retained_terms": 2,
+    "reference_rmse": 0.014323923929616475,
+    "full_refit_rmse": 0.014156259589132286,
+    "retained_rmse": 0.014323923929616475
+  },
+  {
+    "case": "yohsuke",
+    "unit": "kPa",
+    "scored_rows": 63,
+    "original_terms": 5,
+    "retained_terms": 4,
+    "reference_rmse": 0.03915757071503172,
+    "full_refit_rmse": 0.025596013223477185,
+    "retained_rmse": 0.029245085050834427
+  },
+  {
+    "case": "brain",
+    "unit": "kPa",
+    "scored_rows": 68,
+    "original_terms": 3,
+    "retained_terms": 3,
+    "reference_rmse": 0.018854155641453547,
+    "full_refit_rmse": 0.01875661443415465,
+    "retained_rmse": 0.018854155641453547
+  }
+]

@@ -12,6 +12,7 @@ import json
 
 import numpy as np
 import sympy as sp
+from data_to_energy_pruning import SILICONE_RUN
 from matplotlib.patches import Ellipse, FancyBboxPatch, PathPatch
 from matplotlib.textpath import TextPath
 from matplotlib.transforms import Affine2D
@@ -29,7 +30,7 @@ COEFFICIENT_EDGE = "#a9aeba"
 COEFFICIENT_TEXT = "#4d5665"
 EDGE = "#8d8596"
 
-# Nested tuples are the actual expression trees, not generic illustrations.
+# Tree drawings preserve the expression. The silicone tree combines nested squares.
 # Each operator is binary except for the one-child integer-power nodes.
 TREES = {
     "mooney_rivlin": ("+", ("*", "a", "I1"), ("*", "b", "I2")),
@@ -40,8 +41,7 @@ TREES = {
         "*", ("+", ("*", "a", ("^4", "I1")), "b"),
         ("+", "I1", ("/", "I2", "I1"))),
     "meunier": (
-        "-", ("*", "a", ("^2", "I1")),
-        ("*", "b", ("/", "I1", ("^3", "I2")))),
+        "*", ("^2", "I1"), ("-", ("/", "a", ("^4", "I2")), "b")),
     "yohsuke": (
         "^2", ("+", ("+", ("*", "a", "I1"), "b"),
                  ("/", ("*", "a", "I2"), "I1"))),
@@ -53,7 +53,7 @@ COEFFICIENTS = {
     "mooney_rivlin": {"a": "0.17999133", "b": "0.020017272"},
     "arruda_boyce": {"a": "0.00057471957", "b": "6.3673564e-5", "c": "0.54257566", "d": "-7.564203"},
     "treloar": {"a": "4.4198347e-9", "b": "0.1646727"},
-    "meunier": {"a": "0.01679225654297866", "b": "1.1407400035997406"},
+    "meunier": {"a": "-1.0762817", "b": "-0.017142607"},
     "yohsuke": {"a": "0.041056108", "b": "4.312995"},
     "brain": {"a": "1.636408", "b": "1.1462871", "c": "19.059301"},
 }
@@ -87,14 +87,14 @@ def validate_case_trees():
     for key, tree in TREES.items():
         coefficients = {SYMBOLS[k]: sp.Rational(v) for k, v in COEFFICIENTS[key].items()}
         expression = sp.expand(tree_expression(tree).subs(coefficients))
-        if key in bench:
+        if key == "meunier":
+            selected = SILICONE_RUN / "selection.json"
+            raw = json.loads(selected.read_text(encoding="utf-8"))["raw_tree"]
+            frozen = sp.sympify(raw, locals={**SYMBOLS, "square": lambda x: x**2}, rational=True)
+        elif key in bench:
             frozen = sp.sympify(bench[key]["raw_expression"], locals=SYMBOLS, rational=True)
-        elif key in measured:
-            frozen = sp.sympify(measured[key]["raw_expression"], locals=SYMBOLS, rational=True)
         else:
-            lines = (FIGURE2 / "two_term_laurent.flat").read_text().splitlines()
-            records = [line.split() for line in lines[3:6]]
-            frozen = sum(sp.Rational(coef) * I1**int(p) * I2**int(q) for coef, p, q in records)
+            frozen = sp.sympify(measured[key]["raw_expression"], locals=SYMBOLS, rational=True)
         delta = sp.cancel(sp.expand(expression - frozen))
         assert not delta.has(I1, I2), (key, delta)
         assert sp.diff(expression - frozen, I1) == 0 or sp.simplify(sp.diff(expression - frozen, I1)) == 0

@@ -6,6 +6,7 @@ deletion step; retained terms use a further deletion from the final support.
 Every value and fixed archived budget is divided by peak input stress.
 """
 from functools import lru_cache
+import csv
 import json
 
 import numpy as np
@@ -14,12 +15,17 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
 import figstyle as fs
+from collect_data_to_energy_deletions import stress_matrix
 
 from paths import FIGURE2, ROOT
+
+SILICONE_RUN = FIGURE2 / "silicone_pysr/original_seed_42"
+SILICONE_SCORE = SILICONE_RUN / "scored.json"
+SILICONE_MEASUREMENTS = FIGURE2 / "experiment_predictions.csv"
 SOURCE_PATHS = [
     FIGURE2 / "fig2_prune_ledger.json",
     FIGURE2 / "data_to_energy_deletions.json",
-    FIGURE2 / "manuscript_figure_summary.json",
+    SILICONE_SCORE, SILICONE_MEASUREMENTS,
 ]
 I1, I2 = sp.symbols("I1 I2")
 
@@ -27,9 +33,39 @@ I1, I2 = sp.symbols("I1 I2")
 def basis_tex(value):
     basis = sp.sympify(value)
     compact = {I2/I1: r"I_2/I_1", I2**2/I1**2: r"I_2^2/I_1^2",
-               I1/I2**3: r"I_1/I_2^3"}
+               I1**2/I2**4: r"I_1^2/I_2^4"}
     return "$" + compact.get(basis, sp.latex(basis).replace("I_{1}", "I_1")
                               .replace("I_{2}", "I_2")) + "$"
+
+
+def selected_silicone_model():
+    record = json.loads(SILICONE_SCORE.read_text(encoding="utf-8"))
+    selected, = (row for row in record["candidates"] if row["selected_by_PySR"])
+    assert selected["complexity"] == record["selection"]["selected_complexity"]
+    return selected
+
+
+def silicone_trials(selected, case):
+    """Independently evaluate both possible deletions from the selected tree."""
+    step, = selected["deletion_trace"]
+    assert not step["accepted"] and case["basis"] == case["kept"]
+    with SILICONE_MEASUREMENTS.open(encoding="utf-8-sig", newline="") as stream:
+        measured = list(csv.DictReader(stream))
+    target = np.array([float(r["stress_target"]) for r in measured])
+    remaining = sorted(case["kept"], key=str)
+    assert len(remaining) == 2 and len(measured) == 47
+    matrix = stress_matrix(remaining, measured)
+    trials = []
+    for j, deleted in enumerate(remaining):
+        column = matrix[:, [1-j]]
+        coeff = np.linalg.lstsq(column, target, rcond=None)[0]
+        rmse = float(np.mean((column @ coeff - target)**2)**.5)
+        trials.append(dict(basis=str(deleted), retained_basis=[str(remaining[1-j])],
+                           value=rmse, removed=False, stage="final_support_deletion"))
+    best = min(trials, key=lambda entry: entry["value"])
+    np.testing.assert_allclose(best["value"], step["best_trial_rmse47_MPa"])
+    assert best["basis"] == step["removed_basis"]
+    return sorted(trials, key=lambda t: -t["value"])
 
 
 def load_pruning_data(cases):
@@ -38,8 +74,9 @@ def load_pruning_data(cases):
     ``case`` needs ``key`` and ``peak``. All cases use deletion-and-refit
     error. ``value_percent`` and ``budget_percent`` are percent of peak.
     """
-    ledger, experiments, silicone = [json.loads(p.read_text(encoding="utf-8"))
-                                      for p in SOURCE_PATHS]
+    ledger, experiments = (
+        json.loads(path.read_text(encoding="utf-8")) for path in SOURCE_PATHS[:2]
+    )
     out = {}
     for case in cases:
         key, peak = case["key"], float(case["peak"])
@@ -63,23 +100,10 @@ def load_pruning_data(cases):
             source = SOURCE_PATHS[1]
             scale = "linear"
         elif key == "meunier":
-            entry = silicone["term_diagnostics"]
-            rows = []
-            trials = entry["single_retained_term_trials"]
-            assert len(trials) == 2
-            bases = {I1**p * I2**q for p, q in
-                     (trial["retained_exponents"] for trial in trials)}
-            assert len(bases) == 2
-            for trial in trials:
-                p, q = trial["retained_exponents"]
-                retained = I1**p * I2**q
-                deleted, = bases - {retained}
-                rows.append(dict(basis=str(deleted), value=trial["rmse47_mpa"],
-                                 removed=False, retained_basis=[str(retained)],
-                                 stage="final_support_deletion"))
-            rows.sort(key=lambda t: -t["value"])
-            budget = entry["refitted_error_budget_mpa"]
-            source = SOURCE_PATHS[2]
+            silicone = selected_silicone_model()
+            rows = silicone_trials(silicone, case)
+            budget = silicone["candidate_ceiling_MPa"]
+            source = SILICONE_SCORE
             scale = "linear"
         else:
             raise ValueError(f"No frozen pruning record for {key}")

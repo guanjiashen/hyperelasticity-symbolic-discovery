@@ -1,0 +1,10 @@
+{
+  "raw_tree": "square(I1) * ((-1.0762817 / square(square(I2))) - -0.017142607)",
+  "selected_complexity": 10,
+  "seed": 42,
+  "iterations": 180,
+  "maximum_tree_size": 16,
+  "coefficient_I1_squared_MPa": "0.017142607",
+  "coefficient_I1_squared_over_I2_fourth_MPa": "-1.0762817",
+  "bulk_modulus_MPa": 33.209451430092209
+}

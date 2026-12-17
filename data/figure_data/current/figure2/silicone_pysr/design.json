@@ -1,0 +1,47 @@
+{
+  "input": "data/figure_data/current/figure2/nn_loadcase_samples.csv",
+  "rows": 96,
+  "features": [
+    "I1",
+    "I2"
+  ],
+  "energy_target": "energy",
+  "stress_target": "nominal_stress",
+  "model_selection": "best",
+  "energy_loss_weight": 0.1,
+  "stress_loss_weight": 1.0,
+  "binary_operators": [
+    "+",
+    "-",
+    "*",
+    "/"
+  ],
+  "unary_operators": [
+    "square"
+  ],
+  "populations": 12,
+  "population_size": 60,
+  "tournament_selection_n": 10,
+  "searches": {
+    "original": {
+      "iterations": 180,
+      "maxsize": 16
+    },
+    "extended": {
+      "iterations": 600,
+      "maxsize": 24
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "deterministic": true,
+  "parallelism": "serial",
+  "primary": "Original budget, seed 42. Other seeds are matched stochastic repeats. Extended budget is a prespecified sensitivity experiment.",
+  "assessment": "Select PySR best without measured stresses; independently check selected and hall-of-fame supports after symbolic expansion, measured-stress refit and deletion. Report dictionary recovery separately for best and for all logged frontier candidates. Raw measured-stress acceptance ceiling is 1.02 times the archived reference 0.019232726890714667 MPa.",
+  "initialization": "PySR default random populations, fresh per run; no dictionary, answer variables, templates or initial expressions."
+}
