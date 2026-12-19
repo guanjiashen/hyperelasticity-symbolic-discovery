@@ -1,0 +1,9 @@
+{
+  "model": "NN8",
+  "logarithmic_bulk_MPa": 36.3943223324938,
+  "returncode": 201,
+  "completed": false,
+  "accepted_increments": 126,
+  "last_time_s": 0.1134,
+  "newton_updates_all": 258
+}

@@ -1,6 +1,41 @@
 # Verification record
 
-## Current manuscript examples
+## Final PNAS revision
+
+The final revision uses the logarithmic volumetric energy and the retained
+two-term law with `G0 = 0.365160 MPa` and `K = 36.3943 MPa` (assumed
+`nu = 0.495`). Final artifacts are in
+[final_manuscript](final_manuscript).
+
+- [Figure 6 and Figure S4](final_manuscript/specimen). The final CalculiX
+  run reached 57.6878 mm at 20 N (`0.68%` above 57.3 mm), with path RMSE
+  0.075925. The fine mesh gave 59.4847 mm and 0.085448. The normalized
+  half-step force-history RMSE was 0.03299% and the 20 N path RMSE was
+  6.47e-5. The doubled-ramp check gave 57.6456 mm and 0.075589. The
+  independent material check reproduced stress and tangent components with
+  maximum differences 1.47e-14 and 5.68e-14 MPa, and the local Newton checks
+  retained second-order convergence.
+- [Figure 7 and Figure S5](final_manuscript/neural_comparison). NN8 reached
+  15.8061 N at 0.1134 s and failed in the increment targeting 0.1143 s. Its
+  last accepted state had no negative sampled-curvature points (NN8
+  minimum 0.1153 MPa; symbolic minimum 0.2355 MPa). Six of seven material
+  passes in the failed increment contained negative-curvature points. The
+  effective tangent had negative eigenvalues in updates 2, 3 and 6 of six;
+  update 6 had two. NN4x2 completed all increments with path RMSE 0.065566.
+  The final common-state timing comparison gave an NN8/SR median ratio of
+  1.90–2.01; the architecture sweep gave 0.2483–55.40 microseconds, about
+  1.9–417 times the symbolic reference (0.13285 microseconds).
+- [R11.2 MAT_127 single-element check](examples/lsdyna_mat127_single_element_20261218).
+  The executable followed `K*(J - 1 - log(J))` over the tested J range.
+  The archived check records the comparison with the printed manual form.
+- Final code-generation sources and the final generated kernel are in
+  [final_manuscript/source](final_manuscript/source).
+
+## Preceding R3 package
+
+The examples in this section document the preceding R3 package. They are
+retained for history and are superseded by the final artifacts above for the
+final manuscript.
 
 - [Figures 2–4](examples/discovery). The three regenerated figure PNGs
   matched the current manuscript pixel for pixel. Independent stress

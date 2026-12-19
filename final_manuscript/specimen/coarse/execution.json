@@ -1,0 +1,9 @@
+{
+  "case": "coarse",
+  "threads": 1,
+  "wall_seconds": 29.345968177000003,
+  "returncode": 0,
+  "accepted_increments": 200,
+  "final_step_time_s": 0.18,
+  "job_finished": true
+}

@@ -1,0 +1,8 @@
+{
+  "source": "simulation/pysr_rational_silicone_20261215/original_seed_42/selection.json",
+  "selection_sha256": "442fd28ff893bd21cfe4ec7e80419f7e9c17d9db8f9a296f881d1ab48b798f85",
+  "energy": "I1**2*(17142607/1000000000 - 10762817/(10000000*I2**4)) - 312269467/9000000000",
+  "bulk_energy": "K*(J-1-log(J))",
+  "K_MPa": 36.3943223324938,
+  "invariant_models_sha256": "2fc0be4b873b2822c0106d1209e29ea280caed43c30b7510baccd1af7156a1fe"
+}

@@ -1,0 +1,105 @@
+{
+  "tag": "NN4x2",
+  "model": "NN4x2",
+  "energy_case": "laurent",
+  "elements": 2962,
+  "nodes": 2589,
+  "state_selection": {
+    "type": "time-domain kinematic interpolation between accepted dynamic states",
+    "force_definition": "total_top_constraint_force_N",
+    "target_force_N": 20.0,
+    "force_description": "Independently reconstructed moving-grip force: printed internal RF plus full-mass boundary-row acceleration term; not a directly output native constraint reaction.",
+    "bracket_time_s": [
+      0.1368000000000001,
+      0.1377000000000001
+    ],
+    "bracket_force_N": [
+      19.991208505084398,
+      20.132422054119036
+    ],
+    "upper_weight": 0.062256737938409724,
+    "time_s": 0.13685603106414468,
+    "grip_displacement_mm": 56.13908038472977,
+    "note": "Not a saved static equilibrium or an independently solved exact-force dynamic state.",
+    "field_interpolation": "Interpolate nodal U between first force-crossing accepted states; then differentiate C3D6 interpolation and/or apply separately named LS/area recovery."
+  },
+  "metrics": {
+    "direct_gradient": {
+      "points": 28,
+      "rmse": 0.07646029676859886,
+      "mae": 0.06039045341919747,
+      "max_abs_error": 0.20391439492547936,
+      "bias": 0.013947830255272822
+    },
+    "explicit_style_LS_area_triangles": {
+      "points": 28,
+      "rmse": 0.06556632798950641,
+      "mae": 0.052678415973311916,
+      "max_abs_error": 0.15722033638478194,
+      "bias": 0.02414001117245968
+    }
+  },
+  "direct_path_J_range": {
+    "J_min": 0.8693667746820548,
+    "J_max": 1.1319045483281094
+  },
+  "force_definition": "total_top_constraint_force_N",
+  "force_description": "Independently reconstructed moving-grip force: printed internal RF plus full-mass boundary-row acceleration term. Native prescribed-motion mass condensation is separately audited; this is not a directly output solver reaction.",
+  "momentum_balance": {
+    "max_abs_global_momentum_balance_residual_N": 0.0011135642592274564,
+    "max_abs_top_boundary_inertia_N": 0.002443558672123284,
+    "max_abs_prescribed_acceleration_free_mass_coupling_N": 0.0011084622053209722,
+    "max_abs_solver_mass_condensation_corrected_balance_residual_N": 8.875382632327336e-06,
+    "velocity_and_acceleration_source": "double-precision output-only accepted-state replay",
+    "mass_integration": "Native CalculiX two-point wedge rule (one triangle centroid x two thickness points), for constitutive/stiffness and consistent mass alike. No diagonal lumping.",
+    "interpretation": "The full-mass reconstruction is independent of native printed RF. Native calcresidual uses active free accelerations with the condensed M_ff and omits M_fb*a_b; this separately quantified coupling contributes to full-mass global momentum imbalance. Remaining corrected imbalance includes finite Newton stopping and printed-force rounding."
+  },
+  "reference_volume_mm3": 6179.299199041452,
+  "mass_tonne": 6.797229118945597e-06,
+  "independent_internal_top_force_max_abs_delta_N": 4.98923809644225e-06,
+  "final_time_s": 0.18,
+  "final_grip_displacement_mm": 64.91444090773909,
+  "final_force_N": 23.823483947873555,
+  "sampled_J_range": [
+    0.9541351238310247,
+    1.0617517943438022
+  ],
+  "energy": {
+    "strain_energy_source": "Independent frozen energy W integration at native two material points.",
+    "kinetic_energy_source": "Native two-point consistent-mass integration of accepted velocity.",
+    "final_strain_energy_Nmm": 759.2430721209445,
+    "max_kinetic_energy_Nmm": 0.41265867563254544,
+    "final_external_work_Nmm": 759.2436842213377,
+    "max_abs_energy_balance_residual_Nmm": 0.010255688148561148,
+    "final_relative_energy_balance_residual": -7.647867765526939e-07,
+    "work_rule": "Trapezoidal independently reconstructed moving-grip force times displacement increment; fixed grip performs no work."
+  },
+  "sources": {
+    "frd_sha256": "7b7182a910632fb8d1e28a08c7fbad1909b38f04b3e5798ec62dc04aa12dc67f",
+    "dat_sha256": "57a5e1a53ad87b5374173aad632c70b32afb54c7626a61382210af87ce1ff157",
+    "mesh_sha256": "22d592061296aabe010f0fbb7a82a41ed6134dbe1a23ba1582703a40b9c71eb7",
+    "state_file_sha256": "6bda15583fa22b933e419e683875e8dd425649d0d3eca2243d7fb10af2513f60",
+    "script_sha256": "53510337395cecefd403615fcdc79a2f54b065ab4f24b11c70bb283bbb7ced98",
+    "dynamic_bookkeeping_script_sha256": "fa9fc5e878de5c1ecf06c072b33de35fa909c35a0d4036f1c09d9e936e8467d6"
+  },
+  "interpretation": "The same frozen 28-point experimental mask is used. The projected recovery changes field reporting, not the solved dynamics.",
+  "element_type": "C3D6",
+  "element_interpolation": "Six-node first-order isoparametric wedge; exact imported Radioss node coordinates and topology.",
+  "quadrature": "Native CalculiX two-point wedge rule (one triangle centroid x two thickness points), for constitutive/stiffness and consistent mass alike.",
+  "recovery_methods": {
+    "direct_gradient": "Exact C3D6 displacement gradient at each reference-path point; largest singular value of full 3D F. Surface gradients can vary within one linear wedge.",
+    "explicit_style_LS_area_triangles": "One centered all-six-node least-squares F per wedge, largest stretch, reference front-triangle area-weighted projection to original front nodes, then barycentric path sampling; identical operations and surface topology to the original Radioss recovery."
+  },
+  "fixed_excluded_s_mm": 23.934284,
+  "validation": {
+    "affine_stretch_max_abs_errors": {
+      "direct_gradient": 4.440892098500626e-16,
+      "explicit_style_LS_area_triangles": 4.440892098500626e-16
+    },
+    "affine_F_max_abs_error": 2.220446049250313e-16,
+    "inverse_map_max_residual_mm": 2.2887833992611187e-16,
+    "native2_volume_mm3": 1.4874999999999998,
+    "analytic_volume_mm3": 1.4875,
+    "exterior_point_not_extrapolated": true
+  }
+}

@@ -1,5 +1,12 @@
 # Figures 7 and S5. Neural and symbolic constitutive comparison
 
+> This directory documents the preceding R3 package. The final
+> neural-comparison run, with `K = 36.3943` MPa and logarithmic volumetric
+> energy, is in
+> [final_manuscript/neural_comparison](../../final_manuscript/neural_comparison);
+> the final specimen is in
+> [final_manuscript/specimen](../../final_manuscript/specimen).
+
 The current runs use the two-term PySR silicone law and the quadratic volumetric
 energy $K(J-1)^2/2$, with $K=33.209451430092209$ MPa. The two frozen neural
 models use that same volumetric term. The CalculiX 2.23 jobs share the

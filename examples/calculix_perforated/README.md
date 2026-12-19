@@ -1,5 +1,9 @@
 # Implicit deformation of a perforated silicone-rubber plate
 
+> This directory documents the preceding R3 package. The final two-term
+> specimen run, with `K = 36.3943` MPa and logarithmic volumetric energy, is
+> in [final_manuscript/specimen](../../final_manuscript/specimen).
+
 This example supports main-text Fig. 6 and Fig. S4. The two-term PySR
 energy was identified from homogeneous stress data and held fixed in the
 plate analysis. CalculiX 2.23 uses the [generated material](../../src/calculix)

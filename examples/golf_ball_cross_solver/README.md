@@ -9,47 +9,47 @@ tetrahedra, respectively. The geometry is based on the dimensions and loading
 reported by Liu, Quinn, and Bergstrom at the 2012 International LS-DYNA Users
 Conference.
 
-The current OpenRadioss runs use the quadratic volumetric energy
-\(U=\kappa(J-1)^2/2\), selected by `IFORM=1` in both `USER01` layer cards.
-The isochoric energy, layer scaling, contact inputs and shared geometry come
-from the original SR runs. The LS-DYNA reference histories are reused from the
-existing archive. This setup compares the two discrete solver configurations.
+The final manuscript uses the logarithmic volumetric energy
+\(U=\kappa(J-1-\ln J)\), selected by `IFORM=2` in both `USER01` layer cards.
+The primary results and figures are this Miehe comparison. The earlier
+quadratic runs and panels remain under `results/quadratic` and
+`figures/quadratic`. The isochoric energy, layer scaling, contact inputs and
+shared geometry come from the original SR runs. The LS-DYNA reference
+histories are reused from the existing archive.
 
 ## Reproduce the table and figures
 
 Run from the repository root with Python 3.10 or later, NumPy and Matplotlib.
 
 ~~~
-python examples/golf_ball_cross_solver/compare.py --output /tmp/golf-table.csv
-python examples/golf_ball_cross_solver/plot_histories.py /tmp/golf-plots
-python examples/golf_ball_cross_solver/render_sequences.py /tmp/golf-plots
+python examples/golf_ball_cross_solver/compare.py --volumetric miehe --output /tmp/golf-table.csv
+python examples/golf_ball_cross_solver/plot_histories.py --volumetric miehe /tmp/golf-plots
+python examples/golf_ball_cross_solver/render_sequences.py --volumetric miehe /tmp/golf-plots
 ~~~
 
-The default comparison checks the archived LS-DYNA deck hashes and the exact
-reconstructed OpenRadioss inputs. It decompresses the archived quadratic
-history, verifies its SHA-256 digest, recovers the unfiltered force, centroid
-velocity and internal energy, and compares all six computed quantities on
-each mesh with their archived values. The [quadratic results](results/quadratic)
-include the OpenRadioss histories, diameters at all 41 saved field times,
-selected coordinates and von Mises stresses, and run provenance. The selected
-plots use the connectivity of the shared mesh. The
-[quadratic manuscript panels](figures/quadratic) show Figure 5 and Figures S2–S3.
+The comparison checks the archived LS-DYNA deck hashes and the exact
+reconstructed OpenRadioss inputs. It decompresses the archived history,
+verifies its SHA-256 digest, recovers the unfiltered force, centroid velocity
+and internal energy, and compares all six computed quantities on each mesh
+with their archived values. The primary [results](results) and
+[manuscript panels](figures) are the logarithmic Miehe comparison. The
+[quadratic results](results/quadratic) and
+[quadratic panels](figures/quadratic) are retained for the R3 package.
 
-[Coarse](results/quadratic/coarse/comparison.csv) and
-[fine](results/quadratic/fine/comparison.csv) tables report signed differences
-as $100(\mathrm{SR}/\mathrm{AB}-1)$. The peak-force differences are +3.20% and
-+0.41%, respectively. Positive normal force is along the
+The [coarse and fine](results/comparison.csv) tables report signed differences
+as $100(\mathrm{SR}/\mathrm{AB}-1)$. The peak-force differences are +2.62% and
+-0.37%, respectively. Positive normal force is along the
 plate normal. The force is taken from LS-DYNA's contact resultant or
 calculated as the derivative of OpenRadioss's contact impulse. Contact
 duration uses the first and last samples above 0.1% of the peak force, with
 a floor of 0.01 N. The archived runs used different thread counts, so their
-wall times document the individual configurations. The current OpenRadioss
+wall times document the individual configurations. The R3 OpenRadioss
 timings are under `runtime` in each quadratic run record.
 
-Supply `--volumetric miehe` to any of the three commands to produce the
-earlier `IFORM=2` results. The earlier OpenRadioss series and published
-comparison remain under [results](results), together with the shared
-LS-DYNA reference series. The older panels are directly under [figures](figures).
+Supply `--volumetric quadratic` to any of the three commands to reproduce the
+R3 quadratic results. The final OpenRadioss series and published comparison
+remain under [results](results), together with the shared LS-DYNA reference
+series. The final panels are directly under [figures](figures).
 
 The LS-DYNA ASCII history can be re-extracted without either solver.
 Use the same command with the coarse directory for its history.

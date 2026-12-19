@@ -1,0 +1,50 @@
+{
+  "materials": [
+    {
+      "id": 1,
+      "label": "cover",
+      "kind": "shear",
+      "K": 483.333333,
+      "G": 48.7831405
+    },
+    {
+      "id": 2,
+      "label": "cover",
+      "kind": "compress",
+      "K": 483.333333,
+      "G": 48.7831405
+    },
+    {
+      "id": 3,
+      "label": "cover",
+      "kind": "expand",
+      "K": 483.333333,
+      "G": 48.7831405
+    },
+    {
+      "id": 4,
+      "label": "core",
+      "kind": "shear",
+      "K": 1436.11561,
+      "G": 14.0585077
+    },
+    {
+      "id": 5,
+      "label": "core",
+      "kind": "compress",
+      "K": 1436.11561,
+      "G": 14.0585077
+    },
+    {
+      "id": 6,
+      "label": "core",
+      "kind": "expand",
+      "K": 1436.11561,
+      "G": 14.0585077
+    }
+  ],
+  "gamma": 0.001,
+  "density": 1.13388e-09,
+  "N": 25.0,
+  "units": "mm-s-tonne (stress MPa)"
+}

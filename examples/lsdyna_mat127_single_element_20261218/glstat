@@ -1,0 +1,1124 @@
+ MAT127 single-element shear and volumetric checks                       
+                    ls-dyna R11.2-66-g4cdf4c9c50        date 10/15/2020
+
+
+ dt of cycle       1 is controlled by solid              6 of part         6
+
+ time...........................   0.00000E+00
+ time step......................   7.50588E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   2.00000E-20
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   0.00000E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   2.00000E-20
+ total energy / initial energy..   1.00000E+00
+ energy ratio w/o eroded energy.   1.00000E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..             0
+
+
+ dt of cycle     135 is controlled by solid              6 of part         6
+
+ time...........................   9.95036E-05
+ time step......................   7.35066E-07
+ kinetic energy.................   1.36068E-04
+ internal energy................   6.84654E+00
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   6.74491E+00
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   6.84668E+00
+ total energy / initial energy..   1.01509E+00
+ energy ratio w/o eroded energy.   1.01509E+00
+ global x velocity..............   3.33333E-01
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          8685
+
+
+ dt of cycle     273 is controlled by solid              6 of part         6
+
+ time...........................   1.99907E-04
+ time step......................   7.20006E-07
+ kinetic energy.................   1.36068E-04
+ internal energy................   2.76311E+01
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   2.74285E+01
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   2.76313E+01
+ total energy / initial energy..   1.00739E+00
+ energy ratio w/o eroded energy.   1.00739E+00
+ global x velocity..............   3.33333E-01
+ global y velocity..............   9.72684E-16
+ global z velocity..............   9.72684E-16
+ time per zone cycle.(nanosec)..          5282
+
+
+ dt of cycle     413 is controlled by solid              6 of part         6
+
+ time...........................   2.99665E-04
+ time step......................   7.05042E-07
+ kinetic energy.................   1.36068E-04
+ internal energy................   6.21027E+01
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   6.18018E+01
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   6.21028E+01
+ total energy / initial energy..   1.00487E+00
+ energy ratio w/o eroded energy.   1.00487E+00
+ global x velocity..............   3.33333E-01
+ global y velocity..............   9.72684E-16
+ global z velocity..............   9.72684E-16
+ time per zone cycle.(nanosec)..          5037
+
+
+ dt of cycle     556 is controlled by solid              6 of part         6
+
+ time...........................   3.99419E-04
+ time step......................   6.90079E-07
+ kinetic energy.................   1.36068E-04
+ internal energy................   1.10377E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.09980E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.10377E+02
+ total energy / initial energy..   1.00361E+00
+ energy ratio w/o eroded energy.   1.00361E+00
+ global x velocity..............   3.33333E-01
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5052
+
+
+ dt of cycle     703 is controlled by solid              6 of part         6
+
+ time...........................   4.99758E-04
+ time step......................   6.75029E-07
+ kinetic energy.................   6.27299E-05
+ internal energy................   1.72898E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.72406E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.72898E+02
+ total energy / initial energy..   1.00285E+00
+ energy ratio w/o eroded energy.   1.00285E+00
+ global x velocity..............   2.26328E-01
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5048
+
+
+ dt of cycle     851 is controlled by solid              6 of part         6
+
+ time...........................   5.99736E-04
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5079
+
+
+ dt of cycle     999 is controlled by solid              6 of part         6
+
+ time...........................   6.99714E-04
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5081
+
+
+ dt of cycle    1147 is controlled by solid              6 of part         6
+
+ time...........................   7.99693E-04
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5090
+
+
+ dt of cycle    1295 is controlled by solid              6 of part         6
+
+ time...........................   8.99671E-04
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5407
+
+
+ dt of cycle    1443 is controlled by solid              6 of part         6
+
+ time...........................   9.99650E-04
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          4982
+
+
+ dt of cycle    1591 is controlled by solid              6 of part         6
+
+ time...........................   1.09963E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5360
+
+
+ dt of cycle    1739 is controlled by solid              6 of part         6
+
+ time...........................   1.19961E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5017
+
+
+ dt of cycle    1887 is controlled by solid              6 of part         6
+
+ time...........................   1.29958E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5773
+
+
+ dt of cycle    2035 is controlled by solid              6 of part         6
+
+ time...........................   1.39956E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5010
+
+
+ dt of cycle    2183 is controlled by solid              6 of part         6
+
+ time...........................   1.49954E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          4985
+
+
+ dt of cycle    2331 is controlled by solid              6 of part         6
+
+ time...........................   1.59952E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5050
+
+
+ dt of cycle    2479 is controlled by solid              6 of part         6
+
+ time...........................   1.69950E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          4995
+
+
+ dt of cycle    2627 is controlled by solid              6 of part         6
+
+ time...........................   1.79948E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5021
+
+
+ dt of cycle    2775 is controlled by solid              6 of part         6
+
+ time...........................   1.89945E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5100
+
+
+ dt of cycle    2923 is controlled by solid              6 of part         6
+
+ time...........................   1.99943E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5152
+
+
+ dt of cycle    3071 is controlled by solid              6 of part         6
+
+ time...........................   2.09941E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5017
+
+
+ dt of cycle    3219 is controlled by solid              6 of part         6
+
+ time...........................   2.19939E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5041
+
+
+ dt of cycle    3367 is controlled by solid              6 of part         6
+
+ time...........................   2.29937E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5001
+
+
+ dt of cycle    3515 is controlled by solid              6 of part         6
+
+ time...........................   2.39935E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          4966
+
+
+ dt of cycle    3663 is controlled by solid              6 of part         6
+
+ time...........................   2.49933E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5314
+
+
+ dt of cycle    3812 is controlled by solid              6 of part         6
+
+ time...........................   2.59998E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5063
+
+
+ dt of cycle    3960 is controlled by solid              6 of part         6
+
+ time...........................   2.69996E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5093
+
+
+ dt of cycle    4108 is controlled by solid              6 of part         6
+
+ time...........................   2.79994E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5035
+
+
+ dt of cycle    4256 is controlled by solid              6 of part         6
+
+ time...........................   2.89991E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5102
+
+
+ dt of cycle    4404 is controlled by solid              6 of part         6
+
+ time...........................   2.99989E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5082
+
+
+ dt of cycle    4552 is controlled by solid              6 of part         6
+
+ time...........................   3.09987E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5117
+
+
+ dt of cycle    4700 is controlled by solid              6 of part         6
+
+ time...........................   3.19985E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5046
+
+
+ dt of cycle    4848 is controlled by solid              6 of part         6
+
+ time...........................   3.29983E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5087
+
+
+ dt of cycle    4996 is controlled by solid              6 of part         6
+
+ time...........................   3.39981E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5078
+
+
+ dt of cycle    5144 is controlled by solid              6 of part         6
+
+ time...........................   3.49978E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          7756
+
+
+ dt of cycle    5292 is controlled by solid              6 of part         6
+
+ time...........................   3.59976E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5097
+
+
+ dt of cycle    5440 is controlled by solid              6 of part         6
+
+ time...........................   3.69974E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5073
+
+
+ dt of cycle    5588 is controlled by solid              6 of part         6
+
+ time...........................   3.79972E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5103
+
+
+ dt of cycle    5736 is controlled by solid              6 of part         6
+
+ time...........................   3.89970E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5067
+
+
+ dt of cycle    5884 is controlled by solid              6 of part         6
+
+ time...........................   3.99968E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5056
+
+
+ dt of cycle    6032 is controlled by solid              6 of part         6
+
+ time...........................   4.09965E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5073
+
+
+ dt of cycle    6180 is controlled by solid              6 of part         6
+
+ time...........................   4.19963E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5044
+
+
+ dt of cycle    6328 is controlled by solid              6 of part         6
+
+ time...........................   4.29961E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5003
+
+
+ dt of cycle    6476 is controlled by solid              6 of part         6
+
+ time...........................   4.39959E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5096
+
+
+ dt of cycle    6624 is controlled by solid              6 of part         6
+
+ time...........................   4.49957E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5053
+
+
+ dt of cycle    6772 is controlled by solid              6 of part         6
+
+ time...........................   4.59955E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5451
+
+
+ dt of cycle    6920 is controlled by solid              6 of part         6
+
+ time...........................   4.69952E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5076
+
+
+ dt of cycle    7068 is controlled by solid              6 of part         6
+
+ time...........................   4.79950E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5085
+
+
+ dt of cycle    7216 is controlled by solid              6 of part         6
+
+ time...........................   4.89948E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   0.00000E+00
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.73066E+02
+ total energy / initial energy..   1.00014E+00
+ energy ratio w/o eroded energy.   1.00014E+00
+ global x velocity..............   0.00000E+00
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5067
+
+
+ dt of cycle    7364 is controlled by solid              6 of part         6
+
+ time...........................   4.99946E-03
+ time step......................   6.75530E-07
+ kinetic energy.................   1.86358E+01
+ internal energy................   1.73066E+02
+ spring and damper energy.......   1.00000E-20
+ system damping energy..........   0.00000E+00
+ sliding interface energy.......   0.00000E+00
+ external work..................   1.73041E+02
+ eroded kinetic energy..........   0.00000E+00
+ eroded internal energy.........   0.00000E+00
+ eroded hourglass energy........   0.00000E+00
+ total energy...................   1.91701E+02
+ total energy / initial energy..   1.10784E+00
+ energy ratio w/o eroded energy.   1.10784E+00
+ global x velocity..............  -1.23360E+02
+ global y velocity..............   0.00000E+00
+ global z velocity..............   0.00000E+00
+ time per zone cycle.(nanosec)..          5112

@@ -1,0 +1,11 @@
+{
+  "saved_width_in": 1.7713551101458334,
+  "saved_height_in": 2.7750000000000004,
+  "in_per_mm": 0.019266872738785135,
+  "specimen_bottom_from_pdf_bottom_in": 0.03700980392156869,
+  "deformed_height_mm": 140.1877942920991,
+  "deformed_top_mm": 57.68779429209913,
+  "deformed_bottom_mm": -82.5,
+  "display_gauge_height_cm": 5.2,
+  "source": "simulation/meunier_pysr_primary/coarse/selected_state.npz"
+}

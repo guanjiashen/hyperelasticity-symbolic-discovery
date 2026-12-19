@@ -1,0 +1,208 @@
+{
+  "coarse": {
+    "selection": {
+      "type": "time-domain kinematic interpolation between accepted dynamic states",
+      "force_definition": "total_top_constraint_force_N",
+      "target_force_N": 20.0,
+      "force_description": "Independently reconstructed moving-grip force: printed internal RF plus full-mass boundary-row acceleration term; not a directly output native constraint reaction.",
+      "bracket_time_s": [
+        0.1404000000000001,
+        0.1413000000000001
+      ],
+      "bracket_force_N": [
+        19.918060449924358,
+        20.036895374665445
+      ],
+      "upper_weight": 0.6895241466611685,
+      "time_s": 0.14102057173199514,
+      "grip_displacement_mm": 57.68779429209912,
+      "note": "Not a saved static equilibrium or an independently solved exact-force dynamic state.",
+      "field_interpolation": "Interpolate nodal U between first force-crossing accepted states; then differentiate C3D6 interpolation and/or apply separately named LS/area recovery."
+    },
+    "metrics": {
+      "direct_gradient": {
+        "points": 28,
+        "rmse": 0.08845983703257963,
+        "mae": 0.06520228166777062,
+        "max_abs_error": 0.21056003602782036,
+        "bias": 0.04216472934767784
+      },
+      "explicit_style_LS_area_triangles": {
+        "points": 28,
+        "rmse": 0.07592492405394853,
+        "mae": 0.058701507913116055,
+        "max_abs_error": 0.16813243537287614,
+        "bias": 0.0507971202834385
+      }
+    },
+    "kinetic_Nmm": 0.16475882853635374,
+    "strain_Nmm": 578.6846904783131,
+    "kinetic_percent_of_strain": 0.028471260990190005,
+    "J": [
+      0.9529373042038536,
+      1.0613132911539547
+    ],
+    "source_sha256": {
+      "job.inp": "683485e6841c41c1a290c595b61927449950e0cc8876d0d52a91c8b0ab310935",
+      "mesh.inp": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+      "job.sta": "5cb793fa8f3a5b1f6108c9a15d882400d3f209653e0e39bef5e79fd31aa1bcb8",
+      "accepted_states.bin": "c37c4088099e492831210e94eb7f9f887de35de26c1c6e77b6a1291de3ec7418"
+    }
+  },
+  "fine": {
+    "selection": {
+      "type": "time-domain kinematic interpolation between accepted dynamic states",
+      "force_definition": "total_top_constraint_force_N",
+      "target_force_N": 20.0,
+      "force_description": "Independently reconstructed moving-grip force: printed internal RF plus full-mass boundary-row acceleration term; not a directly output native constraint reaction.",
+      "bracket_time_s": [
+        0.1458000000000001,
+        0.1467000000000001
+      ],
+      "bracket_force_N": [
+        19.924427808983303,
+        20.041747227702587
+      ],
+      "upper_weight": 0.6441575643800502,
+      "time_s": 0.14637974180794217,
+      "grip_displacement_mm": 59.48466570261483,
+      "note": "Not a saved static equilibrium or an independently solved exact-force dynamic state.",
+      "field_interpolation": "Interpolate nodal U between first force-crossing accepted states; then differentiate C3D6 interpolation and/or apply separately named LS/area recovery."
+    },
+    "metrics": {
+      "direct_gradient": {
+        "points": 28,
+        "rmse": 0.09952006406162477,
+        "mae": 0.0766791529931967,
+        "max_abs_error": 0.3023039549305402,
+        "bias": 0.062440303551747345
+      },
+      "explicit_style_LS_area_triangles": {
+        "points": 28,
+        "rmse": 0.0854478067119973,
+        "mae": 0.07158904672370117,
+        "max_abs_error": 0.16100303401413885,
+        "bias": 0.06673675197161841
+      }
+    },
+    "kinetic_Nmm": 0.12383032892698043,
+    "strain_Nmm": 594.2259583170644,
+    "kinetic_percent_of_strain": 0.020838929567749985,
+    "J": [
+      0.9584495033457602,
+      1.0617447228550787
+    ],
+    "source_sha256": {
+      "job.inp": "683485e6841c41c1a290c595b61927449950e0cc8876d0d52a91c8b0ab310935",
+      "mesh.inp": "48f484cdb52a8d97503a3c5adadfc6e1a182b2508358ec301b1f778b2e06f9dd",
+      "job.sta": "5cb793fa8f3a5b1f6108c9a15d882400d3f209653e0e39bef5e79fd31aa1bcb8",
+      "accepted_states.bin": "f41042e2e8c4f1ced802b320cbfe3222a29da67e54d132a3b03ff59f246fcd97"
+    }
+  },
+  "half_step": {
+    "selection": {
+      "type": "time-domain kinematic interpolation between accepted dynamic states",
+      "force_definition": "total_top_constraint_force_N",
+      "target_force_N": 20.0,
+      "force_description": "Independently reconstructed moving-grip force: printed internal RF plus full-mass boundary-row acceleration term; not a directly output native constraint reaction.",
+      "bracket_time_s": [
+        0.14084999999999898,
+        0.14129999999999895
+      ],
+      "bracket_force_N": [
+        19.972356175185066,
+        20.03663853697537
+      ],
+      "upper_weight": 0.43003747910057816,
+      "time_s": 0.14104351686559424,
+      "grip_displacement_mm": 57.696435340194526,
+      "note": "Not a saved static equilibrium or an independently solved exact-force dynamic state.",
+      "field_interpolation": "Interpolate nodal U between first force-crossing accepted states; then differentiate C3D6 interpolation and/or apply separately named LS/area recovery."
+    },
+    "metrics": {
+      "direct_gradient": {
+        "points": 28,
+        "rmse": 0.08844732976449159,
+        "mae": 0.0652056202860153,
+        "max_abs_error": 0.21047791731449128,
+        "bias": 0.0421200487337746
+      },
+      "explicit_style_LS_area_triangles": {
+        "points": 28,
+        "rmse": 0.07588799307353383,
+        "mae": 0.058692641970384304,
+        "max_abs_error": 0.16806328621340327,
+        "bias": 0.050754355804389764
+      }
+    },
+    "kinetic_Nmm": 0.1619154507120662,
+    "strain_Nmm": 578.854680468432,
+    "kinetic_percent_of_strain": 0.027971692408367128,
+    "J": [
+      0.9529363472154845,
+      1.0613154470552202
+    ],
+    "source_sha256": {
+      "job.inp": "82a4be45d07741573cda80e3e76c0c6a9347234bdde001b7d2bbc4cd996a84b5",
+      "mesh.inp": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+      "job.sta": "3690b42bc7ec71b19cacffe6c1112270b3f7978a6e5f86ff9231fcf8711a21fc",
+      "accepted_states.bin": "e3e821a5237db9596c1f2ee8ae91138d17043653e5a64f829b7f5cf12714910a"
+    }
+  },
+  "slower": {
+    "selection": {
+      "type": "time-domain kinematic interpolation between accepted dynamic states",
+      "force_definition": "total_top_constraint_force_N",
+      "target_force_N": 20.0,
+      "force_description": "Independently reconstructed moving-grip force: printed internal RF plus full-mass boundary-row acceleration term; not a directly output native constraint reaction.",
+      "bracket_time_s": [
+        0.2808000000000002,
+        0.2826000000000002
+      ],
+      "bracket_force_N": [
+        19.929909882295618,
+        20.05544209964107
+      ],
+      "upper_weight": 0.5583436601896473,
+      "time_s": 0.28180501858834156,
+      "grip_displacement_mm": 57.64559601212653,
+      "note": "Not a saved static equilibrium or an independently solved exact-force dynamic state.",
+      "field_interpolation": "Interpolate nodal U between first force-crossing accepted states; then differentiate C3D6 interpolation and/or apply separately named LS/area recovery."
+    },
+    "metrics": {
+      "direct_gradient": {
+        "points": 28,
+        "rmse": 0.08819388712318886,
+        "mae": 0.06499685265762598,
+        "max_abs_error": 0.21007853654676412,
+        "bias": 0.041754798572695644
+      },
+      "explicit_style_LS_area_triangles": {
+        "points": 28,
+        "rmse": 0.07558878764872333,
+        "mae": 0.058377030456114934,
+        "max_abs_error": 0.16766346847849234,
+        "bias": 0.0503777731697727
+      }
+    },
+    "kinetic_Nmm": 0.04099043126333349,
+    "strain_Nmm": 577.8408113866712,
+    "kinetic_percent_of_strain": 0.007093723817285744,
+    "J": [
+      0.9529232096560936,
+      1.0613394100451343
+    ],
+    "source_sha256": {
+      "job.inp": "4e6f189ad0e88c7d325b198386cbe3aa8f5a293a85c54b8052529b47138ccdfa",
+      "mesh.inp": "eed0bf55724928440a6fa91c21ea363b630652530e4b07f94b706ffa80ef6e7c",
+      "job.sta": "ad1cc8552d1e6555779f2895f900fe1c3cd5041358ba4e0ace9486d8f26bc9fb",
+      "accepted_states.bin": "f45e5d2550895c3d8c83f4a8a68540e2c236a845e4c63ed9bde334e52f2eb6a1"
+    }
+  },
+  "time_step": {
+    "normalized_force_RMS_percent_of_half_step_force_RMS": 0.032991599563487635,
+    "common_recovered_path_samples": 458,
+    "20N_recovered_path_RMS": 6.46974631811217e-05
+  },
+  "solver_sha256": "21a9949ab13f1a4695e8c0b9309a701ea048ea4ed0875c54dd8228e1496468a1"
+}

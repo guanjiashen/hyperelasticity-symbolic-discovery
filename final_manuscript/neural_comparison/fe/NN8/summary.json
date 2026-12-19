@@ -1,0 +1,69 @@
+{
+  "tag": "NN8",
+  "model": "NN8",
+  "energy_case": "laurent",
+  "elements": 2962,
+  "nodes": 2589,
+  "state_selection": null,
+  "metrics": null,
+  "direct_path_J_range": null,
+  "force_definition": "total_top_constraint_force_N",
+  "force_description": "Independently reconstructed moving-grip force: printed internal RF plus full-mass boundary-row acceleration term. Native prescribed-motion mass condensation is separately audited; this is not a directly output solver reaction.",
+  "momentum_balance": {
+    "max_abs_global_momentum_balance_residual_N": 0.0011101183800214312,
+    "max_abs_top_boundary_inertia_N": 0.002443984649009027,
+    "max_abs_prescribed_acceleration_free_mass_coupling_N": 0.0011084622053209722,
+    "max_abs_solver_mass_condensation_corrected_balance_residual_N": 6.869270110632486e-06,
+    "velocity_and_acceleration_source": "double-precision output-only accepted-state replay",
+    "mass_integration": "Native CalculiX two-point wedge rule (one triangle centroid x two thickness points), for constitutive/stiffness and consistent mass alike. No diagonal lumping.",
+    "interpretation": "The full-mass reconstruction is independent of native printed RF. Native calcresidual uses active free accelerations with the condensed M_ff and omits M_fb*a_b; this separately quantified coupling contributes to full-mass global momentum imbalance. Remaining corrected imbalance includes finite Newton stopping and printed-force rounding."
+  },
+  "reference_volume_mm3": 6179.299199041452,
+  "mass_tonne": 6.797229118945597e-06,
+  "independent_internal_top_force_max_abs_delta_N": 4.537331140141987e-06,
+  "final_time_s": 0.11340000000000007,
+  "final_grip_displacement_mm": 45.34708829103293,
+  "final_force_N": 15.80609233498215,
+  "sampled_J_range": [
+    0.9682230066998672,
+    1.039033177085549
+  ],
+  "energy": {
+    "strain_energy_source": "Independent frozen energy W integration at native two material points.",
+    "kinetic_energy_source": "Native two-point consistent-mass integration of accepted velocity.",
+    "final_strain_energy_Nmm": 375.25728685360406,
+    "max_kinetic_energy_Nmm": 0.41321725785838004,
+    "final_external_work_Nmm": 375.5975657465909,
+    "max_abs_energy_balance_residual_Nmm": 0.010356883791502014,
+    "final_relative_energy_balance_residual": 2.206896476709465e-05,
+    "work_rule": "Trapezoidal independently reconstructed moving-grip force times displacement increment; fixed grip performs no work."
+  },
+  "sources": {
+    "frd_sha256": "ce80e25b9f679035cc0c5afeb031bb3e1930d6c593c925daa58eea9a07e5a0fe",
+    "dat_sha256": "2101f8aeee9c2b067ee10e3c25b2225c8e03794fd29dc7a0f6a7ffb4752e94b0",
+    "mesh_sha256": "22d592061296aabe010f0fbb7a82a41ed6134dbe1a23ba1582703a40b9c71eb7",
+    "state_file_sha256": "4e93843e0a51db2b85251d68c156087c47e5943ae63c716f015a1e64db57e0f0",
+    "script_sha256": "53510337395cecefd403615fcdc79a2f54b065ab4f24b11c70bb283bbb7ced98",
+    "dynamic_bookkeeping_script_sha256": "fa9fc5e878de5c1ecf06c072b33de35fa909c35a0d4036f1c09d9e936e8467d6"
+  },
+  "interpretation": "The same frozen 28-point experimental mask is used. The projected recovery changes field reporting, not the solved dynamics.",
+  "element_type": "C3D6",
+  "element_interpolation": "Six-node first-order isoparametric wedge; exact imported Radioss node coordinates and topology.",
+  "quadrature": "Native CalculiX two-point wedge rule (one triangle centroid x two thickness points), for constitutive/stiffness and consistent mass alike.",
+  "recovery_methods": {
+    "direct_gradient": "Exact C3D6 displacement gradient at each reference-path point; largest singular value of full 3D F. Surface gradients can vary within one linear wedge.",
+    "explicit_style_LS_area_triangles": "One centered all-six-node least-squares F per wedge, largest stretch, reference front-triangle area-weighted projection to original front nodes, then barycentric path sampling; identical operations and surface topology to the original Radioss recovery."
+  },
+  "fixed_excluded_s_mm": 23.934284,
+  "validation": {
+    "affine_stretch_max_abs_errors": {
+      "direct_gradient": 4.440892098500626e-16,
+      "explicit_style_LS_area_triangles": 4.440892098500626e-16
+    },
+    "affine_F_max_abs_error": 2.220446049250313e-16,
+    "inverse_map_max_residual_mm": 2.2887833992611187e-16,
+    "native2_volume_mm3": 1.4874999999999998,
+    "analytic_volume_mm3": 1.4875,
+    "exterior_point_not_extrapolated": true
+  }
+}

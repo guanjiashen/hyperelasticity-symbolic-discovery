@@ -1,0 +1,656 @@
+[
+  {
+    "id": 1,
+    "name": "SR",
+    "kind": "frozen",
+    "hidden_depth": 0,
+    "width": 0,
+    "parameters": 2
+  },
+  {
+    "id": 2,
+    "name": "NN8",
+    "kind": "frozen",
+    "hidden_depth": 1,
+    "width": 8,
+    "parameters": 33,
+    "original_source": "examples/neural_timing/NN8.json",
+    "weights_file": "timing_evaluation/models/NN8.json",
+    "weights_sha256": "845169745af6191ab9c409b754ed96ead0d8971b4a9946d79e310c4ca812620f",
+    "activation_audit_256_common_states": {
+      "linear": 42,
+      "nonlinear": 2006,
+      "preactivation_min": -5.119832339101659,
+      "preactivation_max": 21.50204136764815
+    }
+  },
+  {
+    "id": 3,
+    "name": "NN4x2",
+    "kind": "frozen",
+    "hidden_depth": 2,
+    "width": 4,
+    "parameters": 37,
+    "original_source": "examples/neural_timing/NN4x2.json",
+    "weights_file": "timing_evaluation/models/NN4x2.json",
+    "weights_sha256": "2cd03f2f2832c1f7bd90403d50a686cb174ffcaf3ac38f06bc7da0450e1b946f",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 2048,
+      "preactivation_min": -6.710759927944306,
+      "preactivation_max": 12.375216134650172
+    }
+  },
+  {
+    "id": 4,
+    "name": "NN_L1_W4_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 4,
+    "seed": 1729,
+    "parameters": 17,
+    "weights_file": "timing_evaluation/models/NN_L1_W4_S1729.json",
+    "weights_sha256": "ef6a6e6981e9005eb0261039e0ae29e14c29777dcb1a6074ba399f44382dcccc",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 1024,
+      "preactivation_min": -0.9386738582185874,
+      "preactivation_max": 2.4685747598981855
+    }
+  },
+  {
+    "id": 5,
+    "name": "NN_L1_W4_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 4,
+    "seed": 2718,
+    "parameters": 17,
+    "weights_file": "timing_evaluation/models/NN_L1_W4_S2718.json",
+    "weights_sha256": "cba701efb50c6d98886e8c314483bf197ab675d8e466aca049db18648a37fc2c",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 1024,
+      "preactivation_min": -3.930654248444324,
+      "preactivation_max": 5.265649479561782
+    }
+  },
+  {
+    "id": 6,
+    "name": "NN_L1_W4_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 4,
+    "seed": 3141,
+    "parameters": 17,
+    "weights_file": "timing_evaluation/models/NN_L1_W4_S3141.json",
+    "weights_sha256": "990582ccfb75fe31a55b605108650706c9bb11e9a0413738073e61a259de2c83",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 1024,
+      "preactivation_min": -5.599985995368178,
+      "preactivation_max": 4.789377456253766
+    }
+  },
+  {
+    "id": 7,
+    "name": "NN_L1_W8_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 8,
+    "seed": 1729,
+    "parameters": 33,
+    "weights_file": "timing_evaluation/models/NN_L1_W8_S1729.json",
+    "weights_sha256": "b50a8d96f97d6b672b849bbb90e26c81c341105a68c1c7ad76243c6b9623dba1",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 2048,
+      "preactivation_min": -4.634275255228548,
+      "preactivation_max": 6.55168641875037
+    }
+  },
+  {
+    "id": 8,
+    "name": "NN_L1_W8_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 8,
+    "seed": 2718,
+    "parameters": 33,
+    "weights_file": "timing_evaluation/models/NN_L1_W8_S2718.json",
+    "weights_sha256": "73b517fc1f254707b67c3e00cba6f2c961daf226798c2e6044e978530cb7c57d",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 2048,
+      "preactivation_min": -2.781145355054462,
+      "preactivation_max": 3.3068520408533932
+    }
+  },
+  {
+    "id": 9,
+    "name": "NN_L1_W8_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 8,
+    "seed": 3141,
+    "parameters": 33,
+    "weights_file": "timing_evaluation/models/NN_L1_W8_S3141.json",
+    "weights_sha256": "3120035d8273b5154db54793c37de1a1200fb852d6024d259f13caf41d981a19",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 2048,
+      "preactivation_min": -2.5342950569848592,
+      "preactivation_max": 5.987024899555549
+    }
+  },
+  {
+    "id": 10,
+    "name": "NN_L1_W16_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 16,
+    "seed": 1729,
+    "parameters": 65,
+    "weights_file": "timing_evaluation/models/NN_L1_W16_S1729.json",
+    "weights_sha256": "f1542cbd0d1140beb6be16f0448c9f954c66fea5c005192282ece02d7551907a",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 4096,
+      "preactivation_min": -3.346013566083513,
+      "preactivation_max": 4.126328808220164
+    }
+  },
+  {
+    "id": 11,
+    "name": "NN_L1_W16_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 16,
+    "seed": 2718,
+    "parameters": 65,
+    "weights_file": "timing_evaluation/models/NN_L1_W16_S2718.json",
+    "weights_sha256": "3d64dfcc54a77426a54416fab8fc8eaa549c2441e92b9ea2235ee93c0a113896",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 4096,
+      "preactivation_min": -3.646131917417668,
+      "preactivation_max": 3.303776708062609
+    }
+  },
+  {
+    "id": 12,
+    "name": "NN_L1_W16_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 16,
+    "seed": 3141,
+    "parameters": 65,
+    "weights_file": "timing_evaluation/models/NN_L1_W16_S3141.json",
+    "weights_sha256": "e5d4fe10813c84a699dc9aa6ee964888a081c8e859f71e692b075fcc7eace98a",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 4096,
+      "preactivation_min": -2.1404534911565367,
+      "preactivation_max": 3.685451005910913
+    }
+  },
+  {
+    "id": 13,
+    "name": "NN_L1_W32_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 32,
+    "seed": 1729,
+    "parameters": 129,
+    "weights_file": "timing_evaluation/models/NN_L1_W32_S1729.json",
+    "weights_sha256": "d0ea0231a5c5f56472033bb2b3d44b853894ebde0a3d9926a39ac622e6f8d4fb",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 8192,
+      "preactivation_min": -3.298016369866216,
+      "preactivation_max": 3.2761764311669794
+    }
+  },
+  {
+    "id": 14,
+    "name": "NN_L1_W32_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 32,
+    "seed": 2718,
+    "parameters": 129,
+    "weights_file": "timing_evaluation/models/NN_L1_W32_S2718.json",
+    "weights_sha256": "11a0415213eee884f8073cfed75a1e8129767a3c01e8404659a33d7827a7f0ea",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 8192,
+      "preactivation_min": -2.568934248718597,
+      "preactivation_max": 2.4795350749297533
+    }
+  },
+  {
+    "id": 15,
+    "name": "NN_L1_W32_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 1,
+    "width": 32,
+    "seed": 3141,
+    "parameters": 129,
+    "weights_file": "timing_evaluation/models/NN_L1_W32_S3141.json",
+    "weights_sha256": "a520cbb797ff66afefa014f4c57eb873fbc7335d805731ee53b4a241e2a02954",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 8192,
+      "preactivation_min": -2.670406124461106,
+      "preactivation_max": 3.5821085418305265
+    }
+  },
+  {
+    "id": 16,
+    "name": "NN_L2_W4_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 4,
+    "seed": 1729,
+    "parameters": 37,
+    "weights_file": "timing_evaluation/models/NN_L2_W4_S1729.json",
+    "weights_sha256": "0485e539a9017ef36eb46b7710864a6e5113a529620cd596f2b967a9b8a0a98a",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 2048,
+      "preactivation_min": -5.069072658247037,
+      "preactivation_max": 5.757044033908319
+    }
+  },
+  {
+    "id": 17,
+    "name": "NN_L2_W4_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 4,
+    "seed": 2718,
+    "parameters": 37,
+    "weights_file": "timing_evaluation/models/NN_L2_W4_S2718.json",
+    "weights_sha256": "079444faa3ebecfe59f49172176bb5ecd7138392f7951a096bcadf461107be53",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 2048,
+      "preactivation_min": -3.292382416938914,
+      "preactivation_max": 0.11235626305515399
+    }
+  },
+  {
+    "id": 18,
+    "name": "NN_L2_W4_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 4,
+    "seed": 3141,
+    "parameters": 37,
+    "weights_file": "timing_evaluation/models/NN_L2_W4_S3141.json",
+    "weights_sha256": "c548f9e7ad9b3d8b6a99dd45795208adb3d0094f806182adfcc0233abfa59007",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 2048,
+      "preactivation_min": -2.0618040877436434,
+      "preactivation_max": 1.921247291192161
+    }
+  },
+  {
+    "id": 19,
+    "name": "NN_L2_W8_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 8,
+    "seed": 1729,
+    "parameters": 105,
+    "weights_file": "timing_evaluation/models/NN_L2_W8_S1729.json",
+    "weights_sha256": "74c62bb237319397060d993c7ee6dffc44c4d15b54585bda681cd3ef2c96ba9a",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 4096,
+      "preactivation_min": -5.658251934491867,
+      "preactivation_max": 6.0233755534209354
+    }
+  },
+  {
+    "id": 20,
+    "name": "NN_L2_W8_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 8,
+    "seed": 2718,
+    "parameters": 105,
+    "weights_file": "timing_evaluation/models/NN_L2_W8_S2718.json",
+    "weights_sha256": "fb3e4730ade25073b75c97e58e86702bb719a9622ffa262a6795345810f81a99",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 4096,
+      "preactivation_min": -4.861048625666265,
+      "preactivation_max": 4.1064922813859965
+    }
+  },
+  {
+    "id": 21,
+    "name": "NN_L2_W8_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 8,
+    "seed": 3141,
+    "parameters": 105,
+    "weights_file": "timing_evaluation/models/NN_L2_W8_S3141.json",
+    "weights_sha256": "ee07cfe2d596bee2e48c4b7ee18c3216443530da39f8d85cf95d84337127ab09",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 4096,
+      "preactivation_min": -2.9514957663996593,
+      "preactivation_max": 4.8762465356858815
+    }
+  },
+  {
+    "id": 22,
+    "name": "NN_L2_W16_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 16,
+    "seed": 1729,
+    "parameters": 337,
+    "weights_file": "timing_evaluation/models/NN_L2_W16_S1729.json",
+    "weights_sha256": "e4ed091e31ad326a63bac5cbd9f41f47bdf9eb755ee7615ce7b1d8d3cd8d9aaa",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 8192,
+      "preactivation_min": -4.161715395715733,
+      "preactivation_max": 3.2313490506526312
+    }
+  },
+  {
+    "id": 23,
+    "name": "NN_L2_W16_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 16,
+    "seed": 2718,
+    "parameters": 337,
+    "weights_file": "timing_evaluation/models/NN_L2_W16_S2718.json",
+    "weights_sha256": "307ded550287f832cac7b91bd5220a1407cb68012762717d3cc7833036d5c251",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 8192,
+      "preactivation_min": -3.3058637348281277,
+      "preactivation_max": 4.939793435562001
+    }
+  },
+  {
+    "id": 24,
+    "name": "NN_L2_W16_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 16,
+    "seed": 3141,
+    "parameters": 337,
+    "weights_file": "timing_evaluation/models/NN_L2_W16_S3141.json",
+    "weights_sha256": "c3bc034cdb2804120b05dc440cced3b42015781fc73aa780d3647c09da6c3df8",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 8192,
+      "preactivation_min": -3.995926905278869,
+      "preactivation_max": 4.008359249565797
+    }
+  },
+  {
+    "id": 25,
+    "name": "NN_L2_W32_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 32,
+    "seed": 1729,
+    "parameters": 1185,
+    "weights_file": "timing_evaluation/models/NN_L2_W32_S1729.json",
+    "weights_sha256": "f443f52819f3b308502e3532b407148282d5f4e33b324fc82b77b520f9607521",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 16384,
+      "preactivation_min": -2.8106867263439494,
+      "preactivation_max": 3.4154724762252116
+    }
+  },
+  {
+    "id": 26,
+    "name": "NN_L2_W32_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 32,
+    "seed": 2718,
+    "parameters": 1185,
+    "weights_file": "timing_evaluation/models/NN_L2_W32_S2718.json",
+    "weights_sha256": "a370b793cff53fd72d8aa43806f17ddb4733fdae1db1815d4d75d70a13a565d0",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 16384,
+      "preactivation_min": -3.656457625344154,
+      "preactivation_max": 2.63506133456238
+    }
+  },
+  {
+    "id": 27,
+    "name": "NN_L2_W32_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 2,
+    "width": 32,
+    "seed": 3141,
+    "parameters": 1185,
+    "weights_file": "timing_evaluation/models/NN_L2_W32_S3141.json",
+    "weights_sha256": "3c28f4c4a7776a2e6bf35cb28606bb809af0ed17b677fa994af8a3c5282a7c18",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 16384,
+      "preactivation_min": -3.0882499359847033,
+      "preactivation_max": 2.4082593677463087
+    }
+  },
+  {
+    "id": 28,
+    "name": "NN_L4_W4_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 4,
+    "seed": 1729,
+    "parameters": 77,
+    "weights_file": "timing_evaluation/models/NN_L4_W4_S1729.json",
+    "weights_sha256": "709ee0fc8ada01d168eb80d139c8f20f15e9fcba70c71c22941914798dff1b16",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 4096,
+      "preactivation_min": -7.283235643412531,
+      "preactivation_max": 7.360573794490707
+    }
+  },
+  {
+    "id": 29,
+    "name": "NN_L4_W4_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 4,
+    "seed": 2718,
+    "parameters": 77,
+    "weights_file": "timing_evaluation/models/NN_L4_W4_S2718.json",
+    "weights_sha256": "d5156182f6d8202ba5540bd187105a07b00f3b32e2735c169642bfed0ec3ea34",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 4096,
+      "preactivation_min": -5.166983670527051,
+      "preactivation_max": 3.6140291172043444
+    }
+  },
+  {
+    "id": 30,
+    "name": "NN_L4_W4_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 4,
+    "seed": 3141,
+    "parameters": 77,
+    "weights_file": "timing_evaluation/models/NN_L4_W4_S3141.json",
+    "weights_sha256": "cf0d6cfbd254634146cb19b1d4fc5a2d8c69ce8f8ff4238b9968526dddf1cd19",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 4096,
+      "preactivation_min": -2.744530157984507,
+      "preactivation_max": 6.399428667090351
+    }
+  },
+  {
+    "id": 31,
+    "name": "NN_L4_W8_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 8,
+    "seed": 1729,
+    "parameters": 249,
+    "weights_file": "timing_evaluation/models/NN_L4_W8_S1729.json",
+    "weights_sha256": "5e4d97ff31c0bc3ecf147552a6fc7a0799ae5ef99afe10170601f5086fd37b1d",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 8192,
+      "preactivation_min": -4.307236780277537,
+      "preactivation_max": 6.918854154185328
+    }
+  },
+  {
+    "id": 32,
+    "name": "NN_L4_W8_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 8,
+    "seed": 2718,
+    "parameters": 249,
+    "weights_file": "timing_evaluation/models/NN_L4_W8_S2718.json",
+    "weights_sha256": "df337fc1fa52439402b491c30ec90eeb071a7ac33e7b3dfd54f1cb2916d85a31",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 8192,
+      "preactivation_min": -5.29785822056166,
+      "preactivation_max": 5.223735217259292
+    }
+  },
+  {
+    "id": 33,
+    "name": "NN_L4_W8_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 8,
+    "seed": 3141,
+    "parameters": 249,
+    "weights_file": "timing_evaluation/models/NN_L4_W8_S3141.json",
+    "weights_sha256": "4e107692e7c9028e0813dacbf827ff9c7b994cb58cc46ff62c988ade2588c714",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 8192,
+      "preactivation_min": -3.8223834077046073,
+      "preactivation_max": 4.930595491136879
+    }
+  },
+  {
+    "id": 34,
+    "name": "NN_L4_W16_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 16,
+    "seed": 1729,
+    "parameters": 881,
+    "weights_file": "timing_evaluation/models/NN_L4_W16_S1729.json",
+    "weights_sha256": "3028f737321feedfce81a5a833f3d962d837992a3f6d8602cf963d235c8c1479",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 16384,
+      "preactivation_min": -2.745259770787501,
+      "preactivation_max": 2.690911335669544
+    }
+  },
+  {
+    "id": 35,
+    "name": "NN_L4_W16_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 16,
+    "seed": 2718,
+    "parameters": 881,
+    "weights_file": "timing_evaluation/models/NN_L4_W16_S2718.json",
+    "weights_sha256": "672bf4b940522921baf8940602954cf3b20c0d8f6f9b2bce93e2b464028b5381",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 16384,
+      "preactivation_min": -4.245497900436644,
+      "preactivation_max": 4.050830519978156
+    }
+  },
+  {
+    "id": 36,
+    "name": "NN_L4_W16_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 16,
+    "seed": 3141,
+    "parameters": 881,
+    "weights_file": "timing_evaluation/models/NN_L4_W16_S3141.json",
+    "weights_sha256": "68a364bd5be964dc608d21b59d9a2b9371b7f7a19fda58a814def34b089244a6",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 16384,
+      "preactivation_min": -5.029529575425269,
+      "preactivation_max": 5.763355468462067
+    }
+  },
+  {
+    "id": 37,
+    "name": "NN_L4_W32_S1729",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 32,
+    "seed": 1729,
+    "parameters": 3297,
+    "weights_file": "timing_evaluation/models/NN_L4_W32_S1729.json",
+    "weights_sha256": "63f9c99352dc6b26e9173d99d53448c6b3e6912150b83d2919a6689e43d6563a",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 32768,
+      "preactivation_min": -2.622156081576119,
+      "preactivation_max": 2.6882417716412546
+    }
+  },
+  {
+    "id": 38,
+    "name": "NN_L4_W32_S2718",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 32,
+    "seed": 2718,
+    "parameters": 3297,
+    "weights_file": "timing_evaluation/models/NN_L4_W32_S2718.json",
+    "weights_sha256": "29a3528eba345f9011a75cb2378a74a00a9191657de62a04e9449d1cd38c7a66",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 32768,
+      "preactivation_min": -3.43814143036875,
+      "preactivation_max": 3.133246047139517
+    }
+  },
+  {
+    "id": 39,
+    "name": "NN_L4_W32_S3141",
+    "kind": "controlled_untrained",
+    "hidden_depth": 4,
+    "width": 32,
+    "seed": 3141,
+    "parameters": 3297,
+    "weights_file": "timing_evaluation/models/NN_L4_W32_S3141.json",
+    "weights_sha256": "bd2e1bbbdcf5e425c2116c9e84a3af4edf31e336d16c64836c497bd02f6f8637",
+    "activation_audit_256_common_states": {
+      "linear": 0,
+      "nonlinear": 32768,
+      "preactivation_min": -2.559156322135124,
+      "preactivation_max": 3.130363100723074
+    }
+  }
+]

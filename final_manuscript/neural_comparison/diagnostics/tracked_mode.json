@@ -1,0 +1,44 @@
+[
+  {
+    "increment": 127,
+    "update": 1,
+    "negative_eigenvalues": 0,
+    "minimum_N_per_mm": 0.006511179220330598,
+    "element_5868_mode_squared_norm_fraction": null
+  },
+  {
+    "increment": 127,
+    "update": 2,
+    "negative_eigenvalues": 1,
+    "minimum_N_per_mm": -0.17466702410188398,
+    "element_5868_mode_squared_norm_fraction": 0.5406257226175458
+  },
+  {
+    "increment": 127,
+    "update": 3,
+    "negative_eigenvalues": 1,
+    "minimum_N_per_mm": -0.03509258950888988,
+    "element_5868_mode_squared_norm_fraction": 0.4311276951102345
+  },
+  {
+    "increment": 127,
+    "update": 4,
+    "negative_eigenvalues": 0,
+    "minimum_N_per_mm": 0.007035925554207266,
+    "element_5868_mode_squared_norm_fraction": null
+  },
+  {
+    "increment": 127,
+    "update": 5,
+    "negative_eigenvalues": 0,
+    "minimum_N_per_mm": 0.0038868368041097452,
+    "element_5868_mode_squared_norm_fraction": null
+  },
+  {
+    "increment": 127,
+    "update": 6,
+    "negative_eigenvalues": 2,
+    "minimum_N_per_mm": -4.350240111378939,
+    "element_5868_mode_squared_norm_fraction": 0.74932710308088
+  }
+]

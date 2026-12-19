@@ -1,0 +1,9 @@
+{
+  "model": "NN4x2",
+  "logarithmic_bulk_MPa": 36.3943223324938,
+  "returncode": 0,
+  "completed": true,
+  "accepted_increments": 200,
+  "last_time_s": 0.18,
+  "newton_updates_all": 400
+}
