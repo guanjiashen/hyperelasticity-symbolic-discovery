@@ -40,15 +40,19 @@ pure subroutine sr_combined(i1, i2, w, w1, w2, w11, w12, w22)
   double precision :: sr_inv0
   double precision :: sr_t0
   double precision :: sr_t1
+  double precision :: sr_t2
+  double precision :: sr_t3
   sr_inv0 = 1d0/i2
-  sr_t0 = 1.1407400035997406d0*sr_inv0**3
-  sr_t1 = 3.4222200107992218d0*sr_inv0**4
-  w = 0.01679225654297866d0*i1**2 - i1*sr_t0 - 0.024381419597947873d0
-  w1 = 0.03358451308595732d0*i1 - sr_t0
-  w2 = i1*sr_t1
-  w11 = 0.03358451308595732d0
-  w12 = sr_t1
-  w22 = -13.688880043196887d0*i1*sr_inv0**5
+  sr_t0 = i1**2
+  sr_t1 = sr_inv0**4
+  sr_t2 = 1.0762817d0*sr_t1 - 0.017142607d0
+  sr_t3 = sr_inv0**5
+  w = -sr_t0*sr_t2 - 0.034696607444444444d0
+  w1 = -2.0d0*i1*sr_t2
+  w2 = 4.3051268d0*sr_t0*sr_t3
+  w11 = 0.034285214d0 - 2.1525634d0*sr_t1
+  w12 = 8.6102536d0*i1*sr_t3
+  w22 = -21.525634d0*sr_inv0**6*sr_t0
 end subroutine sr_combined
 pure subroutine sr_first(i1, i2, w, w1, w2)
   implicit none
@@ -56,11 +60,13 @@ pure subroutine sr_first(i1, i2, w, w1, w2)
   double precision, intent(out) :: w, w1, w2
   double precision :: sr_inv0
   double precision :: sr_t0
+  double precision :: sr_t1
   sr_inv0 = 1d0/i2
-  sr_t0 = 1.1407400035997406d0*sr_inv0**3
-  w = 0.01679225654297866d0*i1**2 - i1*sr_t0 - 0.024381419597947873d0
-  w1 = 0.03358451308595732d0*i1 - sr_t0
-  w2 = 3.4222200107992218d0*i1*sr_inv0**4
+  sr_t0 = i1**2
+  sr_t1 = 1.0762817d0*sr_inv0**4 - 0.017142607d0
+  w = -sr_t0*sr_t1 - 0.034696607444444444d0
+  w1 = -2.0d0*i1*sr_t1
+  w2 = 4.3051268d0*sr_inv0**5*sr_t0
 end subroutine sr_first
 pure recursive subroutine nn8_invariants(i1, i2, w, g, h, need_hessian)
   implicit none

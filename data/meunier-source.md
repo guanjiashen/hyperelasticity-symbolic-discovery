@@ -19,9 +19,9 @@ The files contain measured points only. The NN_invariant loader prepends
 `(stress, stretch) = (0, 1)` to each mode, producing 47 samples in total.
 The reference anchors are not additional experimental measurements.
 
-The frozen discovery checkpoints are in `data/discovery/meunier`.
-Current generated-code FE energies and results are in
-`examples/perforated_specimen`. These calibration inputs are unchanged.
+The frozen discovery checkpoints are in
+`data/figure_data/current/figure2`. Final generated-code FE results are in
+`final_manuscript/specimen`.
 
 Original experimental attribution and source-data terms remain applicable;
 this update does not assign a new dataset license.

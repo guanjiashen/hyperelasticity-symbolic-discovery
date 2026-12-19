@@ -19,8 +19,8 @@ needed to generate code from a frozen expression.
 
 ```sh
 python src/openradioss/sympy_codegen.py \
-  --config examples/sympy_codegen/two_term_laurent.json \
-  --output generated/two_term --openradioss
+  --config /path/to/model.json \
+  --output generated/model --openradioss
 ```
 
 The preprocessing steps are:
@@ -62,8 +62,8 @@ Use metadata and a fresh restart from the same generated library.
 
 ```sh
 python src/openradioss/sympy_codegen.py \
-  --config examples/sympy_codegen/general_energy.json \
-  --output generated/general --openradioss --build \
+  --config /path/to/model.json \
+  --output generated/model --openradioss --build \
   --openradioss-root /path/to/OpenRadioss
 ```
 
@@ -77,15 +77,12 @@ remain within the real, finite domain of their formula; finite grid screening
 does not prove global admissibility, ellipticity or stability. This backend
 does not silently convert an arbitrary function to integer-power terms.
 
-See `examples/sympy_codegen/README.md` for standalone compilation, current
-material coefficients, and the non-polynomial implementation example.
-
 ## Several materials in one library
 
 ```sh
 python src/openradioss/sympy_bundle.py \
-  --config examples/golf_ball_impact/models/SR.json \
-  --output generated/golf_sr --build --openradioss-root /path/to/OpenRadioss
+  --config /path/to/materials.json \
+  --output generated/library --build --openradioss-root /path/to/OpenRadioss
 ```
 
 The configuration maps material names to fixed model configurations under

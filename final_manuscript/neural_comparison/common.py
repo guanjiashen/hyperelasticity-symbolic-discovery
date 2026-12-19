@@ -6,11 +6,11 @@ import sys
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PUBLIC = ROOT / "release/github-checkout"
+PUBLIC = ROOT
 MATERIAL = PUBLIC / "src/calculix"
 EXAMPLE = PUBLIC / "examples/calculix_perforated"
 OLD_DIAG = ROOT / "simulation/nn8_failure_diagnosis_20261204"
-NEURAL_DECK = ROOT / "simulation/neural_symbolic_comparison_20261125/fe/cases"
+NEURAL_DECK = HERE / "decks"
 WORK = Path.home() / "codex_runs/miehe_neural_main_kappa363943_20261219"
 BIN = Path.home() / "codex_runs/meunier_pysr_primary_kappa363943_20261219/plate"
 ENV_THREADS = dict.fromkeys(("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",

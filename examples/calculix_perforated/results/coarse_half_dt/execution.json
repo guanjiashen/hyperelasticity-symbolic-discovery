@@ -1,9 +1,0 @@
-{
-  "case": "coarse_half_dt",
-  "threads": 1,
-  "wall_seconds": 69.369603544,
-  "returncode": 0,
-  "accepted_increments": 400,
-  "final_step_time_s": 0.18,
-  "job_finished": true
-}

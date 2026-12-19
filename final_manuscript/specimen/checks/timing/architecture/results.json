@@ -226,7 +226,7 @@
       "hidden_depth": 1,
       "width": 8,
       "parameters": 33,
-      "original_source": "examples/neural_timing/NN8.json",
+      "original_source": "src/neural_models/NN8.json",
       "weights_file": "timing_architecture/models/NN8.json",
       "weights_sha256": "845169745af6191ab9c409b754ed96ead0d8971b4a9946d79e310c4ca812620f",
       "activation_audit_256_common_states": {
@@ -243,7 +243,7 @@
       "hidden_depth": 2,
       "width": 4,
       "parameters": 37,
-      "original_source": "examples/neural_timing/NN4x2.json",
+      "original_source": "src/neural_models/NN4x2.json",
       "weights_file": "timing_architecture/models/NN4x2.json",
       "weights_sha256": "2cd03f2f2832c1f7bd90403d50a686cb174ffcaf3ac38f06bc7da0450e1b946f",
       "activation_audit_256_common_states": {
@@ -2294,7 +2294,7 @@
   ],
   "raw_rows_including_calibration_and_warmup": 452,
   "source_sha256": {
-    "examples/neural_symbolic_comparison/run_benchmark.py": "1190e8c719f866c98eead362ad42f4f62c5ae6191137a5a0da9bf6a179c1279c",
+    "final_manuscript/neural_comparison/run_benchmark.py": "1190e8c719f866c98eead362ad42f4f62c5ae6191137a5a0da9bf6a179c1279c",
     "timing_architecture/invariant_models.f90": "8ad40bba0174b4010c2aa6a82939b5885d9d497f3fd8ea20f2be483c901bbaa1",
     "timing_architecture/material_kernel.f90": "37ccedc1e6361c8945d6ee2fb6341cb02504c93f59bc181553c7009bccd3ce1f",
     "timing_architecture/benchmark_driver.f90": "40f88311637f23d7f0dbec8857cc132430a36b55f3d1922d58ad294153dd1402",
@@ -2304,8 +2304,8 @@
     "timing_architecture/build/libcomparison.so": "908a39b99d50b00e989f203b593c72f44b968f451d33d69b5f2b34649d7bcd2e",
     "timing_architecture/build/benchmark_driver": "9fb2d64f5d8e0f6cfac71f76bed4b18f3b559d12acf45ed6833a147224a90505",
     "timing_architecture/build/reference/libreference.so": "0fd89019963ca6483d5fe514d692e3ad70f8b028a625e39197e77f1f4771e630",
-    "examples/neural_timing/NN8.json": "845169745af6191ab9c409b754ed96ead0d8971b4a9946d79e310c4ca812620f",
-    "examples/neural_timing/NN4x2.json": "2cd03f2f2832c1f7bd90403d50a686cb174ffcaf3ac38f06bc7da0450e1b946f",
+    "src/neural_models/NN8.json": "845169745af6191ab9c409b754ed96ead0d8971b4a9946d79e310c4ca812620f",
+    "src/neural_models/NN4x2.json": "2cd03f2f2832c1f7bd90403d50a686cb174ffcaf3ac38f06bc7da0450e1b946f",
     "timing_architecture/models/NN4x2.json": "2cd03f2f2832c1f7bd90403d50a686cb174ffcaf3ac38f06bc7da0450e1b946f",
     "timing_architecture/models/NN_L8_W32_S2718.json": "6cb1c3f6ebfbad45d44a02f7a91f8191ebdb9eb70f714a8f7af54665b8996a59",
     "timing_architecture/models/NN8.json": "845169745af6191ab9c409b754ed96ead0d8971b4a9946d79e310c4ca812620f",

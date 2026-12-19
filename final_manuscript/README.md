@@ -14,8 +14,7 @@ The retained two-term isochoric energy is
 form `U(J) = K*(J - 1 - log(J))` is used for the specimen and the neural
 comparison.
 
-The earlier R3 examples at the repository root remain for reference. The
-final code-generation source and final generated kernel are in
+The final code-generation source and final generated kernel are in
 `source/`.
 
 ## Contents

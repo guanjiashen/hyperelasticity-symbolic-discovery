@@ -10,9 +10,9 @@ from subprocess import STDOUT, run
 
 
 HERE = Path(__file__).resolve().parent
-COARSE = HERE.parent / "calculix_perforated/inputs/coarse"
-DECKS = {"SR": COARSE / "job.inp", "NN8": HERE / "fe/nn8_job.inp",
-         "NN4x2": HERE / "fe/nn4x2_job.inp"}
+COARSE = HERE.parent / "specimen/inputs/coarse"
+DECKS = {"SR": COARSE / "job.inp", "NN8": HERE / "decks/nn8_job.inp",
+         "NN4x2": HERE / "decks/nn4x2_job.inp"}
 THREAD_SETTINGS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
                    "CCX_NPROC", "CCX_NPROC_RESULTS", "CCX_NPROC_STIFFNESS",
                    "CCX_NPROC_EQUATION_SOLVER", "NUMBER_OF_CPUS")

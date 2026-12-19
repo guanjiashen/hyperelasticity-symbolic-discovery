@@ -5,8 +5,9 @@ stress and consistent tangent. The CalculiX adapter accepts Green–Lagrange
 strain components in tensorial convention. Each `USER` material card supplies
 two constants, a model ID and a bulk modulus in MPa. ID 1 selects the
 two-term symbolic energy. IDs 2 and 3 select the fitted NN8 and NN4x2
-models. The current manuscript build uses the [frozen PySR coefficients](pysr_primary.json)
-and the quadratic volumetric energy `K*(J - 1)**2/2` for all three models.
+models. The final manuscript build uses the [frozen PySR coefficients](pysr_primary.json)
+and the logarithmic volumetric energy `K*(J - 1 - log(J))` with
+`K = 36.3943 MPa` for all three models.
 
 ## Build and link
 
@@ -37,12 +38,9 @@ Use both generated Fortran files together. The build records compiler commands
 and SHA-256 hashes alongside the executable. It places the compiled user
 routine before the upstream archive and leaves official source files intact.
 The generator uses the public symbolic-expression parser and the archived
-neural weights under `examples/neural_timing`. Solver material calls evaluate
-compiled analytic derivatives.
-
-The checked-in Fortran pair and the generator's `--energy laurent` default
-support earlier examples using the Laurent energy and
-`K*(J - 1 - log(J))`.
+neural weights under `src/neural_models`. Solver material calls evaluate
+compiled analytic derivatives. The checked-in Fortran pair uses the final
+two-term isochoric energy and logarithmic volumetric energy.
 
 ## Diagnostics
 

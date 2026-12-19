@@ -68,7 +68,7 @@ def configuration(energy, parameters=None):
     return {
         "energy": energy,
         "parameters": parameters or {},
-        "bulk_kappa": 33.209451430092209,
+        "bulk_kappa": 36.3943223324938,
         "validation_domain": {"I1": [3, 10], "I2": [3, 20]},
     }
 

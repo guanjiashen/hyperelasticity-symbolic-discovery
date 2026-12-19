@@ -26,8 +26,6 @@ the previous output.
 The build test checks that a compiler error is rejected even if an SDK
 returns a zero exit status and writes a stub library. Bundle tests check
 independent material gradients under concurrent calls and safe regeneration.
-Timer-parser tests identify ELEMENT and RESOL by column name, including
-the additional contact columns in the golf-ball logs.
 Compiler-dependent tests are skipped when GCC or GFortran is unavailable;
 passing only the parser tests does not establish compiled-code correctness.
 

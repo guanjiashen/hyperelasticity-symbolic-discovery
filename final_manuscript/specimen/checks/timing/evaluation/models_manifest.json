@@ -14,7 +14,7 @@
     "hidden_depth": 1,
     "width": 8,
     "parameters": 33,
-    "original_source": "examples/neural_timing/NN8.json",
+    "original_source": "src/neural_models/NN8.json",
     "weights_file": "timing_evaluation/models/NN8.json",
     "weights_sha256": "845169745af6191ab9c409b754ed96ead0d8971b4a9946d79e310c4ca812620f",
     "activation_audit_256_common_states": {
@@ -31,7 +31,7 @@
     "hidden_depth": 2,
     "width": 4,
     "parameters": 37,
-    "original_source": "examples/neural_timing/NN4x2.json",
+    "original_source": "src/neural_models/NN4x2.json",
     "weights_file": "timing_evaluation/models/NN4x2.json",
     "weights_sha256": "2cd03f2f2832c1f7bd90403d50a686cb174ffcaf3ac38f06bc7da0450e1b946f",
     "activation_audit_256_common_states": {

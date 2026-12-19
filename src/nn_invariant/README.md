@@ -11,7 +11,8 @@ python src/nn_invariant/Symbolic_Regression/nn_to_symbolic.py --help
 
 `run_train.sh` and `run_symbolic.sh` forward arguments to those respective
 entry points. Set `PYTHON` to select an interpreter. Neither wrapper runs a
-finite-element solver. Generated-code FE runs use `scripts/run_sympy_fe.py`.
+finite-element solver. Generated-code FE results and source are under
+`final_manuscript/`.
 
 For example, train from the included Meunier tensile subsets:
 
@@ -33,6 +34,7 @@ include the selected energy, diagnostic tables and material-package JSON.
 The generated-code interface accepts its `constitutive.isochoric_energy`.
 
 PySR requires Julia. Rediscovery is stochastic and need not recover an
-identical energy. For fixed FE reproduction use the frozen expression
-configurations under `examples/perforated_specimen` and `examples/golf_ball_impact`.
-Retained discovery checkpoints and diagnostics are under `data/discovery`.
+identical energy. For fixed FE reproduction use the final specimen and neural
+configurations under `final_manuscript/` and the final Figure 2–4 data under
+`data/figure_data/current/`. The frozen network definitions are in
+`src/neural_models/`.

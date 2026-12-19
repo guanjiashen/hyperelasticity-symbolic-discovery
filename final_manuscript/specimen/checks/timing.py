@@ -6,13 +6,13 @@ import shutil
 import sys
 
 HERE = Path(__file__).resolve().parent
-PUBLIC = HERE.parents[2] / "release/github-checkout"
+PUBLIC = HERE.parents[2]
 ARCHIVE = ("architecture_costs.csv", "evaluation_curve.csv", "raw_trials.csv",
            "results.json", "validation.json", "models_manifest.json")
 
 
 def benchmark(work, protocol):
-    source = PUBLIC / "examples/neural_symbolic_comparison/run_benchmark.py"
+    source = HERE.parents[1] / "neural_comparison/run_benchmark.py"
     spec = importlib.util.spec_from_file_location("plate_benchmark", source)
     bench = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bench)

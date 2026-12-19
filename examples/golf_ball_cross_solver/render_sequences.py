@@ -15,15 +15,15 @@ import numpy as np
 
 TIMES = np.array([0.0, 0.125, 0.225, 0.525, 0.675])
 EXAMPLE = Path(__file__).resolve().parent
-LEGACY_GOLF = EXAMPLE.parent / "golf_ball_impact"
+GEOMETRY = EXAMPLE / "inputs_openradioss"
 
 
 def get_data(mesh, volumetric="miehe"):
-    with np.load(LEGACY_GOLF / "inputs" / mesh / "geometry.npz") as archive:
+    with np.load(GEOMETRY / mesh / "geometry.npz") as archive:
         geometry = dict(archive)
     with np.load(EXAMPLE / "results" / mesh / "section_frames.npz") as archive:
         runs = {}
-        models = ("AB",) if volumetric == "quadratic" else ("AB", "SR")
+        models = ("AB", "SR")
         for name in models:
             times = archive[name + "_time_ms"]
             if not np.allclose(times, TIMES, rtol=0, atol=0.00006):
@@ -38,18 +38,6 @@ def get_data(mesh, volumetric="miehe"):
                 (time, points, cells, stress, node_ids)
                 for time, points, stress in zip(times, coords, stresses, strict=True)
             ]
-    if volumetric == "quadratic":
-        with np.load(EXAMPLE / "results" / "quadratic" / mesh / "section_fields.npz") as archive:
-            times, coords, stresses = (archive[key] for key in ("times", "coords", "stresses"))
-        if (coords.shape != (len(TIMES), *geometry["points"].shape)
-                or stresses.shape != (len(TIMES), len(geometry["cells"]))):
-            raise ValueError(f"{mesh}: quadratic fields do not match the reference mesh")
-        if (not np.allclose(times, TIMES, rtol=0, atol=2.501e-5)
-                or not np.isfinite(coords).all() or not np.isfinite(stresses).all()):
-            raise ValueError(f"{mesh}: invalid quadratic fields")
-        ids = np.arange(1, len(geometry["points"]) + 1)
-        runs["SR"] = [(t, x, geometry["cells"], stress, ids)
-                      for t, x, stress in zip(times, coords, stresses, strict=True)]
     return geometry, runs
 
 
@@ -163,10 +151,10 @@ def section_figure(runs, section, rotation, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--volumetric", choices=("quadratic", "miehe"), default="quadratic")
+    parser.add_argument("--volumetric", choices=("miehe",), default="miehe")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    analysis_path = LEGACY_GOLF / "postprocessing" / "analyze.py"
+    analysis_path = EXAMPLE / "postprocessing" / "analyze.py"
     spec = importlib.util.spec_from_file_location("golf_analysis", analysis_path)
     analysis = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(analysis)

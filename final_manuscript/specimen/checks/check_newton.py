@@ -9,7 +9,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-PUBLIC = ROOT / "release/github-checkout"
+PUBLIC = ROOT
 
 
 def digest(path):

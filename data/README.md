@@ -11,7 +11,9 @@ inserted by the loader and should not be counted as measured points.
   identification panel (Figure 2A), from Meunier et al. (2008)
   as reproduced by Zhan et al. (2023), MPa. The files contain 16 UT, 16 PS,
   and 12 ET measurements; three zero-stress reference anchors are added by
-  the loader, giving 47 samples. See `meunier-source.md`.
+  the loader, giving 47 samples. See `meunier-source.md`. The secondary
+  digitized Figure 11 comparison is
+  `Meunier_2008/zhan_fig11_experiment.csv`.
 - `Yohsuke_2011`: digitized polymer-gel curves, Bitoh et al. (2011), kPa.
 - `Budday_2017_brain_CX`: cortex tension/compression and shear, Budday et al.
   (2017), as distributed with Linka et al. (2023) in LivingMatterLab/CANN, kPa.
@@ -24,9 +26,8 @@ or assign a new data license. Preserve these citations and source terms.
 The local CANN source license is retained in `../LICENSES/CANN-MIT.txt`;
 it is not asserted as a blanket license for every experimental dataset.
 
-[Figure 2–4 source data](figure_data/current) contain the current manuscript's
+[Figure 2–4 source data](figure_data/current) contain the final manuscript's
 frozen stress samples, neural predictions, symbolic candidates, pruning
 diagnostics, and timing records. See the
 [figure reproduction guide](../examples/discovery) for plots and refits.
-The parent `figure_data/` directory retains the earlier frozen tables.
 Synthetic generators are in `../src/nn_invariant/preprocess/synthetic_data.py`.

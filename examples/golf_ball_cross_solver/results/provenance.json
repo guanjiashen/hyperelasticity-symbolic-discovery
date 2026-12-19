@@ -1,7 +1,7 @@
 {
   "coarse": {
     "OpenRadioss": {
-      "source_archive": "examples/golf_ball_impact/results/coarse/runs/trial1_SR/SR_COARSE_SCALEDT01.csv",
+      "source_archive": "examples/golf_ball_cross_solver/results/raw/coarse/SR_COARSE_SCALEDT01.csv",
       "history_sha256": "fb316f6e9b15a2684250bb8cce34c66b65c8087446e241075bf417eee79ee8d7",
       "field_interval_ms": 0.025,
       "cycles": 40002
@@ -15,7 +15,7 @@
   },
   "fine": {
     "OpenRadioss": {
-      "source_archive": "examples/golf_ball_impact/results/fine/runs/trial1_SR/SR_FINE_SCALEDT01.csv",
+      "source_archive": "examples/golf_ball_cross_solver/results/raw/fine/SR_FINE_SCALEDT01.csv",
       "history_sha256": "e0091e430dc12f3531544f894cc1db17633ecfec3491765e868cc841fa4dbf4d",
       "field_interval_ms": 0.025,
       "cycles": 40002

@@ -15,10 +15,10 @@ import sympy as sp
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PUBLIC = ROOT / "release/github-checkout"
+PUBLIC = ROOT
 MATERIAL = PUBLIC / "src/calculix"
 EXAMPLE = PUBLIC / "examples/calculix_perforated"
-SELECTION = HERE.parent / "pysr_rational_silicone_20261215/original_seed_42/selection.json"
+SELECTION = HERE / "selection.json"
 
 
 def load_module(name, path):
@@ -69,9 +69,8 @@ def generate(work):
 def link(work, core):
     plate = work / "plate"
     plate.mkdir(parents=True, exist_ok=True)
-    volume = load_module("volumetric_model", ROOT / "r3_checks/volumetric_specimen/run.py")
     kernel = plate / "material_kernel.f90"
-    kernel.write_text(volume.change_kernel((MATERIAL / kernel.name).read_text(), "miehe"))
+    shutil.copyfile(MATERIAL / kernel.name, kernel)
     subprocess.run([sys.executable, MATERIAL / "link_native.py", "--core-dir", core,
                     "--sources", work / "generated/invariant_models.f90", kernel, MATERIAL / "umat_user.f90",
                     "--instrumentation", "accepted_states", "--output", plate / "ccx_trace"], check=True)

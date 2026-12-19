@@ -11,6 +11,5 @@ final bulk modulus. `generate_material.py` is the final metadata copy;
 `material_kernel.f90` supplies the logarithmic volumetric material and
 UMAT interface.
 
-The repository-root `src/calculix` directory documents the preceding R3
-configuration. The final generated kernel and config in this directory
-supersede it for the final manuscript.
+The repository-root `src/calculix` directory carries the same final two-term
+configuration and generated kernel used by the specimen and neural jobs.

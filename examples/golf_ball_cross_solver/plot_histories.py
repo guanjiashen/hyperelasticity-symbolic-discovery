@@ -124,7 +124,7 @@ def save_plot(output, fig, name, title):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--volumetric", choices=("quadratic", "miehe"), default="quadratic")
+    parser.add_argument("--volumetric", choices=("miehe",), default="miehe")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({

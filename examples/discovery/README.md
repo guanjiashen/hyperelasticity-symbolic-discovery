@@ -76,11 +76,8 @@ packaged 2% record, and `summary_integrity.json` records the hashes of the
 original uncompressed study files. The run index and reuse audit identify all
 265 records, including 45 reused clean runs.
 
-The earlier silicone Laurent model and Figure 2 records are available in
-[commit `dd5de64`](https://github.com/guanjiashen/hyperelasticity-symbolic-discovery/tree/dd5de64f1f155ec46583bf78da17bc4641b9aa99/examples/discovery).
-The older activation-study and Laurent candidate artifacts retained in the
-data directory are historical references. The current renderer uses the
-archived neural samples and the seed-42 PySR selection listed above.
+The renderer uses the archived neural samples and the seed-42 PySR selection
+listed above.
 
 The four experimental inputs are attributed and documented in
 [`data/README.md`](../../data/README.md).

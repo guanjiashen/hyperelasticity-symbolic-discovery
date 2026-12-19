@@ -27,7 +27,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 OLD = ROOT / "src/calculix"
-PUBLIC = ROOT / "examples/neural_timing"
+PUBLIC = ROOT / "src/neural_models"
 K = 36.3943223324938
 PROTOCOLS = {
     "evaluation": ((1, 2, 4), (4, 8, 16, 32)),

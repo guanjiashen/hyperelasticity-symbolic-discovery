@@ -22,7 +22,7 @@ import numpy as np
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-K = 33.209451430092209
+K = 36.3943223324938
 RHO = 1.1e-9
 
 
@@ -100,7 +100,7 @@ def precompute(mesh):
 
 
 def nn_energy_and_gradient(name, values):
-    data = json.loads((ROOT/f'examples/neural_timing/{name}.json').read_text())
+    data = json.loads((ROOT/f'src/neural_models/{name}.json').read_text())
     def forward(z, derivative=False):
         grad = np.broadcast_to(np.eye(2), (*z.shape[:-1], 2, 2)).copy() if derivative else None
         for i, layer in enumerate(data['layers']):
