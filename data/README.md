@@ -31,3 +31,9 @@ frozen stress samples, neural predictions, symbolic candidates, pruning
 diagnostics, and timing records. See the
 [figure reproduction guide](../examples/discovery) for plots and refits.
 Synthetic generators are in `../src/nn_invariant/preprocess/synthetic_data.py`.
+
+[Final training records](training_records) archive the recovered final-used
+neural checkpoints and loss/seed records.  The final-used rubber, gel and
+brain checkpoints and their original split/initialization/stopping records
+were not preserved; the remaining final frozen predictions and architecture
+records are identified there.

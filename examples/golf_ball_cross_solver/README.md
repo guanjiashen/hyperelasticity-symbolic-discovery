@@ -13,6 +13,12 @@ including both meshes, are under `results/`. Geometry and shared mesh data
 used by the rendering code are in `inputs_openradioss/`; the rendering helpers
 are in `postprocessing/`.
 
+The final OpenRadioss material model is `models/SR.json`; its generated
+library source is under `generated/SR/`. `core.meta` and `cover.meta` are the
+matching package metadata. The final impact decks use `Ismstr=4`; the
+single-element strain audit is in
+[`final_manuscript/nonproportional_strain`](../../final_manuscript/nonproportional_strain).
+
 ## Reproduce the table and figures
 
 Run from the repository root with Python 3.10 or later, NumPy and Matplotlib.

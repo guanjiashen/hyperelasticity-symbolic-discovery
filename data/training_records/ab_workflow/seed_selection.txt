@@ -1,0 +1,13 @@
+init_seed=0 train=0.744342 val=1.623747 test=1.832408
+init_seed=1 train=0.188150 val=0.550642 test=0.598692
+init_seed=2 train=0.028815 val=0.069083 test=0.095193
+init_seed=3 train=0.744749 val=1.624525 test=1.833130
+init_seed=4 train=0.007267 val=0.021497 test=0.040662
+init_seed=5 train=0.001396 val=0.007425 test=0.016772
+init_seed=6 train=0.025692 val=1173.764161 test=345.665743
+init_seed=7 train=0.024676 val=283.661495 test=0.058777
+init_seed=8 train=0.000773 val=0.006190 test=0.006628
+init_seed=9 train=0.026032 val=0.056543 test=0.073325
+init_seed=10 train=0.031636 val=0.075894 test=0.112750
+init_seed=11 train=0.024699 val=0.045765 test=140.742277
+SELECTED (lowest final training loss, multi-start) init_seed=8 train=0.000773

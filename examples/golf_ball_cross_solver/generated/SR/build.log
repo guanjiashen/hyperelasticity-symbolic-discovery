@@ -1,0 +1,29 @@
+ 
+ 
+*********************************************
+** Generating Radioss Dynamic user library **
+**            linux64 gfortran             **
+**                                         **
+*********************************************
+ 
+ 
+ 
+ Compiling:  lecmuser01.f90
+-----------
+ 
+ 
+ 
+Compiling:  luser01.f90
+----------
+ 
+ 
+ 
+Creating library:  libraduser_sympy.so
+-----------------
+ 
+ 
+ 
+Done
+----
+ 
+ 

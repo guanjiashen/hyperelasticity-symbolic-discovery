@@ -22,7 +22,9 @@ two-term silicone law with `G0 = 0.365160 MPa` and `K = 36.3943 MPa`
 - [examples/lsdyna_mat127_single_element_20261218](examples/lsdyna_mat127_single_element_20261218)
   contains the R11.2 `*MAT_127` single-element check.
 - [data](data/README.md) contains the experimental tables and the final
-  Figure 2–4 source data.
+  Figure 2–4 source data. [data/training_records](data/training_records)
+  archives the recovered final-used neural-training checkpoints and identifies
+  the remaining historical split/initialization/stopping gap.
 - [src](src) contains the discovery, OpenRadioss, and CalculiX
   implementations. [src/calculix](src/calculix) and
   [final_manuscript/source](final_manuscript/source) carry the final

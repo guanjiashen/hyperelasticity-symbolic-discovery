@@ -1,0 +1,10 @@
+{
+  "L": 10.0,
+  "T": 0.001,
+  "samples": 1001,
+  "path": "F=[[lambda,gamma,0],[0,lambda^-1/2,0],[0,0,lambda^-1/2]]",
+  "stretch_amp": 0.1,
+  "shear_amp": 0.2,
+  "lambda": "1+0.1*t/T",
+  "gamma": "0.2*(t/T)^2"
+}

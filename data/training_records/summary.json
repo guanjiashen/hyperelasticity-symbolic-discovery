@@ -1,0 +1,51 @@
+{
+  "description": "Recovered final-used neural-training artifacts for the six Material Discovery cases. Missing historical split/initialization/stopping records are identified explicitly.",
+  "cases": {
+    "mooney_rivlin": {
+      "hidden_neurons": 3,
+      "activation": "softplus",
+      "final_artifact": "data/figure_data/current/figure2/mooney_rivlin_neural.json",
+      "checkpoint_preserved": true,
+      "split_initialization_stopping_preserved": "final artifact records the seed and weights; the full historical training log is not separately preserved"
+    },
+    "arruda_boyce": {
+      "hidden_neurons": 3,
+      "activation": "softplus",
+      "final_artifact": "data/training_records/ab_workflow/",
+      "checkpoint_preserved": true,
+      "selected_initialization_seed": 8,
+      "split_initialization_stopping_preserved": "final weights, selected initialization seed, loss curve, predictions and PySR records preserved; the original split/stopping log is not separately archived"
+    },
+    "rubber": {
+      "hidden_neurons": 12,
+      "activation": "softplus",
+      "frozen_predictions": "data/figure_data/current/figure2/treloar_nn.csv",
+      "checkpoint_preserved": false,
+      "split_initialization_stopping_preserved": false
+    },
+    "silicone": {
+      "hidden_neurons": 8,
+      "activation": "softplus",
+      "final_artifact": "data/training_records/silicone_ffbp/ffbp_model.pt",
+      "checkpoint_preserved": true,
+      "split": "70/15/15",
+      "seed": 42,
+      "split_initialization_stopping_preserved": "architecture and checkpoint preserved; original split and stopping records are summarized, not individually archived"
+    },
+    "gel": {
+      "hidden_neurons": 8,
+      "activation": "softplus",
+      "frozen_predictions": "data/figure_data/current/figure2/yohsuke_nn.csv",
+      "checkpoint_preserved": false,
+      "split_initialization_stopping_preserved": false
+    },
+    "brain": {
+      "hidden_neurons": 8,
+      "activation": "softplus",
+      "final_artifact": "data/training_records/brain_flow/",
+      "frozen_predictions": "data/figure_data/current/figure2/brain_nn.csv",
+      "checkpoint_preserved": false,
+      "split_initialization_stopping_preserved": false
+    }
+  }
+}

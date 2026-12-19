@@ -29,6 +29,11 @@ The final code-generation source and final generated kernel are in
   `material_kernel.f90`, and the generator with final K metadata.
 - `figures/` — final manuscript and SI figure PDFs for the specimen and
   neural comparison.
+- `nonproportional_strain/` — single-element audit of the OpenRadioss
+  `USER01` accumulated strain and stress under nonproportional stretch–shear
+  paths, with the optional deformation-gradient variant.
+- `../data/training_records/` — recovered final-used neural-training
+  checkpoints and the remaining historical-record gap.
 - `../examples/lsdyna_mat127_single_element_20261218/` — the R11.2
   `*MAT_127` single-element check.
 

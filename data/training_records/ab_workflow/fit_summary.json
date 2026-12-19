@@ -1,0 +1,130 @@
+{
+  "input_csv": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/SR_output/nn_loadcase_samples.csv",
+  "feature_space": "invariants",
+  "rmse": 0.08716098299699088,
+  "r2": 0.9999219128370913,
+  "niterations": 80,
+  "population_size": 60,
+  "populations": 12,
+  "maxsize": 18,
+  "unary_operators": [
+    "square"
+  ],
+  "binary_operators": [
+    "+",
+    "-",
+    "*"
+  ],
+  "energy_loss_weight": 1.0,
+  "stress_loss_weight": 1.0,
+  "simplify_expression": true,
+  "simplification": {
+    "original_expression": "0.00057471957*I2 + (I1 - 7.564203)*(6.3673564e-5*I1**2 + 0.54257566) + 2.47731686803545",
+    "simplified_expression": "5.84212220435e-5*I1**3 + 0.53247614097*I1 - 1.599005795904",
+    "changed": true,
+    "criterion": "selection_score",
+    "rmse_tolerance": 0.02,
+    "criterion_limit": 0.009339937987271972,
+    "energy_weight": 0.0,
+    "stress_weight": 1.0,
+    "original_metrics": {
+      "energy_rmse": 0.04657156042934841,
+      "stress_rmse": 0.053661843331712304,
+      "selection_score": 0.009156801948305855
+    },
+    "final_metrics": {
+      "energy_rmse": 0.08716098299982185,
+      "stress_rmse": 0.03113637793703587,
+      "selection_score": 0.005313079619621406
+    },
+    "removed_terms": [
+      "0.00057471957*I2",
+      "-0.000481639763829492*I1**2"
+    ],
+    "term_contributions": [
+      {
+        "term": "0.54257566*I1",
+        "coefficient": 0.54257566,
+        "energy_rms": 12.48745598405918,
+        "stress_rms": 4.2744102108407755,
+        "normalized_energy_contribution": 0.8541135868382816,
+        "normalized_stress_contribution": 0.7293809775512297
+      },
+      {
+        "term": "6.3673564e-5*I1**3",
+        "coefficient": 6.3673564e-05,
+        "energy_rms": 2.7399200477342593,
+        "stress_rms": 2.05793059302764,
+        "normalized_energy_contribution": 0.1874042993711291,
+        "normalized_stress_contribution": 0.3511631672290602
+      },
+      {
+        "term": "0.00057471957*I2",
+        "coefficient": 0.00057471957,
+        "energy_rms": 0.08365057789066735,
+        "stress_rms": 0.035526719840345444,
+        "normalized_energy_contribution": 0.005721509266138636,
+        "normalized_stress_contribution": 0.006062243062357564
+      },
+      {
+        "term": "-0.000481639763829492*I1**2",
+        "coefficient": -0.00048163976382949197,
+        "energy_rms": 0.4737446733578899,
+        "stress_rms": 0.25598082385635285,
+        "normalized_energy_contribution": 0.03240305813480094,
+        "normalized_stress_contribution": 0.04368030542908291
+      }
+    ],
+    "pareto": [
+      {
+        "term_count": 4,
+        "expression": "0.00057471957*I2 + (I1 - 7.564203)*(6.3673564e-5*I1**2 + 0.54257566) + 2.47731686803545",
+        "energy_rmse": 0.04657156042934841,
+        "stress_rmse": 0.053661843331712304,
+        "selection_score": 0.009156801948305855,
+        "accepted": true
+      },
+      {
+        "term_count": 3,
+        "expression": "5.40070216512e-5*I1**3 + 0.000403567527265*I1**2 + 0.522325576644*I1 - 1.57206702726093",
+        "removed_term": "0.00057471957*I2",
+        "energy_rmse": 0.1024637707061011,
+        "stress_rmse": 0.026417600968536716,
+        "selection_score": 0.004507872353973138,
+        "accepted": true
+      },
+      {
+        "term_count": 2,
+        "expression": "5.84212220435e-5*I1**3 + 0.53247614097*I1 - 1.599005795904",
+        "removed_term": "-0.000481639763829492*I1**2",
+        "energy_rmse": 0.08716098299982185,
+        "stress_rmse": 0.03113637793703587,
+        "selection_score": 0.005313079619621406,
+        "accepted": true
+      },
+      {
+        "term_count": 1,
+        "expression": "0.731896876389*I1 - 2.19569062916594",
+        "removed_term": "6.3673564e-5*I1**3",
+        "energy_rmse": 2.4700322698222603,
+        "stress_rmse": 1.0478638907382727,
+        "selection_score": 0.17880642036389394,
+        "accepted": false
+      }
+    ]
+  },
+  "seed": 42,
+  "best_equation": "5.84212220435e-5*I1**3 + 0.53247614097*I1 - 1.599005795904",
+  "raw_initial_state_energy": -2.477316868035446,
+  "initial_state_energy": 1.1741718708435656e-12,
+  "abs_initial_state_energy": 1.1741718708435656e-12,
+  "initial_state_energy_is_zero": true,
+  "energy_contour_plot": null,
+  "symbolic_energy_contour_plot": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/benchmarks/abB/SR_output/symbolic_energy_contour.png",
+  "experiment_prediction_csv": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/benchmarks/abB/SR_output/experiment_predictions.csv",
+  "experiment_prediction_plot": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/benchmarks/abB/SR_output/experiment_predictions.png",
+  "experiment_prediction_summary": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/benchmarks/abB/SR_output/experiment_prediction_summary.json",
+  "experiment_stress_loss": 0.0009694740310379364,
+  "experiment_stress_rmse": 0.031136377937035907,
+  "material_package_json": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/benchmarks/abB/SR_output/material_package.json"
+}

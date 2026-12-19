@@ -37,6 +37,21 @@ two-term law with `G0 = 0.365160 MPa` and `K = 36.3943 MPa` (assumed
 - [Final code-generation source](final_manuscript/source). The final
   two-term configuration and generated kernel are provided together with
   the final specimen and neural-comparison data.
+- [Nonproportional strain check](final_manuscript/nonproportional_strain).
+  Under the final impact setting `Ismstr=4`, the solver-supplied total
+  strain matches the exact left logarithmic strain to within
+  \(2.48\times10^{-4}\) at maximum left strain \(0.104\) and
+  \(6.44\times10^{-3}\) at maximum left strain \(0.307\). The corresponding
+  maximum stress differences are \(0.065\) and \(0.51\) MPa. An
+  `Ismstr=10` deformation-gradient variant matches the exact stress to
+  \(1.6\times10^{-10}\) MPa; the reported impact results use the final
+  `Ismstr=4` interface.
+- [Final training records](data/training_records).  The final-used
+  Arruda–Boyce, silicone and Mooney–Rivlin checkpoints are archived with the
+  available loss/seed records.  The original rubber, gel and brain
+  checkpoints and their split/initialization/stopping records were not
+  preserved; the final architectures, frozen predictions and available brain
+  loss record are identified there.
 
 The current timing results concern complete material-point evaluation, as
 stated in the timing record. Sampled curvature and Newton diagnostics

@@ -1,0 +1,32 @@
+﻿{
+  "final_impact_interface": {
+    "element": "single TETRA4, Ismstr=4 (the final impact setting)",
+    "provided_by_userbuf": "accumulated total strain (EPS)",
+    "reconstruction_from_F": false
+  },
+  "moderate": {
+    "stretch_amplitude": 0.1,
+    "shear_amplitude": 0.2,
+    "max_abs_true_left_log_strain": 0.1041782092832438,
+    "max_abs_EPS_minus_left_log_strain": 0.000248324400989805,
+    "max_abs_EPS_minus_right_log_strain": 0.019036733115256638,
+    "max_abs_stress_difference_MPa": 0.06467268778565183,
+    "max_abs_true_stress_MPa": 3.408557513617443,
+    "samples": 1000
+  },
+  "strong": {
+    "stretch_amplitude": 0.3,
+    "shear_amplitude": 0.5,
+    "max_abs_true_left_log_strain": 0.30693438343843205,
+    "max_abs_EPS_minus_left_log_strain": 0.006443963148778514,
+    "max_abs_EPS_minus_right_log_strain": 0.10608742147358345,
+    "max_abs_stress_difference_MPa": 0.5101538918096544,
+    "max_abs_true_stress_MPa": 11.712457203279264,
+    "samples": 1000
+  },
+  "optional_F_based_switch_check": {
+    "element_setting": "Ismstr=10 with deformation-gradient fields FPS",
+    "max_abs_stress_difference_MPa": 1.645865665977908e-10,
+    "note": "The final impact results were not rerun with this option."
+  }
+}

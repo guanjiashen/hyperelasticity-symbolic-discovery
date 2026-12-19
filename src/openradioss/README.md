@@ -60,6 +60,13 @@ Engine callback. Use the same generated library for Starter and Engine;
 changing the formula requires regeneration, rebuilding and a new Starter run.
 Use metadata and a fresh restart from the same generated library.
 
+The final impact comparison uses `Ismstr=4`, where OpenRadioss supplies the
+solver's accumulated total strain through `EPS`. The generated adapter treats
+that tensor as the left logarithmic strain. A single-element nonproportional
+audit, including an optional `Ismstr=10` deformation-gradient variant, is
+archived in
+[`final_manuscript/nonproportional_strain`](../../final_manuscript/nonproportional_strain).
+
 ```sh
 python src/openradioss/sympy_codegen.py \
   --config /path/to/model.json \
