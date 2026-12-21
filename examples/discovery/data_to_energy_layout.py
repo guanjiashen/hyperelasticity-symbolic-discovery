@@ -124,7 +124,7 @@ def render(cases, destination, sampling):
                     lw=.85, ms=2.65, mew=0, zorder=3)
         text(sample_x,.531,"Sampling",color=ORANGE,fontsize=6.8)
         arrow((sample_x+.070,.548),(tree_x-.060,.548),scale=5.8,lw=.7)
-        text(center+.005,.563,r"$\Psi_{\mathrm{NN}},\,P^{\mathrm{NN}}$",fontsize=7.6)
+        text(center+.005,.563,"Energy and stress",fontsize=6.8)
 
         # The same c*I1 + I2/I1 schematic tree used in Figure 1.
         positions={"root":(tree_x,.574),"mul":(tree_x-.031,.554),

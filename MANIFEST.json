@@ -146,8 +146,8 @@
     },
     {
         "path":  "data/figure_data/current/figure2/data_to_energy_manifest.json",
-        "bytes":  15682,
-        "sha256":  "792e5b0b36955f1157f32e2abad1148853f05153672307015ef51c5e7ede0f79"
+        "bytes":  16197,
+        "sha256":  "a1cd2ffb83dccc4b7bbbaa658c6139ae637fe7b360a3f4b9e68518f9dd2f43cc"
     },
     {
         "path":  "data/figure_data/current/figure2/experiment_predictions.csv",
@@ -1106,8 +1106,8 @@
     },
     {
         "path":  "examples/discovery/README.md",
-        "bytes":  5775,
-        "sha256":  "960f664e42cfdf5edb488d06adde849a2faa15a81ba1cf8cbb79c30e987f0cd7"
+        "bytes":  5794,
+        "sha256":  "542cd82920f778afd3e26b2371fb68d0830aca7dde63b6033ff97316b2d189bc"
     },
     {
         "path":  "examples/discovery/arruda_boyce_network.py",
@@ -1136,8 +1136,8 @@
     },
     {
         "path":  "examples/discovery/data_to_energy_layout.py",
-        "bytes":  11433,
-        "sha256":  "c2ce84c6a4f9e8ccafa9259d5fc207e5f8915f6b2defd74a57d901cb7c1c6124"
+        "bytes":  11411,
+        "sha256":  "8d1d1f5c21c704d71bc900ec91c57751d27461b7d94cb2e79026b543916839d7"
     },
     {
         "path":  "examples/discovery/data_to_energy_pruning.py",

@@ -15,16 +15,19 @@
     "data/figure_data/current/figure2/fig3_brain_predictions.csv": "6ab6d13ed8bb94e3f982a3c1f5c5fdd8e64443b2da055f20257c5a14fa8e5754",
     "data/figure_data/current/figure2/silicone_pysr/original_seed_42/selection.json": "442fd28ff893bd21cfe4ec7e80419f7e9c17d9db8f9a296f881d1ab48b798f85",
     "data/figure_data/current/figure2/silicone_pysr/original_seed_42/scored.json": "297de8f0c26ff4856951a3ecc12f9ca8d2a3813f21952964d8c4d6d35840ba2b",
+    "data/figure_data/current/figure2/predictions.csv": "d68320b46c5d43294abdf1adaf2f47e135b11a529cd64948471910c843481f19",
     "data/figure_data/current/figure2/fig2_prune_ledger.json": "c1cf5361083434e305d65ab6f4707d2be58b26591ad08351f794c647426f37c9",
     "data/figure_data/current/figure2/data_to_energy_deletions.json": "23b81b8115b5354cbab9d7d3a42997a028b75427edfd65440cbe3de95b012283"
   },
   "drawing_sources": {
-    "examples/discovery/fig_data_to_energy.py": "205fe33430e180269874f3cd12d43e26983e370cedfb5f7f7c4dd9a00d22e1ca",
-    "examples/discovery/data_to_energy_layout.py": "3faf8bc9899198f6b448d547271bbd265f1ae2080ff17ec750db406d44585c88",
-    "examples/discovery/data_to_energy_trees.py": "1d05fbcb4159a2bec0392317b6fff3332e4eb9a44af69a4522a65e8807364267",
+    "examples/discovery/fig_data_to_energy.py": "2f5da82e3ca18e6bdcdde691d6e7e3ea3c80d30937e384d610f68ac353399c98",
+    "examples/discovery/data_to_energy_layout.py": "8d1d1f5c21c704d71bc900ec91c57751d27461b7d94cb2e79026b543916839d7",
+    "examples/discovery/data_to_energy_trees.py": "6393ef37abaa292ca684e7a76cb612bd45195b7e3f3d73de0fe4dd20f72566bb",
     "examples/discovery/data_to_energy_pruning.py": "a37fd83c7b9253a54a6f03c02eb6c83422a731881a4e61784d39c1b9d8ba1e46",
     "examples/discovery/collect_data_to_energy_deletions.py": "9607c14be647bdf919762bc6a71be360b480a2215c6d3a06d68577c3d24f51ed",
-    "examples/discovery/figstyle.py": "4cc45fa8a4c44e5137bc280f06d901aa0bf55d9ec56424c05f9fcfa0510006b2"
+    "examples/discovery/figstyle.py": "4cc45fa8a4c44e5137bc280f06d901aa0bf55d9ec56424c05f9fcfa0510006b2",
+    "examples/discovery/arruda_boyce_network.py": "0aa3f314c286b898b044e258507b97ff640036413d4585bee2fb162db18b809b",
+    "examples/discovery/paths.py": "1f08c1b9bf05dc1ed0dd3831eb52bef3d2d752c7ab0302e296725b1864887143"
   },
   "graphical_records": {
     "trees": {
@@ -407,6 +410,7 @@
   ],
   "notes": [
     "Pmax is each case's maximum absolute input stress.",
+    "The sampling illustration uses all 16 archived Arruda--Boyce UT states on the neural nominal stress curve. Each state supplies both an energy and a stress target.",
     "All pruning bars are deletion-and-refit RMSE: accepted deletion steps for removed terms, and further deletions from final support for retained terms.",
     "Experimental deletion diagnostics use the archived measured stresses. The red lines use the raw initial symbolic RMSE for all cases.",
     "Brain abscissae are lambda1-1 for tension/compression and gamma for shear.",

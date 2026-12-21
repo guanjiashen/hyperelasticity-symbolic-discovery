@@ -25,9 +25,9 @@ Its filled circles mark all 16 sampled states on that path.
 
 The first loading block of [predictions.csv](../../data/figure_data/current/figure2/predictions.csv)
 contains these states. The plot uses `stretch` and `nominal_stress_target`.
-Each row also contains the corresponding `energy_target`. The arrow labels
-identify both quantities used in symbolic regression. The number of samples
-per path varies by case.
+Each row also contains the corresponding `energy_target`. The label
+“Energy and stress” above the arrow names the two targets supplied to PySR.
+The number of samples per path varies by case.
 
 ## Recreate the figures
 
