@@ -1,38 +1,50 @@
 # Final training records
 
-This directory archives the final-used neural-training artifacts that could
-be recovered for the six cases in Figs. 2–4.  The architectures, target
-counts, loss weights, operator sets, search budgets and coefficient-fit
-tolerances are summarized in the SI; the frozen samples and predictions are
-under [`../figure_data/current`](../figure_data/current).
+The final network weights are available for all six cases in Figure 2.
+[summary.json](summary.json) lists the files and available training history.
+The SI describes the architectures, sampling grids and symbolic search settings.
 
-## Recovered final-used records
+| Material | Hidden width | Weights | Other records |
+| --- | ---: | --- | --- |
+| Mooney–Rivlin | 3 | [JSON](../figure_data/current/figure2/mooney_rivlin_neural.json) | Seed and baseline curves |
+| Arruda–Boyce | 3 | [Text](ab_workflow/ffbp_weights.txt) | [Loss curve, seed selection, predictions and PySR records](ab_workflow/) |
+| Vulcanized rubber | 12 | [PyTorch](treloar_ffbp/ffbp_model.pt) · [Text](treloar_ffbp/ffbp_weights.txt) | [Targets in MPa](../figure_data/current/figure2/treloar_nn.csv) |
+| Silicone rubber | 8 | [PyTorch](silicone_ffbp/ffbp_model.pt) | [Predictions in MPa](../figure_data/current/figure2/experiment_predictions.csv) |
+| Polymer gel | 8 | [PyTorch](yohsuke_ffbp/ffbp_model.pt) · [Text](yohsuke_ffbp/ffbp_weights.txt) | [Targets in kPa](../figure_data/current/figure2/yohsuke_nn.csv) |
+| Brain cortex | 8 | [PyTorch](brain_flow/ffbp_model.pt) · [Text](brain_flow/ffbp_weights.txt) | [Targets in kPa](../figure_data/current/figure2/brain_nn.csv) · [Loss and prediction plots](brain_flow/) |
 
-- `ab_workflow/` — the final Arruda–Boyce workflow: the Softplus architecture
-  (`h = 3`), final weights, loss curve, multi-start seed selection (the
-  selected initialization is seed 8), PySR fit/simplification records and
-  predictions.  The final weights agree with
-  `figure_data/current/figure2/ffbp_weights.txt`.
-- `silicone_ffbp/` — the final silicone Softplus checkpoint (`h = 8`) and
-  architecture file.  The training used seed 42, a 70/15/15 split, and the
-  stress-based L-BFGS protocol with validation-selected checkpointing
-  described in the SI.  The checkpoint reproduces the frozen
-  `figure_data/current/figure2/experiment_predictions.csv` records.
-- `brain_flow/` — the final brain architecture and loss/prediction records.
-  The final checkpoint weights were not preserved; the final frozen stress
-  predictions are `figure_data/current/figure2/brain_nn.csv`.
-- The final Mooney–Rivlin network weights and seed are stored with the other
-  frozen Figure 2 data in
-  `figure_data/current/figure2/mooney_rivlin_neural.json`.
+## Verify the rubber, gel and brain networks
 
-## Historical gap
+The original sampling metadata identified the three checkpoints in the
+training workspace. The corresponding export files match the archived
+Figure 2 target CSVs byte for byte. No retraining was needed.
 
-The final-used checkpoints for the rubber, gel and brain networks, together
-with their original split, initialization and stopping records, were not
-preserved in the discovery workspace.  Their final architectures and target
-counts are in SI Table S1, and their final frozen predictions are
-`figure_data/current/figure2/treloar_nn.csv`,
-`figure_data/current/figure2/yohsuke_nn.csv` and
-`figure_data/current/figure2/brain_nn.csv`.  The recovered final-used
-checkpoints above are the records that were still available; the earlier
-record gap is not filled by retraining.
+Run the [verification script](../../examples/discovery/verify_nn_weights.py)
+from the repository root with NumPy and PyTorch installed.
+
+```sh
+python examples/discovery/verify_nn_weights.py
+```
+
+Each directory contains the original PyTorch state dictionary
+(`ffbp_model.pt`), architecture (`ffbp_model.json`) and full-precision
+text export (`ffbp_weights.txt`). The script compares the text weights and
+biases with all four tensors. It then evaluates the Softplus network on
+the archived invariant pairs, subtracts the energy at (3, 3) and uses
+automatic differentiation and the stored loading factors to compute nominal stress.
+
+Each model has 32 states on each of three paths. The rubber and gel paths
+are uniaxial tension, pure shear and equibiaxial tension. The brain paths
+are tension, compression and positive simple shear. All 288 energy and
+stress pairs matched exactly with CPU evaluation on Linux, PyTorch 2.11.0
+and NumPy 2.4.4. The check requires exact equality. Different floating-point
+kernels can change the last digits, so the script reports maximum absolute errors.
+
+## Training history
+
+The Arruda–Boyce fit used the selected initialization with seed 8.
+The silicone fit used seed 42, a 70/15/15 split and stress-based L-BFGS
+with validation-based checkpoint selection. The original split,
+initialization and stopping records for vulcanized rubber, polymer gel
+and brain cortex remain unavailable. Their final weights allow direct
+evaluation without reconstructing the training runs.

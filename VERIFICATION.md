@@ -50,12 +50,15 @@ two-term law with `G0 = 0.365160 MPa` and `K = 36.3943 MPa` (assumed
   `Ismstr=10` deformation-gradient variant matches the exact stress to
   \(1.6\times10^{-10}\) MPa; the reported impact results use the final
   `Ismstr=4` interface.
-- [Final training records](data/training_records).  The final-used
-  Arruda–Boyce, silicone and Mooney–Rivlin checkpoints are archived with the
-  available loss/seed records.  The original rubber, gel and brain
-  checkpoints and their split/initialization/stopping records were not
-  preserved; the final architectures, frozen predictions and available brain
-  loss record are identified there.
+- [Final training records](data/training_records). The original checkpoints
+  for vulcanized rubber, polymer gel and brain cortex reproduce all 288
+  archived energy and nominal stress pairs exactly on the reference CPU
+  environment. The [verification script](examples/discovery/verify_nn_weights.py)
+  also checks every text weight and bias against the corresponding tensor.
+  A separate run of `evaluate_energy_loadcases` from the archived loading
+  coordinates reproduced the invariants, reference shifts and targets.
+  These checks evaluate the trained networks. The original data splits,
+  initialization and stopping records for these three fits remain unavailable.
 
 The current timing results concern complete material-point evaluation, as
 stated in the timing record. Sampled curvature and Newton diagnostics

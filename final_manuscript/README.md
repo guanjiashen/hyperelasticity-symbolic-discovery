@@ -32,8 +32,8 @@ The final code-generation source and final generated kernel are in
 - `nonproportional_strain/` — single-element audit of the OpenRadioss
   `USER01` accumulated strain and stress under nonproportional stretch–shear
   paths, with the optional deformation-gradient variant.
-- `../data/training_records/` — recovered final-used neural-training
-  checkpoints and the remaining historical-record gap.
+- [Training records](../data/training_records/) — final network weights for
+  all six materials, verification instructions and available training history.
 - `../examples/lsdyna_mat127_single_element_20261218/` — the R11.2
   `*MAT_127` single-element check.
 

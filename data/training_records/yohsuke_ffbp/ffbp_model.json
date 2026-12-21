@@ -1,0 +1,4 @@
+{
+  "hidden_neurons": 8,
+  "activation": "softplus"
+}

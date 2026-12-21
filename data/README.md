@@ -32,8 +32,7 @@ diagnostics, and timing records. See the
 [figure reproduction guide](../examples/discovery) for plots and refits.
 Synthetic generators are in `../src/nn_invariant/preprocess/synthetic_data.py`.
 
-[Final training records](training_records) archive the recovered final-used
-neural checkpoints and loss/seed records.  The final-used rubber, gel and
-brain checkpoints and their original split/initialization/stopping records
-were not preserved; the remaining final frozen predictions and architecture
-records are identified there.
+[Training records](training_records) link to the final neural weights for
+all six cases. The rubber, gel and brain directories each contain the original
+PyTorch checkpoint, architecture and text weights. The verification script
+recomputes the energy and nominal stress at every archived sampling point.

@@ -1,5 +1,5 @@
 {
-  "description": "Recovered final-used neural-training artifacts for the six Material Discovery cases. Missing historical split/initialization/stopping records are identified explicitly.",
+  "description": "Final neural weights and available training records for the six cases in Figure 2.",
   "cases": {
     "mooney_rivlin": {
       "hidden_neurons": 3,
@@ -19,8 +19,9 @@
     "rubber": {
       "hidden_neurons": 12,
       "activation": "softplus",
+      "final_artifact": "data/training_records/treloar_ffbp/ffbp_model.pt",
       "frozen_predictions": "data/figure_data/current/figure2/treloar_nn.csv",
-      "checkpoint_preserved": false,
+      "checkpoint_preserved": true,
       "split_initialization_stopping_preserved": false
     },
     "silicone": {
@@ -35,16 +36,17 @@
     "gel": {
       "hidden_neurons": 8,
       "activation": "softplus",
+      "final_artifact": "data/training_records/yohsuke_ffbp/ffbp_model.pt",
       "frozen_predictions": "data/figure_data/current/figure2/yohsuke_nn.csv",
-      "checkpoint_preserved": false,
+      "checkpoint_preserved": true,
       "split_initialization_stopping_preserved": false
     },
     "brain": {
       "hidden_neurons": 8,
       "activation": "softplus",
-      "final_artifact": "data/training_records/brain_flow/",
+      "final_artifact": "data/training_records/brain_flow/ffbp_model.pt",
       "frozen_predictions": "data/figure_data/current/figure2/brain_nn.csv",
-      "checkpoint_preserved": false,
+      "checkpoint_preserved": true,
       "split_initialization_stopping_preserved": false
     }
   }

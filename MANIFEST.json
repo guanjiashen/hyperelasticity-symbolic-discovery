@@ -26,18 +26,18 @@
     },
     {
         "path":  "README.md",
-        "bytes":  2604,
-        "sha256":  "f34033df34cdc35b55a227f0f777826e480048e60e0ad7acd1a24460d258d021"
+        "bytes":  2649,
+        "sha256":  "ec692120760decafaa617e4a81e6e9f966b238885eaf35c65b8e568840a43d06"
     },
     {
         "path":  "VERIFICATION.md",
-        "bytes":  3950,
-        "sha256":  "ca46e20e5b1686fa6b3c259006bf30daa6e4a50281c176dd3c3b97b23a5b7daf"
+        "bytes":  4224,
+        "sha256":  "62f791509710a265a2e0d2a4838d520229ca13775b04cf58b5ae8f46d90a0d0a"
     },
     {
         "path":  "data/README.md",
-        "bytes":  2331,
-        "sha256":  "a1372aa2256bae283967d89deeefb644f97961db7405f4cd72ee0f596065c538"
+        "bytes":  2303,
+        "sha256":  "db1ffa181c12fe9a7916761dc77f8fd9d76e22a07b056bce3557ee42c4a7dd73"
     },
     {
         "path":  "data/brain-source.md",
@@ -446,8 +446,8 @@
     },
     {
         "path":  "data/training_records/README.md",
-        "bytes":  2057,
-        "sha256":  "47fe3d5189c22eea0737a1d2a6b64a3992508998a8c9f78f9d3a0ce2db22924f"
+        "bytes":  3041,
+        "sha256":  "4b02a283d7ab0ff0cb437f7efd23aec249cc9e8d13818a0314b9c3047f3f795c"
     },
     {
         "path":  "data/training_records/ab_workflow/ffbp_loss_curve.pdf",
@@ -505,9 +505,19 @@
         "sha256":  "3456f9afe8225914e85a6416bd2bc09d47080def9d927ebe23ea65bba6f2ff1d"
     },
     {
+        "path":  "data/training_records/brain_flow/ffbp_model.pt",
+        "bytes":  2619,
+        "sha256":  "d84643b0faca2290bd62b1d78be8bf40e4c06c5310b03055c95c28034fd8e4a7"
+    },
+    {
         "path":  "data/training_records/brain_flow/ffbp_predictions.pdf",
         "bytes":  20624,
         "sha256":  "474d966e1a38310adb01c5af2f02028f0d04d6677b9f283d0e5ce090196b47e0"
+    },
+    {
+        "path":  "data/training_records/brain_flow/ffbp_weights.txt",
+        "bytes":  752,
+        "sha256":  "4ba4863374033e5280f8726631c272949ef0292ad6792662c05ed3a4ce3ac792"
     },
     {
         "path":  "data/training_records/silicone_ffbp/ffbp_model.json",
@@ -521,8 +531,38 @@
     },
     {
         "path":  "data/training_records/summary.json",
-        "bytes":  2236,
-        "sha256":  "72018a7923eb0ed25c99d153ed03ec6b48126796f5e419e7998a831967245532"
+        "bytes":  2312,
+        "sha256":  "523160edba5c2faadfb59bfc23bd60f1ce48245b0f05c868085c6e9b8d103930"
+    },
+    {
+        "path":  "data/training_records/treloar_ffbp/ffbp_model.json",
+        "bytes":  55,
+        "sha256":  "40e17214d987e621c368f6380a2c5ac986e18f0f8ba257cc183a11ffe5147e91"
+    },
+    {
+        "path":  "data/training_records/treloar_ffbp/ffbp_model.pt",
+        "bytes":  2555,
+        "sha256":  "1c61daba0cdc7b42d0c1b0c12d2325023d7f2eb650b3718473adc871d93c4476"
+    },
+    {
+        "path":  "data/training_records/treloar_ffbp/ffbp_weights.txt",
+        "bytes":  1106,
+        "sha256":  "8d310932c68a726360986fbfdb10a4e47fe0181ba92ff6e0bf0df5a29652b94b"
+    },
+    {
+        "path":  "data/training_records/yohsuke_ffbp/ffbp_model.json",
+        "bytes":  54,
+        "sha256":  "fec01914d4535b3e5c7250bfec7bb2f97499d80b5d6c2c62b1afe19f20b50b0a"
+    },
+    {
+        "path":  "data/training_records/yohsuke_ffbp/ffbp_model.pt",
+        "bytes":  2555,
+        "sha256":  "30d166aa5f3d8564ee6ab48abb37fe4be2591019d30c70f45bb127d6a7180cab"
+    },
+    {
+        "path":  "data/training_records/yohsuke_ffbp/ffbp_weights.txt",
+        "bytes":  781,
+        "sha256":  "6d51d2051811b0cb118f2e4631570f1a60f7b6d9f31024a8b79e2a11dba46d77"
     },
     {
         "path":  "examples/calculix_perforated/inputs/coarse/job.inp",
@@ -698,6 +738,11 @@
         "path":  "examples/discovery/run_silicone_search.py",
         "bytes":  4907,
         "sha256":  "7d311bd9efe2a1672004818e70dfa1862a66f16287ed45ca738c4714e2d9b9e6"
+    },
+    {
+        "path":  "examples/discovery/verify_nn_weights.py",
+        "bytes":  3782,
+        "sha256":  "513735e7751e1876797875cb38ef020898fc64e4ba4484173e98a0ded81d7e39"
     },
     {
         "path":  "examples/golf_ball_cross_solver/README.md",
@@ -1131,8 +1176,8 @@
     },
     {
         "path":  "final_manuscript/README.md",
-        "bytes":  3272,
-        "sha256":  "eb26a1036ec831ae57b05acbe712f0837a95983e22fdcfa7dfdc92d452a18b5d"
+        "bytes":  3303,
+        "sha256":  "cf399e72e22e867b170462cbc8b2a61ae2150261be68a35b53b130675b2fab50"
     },
     {
         "path":  "final_manuscript/figures/fig3_calculix_field.pdf",
