@@ -1,4 +1,4 @@
-"""Graphical overview of the recorded stages in manuscript Figures 3--6."""
+"""Six-case data-to-energy workflow for manuscript Figure 2."""
 import numpy as np
 import sympy as sp
 import matplotlib.pyplot as plt
@@ -33,8 +33,12 @@ def nominal_stress(case, mode, coordinate):
     return 2*(x-x**-3*l2**-2)*(w1(first,second)+l2*l2*w2(first,second))
 
 
-def render(cases, destination):
+def render(cases, destination, sampling):
     fs.use_latex_fonts()
+    # Keep scripts readable at the two-column manuscript width.
+    plt.rcParams["text.latex.preamble"] += "".join(
+        rf"\DeclareMathSizes{{{size}}}{{{size}}}{{5.25}}{{5.25}}"
+        for size in (5.3, 5.4, 5.5, 5.8, 6.2, 6.4, 6.7))
     plt.rcParams.update({"font.size": 6, "axes.labelsize": 5.8,
                          "xtick.labelsize": 5.3, "ytick.labelsize": 5.3})
     fig = plt.figure(figsize=(7.18, 8.12), facecolor="white")
@@ -62,25 +66,32 @@ def render(cases, destination):
     def circle(x,y,label="",color=PURPLE,r=.008,filled=False,
                facecolor=None,textcolor=None):
         # Convert the horizontal radius to the matching physical vertical radius.
-        bg.add_patch(Ellipse((x,y),2*r,2*r*7.18/8.12,
-                             ec=color,fc=facecolor if facecolor is not None else ("#faecd9" if filled else "white"),
-                             lw=.65,zorder=4))
+        node = Ellipse((x,y),2*r,2*r*7.18/8.12,
+                       ec="none" if facecolor == color else color,
+                       fc=facecolor if facecolor is not None else ("#faecd9" if filled else "white"),
+                       lw=.65,zorder=4)
+        bg.add_patch(node)
         if label:
-            text(x,y,label,fontsize=6.8,color=textcolor if textcolor is not None else color,zorder=5)
+            text(x,y,label,fontsize=6.1,color=textcolor if textcolor is not None else color,zorder=5)
+        return node
 
     def leaf(x,y,label,*,variable=True):
-        bg.add_patch(FancyBboxPatch((x-.010,y-.007),.020,.014,
-                                    boxstyle="round,pad=.001,rounding_size=.002",
-                                    fc=VARIABLE_FILL if variable else COEFFICIENT_FILL,
-                                    ec=VARIABLE_EDGE if variable else COEFFICIENT_EDGE,lw=.55,zorder=4))
+        node = FancyBboxPatch((x-.010,y-.007),.020,.014,
+                              boxstyle="round,pad=.001,rounding_size=.002",
+                              fc=VARIABLE_FILL if variable else COEFFICIENT_FILL,
+                              ec=VARIABLE_EDGE if variable else COEFFICIENT_EDGE,lw=.55,zorder=4)
+        bg.add_patch(node)
         text(x,y,label,fontsize=6.7,color=VARIABLE_TEXT if variable else COEFFICIENT_TEXT,zorder=5)
+        return node
 
-    def fan(top,bottom,input_y):
+    def fan(top,bottom,input_y,entry=center,exit_x=center):
         # A shared graphical module denotes one procedure applied per case.
         for j,cx in enumerate(centers):
-            port = center-.050+.100*j/5
-            arrow((cx,input_y),(port,top))
-            arrow((port,bottom),(cx,bottom-.025))
+            offset = -.050+.100*j/5
+            # Separate the long incoming arrows above the sampling curve.
+            drop = .004*abs(j-2.5) if entry != center else 0
+            arrow((cx,input_y),(entry+offset,top-drop))
+            arrow((exit_x+offset,bottom),(cx,bottom-.025))
 
     # Only the node-and-edge motif from Figure 1, with invariant labels.
     def network():
@@ -99,29 +110,47 @@ def render(cases, destination):
         text(center-.064,cy-.012,r"$I_2$",ha="right",color=ORANGE,fontsize=6.4)
         fan(.803,.738,.822)
 
-    # The same c*I1 + I2/I1 schematic tree used in Figure 1.
-    def symbolic_icon():
-        positions={"root":(center,.574),"mul":(center-.031,.554),
-                   "div":(center+.031,.554),"c":(center-.047,.534),
-                   "i1a":(center-.015,.534),"i2":(center+.015,.534),
-                   "i1b":(center+.047,.534)}
+    def sampling_to_sr():
+        # The dots are the archived SR targets, distinct from the open data
+        # markers in B. Rescale the axes only to fit the schematic footprint.
+        sample_x, tree_x = center-.121, center+.121
+        curve, samples = sampling
+        x0, p0 = curve[0]
+        x1, p1 = curve[-1]
+        for path, style in ((curve, "-"), (samples, "o")):
+            xx, pp = path.T
+            bg.plot(sample_x-.060+.120*(xx-x0)/(x1-x0),
+                    .544+.031*(pp-p0)/(p1-p0), style, color=ORANGE,
+                    lw=.85, ms=2.65, mew=0, zorder=3)
+        text(sample_x,.531,"Sampling",color=ORANGE,fontsize=6.8)
+        arrow((sample_x+.070,.548),(tree_x-.060,.548),scale=5.8,lw=.7)
+        text(center+.005,.563,r"$\Psi_{\mathrm{NN}},\,P^{\mathrm{NN}}$",fontsize=7.6)
+
+        # The same c*I1 + I2/I1 schematic tree used in Figure 1.
+        positions={"root":(tree_x,.574),"mul":(tree_x-.031,.554),
+                   "div":(tree_x+.031,.554),"c":(tree_x-.047,.534),
+                   "i1a":(tree_x-.015,.534),"i2":(tree_x+.015,.534),
+                   "i1b":(tree_x+.047,.534)}
+        nodes = {}
+        for key,label in (("root","+"),("mul",r"$\times$"),("div",r"$\div$")):
+            nodes[key] = circle(*positions[key],label,color=OPERATOR_FILL,r=.0096,
+                                 facecolor=OPERATOR_FILL,textcolor=OPERATOR_TEXT)
+        for key,label in (("c",r"$c$"),("i1a",r"$I_1$"),("i2",r"$I_2$"),("i1b",r"$I_1$")):
+            nodes[key] = leaf(*positions[key],label,variable=key!="c")
         for a,b in (("root","mul"),("root","div"),("mul","c"),
                     ("mul","i1a"),("div","i2"),("div","i1b")):
-            p,q=positions[a],positions[b]
-            bg.plot([p[0],q[0]],[p[1],q[1]],color=EDGE,lw=.6,zorder=2)
-        for key,label in (("root","+"),("mul",r"$\times$"),("div",r"$\div$")):
-            circle(*positions[key],label,color=OPERATOR_FILL,
-                   facecolor=OPERATOR_FILL,textcolor=OPERATOR_TEXT)
-        for key,label in (("c",r"$c$"),("i1a",r"$I_1$"),("i2",r"$I_2$"),("i1b",r"$I_1$")):
-            leaf(*positions[key],label,variable=key!="c")
-        fan(.587,.521,.600)
+            bg.add_patch(FancyArrowPatch(positions[a],positions[b],arrowstyle="-",
+                         patchA=nodes[a],patchB=nodes[b],shrinkA=0,shrinkB=0,
+                         color=EDGE,lw=.6,zorder=2))
+        fan(.591,.521,.600,entry=sample_x,exit_x=tree_x)
 
     handles=[Line2D([],[],color=c,marker=m,mfc="white",ms=2.6,lw=0,label=mode)
              for mode,(c,m) in fs.PATHS.items()]
     bg.legend(handles=handles,loc="upper right",bbox_to_anchor=(.995,1.003),
               frameon=False,ncol=5,columnspacing=1.0,handletextpad=.3,fontsize=5.8)
     for x,case in zip(centers,cases):
-        text(x,.966,case["title"],fontsize=6.7,weight="bold",va="top",linespacing=1.1)
+        for i, line in enumerate(case["title"].splitlines()):
+            text(x,.969-i*.013,line,fontsize=6.7,weight="bold",va="top")
 
     def stress_panel(case,x,y,kind):
         ax=fig.add_axes([x+.009,y,width-.012,.084],zorder=3)
@@ -157,13 +186,13 @@ def render(cases, destination):
     stage("B","NN",.665)
     stage("C","SR",.434)
     stage("D","Prune",.277)
-    stage("E","Final",.143)
+    stage("E","Final",.155)
     for x,case in zip(xs,cases):
         stress_panel(case,x,.848,"data")
     network()
     for x,case in zip(xs,cases):
         stress_panel(case,x,.628,"nn")
-    symbolic_icon()
+    sampling_to_sr()
     tree_records={}
     for x,cx,case in zip(xs,centers,cases):
         ax=fig.add_axes([x-.002,.368,width+.004,.129],zorder=3)
@@ -174,8 +203,13 @@ def render(cases, destination):
         # Left inset accommodates term labels without touching the previous column.
         ax=fig.add_axes([x+.030,.236,width-.034,.082],zorder=3)
         draw_pruning(ax,case,pruning)
-        arrow((cx,.196),(cx,.181))
-        stress_panel(case,x,.098,"final")
+        ax.tick_params(axis="x",labelsize=5.3)
+        # Typeset powers after the complete invariant for clearer small labels.
+        labels = [t.get_text().replace("I_1^", r"{I_1}\!{}^").replace("I_2^", r"{I_2}\!{}^")
+                  for t in ax.get_yticklabels()]
+        ax.set_yticks(ax.get_yticks(),labels)
+        arrow((cx,.211),(cx,.194))
+        stress_panel(case,x,.111,"final")
 
     order={"mooney_rivlin":[I1,I2],"arruda_boyce":[I1,I1**3],
            "treloar":[I1**5,I1,I2/I1],"meunier":[I1**2,I1**2/I2**4],
@@ -188,14 +222,14 @@ def render(cases, destination):
         # Mathematical results only; the reference shift is defined in the caption.
         coefficients=case["final_expr"].as_coefficients_dict()
         n=len(order[case["key"]])
-        text(x,.064,r"$\Psi=$",ha="left",fontsize=6.2,color="black")
+        text(x,.078,r"$\Psi=$",ha="left",fontsize=6.2,color="black")
         for k,t in enumerate(order[case["key"]]):
             c=float(coefficients[t]); sign="-" if c<0 else ("+" if k else "")
             if abs(c)<.01:
                 mantissa,exponent=f"{abs(c):.3e}".split("e")
                 number=rf"{mantissa}\times10^{{{int(exponent)}}}"
             else: number=f"{abs(c):.4f}"
-            text(x,.051-k*.0125,rf"${sign}{number}\,\Delta({basis_tex(t)})$",
+            text(x,.0635-k*.0175,rf"${sign}{number}\,\Delta({basis_tex(t)})$",
                  fontsize=5.8,ha="left")
     fs.prepare_latex_text(fig)
     fig.canvas.draw()

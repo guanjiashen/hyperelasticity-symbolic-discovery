@@ -20,6 +20,7 @@ from data_to_energy_pruning import SILICONE_RUN, SILICONE_SCORE, selected_silico
 from paths import FIGURE2 as DATA, HERE, OUTPUT, ROOT
 
 OUT = OUTPUT / "fig_data_to_energy"
+AB_SAMPLES = DATA / "predictions.csv"
 SOURCES = [
     DATA / "fig2_benchmarks.json", DATA / "fig3_experiments.json",
     DATA / "mooney_rivlin_neural.json",
@@ -30,7 +31,7 @@ SOURCES = [
     DATA / "brain_nn.csv",
     DATA / "yohsuke_nn.csv",
     *[DATA / f"fig3_{key}_predictions.csv" for key in ("treloar", "yohsuke", "brain")],
-    SILICONE_RUN / "selection.json", SILICONE_SCORE,
+    SILICONE_RUN / "selection.json", SILICONE_SCORE, AB_SAMPLES,
 ]
 I1, I2 = sp.symbols("I1 I2")
 
@@ -50,6 +51,22 @@ def pairs(rows, mode_key="mode", x_key="stretch", y_key="stress_target", mapping
             mode = "SS"
         result.setdefault(mode, []).append((float(row[x_key]), float(row[y_key])))
     return {k: np.asarray(sorted(v), dtype=float) for k, v in result.items()}
+
+
+def sampling_example(cases):
+    """Read the UT block of the archived Arruda--Boyce neural targets."""
+    rows = read_rows(AB_SAMPLES)
+    # Each loading path starts at unit stretch. UT is the first block.
+    end = next(i for i, row in enumerate(rows) if i and float(row["stretch"]) == 1)
+    ut = rows[:end]
+    assert len(ut) == 16 and all(r["lambda2"] == r["lambda3"] for r in ut)
+    samples = np.array([[float(r[k]) for k in ("stretch", "nominal_stress_target")]
+                        for r in ut])
+    curve = next(c["nn"]["UT"] for c in cases if c["key"] == "arruda_boyce")
+    assert np.all(np.diff(samples[:, 0]) > 0)
+    np.testing.assert_allclose(samples[:, 1], np.interp(samples[:, 0], *curve.T),
+                               rtol=1e-5, atol=1e-6)
+    return curve, samples
 
 
 def prepare():
@@ -123,7 +140,7 @@ def draw():
     from data_to_energy_pruning import SOURCE_PATHS as PRUNING_SOURCES
     OUTPUT.mkdir(exist_ok=True)
     cases = prepare()
-    graphical_records = render(cases, OUT)
+    graphical_records = render(cases, OUT, sampling_example(cases))
     manifest = dict(
         description="Six-case data-to-energy workflow using archived neural predictions and selected symbolic models. Deletion tests use measured-stress refits.",
         sources={str(p.relative_to(ROOT)).replace("\\", "/"):
@@ -133,7 +150,8 @@ def draw():
                          for p in [HERE / name for name in
                                    ("fig_data_to_energy.py", "data_to_energy_layout.py",
                                     "data_to_energy_trees.py", "data_to_energy_pruning.py",
-                                    "collect_data_to_energy_deletions.py", "figstyle.py")]},
+                                    "collect_data_to_energy_deletions.py", "figstyle.py",
+                                    "arruda_boyce_network.py", "paths.py")]},
         graphical_records=graphical_records,
         cases=[dict(key=c["key"], peak_stress=c["peak"], unit=c["unit"],
                     selected_symbolic_term_count=len(c["basis"]),
@@ -142,6 +160,7 @@ def draw():
                     data_points={m: len(a) for m, a in c["data"].items()},
                     neural_points={m: len(a) for m, a in c["nn"].items()}) for c in cases],
         notes=["Pmax is each case's maximum absolute input stress.",
+               "The sampling illustration uses all 16 archived Arruda--Boyce UT states on the neural nominal stress curve. Each state supplies both an energy and a stress target.",
                "All pruning bars are deletion-and-refit RMSE: accepted deletion steps for removed terms, and further deletions from final support for retained terms.",
                "Experimental deletion diagnostics use the archived measured stresses. The red lines use the raw initial symbolic RMSE for all cases.",
                "Brain abscissae are lambda1-1 for tension/compression and gamma for shear.",

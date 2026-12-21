@@ -154,13 +154,15 @@ def draw_case_tree(ax, key, *, fontsize=5.5, node_points=7.2,
     figw, figh = ax.figure.get_size_inches()
     xdiam = node_points/(figw*pos.width*72)
     ydiam = node_points/(figh*pos.height*72)
+    # Allow vertical space for the invariant subscripts at print size.
+    leaf_half_height = ydiam*.56
     for parent, kids in children.items():
         x, y = nodes[parent]["x"], nodes[parent]["y"]
         parent_bottom = y - ydiam/2
         joint = y - .075
         for kid in kids:
             xx, yy = nodes[kid]["x"], nodes[kid]["y"]
-            child_top = yy + (ydiam/2 if kid in children else ydiam*.43 + .002)
+            child_top = yy + (ydiam/2 if kid in children else leaf_half_height + .002)
             # Keep connectors outside the filled nodes and their labels.
             ax.plot([x, x, xx, xx], [parent_bottom, joint, joint, child_top],
                     color=EDGE, lw=.45, solid_capstyle="round", solid_joinstyle="round", zorder=1)
@@ -176,7 +178,7 @@ def draw_case_tree(ax, key, *, fontsize=5.5, node_points=7.2,
         else:
             label = {"I1": "$I_1$", "I2": "$I_2$"}.get(token, f"${token}$")
             variable = token in ("I1", "I2")
-            patch = FancyBboxPatch((x-xdiam*.55, y-ydiam*.43), xdiam*1.1, ydiam*.86,
+            patch = FancyBboxPatch((x-xdiam*.55, y-leaf_half_height), xdiam*1.1, 2*leaf_half_height,
                                   boxstyle="round,pad=0.002,rounding_size=.012",
                                   fc=VARIABLE_FILL if variable else COEFFICIENT_FILL,
                                   ec=VARIABLE_EDGE if variable else COEFFICIENT_EDGE,

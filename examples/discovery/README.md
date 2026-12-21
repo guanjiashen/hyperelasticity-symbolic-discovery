@@ -11,6 +11,20 @@ symbolic search are separate workflows under [`src/nn_invariant`](../../src/nn_i
 | [3](../../data/figure_data/current/figure3) | Reanalysis of 245 clean runs on a 7 × 7 coefficient grid and 20 noisy runs under the initial-expression RMSE ceiling. The 6% analysis shares all 25 baseline candidates and stresses, including five clean runs already in the grid. The figure shows the clean baseline and the 0.5%, 1%, and 2% levels. The numerical records also cover the supplementary 5% level. |
 | [4](../../data/figure_data/current/figure4) | The same five-term gel candidate, trial terms and refits at 2%, 15%, and 85%, and individual timing trials for energy and its invariant derivatives. |
 
+## Sampling between panels B and C of Figure 2
+
+Open symbols show input stresses and the lines in panel B show the neural
+stress fits. For each material, we sample the trained network along its
+calibration paths to obtain energy and nominal stress targets for PySR.
+The orange curve illustrates the Arruda–Boyce model in uniaxial tension.
+Its filled circles mark all 16 sampled states on that path.
+
+The first loading block of [predictions.csv](../../data/figure_data/current/figure2/predictions.csv)
+contains these states. The plot uses `stretch` and `nominal_stress_target`.
+Each row also contains the corresponding `energy_target`. The arrow labels
+identify both quantities used in symbolic regression. The number of samples
+per path varies by case.
+
 ## Recreate the figures
 
 From the repository root, install NumPy, SymPy, and Matplotlib. Figure

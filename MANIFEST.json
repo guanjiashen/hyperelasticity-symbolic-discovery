@@ -31,8 +31,8 @@
     },
     {
         "path":  "VERIFICATION.md",
-        "bytes":  3722,
-        "sha256":  "7fb3220fada3d83c85dc6120d3a97e6febbd15dd5579be3ec29111b9d5644504"
+        "bytes":  3950,
+        "sha256":  "ca46e20e5b1686fa6b3c259006bf30daa6e4a50281c176dd3c3b97b23a5b7daf"
     },
     {
         "path":  "data/README.md",
@@ -611,8 +611,8 @@
     },
     {
         "path":  "examples/discovery/README.md",
-        "bytes":  4881,
-        "sha256":  "917855fd0813d33eca21ecd7f9de7dd5502d2f9c0fcdbe706622c1b602260c77"
+        "bytes":  5637,
+        "sha256":  "a98c1df9b4f8345967233023b64bc5c938395d705f9a79fbcb10e25056cc1174"
     },
     {
         "path":  "examples/discovery/arruda_boyce_network.py",
@@ -631,8 +631,8 @@
     },
     {
         "path":  "examples/discovery/data_to_energy_layout.py",
-        "bytes":  9560,
-        "sha256":  "3faf8bc9899198f6b448d547271bbd265f1ae2080ff17ec750db406d44585c88"
+        "bytes":  11433,
+        "sha256":  "c2ce84c6a4f9e8ccafa9259d5fc207e5f8915f6b2defd74a57d901cb7c1c6124"
     },
     {
         "path":  "examples/discovery/data_to_energy_pruning.py",
@@ -641,13 +641,13 @@
     },
     {
         "path":  "examples/discovery/data_to_energy_trees.py",
-        "bytes":  9336,
-        "sha256":  "1d05fbcb4159a2bec0392317b6fff3332e4eb9a44af69a4522a65e8807364267"
+        "bytes":  9463,
+        "sha256":  "6393ef37abaa292ca684e7a76cb612bd45195b7e3f3d73de0fe4dd20f72566bb"
     },
     {
         "path":  "examples/discovery/fig_data_to_energy.py",
-        "bytes":  7996,
-        "sha256":  "205fe33430e180269874f3cd12d43e26983e370cedfb5f7f7c4dd9a00d22e1ca"
+        "bytes":  9121,
+        "sha256":  "2f5da82e3ca18e6bdcdde691d6e7e3ea3c80d30937e384d610f68ac353399c98"
     },
     {
         "path":  "examples/discovery/fig_gel_pruning_panels.py",

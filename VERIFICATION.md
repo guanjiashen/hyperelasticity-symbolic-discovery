@@ -6,9 +6,13 @@ two-term law with `G0 = 0.365160 MPa` and `K = 36.3943 MPa` (assumed
 
 - [Figures 2–4](examples/discovery). The Figure 2–4 source data and refit
   archives are under [data/figure_data/current](data/figure_data/current).
-  The three figure panels were regenerated from these records. Independent
-  stress replays reproduce the reference, full-refit, and retained errors
-  for all six materials, the pruning sensitivity, and the gel sweep.
+  The three figures were regenerated from these records. The Figure 2
+  renderer checks all 16 sampled Arruda–Boyce uniaxial tension stresses
+  against the network reconstructed from the archived weights. It also
+  checks the energy targets along all three Arruda–Boyce loading paths.
+  Independent stress replays reproduce the reference, full-refit, and
+  retained errors for all six materials, the pruning sensitivity, and the
+  gel sweep.
 - [Figure 5 and Figures S2–S3](examples/golf_ball_cross_solver). The
   primary logarithmic OpenRadioss histories and the archived LS-DYNA
   Arruda–Boyce reference are in `results/`. The six signed comparisons on
