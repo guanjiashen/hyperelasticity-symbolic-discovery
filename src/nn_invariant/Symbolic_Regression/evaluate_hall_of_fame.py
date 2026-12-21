@@ -35,7 +35,7 @@ from modules.simplification import (  # noqa: E402
 	simplify_and_refit_expression,
 )
 
-DATA_ROOT = Path('/home/guanjs/NN-constitutive/FFNN/fitting-data-PK')
+from modules.config import DATA_ROOT
 
 
 def _mode_slices(stress_dataset, args):

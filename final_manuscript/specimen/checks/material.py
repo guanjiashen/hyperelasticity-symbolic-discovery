@@ -89,5 +89,5 @@ if __name__ == "__main__":
     assert max(maxima["Sabs"], maxima["Dabs"], maxima["Wabs"], maxima["symmetry"]) < 1e-9
     report = {"source_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
               "maxima": maxima, "states": rows}
-    (HERE / "material.json").write_text(json.dumps(report, indent=2) + "\n")
+    (work / "material.json").write_text(json.dumps(report, indent=2) + "\n")
     print(maxima, "undeformed stress", rows[0]["stress_max"])

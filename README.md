@@ -5,6 +5,37 @@ the final code, processed stress data, and finite-element examples for
 learning compact hyperelastic strain-energy laws and deploying them in native
 material routines.
 
+## Reproduce the published results
+
+Start in the repository root with Python 3.12. Install the [system
+dependencies](REPRODUCING.md#environment) for your workflow. In a fresh Linux
+or WSL environment run
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python reproduce.py --all
+```
+
+| Command | What it does |
+| --- | --- |
+| `python reproduce.py --verify` | Checks file hashes, replays neural predictions and symbolic fits, and verifies impact, specimen, diagnostic, timing and code-generation results. |
+| `python reproduce.py --figures` | Rebuilds 14 PDF panels for Figures 2–7 and the SI from the archived data. |
+| `python reproduce.py --all` | Runs both workflows. |
+
+Outputs go to `build/reproduction/`, including `report.json`, numerical
+results and a `figures/` folder. Add `--publication-fonts` with the
+[optional packages](REPRODUCING.md#publication-labels) to match the two
+final SI impact panels. A Windows figure-only profile is provided.
+
+These commands use the released weights, symbolic candidates, solver
+histories and measured timing trials. They leave the archived inputs intact.
+The [reproduction guide](REPRODUCING.md) includes the expected outputs, a
+fresh CalculiX run with failure diagnostics, OpenRadioss checks, training and
+search instructions, and the limits of each workflow. See
+[VERIFICATION.md](VERIFICATION.md) for the numerical targets.
+
 ## Final revision
 
 The final manuscript uses the logarithmic volumetric energy and the retained
@@ -33,21 +64,6 @@ two-term silicone law with `G0 = 0.365160 MPa` and `K = 36.3943 MPa`
 `examples/calculix_perforated` and the input/model JSONs under
 `src/neural_models` are the support files used by the final specimen and
 neural scripts.
-
-## Installation and tests
-
-For the Python discovery and plotting tools, install the dependencies in a
-virtual environment.
-
-```sh
-python -m pip install -r requirements.txt
-python examples/discovery/verify_nn_weights.py
-python -m unittest discover -s tests -p 'test_sympy*.py' -v
-```
-
-The compiled material checks require the GCC/GFortran toolchain used by the
-corresponding examples. The LS-DYNA comparison decks require a separately
-licensed LS-DYNA executable.
 
 ## Data and licensing
 

@@ -5,15 +5,14 @@ import os
 import shutil
 import subprocess
 
-import numpy as np
-from common import ENV_THREADS, EXAMPLE, HERE, NEURAL_DECK, PUBLIC, BIN, WORK, module, verify_kernel
+from common import ENV_THREADS, EXAMPLE, NEURAL_DECK, BIN, WORK, module, verify_kernel
 
 def execute(model):
     verify_kernel()
     run = WORK / model
     run.mkdir(parents=True)
-    for name in ("mesh.inp", "job.inp"):
-        shutil.copyfile(NEURAL_DECK / f"radioss_coarse_{model}_n200" / name, run / name)
+    shutil.copyfile(EXAMPLE / "inputs/coarse/mesh.inp", run / "mesh.inp")
+    shutil.copyfile(NEURAL_DECK / f"{model.lower()}_job.inp", run / "job.inp")
     assert (run / "mesh.inp").read_bytes() == (BIN / "coarse/mesh.inp").read_bytes()
     env = dict(os.environ, **ENV_THREADS, CCX_DYNAMIC_STATE="accepted_states.bin")
     with (run / "stdout.log").open("w") as log:
@@ -31,22 +30,9 @@ def execute(model):
 def analyze(model):
     run = WORK / model
     post = module("wedge_post", EXAMPLE / "postprocess.py")
-    post.DYNAMIC.ROOT = PUBLIC
-    old = post.DYNAMIC.constitutive
-    # Keep the default logarithmic volumetric term.  For the neural models the
-    # default constitutive routine already uses this R11.2-verified response.
-    post.DYNAMIC.constitutive = old
     report = post.analyze_run(run, EXAMPLE / "inputs/coarse", model, run / "analysis",
                               run / "accepted_states.bin", 20.)
-    dest = HERE / "fe" / model
-    dest.mkdir(parents=True, exist_ok=True)
-    for name in ("history.csv", "summary.json", "path.csv", "experimental_points.csv"):
-        source = run / "analysis" / name
-        if source.exists():
-            shutil.copyfile(source, dest / name)
-    for name in ("job.sta", "job.cvg", "execution.json"):
-        shutil.copyfile(run / name, dest / name)
-    print(model, report["metrics"], flush=True)
+    print(model, report.get("metrics"), flush=True)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

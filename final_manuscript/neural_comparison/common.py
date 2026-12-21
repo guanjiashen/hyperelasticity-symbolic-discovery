@@ -1,5 +1,6 @@
 """Paths for the R11.2-verified logarithmic silicone comparisons."""
 import importlib.util
+import os
 from pathlib import Path
 import sys
 
@@ -9,10 +10,12 @@ ROOT = HERE.parents[1]
 PUBLIC = ROOT
 MATERIAL = PUBLIC / "src/calculix"
 EXAMPLE = PUBLIC / "examples/calculix_perforated"
-OLD_DIAG = ROOT / "simulation/nn8_failure_diagnosis_20261204"
 NEURAL_DECK = HERE / "decks"
-WORK = Path.home() / "codex_runs/miehe_neural_main_kappa363943_20261219"
-BIN = Path.home() / "codex_runs/meunier_pysr_primary_kappa363943_20261219/plate"
+WORK = Path(os.environ.get("NEURAL_WORK", ROOT / "build/neural")).expanduser().resolve()
+PLATE = Path(os.environ.get("PLATE_WORK", ROOT / "build/plate")).expanduser().resolve()
+BIN = PLATE / "plate"
+LIBRARY = Path(os.environ.get("COMPARISON_LIBRARY",
+                              PLATE / "timing_evaluation/build/libcomparison.so")).expanduser().resolve()
 ENV_THREADS = dict.fromkeys(("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
     "CCX_NPROC", "CCX_NPROC_RESULTS", "CCX_NPROC_STIFFNESS", "CCX_NPROC_EQUATION_SOLVER",
     "NUMBER_OF_CPUS"), "1")
@@ -24,6 +27,5 @@ def module(name, source):
     return mod
 
 def verify_kernel():
-    # The companion plate build already contains the R11.2-verified
-    # logarithmic volumetric law.  Its provenance is recorded by plate.py.
-    return None
+    if not (BIN / "ccx_trace").is_file():
+        raise FileNotFoundError(f"Run specimen/plate.py with --work {PLATE} first")

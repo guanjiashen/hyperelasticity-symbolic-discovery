@@ -4,6 +4,29 @@ The final revision uses the logarithmic volumetric energy and the retained
 two-term law with `G0 = 0.365160 MPa` and `K = 36.3943 MPa` (assumed
 `nu = 0.495`).
 
+## Tested workflows
+
+The [reproduction guide](REPRODUCING.md) gives the exact commands and
+tolerances. Archive checks ran from a clean copy containing only tracked
+files. No original development directories were added to the import path.
+
+| Test | Observed result |
+| --- | --- |
+| `python reproduce.py --all` on Ubuntu 24.04 | Both archive workflows completed. All nine SymPy parser, generation and compiled tests passed. |
+| Windows figure replay with publication labels | The 14 corresponding result PDFs rendered identically to the manuscript panels at 180 dpi. The optional step preserves 20 sequence labels and 49 history labels. This comparison used the local manuscript references and is separate from the automated PDF checks. |
+| CalculiX 2.23 rerun | All four plate and both neural histories matched the released CSVs byte for byte. The two local Newton tests reproduced the published summary. Instrumented replay reproduced the native NN8 status, convergence and data files. |
+| Directional and matrix diagnostics | The last accepted state, all seven material passes and six effective Newton matrices recovered the negative counts below. The sampled directions are a finite check of the tested states. |
+| Compiled timing protocols | Validated the 39-model evaluation build and the 51-model architecture build against the frozen implementation and numerical derivatives. Plot values come from the archived trials. No new wall times were substituted. |
+| OpenRadioss single element | Rebuilt the user library, reran moderate and strong stretch–shear loading, and compared each 1,000-state trace with its reference. |
+| Training and sampling | A one-epoch Meunier smoke test exported a checkpoint and 243 load-case samples. This test checks the interface and does not reproduce the published fit. |
+
+The submission checks used archived histories for the full ball-impact
+comparison and the LS-DYNA single-element check. They did not rerun
+LS-DYNA, full ball impact, the original training campaigns or the PySR
+search ensemble. The guide distinguishes archive replay from fresh runs.
+
+## Reference values
+
 - [Figures 2–4](examples/discovery). The Figure 2–4 source data and refit
   archives are under [data/figure_data/current](data/figure_data/current).
   The three figures were regenerated from these records. The Figure 2

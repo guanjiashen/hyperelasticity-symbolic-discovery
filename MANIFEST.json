@@ -6,8 +6,8 @@
     },
     {
         "path":  ".gitignore",
-        "bytes":  404,
-        "sha256":  "279677dadfc23e8a45be59750d5305069228871f85017b74fd4df5a4aed8d1e5"
+        "bytes":  458,
+        "sha256":  "2f30d24f2fac95d0de0e3b994f5f4a044656490480127e3b0c3b770a49bb2f17"
     },
     {
         "path":  "LICENSES/CANN-MIT.txt",
@@ -26,13 +26,18 @@
     },
     {
         "path":  "README.md",
-        "bytes":  2649,
-        "sha256":  "ec692120760decafaa617e4a81e6e9f966b238885eaf35c65b8e568840a43d06"
+        "bytes":  3612,
+        "sha256":  "6a39c6815c19b536759833e0599bd17fe597453665a1363c44f9380f39d70424"
+    },
+    {
+        "path":  "REPRODUCING.md",
+        "bytes":  10139,
+        "sha256":  "9cbf73ba7ebc9b5687312dacf5d5b9de6051ad9cc0005e38410caa3af7ea9603"
     },
     {
         "path":  "VERIFICATION.md",
-        "bytes":  4224,
-        "sha256":  "62f791509710a265a2e0d2a4838d520229ca13775b04cf58b5ae8f46d90a0d0a"
+        "bytes":  6341,
+        "sha256":  "43335579fe15b7af24919327a38e70b20b2302f4b3354b9b5074030ba49d185d"
     },
     {
         "path":  "data/README.md",
@@ -41,8 +46,8 @@
     },
     {
         "path":  "data/brain-source.md",
-        "bytes":  3474,
-        "sha256":  "dd93a8974212b752968bf81e8e9cdc447b406c8b00f74a6b8a48d1cc1525a6ab"
+        "bytes":  3367,
+        "sha256":  "307e7346df20b6aa811e85123373c4a18c61852e5c1c478c313301d785375fe5"
     },
     {
         "path":  "data/experimental/Budday_2017_brain_CX/SN/stress_stretch.txt",
@@ -466,8 +471,8 @@
     },
     {
         "path":  "data/training_records/ab_workflow/fit_summary.json",
-        "bytes":  5132,
-        "sha256":  "dd8625988ccc1f83f8eb5526e07088f14ab963a1c7632a93c62e4e686ec5e96a"
+        "bytes":  4862,
+        "sha256":  "4ba8c54bf568d4dd1fc9d2ce3d5705f3bb76252efd34e07099a4d81e6a80204c"
     },
     {
         "path":  "data/training_records/ab_workflow/hall_of_fame.csv",
@@ -636,8 +641,8 @@
     },
     {
         "path":  "examples/calculix_perforated/support/postprocess_fields.py",
-        "bytes":  25543,
-        "sha256":  "aea46205962526b58cc4ac16e273e2d71c8a3edbeb5e0baab86c0082ae14eb2f"
+        "bytes":  25540,
+        "sha256":  "36b7c0e73a69e060eaed1439ed7847926a8bd610704b08cd1aeef3519feb0519"
     },
     {
         "path":  "examples/calculix_perforated/support/postprocess_recovery.py",
@@ -651,8 +656,8 @@
     },
     {
         "path":  "examples/discovery/README.md",
-        "bytes":  5637,
-        "sha256":  "a98c1df9b4f8345967233023b64bc5c938395d705f9a79fbcb10e25056cc1174"
+        "bytes":  5634,
+        "sha256":  "75f6d494116e5e0b6f8ab66fd6d5852b237e8568c2294c205f39e5716bf7dd99"
     },
     {
         "path":  "examples/discovery/arruda_boyce_network.py",
@@ -721,8 +726,8 @@
     },
     {
         "path":  "examples/discovery/paths.py",
-        "bytes":  318,
-        "sha256":  "3860139b116607070d355a81db40f75f9b4e2d8ed42d29087b4da7c92926ae68"
+        "bytes":  380,
+        "sha256":  "1f08c1b9bf05dc1ed0dd3831eb52bef3d2d752c7ab0302e296725b1864887143"
     },
     {
         "path":  "examples/discovery/replay_full_basis.py",
@@ -746,8 +751,8 @@
     },
     {
         "path":  "examples/golf_ball_cross_solver/README.md",
-        "bytes":  3143,
-        "sha256":  "f81daf3220176484bd3d4f5b4d750d4c48a60af82d1e11a755348fdad4993219"
+        "bytes":  3263,
+        "sha256":  "32efe5aaa954b9f375b4ba891b20cb4230c8d842da86c4b6103eafb2e859a1e9"
     },
     {
         "path":  "examples/golf_ball_cross_solver/build_golf_dyna.py",
@@ -1120,9 +1125,14 @@
         "sha256":  "5fe6438a001c1007a7a46237ddfa19c90c1555f42318f22b2bbdbf50e0c57f11"
     },
     {
+        "path":  "examples/golf_ball_cross_solver/si_labels.py",
+        "bytes":  6932,
+        "sha256":  "78a67b475457faf816a23fa657c3473e0e01384a146d4b1b98219d1e048941a8"
+    },
+    {
         "path":  "examples/lsdyna_mat127_single_element_20261218/README.md",
-        "bytes":  3713,
-        "sha256":  "1067e319ee820dde5a5b52b6681f4ea4eb00d6300e224deb91a69b4bfd661beb"
+        "bytes":  3712,
+        "sha256":  "106448982575087dda4aae0cfeeea701d73cfe677cc89bb7fa86cddf0f13d9e2"
     },
     {
         "path":  "examples/lsdyna_mat127_single_element_20261218/analysis.json",
@@ -1131,8 +1141,8 @@
     },
     {
         "path":  "examples/lsdyna_mat127_single_element_20261218/analyze.py",
-        "bytes":  3779,
-        "sha256":  "30124941d3ac2d15bbc685d898d3d66d17fe5bc203ec307a04c3630bc49394b7"
+        "bytes":  4054,
+        "sha256":  "95e4c697e2f12ee281a8b23f19320523e66a1f88654338844468700fda2e5bc6"
     },
     {
         "path":  "examples/lsdyna_mat127_single_element_20261218/deck_manifest.json",
@@ -1178,6 +1188,11 @@
         "path":  "final_manuscript/README.md",
         "bytes":  3303,
         "sha256":  "cf399e72e22e867b170462cbc8b2a61ae2150261be68a35b53b130675b2fab50"
+    },
+    {
+        "path":  "final_manuscript/check_results.py",
+        "bytes":  6839,
+        "sha256":  "461b9be5284a5a6e424eec551a38b9797d1800676ebb77fa046fb37b050f87c9"
     },
     {
         "path":  "final_manuscript/figures/fig3_calculix_field.pdf",
@@ -1256,13 +1271,13 @@
     },
     {
         "path":  "final_manuscript/neural_comparison/README.md",
-        "bytes":  1762,
-        "sha256":  "41ed2bd937815dd98f8919b530eda26e695295eeb7a4602b20adbb31fb84a740"
+        "bytes":  2069,
+        "sha256":  "b480278880d7e931e60ae311a14561e0e0318a9fca38a48739b4ea937806af08"
     },
     {
         "path":  "final_manuscript/neural_comparison/common.py",
-        "bytes":  1142,
-        "sha256":  "2c283646c9ff17c196253ae8ea1994a59746f84e41d6ba80043f5e1b1a67cf67"
+        "bytes":  1260,
+        "sha256":  "3a501b3620ead1e64d6e03e97a5ef60763f345ffa74ed0ca0531a3c85dfc0585"
     },
     {
         "path":  "final_manuscript/neural_comparison/decks/nn4x2_job.inp",
@@ -1361,8 +1376,8 @@
     },
     {
         "path":  "final_manuscript/neural_comparison/fe.py",
-        "bytes":  2776,
-        "sha256":  "8f66362a1ebfde3fe4eb1aa772f95b3c8b2d14beee56be4e59ff8d208978c555"
+        "bytes":  2122,
+        "sha256":  "a89855488ca1d86add139573ef6b560a231bd174debbacb5489163261c7b055b"
     },
     {
         "path":  "final_manuscript/neural_comparison/fe/NN4x2/execution.json",
@@ -1426,28 +1441,58 @@
     },
     {
         "path":  "final_manuscript/neural_comparison/figures.py",
-        "bytes":  5218,
-        "sha256":  "c9259336ff694c0ddc0b720d1fd34b61da76197c14e79f216a440829348d506a"
+        "bytes":  5604,
+        "sha256":  "27777adf76614d8b499d058aad1ba7a58fc936e0cad32fc9f6308c7a2cbca71b"
+    },
+    {
+        "path":  "final_manuscript/neural_comparison/plot_comparison.py",
+        "bytes":  14196,
+        "sha256":  "e6933958222161e2ff770a7a5032b1b6f5bd9360b6c84a8604b7cbd5512f2693"
     },
     {
         "path":  "final_manuscript/neural_comparison/replay.py",
-        "bytes":  2473,
-        "sha256":  "94d28ab25efc26028fa59a87e2d2575894bca0d083932a6b4130dde936cc2a9e"
+        "bytes":  2567,
+        "sha256":  "ed72c40b9d2168304f0c2f3010d5d8fadf4db98606d9feb411f1ae32f4e090ef"
     },
     {
         "path":  "final_manuscript/neural_comparison/run_benchmark.py",
-        "bytes":  27783,
-        "sha256":  "14554e0d21a012ae53e41b5104baa71ec8662801abd841242e9c2cc98f8cb720"
+        "bytes":  27743,
+        "sha256":  "09ae6562b1d530d3af737a6f214823b98491ab0e9d0f4daf5acbfa2d637dc679"
     },
     {
         "path":  "final_manuscript/neural_comparison/run_fe.py",
-        "bytes":  4292,
-        "sha256":  "9ed43aa085087ecc60704e46ea7011e925ef2a9ea75d0107b7d861cb599e08d4"
+        "bytes":  4837,
+        "sha256":  "f9cd1ce880e6474143c9f5cfc2b9a2b23de1330c0c59468d01790d7843c1348b"
     },
     {
         "path":  "final_manuscript/neural_comparison/stability.py",
-        "bytes":  6799,
-        "sha256":  "1c9f9c286fbb52df9a1aae4f791b397bb082c5f6d4980cfca3443b26476eff82"
+        "bytes":  6046,
+        "sha256":  "75af594e3a34387e76da41e00cfbe4b07b45a9377ae4efb379bb3a18b22d7bc2"
+    },
+    {
+        "path":  "final_manuscript/neural_comparison/support/__init__.py",
+        "bytes":  47,
+        "sha256":  "584b6e790ca6ba976444f9fddabc24e33e452bb2a9cd33af5e4020b0f53e5344"
+    },
+    {
+        "path":  "final_manuscript/neural_comparison/support/analyze_system.py",
+        "bytes":  3111,
+        "sha256":  "97677dda2949beda9cd1c1a6d98edee42e86e13270860b76ee48c07a75f8d2a7"
+    },
+    {
+        "path":  "final_manuscript/neural_comparison/support/capture.py",
+        "bytes":  3049,
+        "sha256":  "c1ff4ce6d2c020eddf2be2ac915284df960f98ea73decda28eded363f938c781"
+    },
+    {
+        "path":  "final_manuscript/neural_comparison/support/scan_material.py",
+        "bytes":  9447,
+        "sha256":  "c20485ea17e74491ced4bc0d1d27192a03ecac5f17206f557c689f1b217f4404"
+    },
+    {
+        "path":  "final_manuscript/neural_comparison/support/track_mode.py",
+        "bytes":  1765,
+        "sha256":  "0f42d4ef7cf606210669c76f8388ec03171e3164dd2bf03d60a88d9e09a60019"
     },
     {
         "path":  "final_manuscript/nonproportional_strain/README.md",
@@ -1756,8 +1801,8 @@
     },
     {
         "path":  "final_manuscript/nonproportional_strain/run_case.sh",
-        "bytes":  915,
-        "sha256":  "c2ceb801897a79da7fa26ba9f120536eaedcf4bc331c1c967e36254ff13f0452"
+        "bytes":  1303,
+        "sha256":  "3197fc0124d2aa091904d1c83db780b99da3b2c5a988396acd01d2fb1dca7008"
     },
     {
         "path":  "final_manuscript/nonproportional_strain/strong/reference.json",
@@ -1826,18 +1871,18 @@
     },
     {
         "path":  "final_manuscript/specimen/README.md",
-        "bytes":  2450,
-        "sha256":  "f0f98b0962d6688781d3e2e8a1badeb580c221f4e2fb817bb4a8230a30bc23e9"
+        "bytes":  2857,
+        "sha256":  "cc1faede7c7b5b71d347f6fa448f004e8ef35558eef4e78344776235ad214ebc"
     },
     {
         "path":  "final_manuscript/specimen/analyze_plate.py",
-        "bytes":  3600,
-        "sha256":  "204fa7edf21e648caf014284658f0f7b9cb2826b6d5ec68a3bb76bd544018f57"
+        "bytes":  4058,
+        "sha256":  "78b768ef495fcd8d9ee99d1fe740b9abb27af90a3ec7e012b07581ffcc0cd418"
     },
     {
         "path":  "final_manuscript/specimen/checks/check_newton.py",
-        "bytes":  1905,
-        "sha256":  "507f1f597aed8240723226a9824ca181f2e82ee5ff35c30957b4268aa48592fe"
+        "bytes":  1811,
+        "sha256":  "e8ada973159c2721ba984a2e5a1e7cc384dd658258fc3b04f94e7f4c8593d5bc"
     },
     {
         "path":  "final_manuscript/specimen/checks/curvature.json",
@@ -1846,13 +1891,13 @@
     },
     {
         "path":  "final_manuscript/specimen/checks/curvature.py",
-        "bytes":  3518,
-        "sha256":  "7358d306a8fd71da12160032a3debcad8969d9d3f795cf5130722d4f96986497"
+        "bytes":  3603,
+        "sha256":  "dad6017880f07493c72fc911fedb6fe2bd1450df82c370846be4526155eaf84a"
     },
     {
         "path":  "final_manuscript/specimen/checks/figures.py",
-        "bytes":  2786,
-        "sha256":  "e77b309684810c7d073b430bfef0ac1015e0d171a7f8bc95b118654265f58c45"
+        "bytes":  318,
+        "sha256":  "3589f425a3833339bcd2bca4efd3d355823c05c9640ffea81950dcde5a9c701f"
     },
     {
         "path":  "final_manuscript/specimen/checks/material.json",
@@ -1862,7 +1907,7 @@
     {
         "path":  "final_manuscript/specimen/checks/material.py",
         "bytes":  3851,
-        "sha256":  "deaddb16b1277df869403dd3d58702bcbc841940fb66db34af67902a22e8cfc7"
+        "sha256":  "8c74af096fd6950c1798bffef7681b38c9cdf92718e7c01083818289f0b994dc"
     },
     {
         "path":  "final_manuscript/specimen/checks/newton_provenance.json",
@@ -1876,8 +1921,8 @@
     },
     {
         "path":  "final_manuscript/specimen/checks/timing.py",
-        "bytes":  1852,
-        "sha256":  "a62ac8539b1021a0a1db1b268c43688855f29ba3ebfe05c303b1a5d93fc89119"
+        "bytes":  658,
+        "sha256":  "39f34f209848d9cf06354d3ce57e3b119998a4284e92906ef791188f8272c7f5"
     },
     {
         "path":  "final_manuscript/specimen/checks/timing/architecture/architecture_costs.csv",
@@ -1901,8 +1946,8 @@
     },
     {
         "path":  "final_manuscript/specimen/checks/timing/architecture/results.json",
-        "bytes":  89675,
-        "sha256":  "1b5d1fea6d7dc5f411178c7fa6b0c104911dc67c05732ca0e815ba8d429dcd5c"
+        "bytes":  88055,
+        "sha256":  "4b39d01765e48ea2294d2a62bca2c0a7290dd2e1b4f9382f9f1447a28a72cb37"
     },
     {
         "path":  "final_manuscript/specimen/checks/timing/architecture/validation.json",
@@ -1931,8 +1976,8 @@
     },
     {
         "path":  "final_manuscript/specimen/checks/timing/evaluation/results.json",
-        "bytes":  73213,
-        "sha256":  "e8afe0d6756a39fdca1194c63507fbed81972eb84e9e32db46ed3b34567bcf18"
+        "bytes":  71593,
+        "sha256":  "96a90c4527947a175267f188da32ee451575f1b03d1d770789d761282c18d5c7"
     },
     {
         "path":  "final_manuscript/specimen/checks/timing/evaluation/validation.json",
@@ -2020,9 +2065,19 @@
         "sha256":  "2fc0be4b873b2822c0106d1209e29ea280caed43c30b7510baccd1af7156a1fe"
     },
     {
+        "path":  "final_manuscript/specimen/half_step/experimental_points.csv",
+        "bytes":  2392,
+        "sha256":  "375d6b62fcbffa73442a7b0e4d225f166dd7eddf2479360e58c62655a01d7966"
+    },
+    {
         "path":  "final_manuscript/specimen/half_step/history.csv",
         "bytes":  163565,
         "sha256":  "32540837ddcc2e059abd468c5862102237c83617c5b82f24f4d85113da6c1388"
+    },
+    {
+        "path":  "final_manuscript/specimen/half_step/path.csv",
+        "bytes":  61640,
+        "sha256":  "3384d5d245ceb859bccef02738b35ae27128ee12212808261981e7c6b36132d5"
     },
     {
         "path":  "final_manuscript/specimen/half_step/summary.json",
@@ -2080,19 +2135,29 @@
         "sha256":  "88994d4d35d3a86a3619e5f7af0302e739edc26c8ae5e2c99df1746862952bcb"
     },
     {
+        "path":  "final_manuscript/specimen/metrics.py",
+        "bytes":  2187,
+        "sha256":  "6febe5cbb6a3a91e074f9b71b22b5311846103c79798d3723d23d1a0b9c10ed1"
+    },
+    {
         "path":  "final_manuscript/specimen/plate.py",
-        "bytes":  4872,
-        "sha256":  "15c5e5959968e507533aaa55e7c170c4b37fdd284a6cebc3da51fd1eee131d97"
+        "bytes":  4699,
+        "sha256":  "dcfaf19666e49b036c69b1fd0f1524ec993334c945964dc953e1f5227d0c9edc"
     },
     {
         "path":  "final_manuscript/specimen/plot_plate.py",
-        "bytes":  2344,
-        "sha256":  "fa743dcde51f2e83a5da2601f3b99ae725b61eb617a5ad6ee49f4316e7a22afe"
+        "bytes":  11197,
+        "sha256":  "f85735fc2d04636a456419ce6fda8989d4ecfbcbfb718e27209ead2131fc5a91"
     },
     {
         "path":  "final_manuscript/specimen/selection.json",
         "bytes":  277,
         "sha256":  "442fd28ff893bd21cfe4ec7e80419f7e9c17d9db8f9a296f881d1ab48b798f85"
+    },
+    {
+        "path":  "final_manuscript/specimen/slower/experimental_points.csv",
+        "bytes":  2388,
+        "sha256":  "b9eb941f74480eeaf2faa40d9086e8c49f88de2ce5693a6d646704ae35ed1b39"
     },
     {
         "path":  "final_manuscript/specimen/slower/history.csv",
@@ -2115,9 +2180,29 @@
         "sha256":  "c9332a0fa0ae177cd4b44f342bcac6274c54b5f0b8f61a19f14f2fc2634e68eb"
     },
     {
+        "path":  "reproduce.py",
+        "bytes":  8854,
+        "sha256":  "fca856fac39f5731ab17f9a4183e63f7521d5f52f1d1fb2be5a05123646b5ac0"
+    },
+    {
+        "path":  "requirements-figures-windows.txt",
+        "bytes":  132,
+        "sha256":  "9d0f59e09e7d7256027d0968bd7672847be40e9890e5f0ab0052cdf06712c0b2"
+    },
+    {
+        "path":  "requirements-search.txt",
+        "bytes":  189,
+        "sha256":  "d7dcdd7b0e8114893a584bcb11eb561dd059eefa5b6abe7dba4969d3f80562d3"
+    },
+    {
+        "path":  "requirements-si-labels.txt",
+        "bytes":  26,
+        "sha256":  "014acfe4a141a440e0e683e5a83595ce43ba0b02e4a2158d6bafd016d1e0461a"
+    },
+    {
         "path":  "requirements.txt",
-        "bytes":  68,
-        "sha256":  "a59cd2e8c5f053dd33c43cc903fbcb6e37e90b34a62ed8c07f1f64591cce499a"
+        "bytes":  222,
+        "sha256":  "ddff5d53fc69be1d99f20b3c80d18c956343dddc6ba8f16ded014fe0e9e41468"
     },
     {
         "path":  "src/calculix/GPL-2.0.txt",
@@ -2191,18 +2276,18 @@
     },
     {
         "path":  "src/nn_invariant/README.md",
-        "bytes":  1952,
-        "sha256":  "947912de97b2546efcd70a1912783b83e5d960801768e18258d400f56e60154e"
+        "bytes":  2135,
+        "sha256":  "79b8108df58f65435dcdfadf4866ea89856f816f4ec2e8e7da09ec6adb5be4fe"
     },
     {
         "path":  "src/nn_invariant/Symbolic_Regression/README.md",
-        "bytes":  9383,
-        "sha256":  "6a665f2ff5bad9c7a6901aa2566bb062e83c4724a3feab404428bc72fc2074fe"
+        "bytes":  8631,
+        "sha256":  "389e31f4b4f6bb188706edb964d4a554127cd5e3c0719dc1859185ff1aefc517"
     },
     {
         "path":  "src/nn_invariant/Symbolic_Regression/evaluate_hall_of_fame.py",
-        "bytes":  6206,
-        "sha256":  "267e2eb8195d9542cfff602d0cf7c36ebf76749d3116094726decfabde0dccd8"
+        "bytes":  6173,
+        "sha256":  "45cb66b951aa939fb10e67bc2a895ee1a2968816ea5a42f8d5dfd14a555c86ed"
     },
     {
         "path":  "src/nn_invariant/Symbolic_Regression/modules/__init__.py",
@@ -2216,8 +2301,8 @@
     },
     {
         "path":  "src/nn_invariant/Symbolic_Regression/modules/config.py",
-        "bytes":  1469,
-        "sha256":  "8969089d5008e179b22b0046881575e2d19d2003429b54f6b7a937a5e85b081e"
+        "bytes":  1413,
+        "sha256":  "2b95e4c0995912cf2630aa7a7ca71aa3f194276a2e5eeb613cb6689237f62de5"
     },
     {
         "path":  "src/nn_invariant/Symbolic_Regression/modules/experimental_prediction.py",
@@ -2231,8 +2316,8 @@
     },
     {
         "path":  "src/nn_invariant/Symbolic_Regression/modules/fitting.py",
-        "bytes":  30878,
-        "sha256":  "1cc8ffe6bb4c6975efd87d1924330d1efa046f8ae7cd6fd5c460eb537549d7d1"
+        "bytes":  30817,
+        "sha256":  "b046bc3d5d86c33c60796dc032cc0170e03d4895f47124ebc3bfaf7dbfa9740f"
     },
     {
         "path":  "src/nn_invariant/Symbolic_Regression/modules/material_package.py",
@@ -2281,8 +2366,8 @@
     },
     {
         "path":  "src/nn_invariant/main.py",
-        "bytes":  7904,
-        "sha256":  "ad871026d4799d2c975a524f3c64a2e680a87dca8e343ce5d48bf8b13e36d774"
+        "bytes":  7986,
+        "sha256":  "b9c6abd8191091fd88b03af73c869582a415bb6687c21986af2699f1813ee0b9"
     },
     {
         "path":  "src/nn_invariant/postprocess/benchmark_noise_plot.py",

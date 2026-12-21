@@ -11,7 +11,7 @@ The volumetric energy is the logarithmic form
 the retained two-term law: `G0 = 12*c1 - 4*c2/27 = 0.3651604247` MPa and,
 with `nu = 0.495`, `K = 2*G0*(1+nu)/(3*(1-2*nu)) = 36.3943223325` MPa.
 The R11.2 single-element check under
-`../examples/lsdyna_mat127_single_element_20261218` verifies the logarithmic
+`../../examples/lsdyna_mat127_single_element_20261218` verifies the logarithmic
 form.
 
 The two meshes retain their archived displacement loading, native two-point
@@ -33,11 +33,22 @@ increasing 20 N crossing. The measured grip displacement is 57.3 mm.
 temporal controls and hashes. `coarse/` and `fine/` retain the nodal states
 and experimental samples used for the figures.
 
-The final input decks are under `inputs/`; the final case summaries, histories,
-paths and selected states are in the case directories. The generated kernel
-and final code-generation source are under `../source/`. The archived scripts
-`plate.py`, `analyze_plate.py` and `plot_plate.py` document the run and
-postprocessing sequence.
+Each case includes a history, summary and individual comparison positions.
+The half-step case also retains the path for the 458-point time-step test.
+See [the native workflow](../../REPRODUCING.md#recompute-figures-6-and-7-with-calculix)
+for the four runs, independent material check and Newton probes.
+
+From the repository root, use the released data without a solver.
+
+```sh
+python final_manuscript/specimen/analyze_plate.py --case collect
+python final_manuscript/specimen/plot_plate.py
+python final_manuscript/neural_comparison/figures.py newton
+```
+
+Outputs are under `build/`. For a new run, `analyze_plate.py --work`
+writes each processed state to the run's `results/` directory. Pass that
+directory to `plot_plate.py --source`.
 
 The figure code independently samples the stretch field at every covered
 observation before rendering the panels.

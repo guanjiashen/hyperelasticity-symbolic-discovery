@@ -31,7 +31,7 @@ From the repository root, install NumPy, SymPy, and Matplotlib. Figure
 rendering also needs LaTeX with AMS math, `bm` and Type 1 Computer Modern
 support, plus `dvipng` for the PNG previews.
 
-    python -m pip install numpy sympy matplotlib
+    python -m pip install -r requirements.txt
     python examples/discovery/fig_data_to_energy.py
     python examples/discovery/fig_mr_robustness_only.py
     python examples/discovery/fig_gel_tolerance.py

@@ -17,7 +17,7 @@ finite-element solver. Generated-code FE results and source are under
 For example, train from the included Meunier tensile subsets:
 
 ```sh
-NN_INVARIANT_OUTPUT_DIR=/tmp/meunier-discovery \
+NN_INVARIANT_OUTPUT_DIR=build/meunier-discovery \
 python src/nn_invariant/main.py --train-mode stress --hidden-layers 8 \
   --activation softplus --optimizer lbfgs --random-seed 42 \
   --ut-dataset data/experimental/Meunier_2008/UT/stress_stretch.txt \
@@ -36,5 +36,7 @@ The generated-code interface accepts its `constitutive.isochoric_energy`.
 PySR requires Julia. Rediscovery is stochastic and need not recover an
 identical energy. For fixed FE reproduction use the final specimen and neural
 configurations under `final_manuscript/` and the final Figure 2–4 data under
-`data/figure_data/current/`. The frozen network definitions are in
-`src/neural_models/`.
+`data/figure_data/current/`. The two solver networks are in
+`src/neural_models/`. The [six training records](../../data/training_records/)
+link to the discovery weights. Use the [search environment](../../REPRODUCING.md#training-and-symbolic-search)
+for the Julia stage.

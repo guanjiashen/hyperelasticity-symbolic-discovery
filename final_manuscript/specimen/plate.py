@@ -60,10 +60,6 @@ def generate(work):
                "energy": str(psi), "bulk_energy": "K*(J-1-log(J))", "K_MPa": 36.3943223324938,
                "invariant_models_sha256": digest(target)}
     (generated / "generation.json").write_text(json.dumps(records, indent=2) + "\n")
-    for path in (generated / "generation.json", target):
-        dest = HERE / "generated"
-        dest.mkdir(exist_ok=True)
-        shutil.copyfile(path, dest / path.name)
 
 
 def link(work, core):

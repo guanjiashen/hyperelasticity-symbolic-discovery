@@ -1,16 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-root=/home/guanjs/hyper/simulation/nonproportional_strain_20261219
-openradioss=/home/guanjs/OpenRadioss-latest-20251211
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+openradioss="${OPENRADIOSS_ROOT:?Set OPENRADIOSS_ROOT to the OpenRadioss source/build tree}"
+openradioss="$(cd "$openradioss" && pwd)"
+output="${STRAIN_WORK:-$root/../../build/nonproportional_strain}"
+mkdir -p "$output"
+output="$(cd "$output" && pwd)"
 cd "$root"
+if (( $# == 0 )); then set -- moderate strong; fi
 for case_name in "$@"; do
-  rm -rf "$case_name/run"
-  mkdir -p "$case_name/run"
-  cp "$case_name/${case_name}_0000.rad" "$case_name/${case_name}_0001.rad" core.meta "$case_name/run/"
-  cp library/libraduser_sympy.so "$case_name/run/"
+  case "$case_name" in moderate|strong) ;; *) echo "Use moderate or strong" >&2; exit 2 ;; esac
+  target="$output/$case_name"
+  mkdir "$target"
+  mkdir "$target/run"
+  cp "$case_name/reference.json" "$target/"
+  cp "$case_name/${case_name}_0000.rad" "$case_name/${case_name}_0001.rad" core.meta "$target/run/"
+  cp library/libraduser_sympy.so "$target/run/"
   (
-    cd "$case_name/run"
+    cd "$target/run"
     export OMP_NUM_THREADS=1 OMP_STACKSIZE=400m
     export RAD_CFG_PATH="$openradioss/hm_cfg_files"
     export LD_LIBRARY_PATH="$openradioss/extlib/hm_reader/linux64:${LD_LIBRARY_PATH:-}"

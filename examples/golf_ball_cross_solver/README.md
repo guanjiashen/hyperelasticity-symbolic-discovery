@@ -29,6 +29,9 @@ python examples/golf_ball_cross_solver/plot_histories.py /tmp/golf-plots
 python examples/golf_ball_cross_solver/render_sequences.py /tmp/golf-plots
 ```
 
+For the final SI Computer Modern labels, use the
+[optional typesetting step](../../REPRODUCING.md#publication-labels).
+
 The comparison checks the archived LS-DYNA deck hashes and the exact
 reconstructed OpenRadioss histories, recovers the unfiltered force, centroid
 velocity and internal energy, and compares all six computed quantities on

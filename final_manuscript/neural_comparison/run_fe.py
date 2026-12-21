@@ -1,4 +1,4 @@
-"""Rerun the Figure 7 CalculiX jobs with the PySR/quadratic native solver."""
+"""Rerun the Figure 7 CalculiX jobs with the PySR/logarithmic-volume native solver."""
 
 import argparse
 import hashlib
@@ -59,7 +59,7 @@ def run_case(solver, model, folder, archived):
     record = {"returncode": command.returncode, **read_status(status),
               "completed": command.returncode == 0 and "Job finished" in output}
     (folder / "summary.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-    return record, all(record[key] == archived[key] for key in record if key != "returncode")
+    return record, all(record[key] == value for key, value in archived.items())
 
 
 def main():
@@ -70,10 +70,19 @@ def main():
     args = parser.parse_args()
     solver = args.solver.resolve(strict=True)
     compare_decks()
-    summary = json.loads((HERE / "fe/summary.json").read_text(encoding="utf-8"))
-    reference = {row["model"]: row for row in summary["models"]}
+    specimen = HERE.parent / "specimen"
+    summary = json.loads((specimen / "structural.json").read_text())["coarse"]
+    sr = json.loads((specimen / "coarse/execution.json").read_text())
+    reference = {"SR": {"completed": sr["job_finished"],
+                        "accepted_increments": sr["accepted_increments"],
+                        "last_accepted_time_s": sr["final_step_time_s"],
+                        "failed_increment": None}}
+    for model in ("NN8", "NN4x2"):
+        folder = HERE / "fe" / model
+        archived = json.loads((folder / "execution.json").read_text())
+        reference[model] = dict(read_status(folder / "job.sta"), completed=archived["completed"])
     actual_mesh = hashlib.sha256((COARSE / "mesh.inp").read_bytes()).hexdigest()
-    if actual_mesh != summary["mesh"]["sha256"]:
+    if actual_mesh != summary["source_sha256"]["mesh.inp"]:
         raise RuntimeError("The shared coarse mesh differs from the archived comparison")
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)

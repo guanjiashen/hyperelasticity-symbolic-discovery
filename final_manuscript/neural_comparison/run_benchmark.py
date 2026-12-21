@@ -281,7 +281,7 @@ def validate(models, energy):
                   "invariant_hessian_fd_scaled": 0., "stress_energy_fd_scaled": 0.,
                   "material_tangent_fd_scaled": 0., "numpy_energy_scaled": 0.}
         if energy == "pysr":
-            errors["quadratic_energy_scaled"] = 0.
+            errors["logarithmic_energy_scaled"] = 0.
         for index in (0, 823, 2048, 4095):
             e = states[index]
             w, s, d = lib.material(mid, e)
@@ -292,8 +292,8 @@ def validate(models, energy):
             if energy == "pysr":
                 j, x, y = material_invariants(e)
                 iso, _, _ = lib.invariant(mid, x, y)
-                errors["quadratic_energy_scaled"] = max(errors["quadratic_energy_scaled"],
-                    scaled_error(w, iso + K*(j-1)**2/2))
+                errors["logarithmic_energy_scaled"] = max(errors["logarithmic_energy_scaled"],
+                    scaled_error(w, iso + K*(j-1-np.log(j))))
             direction = np.array([.11, -.07, .05, .03, -.02, .04])
             step = 1.e-6
             wp, sp, _ = lib.material(mid, e+step*direction)
@@ -322,7 +322,7 @@ def validate(models, energy):
         assert errors["frozen_output_scaled"] < 1.e-13, (entry["name"], errors)
         assert errors["numpy_energy_scaled"] < 2.e-12, (entry["name"], errors)
         if energy == "pysr":
-            assert errors["quadratic_energy_scaled"] < 2.e-12, (entry["name"], errors)
+            assert errors["logarithmic_energy_scaled"] < 2.e-12, (entry["name"], errors)
         assert max(errors.values()) < 2.e-6, (entry["name"], errors)
         records.append({"name": entry["name"], "id": mid, "errors": errors, "passed": True})
     # Record activation paths over the actual common state set; no artificial
@@ -466,8 +466,8 @@ def main():
     parser.add_argument("--protocol", choices=PROTOCOLS, default="architecture",
                         help="Figure 7B evaluation batch or Figure 7C architecture batch")
     parser.add_argument("--output", type=Path, required=True, help="new directory for regenerated benchmarks")
-    parser.add_argument("--energy", choices=("pysr", "laurent"), default="laurent",
-                        help="pysr for the current Fig. 7; laurent for the earlier frozen benchmark")
+    parser.add_argument("--energy", choices=("pysr",), default="pysr",
+                        help="Use the final Fig. 7 PySR law")
     parser.add_argument("--cpu", type=int, help="logical CPU to pin the compiled workload to")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--validate-only", action="store_true")

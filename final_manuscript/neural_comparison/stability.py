@@ -2,37 +2,16 @@
 import argparse
 import csv
 import json
-import sys
 
-import mpmath as mp
 import numpy as np
-from common import BIN, EXAMPLE, HERE, OLD_DIAG, WORK, module
+from common import EXAMPLE, WORK, LIBRARY, module
+from support import scan_material as core, analyze_system as system, track_mode
 
-OUT = HERE / "diagnostics"
-sys.path.insert(0, str(OLD_DIAG / "material_scan"))
-sys.path.insert(0, str(OLD_DIAG / "tangent"))
-import scan_material as core
-import analyze_system as system
-import track_mode
+OUT = WORK / "diagnostics"
 
-core.K = 36.3943223324938
-core.LIBRARY = BIN.parent / "timing_evaluation/build/libcomparison.so"
-old_energy = core.mp_energy
-def current_mp(f, model):
-    if model != 1:
-        return old_energy(f, model)
-    c = f.T * f
-    jac = mp.det(f)
-    i1 = sum(c[a, a] for a in range(3))
-    i2 = (i1*i1 - sum(c[a,b]*c[b,a] for a in range(3) for b in range(3)))/2
-    x, y = i1 / jac**(mp.mpf(2)/3), i2 / jac**(mp.mpf(4)/3)
-    iso = (mp.mpf('0.017142607')*(x*x-9)
-           - mp.mpf('1.0762817')*(x*x/y**4 - mp.mpf(1)/9))
-    return iso + mp.mpf(core.K)*(jac-1-mp.log(jac))
-core.mp_energy = current_mp
 
 def scan(states, ids, ips, label, directions):
-    lib = core.Library(core.LIBRARY)
+    lib = core.Library(LIBRARY)
     saved = []
     jac = np.linalg.det(states)
     c = states.swapaxes(1,2) @ states
@@ -95,13 +74,12 @@ def accepted():
     scan(f, np.repeat(mesh["element_ids"],2), np.tile([1,2],len(mesh["element_ids"])), "accepted",256)
 
 def trial():
-    import batch_e6
     material = np.loadtxt(WORK / "diagnostic_replay/umat_trials.txt")
     assert np.allclose(material[:,7],core.K) and (material[:,3]==0).all()
     starts = np.flatnonzero(np.all(material[:,:2]==material[0,:2],axis=1))
     for idx,data in enumerate(np.split(material,starts[1:]),1):
         assert len(data)==5924
-        f,valid,_ = batch_e6.f_from_e6(data[:,8:])
+        f,valid,_ = core.f_from_e6(data[:,8:])
         assert valid.all()
         scan(f,data[:,0],data[:,1],f"trial_{idx:02d}",64)
 
@@ -128,8 +106,8 @@ def matrix():
     (OUT / "tracked_mode.json").write_text(json.dumps(records,indent=2)+"\n")
 
 if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True)
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("mode",choices=("accepted","matrix","trial"))
     mode = args.parse_args().mode
+    OUT.mkdir(parents=True, exist_ok=True)
     {"accepted":accepted,"matrix":matrix,"trial":trial}[mode]()

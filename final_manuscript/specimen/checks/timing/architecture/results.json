@@ -63,15 +63,15 @@
         "-ffree-line-length-none",
         "-fno-lto",
         "-I",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build",
+        "$PLATE_WORK/timing_architecture/build",
         "-J",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build",
+        "$PLATE_WORK/timing_architecture/build",
         "-c",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/invariant_models.f90",
+        "$PLATE_WORK/timing_architecture/invariant_models.f90",
         "-o",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/invariant_models.o"
+        "$PLATE_WORK/timing_architecture/build/invariant_models.o"
       ],
-      "cwd": "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build"
+      "cwd": "$PLATE_WORK/timing_architecture/build"
     },
     {
       "argv": [
@@ -82,15 +82,15 @@
         "-ffree-line-length-none",
         "-fno-lto",
         "-I",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build",
+        "$PLATE_WORK/timing_architecture/build",
         "-J",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build",
+        "$PLATE_WORK/timing_architecture/build",
         "-c",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/material_kernel.f90",
+        "$PLATE_WORK/timing_architecture/material_kernel.f90",
         "-o",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/material_kernel.o"
+        "$PLATE_WORK/timing_architecture/build/material_kernel.o"
       ],
-      "cwd": "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build"
+      "cwd": "$PLATE_WORK/timing_architecture/build"
     },
     {
       "argv": [
@@ -101,15 +101,15 @@
         "-ffree-line-length-none",
         "-fno-lto",
         "-I",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build",
+        "$PLATE_WORK/timing_architecture/build",
         "-J",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build",
+        "$PLATE_WORK/timing_architecture/build",
         "-c",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/benchmark_driver.f90",
+        "$PLATE_WORK/timing_architecture/benchmark_driver.f90",
         "-o",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/benchmark_driver.o"
+        "$PLATE_WORK/timing_architecture/build/benchmark_driver.o"
       ],
-      "cwd": "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build"
+      "cwd": "$PLATE_WORK/timing_architecture/build"
     },
     {
       "argv": [
@@ -121,7 +121,7 @@
         "-o",
         "libcomparison.so"
       ],
-      "cwd": "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build"
+      "cwd": "$PLATE_WORK/timing_architecture/build"
     },
     {
       "argv": [
@@ -134,7 +134,7 @@
         "-o",
         "benchmark_driver"
       ],
-      "cwd": "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build"
+      "cwd": "$PLATE_WORK/timing_architecture/build"
     },
     {
       "argv": [
@@ -145,15 +145,15 @@
         "-ffree-line-length-none",
         "-fno-lto",
         "-I",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/reference",
+        "$PLATE_WORK/timing_architecture/build/reference",
         "-J",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/reference",
+        "$PLATE_WORK/timing_architecture/build/reference",
         "-c",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_sources/invariant_models.f90",
+        "$PLATE_WORK/timing_sources/invariant_models.f90",
         "-o",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/reference/invariant_models.o"
+        "$PLATE_WORK/timing_architecture/build/reference/invariant_models.o"
       ],
-      "cwd": "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/reference"
+      "cwd": "$PLATE_WORK/timing_architecture/build/reference"
     },
     {
       "argv": [
@@ -164,15 +164,15 @@
         "-ffree-line-length-none",
         "-fno-lto",
         "-I",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/reference",
+        "$PLATE_WORK/timing_architecture/build/reference",
         "-J",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/reference",
+        "$PLATE_WORK/timing_architecture/build/reference",
         "-c",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_sources/material_kernel.f90",
+        "$PLATE_WORK/timing_sources/material_kernel.f90",
         "-o",
-        "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/reference/material_kernel.o"
+        "$PLATE_WORK/timing_architecture/build/reference/material_kernel.o"
       ],
-      "cwd": "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/reference"
+      "cwd": "$PLATE_WORK/timing_architecture/build/reference"
     },
     {
       "argv": [
@@ -184,20 +184,20 @@
         "-o",
         "libreference.so"
       ],
-      "cwd": "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build/reference"
+      "cwd": "$PLATE_WORK/timing_architecture/build/reference"
     },
     {
       "argv": [
         "gfortran",
         "--version"
       ],
-      "cwd": "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build"
+      "cwd": "$PLATE_WORK/timing_architecture/build"
     },
     {
       "argv": [
         "lscpu"
       ],
-      "cwd": "/home/guanjs/codex_runs/meunier_pysr_primary_kappa363943_20261219/timing_architecture/build"
+      "cwd": "$PLATE_WORK/timing_architecture/build"
     }
   ],
   "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",

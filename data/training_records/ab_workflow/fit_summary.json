@@ -1,5 +1,5 @@
 {
-  "input_csv": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/SR_output/nn_loadcase_samples.csv",
+  "input_csv": "$NN_INVARIANT_OUTPUT_DIR/SR_output/nn_loadcase_samples.csv",
   "feature_space": "invariants",
   "rmse": 0.08716098299699088,
   "r2": 0.9999219128370913,
@@ -120,11 +120,11 @@
   "abs_initial_state_energy": 1.1741718708435656e-12,
   "initial_state_energy_is_zero": true,
   "energy_contour_plot": null,
-  "symbolic_energy_contour_plot": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/benchmarks/abB/SR_output/symbolic_energy_contour.png",
-  "experiment_prediction_csv": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/benchmarks/abB/SR_output/experiment_predictions.csv",
-  "experiment_prediction_plot": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/benchmarks/abB/SR_output/experiment_predictions.png",
-  "experiment_prediction_summary": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/benchmarks/abB/SR_output/experiment_prediction_summary.json",
+  "symbolic_energy_contour_plot": "$NN_INVARIANT_OUTPUT_DIR/benchmarks/abB/SR_output/symbolic_energy_contour.png",
+  "experiment_prediction_csv": "$NN_INVARIANT_OUTPUT_DIR/benchmarks/abB/SR_output/experiment_predictions.csv",
+  "experiment_prediction_plot": "$NN_INVARIANT_OUTPUT_DIR/benchmarks/abB/SR_output/experiment_predictions.png",
+  "experiment_prediction_summary": "$NN_INVARIANT_OUTPUT_DIR/benchmarks/abB/SR_output/experiment_prediction_summary.json",
   "experiment_stress_loss": 0.0009694740310379364,
   "experiment_stress_rmse": 0.031136377937035907,
-  "material_package_json": "/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/benchmarks/abB/SR_output/material_package.json"
+  "material_package_json": "$NN_INVARIANT_OUTPUT_DIR/benchmarks/abB/SR_output/material_package.json"
 }

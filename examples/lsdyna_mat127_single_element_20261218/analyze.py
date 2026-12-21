@@ -1,8 +1,12 @@
+import argparse
 from pathlib import Path
 import json, math, re
 import numpy as np
 
 out = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description="Analyze the six archived LS-DYNA MAT_127 elements.")
+parser.add_argument("--output", type=Path, default=out.parents[1] / "build/mat127.json")
+args = parser.parse_args()
 elout = (out/"elout").read_text(errors="replace").splitlines()
 matsum_lines = (out/"matsum").read_text(errors="replace").splitlines()
 
@@ -83,5 +87,6 @@ for mm in manifest["materials"]:
 summary = dict(solver="LS-DYNA SMP double precision R11.2.0 (R11.2-66-g4cdf4c9c50)",
                final_time_s=final_time, units="mm-s-tonne (stress MPa; energy N*mm = mJ)",
                records=records)
-(out/"analysis.json").write_text(json.dumps(summary, indent=2)+"\n")
+args.output.parent.mkdir(parents=True, exist_ok=True)
+args.output.write_text(json.dumps(summary, indent=2)+"\n")
 print(json.dumps(summary, indent=2))

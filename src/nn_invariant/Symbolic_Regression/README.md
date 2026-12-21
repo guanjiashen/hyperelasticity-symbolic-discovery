@@ -1,8 +1,8 @@
 # From neural networks to symbolic expressions
 
 This directory converts the invariant-based neural network stored in `ffbp_model.pt` into an interpretable symbolic strain-energy expression.
-The original checkpoint path was `/home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/NN_output/ffbp_model.pt`.
-Commands below retain historical development paths; adapt them to your installation and consult the repository-level README for the release layout.
+Run the examples from the repository root after training a network. The default checkpoint is
+`src/nn_invariant/output/NN_output/ffbp_model.pt`. Set `NN_INVARIANT_OUTPUT_DIR` for both stages to change the output root.
 
 The grid workflow has two stages:
 
@@ -27,8 +27,8 @@ An alternative workflow samples loading paths:
 With `torch` installed, run:
 
 ```bash
-/home/guanjs/NN-constitutive/FFNN/.venv/bin/python \
-  /home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/Symbolic_Regression/nn_to_symbolic.py \
+python \
+  src/nn_invariant/Symbolic_Regression/nn_to_symbolic.py \
   export \
   --lambda1-min 1.0 --lambda1-max 3.0 --lambda1-points 81 \
   --lambda2-min 1.0 --lambda2-max 3.0 --lambda2-points 81
@@ -40,11 +40,11 @@ By default, the undeformed energy $W(1,1)$ is subtracted so that the reference c
 To sample UT/PS/ET paths directly:
 
 ```bash
-/home/guanjs/NN-constitutive/FFNN/.venv/bin/python \
-  /home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/Symbolic_Regression/nn_to_symbolic.py \
+python \
+  src/nn_invariant/Symbolic_Regression/nn_to_symbolic.py \
   export \
   --sampling-mode loadcases \
-  --output-csv /home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/SR_output/nn_loadcase_samples.csv \
+  --output-csv src/nn_invariant/output/SR_output/nn_loadcase_samples.csv \
   --ut-stretch-range 1.0 8.0 --ut-points 80 \
   --ps-stretch-range 1.0 8.0 --ps-points 80 \
   --et-stretch-range 1.0 8.0 --et-points 80
@@ -57,9 +57,9 @@ All three stretch intervals can be supplied through the command line.
 With `pysr` installed, run:
 
 ```bash
-python /home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/Symbolic_Regression/nn_to_symbolic.py \
+python src/nn_invariant/Symbolic_Regression/nn_to_symbolic.py \
   fit \
-  --input-csv /home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/SR_output/nn_energy_grid.csv \
+  --input-csv src/nn_invariant/output/SR_output/nn_energy_grid.csv \
   --feature-space invariants \
   --binary-operators + - '*' / \
   --stress-loss-weight 1.0 \
@@ -142,21 +142,20 @@ Final `rmse` and $R^2$ are recomputed using normalized `W_final`, so they can di
 If `torch` and `pysr` are installed in the same environment:
 
 ```bash
-python /home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/Symbolic_Regression/nn_to_symbolic.py pipeline
+python src/nn_invariant/Symbolic_Regression/nn_to_symbolic.py pipeline
 ```
 
 Both `pipeline` and `fit` generate experimental-data predictions after symbolic fitting by default.
 To regenerate those predictions from an existing expression:
 
 ```bash
-python /home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/Symbolic_Regression/nn_to_symbolic.py \
+python src/nn_invariant/Symbolic_Regression/nn_to_symbolic.py \
   predict-experiment \
-  --equation-file /home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/SR_output/best_equation.txt \
-  --output-dir /home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant/output/SR_output
+  --equation-file src/nn_invariant/output/SR_output/best_equation.txt \
+  --output-dir src/nn_invariant/output/SR_output
 ```
 
 ## Environment notes
 
-Historically, network training used `/home/guanjs/NN-constitutive/FFNN/.venv`, while the PySR environment could be found under `/home/guanjs/NN-constitutive/SymbolicRegression/PySR-master`.
 If `torch` and `pysr` are in separate environments, run `export` and `fit` as two stages.
 When `--stress-loss-weight > 0`, install `Zygote.jl` in the Julia environment: the search differentiates candidate energy expressions to construct the stress loss.

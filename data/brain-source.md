@@ -41,10 +41,8 @@ P12 = 2*gamma*(dPsi/dI1 + dPsi/dI2) with I1 = I2 = 3 + gamma^2.
 
 ## Pipeline run (2026-09-27)
 
-Code: WSL, /home/guanjs/NN-constitutive/FFNN/hyperelasticity/NN_invariant
-(UC/SS/SN modes added to preprocess, solver, CLI, and the
-Symbolic_Regression modules). Data copied to
-/home/guanjs/NN-constitutive/FFNN/fitting-data-PK/Budday_2017_brain_CX/.
+The code in `src/nn_invariant` supports UC, SS and SN modes.
+The input data are in [Budday_2017_brain_CX](experimental/Budday_2017_brain_CX/).
 
 CANN: 8 Softplus neurons, L-BFGS, lr 0.1, 400 outer iterations, seed 42
 (output/NN_output-brainCX); validation stress RMSE 2.15e-2 kPa.

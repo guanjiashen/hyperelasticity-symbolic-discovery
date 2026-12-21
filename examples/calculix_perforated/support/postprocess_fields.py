@@ -19,7 +19,7 @@ import numpy as np
 sys.dont_write_bytecode = True
 HERE=Path(__file__).resolve().parent
 OUT=HERE/'analysis_fields'
-EXPERIMENT=HERE.parents[1]/'perforated_specimen/inputs/coarse/zhan_fig11_experiment.csv'
+EXPERIMENT=HERE.parents[2]/'data/experimental/Meunier_2008/zhan_fig11_experiment.csv'
 LOCAL=np.array([[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
                 [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],
                 [0,-1,-1],[1,0,-1],[0,1,-1],[-1,0,-1],

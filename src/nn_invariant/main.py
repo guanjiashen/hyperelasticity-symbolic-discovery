@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import time
 
@@ -30,7 +31,7 @@ from cli import (
 )
 
 BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / 'output'
+OUTPUT_DIR = Path(os.environ.get('NN_INVARIANT_OUTPUT_DIR', BASE_DIR / 'output')).expanduser().resolve()
 
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 def main() -> None:

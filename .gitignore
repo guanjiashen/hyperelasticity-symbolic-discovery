@@ -16,3 +16,5 @@ __pycache__/
 !examples/**/results/**/*.log
 !examples/**/generated/**/build.log
 !examples/lsdyna_mat127_single_element_20261218/solver.log
+/examples/discovery/output/
+/src/nn_invariant/output/

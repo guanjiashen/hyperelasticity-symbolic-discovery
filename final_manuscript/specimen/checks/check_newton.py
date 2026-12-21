@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
@@ -36,7 +35,6 @@ if __name__ == "__main__":
     history_sha = digest(newton / "unperturbed/accepted_states.bin")
     if history_sha != digest(coarse):
         raise ValueError("Production and Newton diagnostic state histories differ.")
-    shutil.copyfile(newton / "newton_summary.json", HERE / "newton_summary.json")
     record = {"coarse_accepted_states_sha256": history_sha, "mapping_binary_sha256": digest(solver),
               "trace_sha256": {p.parent.name: digest(p) for p in sorted(newton.glob("*/newton_trace.csv"))}}
-    (HERE / "newton_provenance.json").write_text(json.dumps(record, indent=2) + "\n")
+    (newton / "newton_provenance.json").write_text(json.dumps(record, indent=2) + "\n")

@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import shutil
 
+import metrics
+
 import numpy as np
 import sympy as sp
 
@@ -45,36 +47,46 @@ def analyze(work, case):
     summary["sources"]["constitutive_reconstruction_sha256"] = digest(Path(__file__))
     summary["sources"]["generation"] = json.loads((work / "generated/generation.json").read_text())
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    saved = HERE / case
-    saved.mkdir(exist_ok=True)
-    files = ["summary.json", "history.csv"]
+    saved = work / "results" / case
+    saved.mkdir(parents=True, exist_ok=True)
+    files = ["summary.json", "history.csv", "experimental_points.csv"]
+    if case == "half_step":
+        files.append("path.csv")
     if case in ("coarse", "fine"):
-        files += ["selected_state.npz", "path.csv", "experimental_points.csv", "execution.json"]
+        files += ["selected_state.npz", "path.csv", "execution.json"]
     for filename in files:
         source = run if filename == "execution.json" else output
         shutil.copyfile(source / filename, saved / filename)
 
 
-def collect(work):
-    helpers = load_module("timing_checks", ROOT / "r3_checks/quadratic_specimen_main/collect.py")
+def collect(work=None):
+    source = work / "results" if work else HERE
     result = {}
     for case in ("coarse", "fine", "half_step", "slower"):
-        run = work / "plate" / case
-        result[case] = helpers.crossing(run / "analysis")
-        result[case]["source_sha256"] = {name: helpers.sha(run / name)
-                                        for name in ("job.inp", "mesh.inp", "job.sta", "accepted_states.bin")}
-    result["time_step"] = helpers.time_difference(work / "plate/coarse/analysis",
-                                                 work / "plate/half_step/analysis")
-    result["solver_sha256"] = helpers.sha(work / "plate/ccx_trace")
-    (HERE / "structural.json").write_text(json.dumps(result, indent=2) + "\n")
+        result[case] = metrics.crossing(source / case)
+        if work:
+            run = work / "plate" / case
+            result[case]["source_sha256"] = {name: metrics.sha(run / name)
+                                             for name in ("job.inp", "mesh.inp", "job.sta", "accepted_states.bin")}
+    result["time_step"] = metrics.time_difference(source / "coarse", source / "half_step")
+    if work:
+        result["solver_sha256"] = metrics.sha(work / "plate/ccx_trace")
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--work", type=Path, help="Use a fresh plate run instead of archived CSVs")
+    parser.add_argument("--output", type=Path, help="Destination for the collected summary")
     parser.add_argument("--case", choices=("coarse", "fine", "half_step", "slower", "collect"), required=True)
     args = parser.parse_args()
     if args.case == "collect":
-        collect(args.work)
+        result = collect(args.work)
+        output = args.output or ((args.work or ROOT / "build") / "structural.json")
+        output.parent.mkdir(exist_ok=True, parents=True)
+        output.write_text(json.dumps(result, indent=2) + "\n")
+        print(output, result["time_step"])
+    elif args.work is None:
+        parser.error("--work is required to analyze native solver states")
     else:
         analyze(args.work, args.case)

@@ -10,7 +10,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-EXAMPLE = ROOT / "release/github-checkout/examples/calculix_perforated"
+EXAMPLE = ROOT / "examples/calculix_perforated"
 
 
 def load(name, path):
@@ -35,9 +35,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", required=True, type=Path)
     parser.add_argument("--neural-states", required=True, type=Path)
+    parser.add_argument("--library", type=Path, help="Override the comparison library under --work")
     args = parser.parse_args()
     post = load("plate_post", EXAMPLE / "postprocess.py")
-    core = load("acoustic_scan", ROOT / "simulation/nn8_failure_diagnosis_20261204/material_scan/scan_material.py")
+    core = load("acoustic_scan", ROOT / "final_manuscript/neural_comparison/support/scan_material.py")
     core.mp_energy = energy
     mesh = post.load_mesh(EXAMPLE / "inputs/coarse")
     geo = post.gauss_geometry(mesh, rule="native2")
@@ -45,7 +46,7 @@ if __name__ == "__main__":
     u = states["U"][-1]
     f = (np.eye(3) + np.einsum("eai,egaj->egij", u[mesh["indices"]], geo["gradients"])).reshape(-1, 3, 3)
     assert len(f) == 5924
-    path = args.work / "timing_evaluation/build/libcomparison.so"
+    path = args.library or args.work / "timing_evaluation/build/libcomparison.so"
     lib = core.Library(path)
     material = [lib.material(1, fi) for fi in f]
     w = np.array([r[0] for r in material])
@@ -70,5 +71,5 @@ if __name__ == "__main__":
         result[label] = {"minimum_sampled_MPa": values[idx],
                          "negative_points": int(np.count_nonzero(values < -core.NEGATIVE_TOLERANCE)),
                          "element": int(mesh["element_ids"][idx//2]), "ip": idx%2+1, "witness": witness}
-    (HERE / "curvature.json").write_text(json.dumps(result, indent=2) + "\n")
+    (args.work / "curvature.json").write_text(json.dumps(result, indent=2) + "\n")
     print(result["energy_MPa"], result["all"]["minimum_sampled_MPa"], result["all"]["negative_points"])

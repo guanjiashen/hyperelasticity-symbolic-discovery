@@ -26,7 +26,8 @@ density 1.13388e-9 tonne/mm^3. Three deformation modes are prescribed:
 
 The ramp reaches its prescribed deformation at 0.0005 s and then holds to
 0.005 s. Final element stresses are read from `elout` and stored internal
-energies from `matsum`; `analyze.py` regenerates `analysis.json`.
+energies from `matsum`. Run `analyze.py` to regenerate the archived
+`analysis.json` values in `build/mat127.json`, or set `--output`.
 
 ## Results
 

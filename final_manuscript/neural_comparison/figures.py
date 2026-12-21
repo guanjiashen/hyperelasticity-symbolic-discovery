@@ -1,60 +1,63 @@
-"""Assemble the measured quadratic Fig. 7 and failure-increment SI localization."""
+"""Draw the logarithmic-volume comparison, Newton probes and SI localization."""
 import csv
 import json
-import shutil
+import hashlib
+import argparse
+from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import PercentFormatter
-from common import HERE, ROOT, BIN, WORK, module
+from common import HERE, ROOT
+import plot_comparison as plot
+
+CHECKS = HERE.parent / "specimen/checks"
+
 
 def read(path):
     with path.open() as stream:
         return list(csv.DictReader(stream))
 
-def archive():
-    for phase,folder in (("evaluation","timing_evaluation"),("architecture","timing")):
-        out = HERE / "timing" / phase
-        out.mkdir(parents=True,exist_ok=True)
-        for name in ("raw_trials.csv","evaluation_curve.csv","architecture_costs.csv","validation.json","results.json"):
-            shutil.copyfile(WORK / folder / name, out / name)
-    out = HERE / "fe/SR"
-    out.mkdir(parents=True,exist_ok=True)
-    shutil.copyfile(BIN / "coarse/analysis/history.csv",out / "history.csv")
 
-def comparison():
-    plot = module("comparison_plot",ROOT / "simulation/neural_symbolic_comparison_20261125/plot_comparison.py")
-    measured = plot.load_kernel(HERE / "timing/evaluation/results.json", HERE / "timing/architecture/results.json")
+def comparison(output):
+    batch = CHECKS / "timing"
+    measured = plot.load_kernel(batch / "evaluation/results.json", batch / "architecture/results.json")
+    curves = {"SR": CHECKS.parent / "coarse/history.csv",
+              "NN8": HERE / "fe/NN8/history.csv"}
     cases = []
-    for model,completed in (("SR",True),("NN8",False)):
-        history = np.genfromtxt(HERE / f"fe/{model}/history.csv",delimiter=",",names=True)
-        item = {"model":model,"completed":completed,"final_grip_displacement_mm":history["grip_displacement_mm"][-1],
-                "final_force_N":history["total_top_constraint_force_N"][-1]}
-        cases.append((item,history))
-    plot.render({},cases,None,measured)
-    evaluation = measured["evaluation_scaling"]
-    ratio = [r["cpu_seconds_median"]/next(s["cpu_seconds_median"] for s in evaluation
-             if s["model"]=="SR" and s["evaluations"]==r["evaluations"]) for r in evaluation if r["model"]=="NN8"]
-    arch = measured["architecture_scaling"]
-    summary = {"ratios_NN8_to_SR_by_ascending_count":ratio,
-               "architecture_SR_microseconds":measured["architecture_SR_cpu_ns_per_evaluation"]/1000,
-               "architecture_minimum_microseconds":arch[0]["cpu_ns_per_evaluation"]/1000,
-               "architecture_maximum_microseconds":arch[-1]["cpu_ns_per_evaluation"]/1000,
-               "architecture_minimum_ratio":arch[0]["cost_relative_to_SR"],
-               "architecture_maximum_ratio":arch[-1]["cost_relative_to_SR"]}
-    (HERE / "timing/figure_metrics.json").write_text(json.dumps(summary,indent=2)+"\n")
-    print(summary)
+    for name, path in curves.items():
+        history = np.genfromtxt(path, delimiter=",", names=True)
+        desc = {"model": name, "completed": name == "SR",
+                "final_grip_displacement_mm": history["grip_displacement_mm"][-1],
+                "final_force_N": history["total_top_constraint_force_N"][-1]}
+        cases.append((desc, history))
+    plot.render(cases, measured, output)
+    curve = {(r["model"], r["evaluations"]): r["cpu_seconds_median"] for r in measured["evaluation_scaling"]}
+    counts = sorted(n for model, n in curve if model == "SR")
+    ratios = [curve["NN8", n] / curve["SR", n] for n in counts]
+    sweep = measured["architecture_scaling"]
+    metrics = {"evaluations": counts, "NN8_to_SR_median_ratios": ratios,
+               "architecture_SR_cpu_us": measured["architecture_SR_cpu_ns_per_evaluation"]/1000,
+               "architecture": [{"depth": r["depth"], "width": r["width"],
+                                 "median_CPU_us": r["cpu_ns_per_evaluation"]/1000,
+                                 "ratio_to_SR": r["cost_relative_to_SR"]} for r in sweep],
+               "curve_sha256": {model: hashlib.sha256(path.read_bytes()).hexdigest()
+                                for model, path in curves.items()}}
+    (output / "figure_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+    print("NN8/SR range", min(ratios), max(ratios), "SR us", metrics["architecture_SR_cpu_us"],
+          "smallest/largest networks", metrics["architecture"][0], metrics["architecture"][-1])
 
-def localization():
+
+def localization(output):
     diag=HERE / "diagnostics"
     # Use the most negative independently verified trial point and its other affected IPs.
     trials = [json.loads(f.read_text()) for f in sorted(diag.glob("trial_*.json"))]
     worst = min(trials,key=lambda r:r["models"]["NN8"]["all"]["curvature_MPa"])
     critical = read(diag / (worst["label"]+"_points.csv"))
     pts = np.array([(float(r["I1bar"]),float(r["I2bar"])) for r in critical])
-    material = read(ROOT / "simulation/figure10_cann_csr/nn_cache/output/SR_output/experiment_predictions.csv")
+    material = read(ROOT / "data/figure_data/current/figure2/experiment_predictions.csv")
     plt.rcdefaults()
     plt.rcParams.update({"font.size":8,"pdf.fonttype":42,"axes.spines.top":False,"axes.spines.right":False})
     fig,(a,b)=plt.subplots(1,2,figsize=(6.48,2.28),gridspec_kw={"width_ratios":[1.32,1]})
@@ -82,16 +85,28 @@ def localization():
     b.set(xlabel="Newton update",ylabel="Squared mode norm share",xticks=[r["update"] for r in modes],ylim=(0,.8),xlim=(.4,len(modes)+.6))
     b.yaxis.set_major_formatter(PercentFormatter(1))
     b.set_title("B    Nodes of element 5868",loc="left",weight="bold",fontsize=9)
-    fig.savefig(ROOT/"figs/si-nn8-localization.pdf")
+    fig.savefig(output/"si-nn8-localization.pdf")
     plt.close(fig)
     print("Displayed trial",worst["label"], "points",pts,"calibration ceiling",offset)
 
-if __name__=="__main__":
-    import argparse
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive",action="store_true")
-    args=parser.parse_args()
-    if args.archive:
-        archive()
-    comparison()
-    localization()
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("figure", nargs="?", choices=["comparison", "newton", "localization", "all"],
+                        default="all")
+    parser.add_argument("--output", type=Path, default=ROOT / "build/figures")
+    args = parser.parse_args()
+    args.output.mkdir(exist_ok=True, parents=True)
+    if args.figure in ("all", "newton"):
+        data = json.loads((CHECKS / "newton_summary.json").read_text())
+        for state in data["times"]:
+            state["production_updates"] = len(state["production_residuals_N"]) - 1
+        plot.render_newton(data, args.output)
+    if args.figure in ("all", "comparison"):
+        comparison(args.output)
+    if args.figure in ("all", "localization"):
+        localization(args.output)
+
+
+if __name__ == "__main__":
+    main()

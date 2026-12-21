@@ -440,8 +440,7 @@ def fit_symbolic_expression(args) -> None:
 		PySRRegressor = importlib.import_module('pysr').PySRRegressor
 	except ImportError as error:
 		raise ImportError(
-			'Failed to import pysr. Use an environment where PySR is installed, '
-			'or activate SymbolicRegression/PySR-master/.venv after installing it.'
+			'Failed to import pysr. Install requirements-search.txt in the search environment.'
 		) from error
 
 	data = load_dataset(args.input_csv)
