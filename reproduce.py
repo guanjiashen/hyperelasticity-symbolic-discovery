@@ -51,15 +51,21 @@ def check_golf(table):
 
 
 def verify(run, work):
-    for script in ("verify_nn_weights", "collect_data_to_energy_deletions", "replay_full_basis",
+    for script in ("check_training", "check_searches", "verify_nn_weights",
+                   "collect_data_to_energy_deletions", "replay_full_basis",
                    "gel_pruning_tolerance", "replay_mr_noise"):
         run(DISCOVERY / (script + ".py"))
     table = work / "comparison.csv"
     run(GOLF / "compare.py", "--output", table)
     check_golf(table)
+    fresh = ROOT / "data/reproduction/impact"
+    run(GOLF / "run_impact.py", "check")
+    check_golf(fresh / "comparison.csv")
     single = ROOT / "examples/lsdyna_mat127_single_element_20261218"
     result = json.loads(run(single / "analyze.py", "--output", work / "mat127.json", capture=True))
     original = load(single / "analysis.json")
+    if original != load(fresh / "mat127.json"):
+        raise ValueError("Rerun MAT_127 records differ")
     if len(result["records"]) != 6:
         raise ValueError("Expected six MAT_127 elements")
     for row, saved in zip(result["records"], original["records"], strict=True):

@@ -2,8 +2,12 @@
 
 The current manuscript's plotting inputs are in
 [`data/figure_data/current`](../../data/figure_data/current). These examples
-start from saved neural predictions and symbolic candidates. Training and
-symbolic search are separate workflows under [`src/nn_invariant`](../../src/nn_invariant).
+use the same sampling grids for training checks, symbolic search and plotting.
+The [full run instructions](../../REPRODUCING.md#training-and-symbolic-search)
+cover all six fits, the 12 Arruda–Boyce starts and 280 PySR searches.
+Run `python examples/discovery/check_training.py` and
+`python examples/discovery/check_searches.py` to verify the
+[rerun records](../../data/reproduction).
 
 | Figure | Frozen records |
 | --- | --- |
@@ -78,9 +82,8 @@ With a compatible Python and Julia environment, rerun the primary search with
     python examples/discovery/run_silicone_search.py --group original --seed 42
 
 The command writes results under `examples/discovery/output/silicone_pysr/`.
-A rerun from this checkout reproduced the primary selected tree, loss, and
-hall-of-fame CSV exactly in the archived PySR and Julia environment.
-A search with different versions can select a different expression.
+All ten silicone runs reproduced the selected tree, loss and complete
+hall-of-fame CSV in the reference PySR and Julia environment.
 
 ## Record provenance
 

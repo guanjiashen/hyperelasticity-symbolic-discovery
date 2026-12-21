@@ -1,6 +1,7 @@
-"""Recompute Figures 3A/B baseline-run pruning from the saved candidate and stresses."""
+"""Refit and prune the 265 new Figure 3 search results and the 25 tolerance checks."""
 from __future__ import annotations
 
+import argparse
 import csv
 import gzip
 import json
@@ -9,7 +10,7 @@ from typing import Any
 import numpy as np
 import sympy as sp
 
-from paths import FIGURE3
+from paths import FIGURE3, ROOT
 
 MODES = ("UT", "PS", "ET")
 I1, I2 = sp.symbols("I1 I2")
@@ -202,17 +203,31 @@ def load_measured():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--searches", default=ROOT / "data/reproduction/searches.json.gz")
+    args = parser.parse_args()
     original = {row["run_id"]: row for row in load_json("summary.json.gz")["runs"]}
     reanalysis = {row["run_id"]: row for row in load_json("noise_tau06.json.gz")["runs"]}
     measured = load_measured()
     assert measured.keys() == reanalysis.keys()
+    clean = load_json("clean_stress_samples.json.gz")
+    with gzip.open(args.searches, "rt") as stream:
+        reruns = json.load(stream)["mr"]
+    assert len(clean) == 49 and original.keys() == reruns.keys()
     counts = {tau: {} for tau in (.02, .06)}
     recovered = {tau: dict.fromkeys((0., .005, .01, .02, .05), 0) for tau in counts}
-    for identifier, dataset in measured.items():
-        raw = original[identifier]["raw_expression"]
-        assert raw == reanalysis[identifier]["raw_expression"]
-        sigma = original[identifier]["noise_fraction"]
+    grid_checked = 0
+    for identifier, run in original.items():
+        raw = reruns[identifier]["selection"]["raw_expression"]
+        assert raw == run["raw_expression"]
+        sigma = run["noise_fraction"]
+        dataset = measured[identifier] if sigma else clean[run["case_id"]]
+        if identifier in measured:
+            assert raw == reanalysis[identifier]["raw_expression"]
+            assert dataset == measured[identifier]
         for tau, archived in ((.02, original), (.06, reanalysis)):
+            if identifier not in archived:
+                continue
             result = refit_and_prune_expression(raw, dataset, rmse_tolerance=tau)
             reference = archived[identifier]["pruning"]
             keys = ["raw_rmse_MPa", "full_refit_rmse_MPa", "final_rmse_MPa", "rmse_limit_MPa"]
@@ -226,8 +241,14 @@ def main():
             np.testing.assert_allclose(result["final_coefficients"],
                                        [float(coefficients[parse_expression(term)]) for term in surviving],
                                        rtol=1e-9, atol=1e-12)
+            if tau == .02:
+                grid_checked += 1
+            if identifier not in measured:
+                continue
             counts[tau][sigma] = counts[tau].get(sigma, 0) + 1
             recovered[tau][sigma] += set(surviving) == {"I1", "I2"}
+    assert grid_checked == 265
+    print("Reproduced the 265 full-grid refits and pruning decisions.")
     assert all(counts[tau] == {level: 5 for level in (0., .005, .01, .02, .05)}
                for tau in counts)
     for tau, cohorts in recovered.items():

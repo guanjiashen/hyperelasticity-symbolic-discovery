@@ -1,0 +1,172 @@
+{
+  "coarse": {
+    "LS_DYNA": {
+      "differences": {
+        "history": {
+          "rows": 1001,
+          "max_abs_error": {
+            "time_ms": 0.0,
+            "normal_force_N": 0.0,
+            "normal_velocity_m_s": 0.0,
+            "strain_energy_J": 0.0,
+            "kinetic_energy_J": 0.0
+          }
+        },
+        "fields": {
+          "rows": 42,
+          "max_abs_error": {
+            "time_ms": 0.0,
+            "normal_diameter_mm": 1.7053025658242404e-13
+          }
+        },
+        "frame_max_abs_error_time_ms": 0.0,
+        "frame_max_abs_error_points_mm": 1.6342482922482304e-13,
+        "frame_max_abs_error_von_mises_MPa": 1.1038281400033156e-11
+      },
+      "metrics": {
+        "initial_kinetic_energy_J": 103.262,
+        "peak_force_N": 19546.2,
+        "force_threshold_N": 19.546200000000002,
+        "contact_start_ms": 0.003,
+        "contact_end_ms": 0.524975,
+        "contact_duration_ms": 0.521975,
+        "max_axial_compression_mm": 14.258624908085178,
+        "rebound_normal_speed_m_s": 58.69913008980788,
+        "restitution": 0.8819530326456703,
+        "peak_strain_energy_J": 93.809
+      }
+    },
+    "OpenRadioss": {
+      "differences": {
+        "history": {
+          "rows": 1000,
+          "max_abs_error": {
+            "time_ms": 0.0,
+            "normal_force_N": 0.0,
+            "normal_velocity_m_s": 0.0,
+            "strain_energy_J": 0.0,
+            "kinetic_energy_J": 0.0
+          }
+        },
+        "fields": {
+          "rows": 41,
+          "max_abs_error": {
+            "time_ms": 2.5000000000052758e-05,
+            "normal_diameter_mm": 0.0
+          }
+        },
+        "frame_max_abs_error_time_ms": 0.0,
+        "frame_max_abs_error_points_mm": 0.0,
+        "frame_max_abs_error_von_mises_MPa": 0.0
+      },
+      "metrics": {
+        "initial_kinetic_energy_J": 103.2623,
+        "peak_force_N": 20058.5,
+        "force_threshold_N": 20.0585,
+        "contact_start_ms": 0.0010249999999999999,
+        "contact_end_ms": 0.519,
+        "contact_duration_ms": 0.517975,
+        "max_axial_compression_mm": 14.301388999999997,
+        "rebound_normal_speed_m_s": 58.61992042238188,
+        "restitution": 0.8807585874694341,
+        "peak_strain_energy_J": 93.47259
+      }
+    },
+    "input_sha256": {
+      "main.k": "2e5d7bb8aefdd8b544fde13c4d57185f8eb6cb18cf9770f758ca2b6ccaa89ca1",
+      "CASE_0000.rad": "00f2366574c1030d3edd535eb3dbf9f0f7d157accd0020377d88dd8cb74a2e78",
+      "CASE_0001.rad": "e2f7bb1a985b1d4b1fbfecfd961ea4e72c57d149693940bf1d2be0e4d69c5069"
+    },
+    "raw_sha256": {
+      "CASET01.csv": "fb316f6e9b15a2684250bb8cce34c66b65c8087446e241075bf417eee79ee8d7",
+      "matsum": "530b5c4856c52a4afda0ddf24ab7c376501a25f030a302bc43b1f7ffdb1d1ce2",
+      "rcforc": "00dcef124f274e9c1106f08cdc8f095df29acd1a757f49a001c7271d591f5332",
+      "glstat": "da3e21b8830d7d004dfc38f8623058d0f91c8dba5a49e886a47c462b49eadd1c"
+    }
+  },
+  "fine": {
+    "LS_DYNA": {
+      "differences": {
+        "history": {
+          "rows": 1001,
+          "max_abs_error": {
+            "time_ms": 0.0,
+            "normal_force_N": 0.0,
+            "normal_velocity_m_s": 0.0,
+            "strain_energy_J": 0.0,
+            "kinetic_energy_J": 0.0
+          }
+        },
+        "fields": {
+          "rows": 42,
+          "max_abs_error": {
+            "time_ms": 0.0,
+            "normal_diameter_mm": 1.3500311979441904e-13
+          }
+        },
+        "frame_max_abs_error_time_ms": 0.0,
+        "frame_max_abs_error_points_mm": 2.1316282072803006e-13,
+        "frame_max_abs_error_von_mises_MPa": 8.528289185960602e-12
+      },
+      "metrics": {
+        "initial_kinetic_energy_J": 103.262,
+        "peak_force_N": 20428.2,
+        "force_threshold_N": 20.4282,
+        "contact_start_ms": 0.003,
+        "contact_end_ms": 0.513,
+        "contact_duration_ms": 0.51,
+        "max_axial_compression_mm": 14.105197857651167,
+        "rebound_normal_speed_m_s": 58.477255573861584,
+        "restitution": 0.878625121776532,
+        "peak_strain_energy_J": 93.893
+      }
+    },
+    "OpenRadioss": {
+      "differences": {
+        "history": {
+          "rows": 1000,
+          "max_abs_error": {
+            "time_ms": 0.0,
+            "normal_force_N": 0.0,
+            "normal_velocity_m_s": 0.0,
+            "strain_energy_J": 0.0,
+            "kinetic_energy_J": 0.0
+          }
+        },
+        "fields": {
+          "rows": 41,
+          "max_abs_error": {
+            "time_ms": 2.5000000000052758e-05,
+            "normal_diameter_mm": 0.0
+          }
+        },
+        "frame_max_abs_error_time_ms": 0.0,
+        "frame_max_abs_error_points_mm": 0.0,
+        "frame_max_abs_error_von_mises_MPa": 0.0
+      },
+      "metrics": {
+        "initial_kinetic_energy_J": 103.2623,
+        "peak_force_N": 20352.000000000233,
+        "force_threshold_N": 20.352000000000235,
+        "contact_start_ms": 0.0010249999999999999,
+        "contact_end_ms": 0.506,
+        "contact_duration_ms": 0.504975,
+        "max_axial_compression_mm": 13.915299000000005,
+        "rebound_normal_speed_m_s": 58.49115109949924,
+        "restitution": 0.8788238409512829,
+        "peak_strain_energy_J": 93.47769
+      }
+    },
+    "input_sha256": {
+      "main.k": "4524dd5d7e72d62b8c25255131c57eb27313deeddc1712983d1a4335a84d9e1d",
+      "CASE_0000.rad": "752c156f1900ef80165e0767a8d8c8c4c8c49cab5882c285ba3d345a5cc91641",
+      "CASE_0001.rad": "e2f7bb1a985b1d4b1fbfecfd961ea4e72c57d149693940bf1d2be0e4d69c5069"
+    },
+    "raw_sha256": {
+      "CASET01.csv": "e0091e430dc12f3531544f894cc1db17633ecfec3491765e868cc841fa4dbf4d",
+      "matsum": "6789a0c8512fe5625154344b731b9e78b6e10a9d370255b75553489c2aa5f83d",
+      "rcforc": "55758acda631218e8875096844c0d07653a143c34f08cc91add4aa6534a9ae26",
+      "glstat": "90410d92831fbfbcb68a1faf9da382c64e413ea4ea441e8ad779692bd52b63c7"
+    }
+  }
+}

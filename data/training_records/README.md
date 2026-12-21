@@ -1,7 +1,7 @@
 # Final training records
 
 The final network weights are available for all six cases in Figure 2.
-[summary.json](summary.json) lists the files and available training history.
+[summary.json](summary.json) lists the files and independent training runs.
 The SI describes the architectures, sampling grids and symbolic search settings.
 
 | Material | Hidden width | Weights | Other records |
@@ -17,7 +17,7 @@ The SI describes the architectures, sampling grids and symbolic search settings.
 
 The original sampling metadata identified the three checkpoints in the
 training workspace. The corresponding export files match the archived
-Figure 2 target CSVs byte for byte. No retraining was needed.
+Figure 2 target CSVs byte for byte.
 
 Run the [verification script](../../examples/discovery/verify_nn_weights.py)
 from the repository root with NumPy and PyTorch installed.
@@ -40,11 +40,23 @@ stress pairs matched exactly with CPU evaluation on Linux, PyTorch 2.11.0
 and NumPy 2.4.4. The check requires exact equality. Different floating-point
 kernels can change the last digits, so the script reports maximum absolute errors.
 
-## Training history
+## Repeated training and selection
 
-The Arruda–Boyce fit used the selected initialization with seed 8.
-The silicone fit used seed 42, a 70/15/15 split and stress-based L-BFGS
-with validation-based checkpoint selection. The original split,
-initialization and stopping records for vulcanized rubber, polymer gel
-and brain cortex remain unavailable. Their final weights allow direct
-evaluation without reconstructing the training runs.
+The [CPU reruns](../reproduction/training/) include initial weights,
+per-mode split indices, optimizer settings, every outer-step training and
+validation loss, and the selected checkpoint. The [12 Arruda–Boyce
+starts](../reproduction/ab_starts/) reproduce the seed-8 selection.
+
+| Material | Training record | Selected step / total | PySR input |
+| --- | --- | ---: | --- |
+| Mooney–Rivlin | [Run](../reproduction/training/mooney_rivlin/) | 4 / 200 | [48 states](../figure_data/current/figure2/mr_nn.csv) |
+| Arruda–Boyce | [Run](../reproduction/training/arruda_boyce/) | 11 / 200 | [48 states](../figure_data/current/figure2/ab_nn.csv) |
+| Vulcanized rubber | [Run](../reproduction/training/treloar/) | 23 / 300 | [96 states](../figure_data/current/figure2/treloar_nn.csv) |
+| Silicone rubber | [Run](../reproduction/training/silicone/) | 14 / 400 | [96 states](../figure_data/current/figure2/nn_loadcase_samples.csv) |
+| Polymer gel | [Run](../reproduction/training/yohsuke/) | 22 / 300 | [96 states](../figure_data/current/figure2/yohsuke_nn.csv) |
+| Brain cortex | [Run](../reproduction/training/brain/) | 11 / 400 | [96 states](../figure_data/current/figure2/brain_nn.csv) |
+
+Run `python examples/discovery/check_training.py` to check all six
+networks against the published parameters, compare all 480 samples and
+verify the 12 starts. The [training protocol](../../REPRODUCING.md#training-and-symbolic-search)
+gives the commands for a new run.

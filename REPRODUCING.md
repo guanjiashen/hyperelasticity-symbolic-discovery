@@ -9,7 +9,7 @@ starts a finite-element solver. The calculations use full-precision inputs.
 
 | Workflow | Tested environment and dependencies |
 | --- | --- |
-| Archive verification and rendering, training, diagnostics | Ubuntu 24.04 x86-64 under WSL, Python 3.12.3, [requirements.txt](requirements.txt), TeX Live 2023 and GCC/GFortran 13.3. The PyTorch 2.11.0 reference wheel was the cu130 build. Weight inference ran on the CPU. |
+| Archive verification and rendering, training, diagnostics | Ubuntu 24.04 x86-64 under WSL, Python 3.12.3, [requirements.txt](requirements.txt), TeX Live 2023 and GCC/GFortran 13.3. The PyTorch 2.11.0 reference wheel was the cu130 build. Training and inference ran on the CPU. |
 | Rendering on Windows | Python 3.12.10, [requirements-figures-windows.txt](requirements-figures-windows.txt), TeX Live 2025. Run `python -m pip install -r requirements-figures-windows.txt` and `python reproduce.py --figures`. |
 | Independent symbolic search | Separate Python 3.12 environment with [requirements-search.txt](requirements-search.txt), Julia 1.11.9, SymbolicRegression.jl 2.0.0-alpha.9 and Zygote for the stress loss. |
 
@@ -42,8 +42,8 @@ successful outputs to `build/reproduction/` or a directory specified with
 
 | Manuscript result | Output or calculation | Acceptance criterion |
 | --- | --- | --- |
-| Figure 2 | `fig_data_to_energy.pdf` and `discovery/` | The three added networks recover 288 energy and stress pairs exactly on the reference CPU. The six-material refit compares RMSEs with relative tolerance 1e-9 and absolute tolerance 1e-12. |
-| Figures 3 and 4 | `fig3-mr-robustness.pdf` and `fig4-gel-pruning.pdf` | Both tolerances recover the archived decisions for 25 baseline runs. The gel models retain 4, 3 and 2 terms. |
+| Figure 2 | `fig_data_to_energy.pdf` and `discovery/` | All six checkpoints and 480 neural samples match exactly on the reference CPU. The six-material refit compares RMSEs with relative tolerance 1e-9 and absolute tolerance 1e-12. |
+| Figures 3 and 4 | `fig3-mr-robustness.pdf` and `fig4-gel-pruning.pdf` | All 265 refits and the 25 additional tolerance checks reproduce the published supports. The gel models retain 4, 3 and 2 terms. |
 | Figure 5 and SI | `comparison.csv`, `fig2_ab_impact_native_ab.pdf`, `fig4_native_impact_histories.pdf` and two SI panels | Compare 12 impact metrics with relative tolerance 1e-10 and absolute tolerance 1e-12. Peak force changes by +2.62% and −0.37% on the coarse and fine meshes. |
 | Single-element checks | `mat127.json`, `moderate.json`, `strong.json` | Recompute six MAT_127 cases and both 1,000-state strain traces. Relative and absolute tolerances are 1e-9 and 1e-12. |
 | Figure 6 and SI | `fig3_calculix_*`, `fig3_newton_*` and `si_calculix_two_term_mesh.pdf` | Interpolate the first 20 N crossing, recompute stretch RMSE at 28 covered observations for each case and compare 458 shared path positions. Recalculate local convergence orders from the two sets of perturbations. |
@@ -140,10 +140,48 @@ Absolute times depend on hardware and system load.
 
 ## Impact and single-element solvers
 
-[The golf comparison](examples/golf_ball_cross_solver/README.md) describes
-the two meshes, solver decks and history extraction. Running a fresh
-reference calculation requires separately licensed double-precision LS-DYNA
-SMP R11.2. The archived history replay needs no solver or license.
+The [golf-ball example](examples/golf_ball_cross_solver/) uses four
+independent solves. Set `OPENRADIOSS_ROOT` to the Linux build with its
+user-library SDK and converters (2025-12-11). Set `LS_DYNA_SMP` to the
+absolute path of a licensed LS-DYNA R11.2.0 double-precision SMP executable
+or a site launcher that accepts the same arguments. Configure licensing
+through your installation. The reference installation used a Linux
+pseudo-terminal in an isolated process namespace. Use a fresh working
+directory. On different solver hosts, transfer `ls/` or `rad/` under
+the same work root for postprocessing.
+
+```sh
+w="$PWD/build/impact"
+g=examples/golf_ball_cross_solver/run_impact.py
+taskset -c 0-3 python "$g" radioss --work "$w"
+python "$g" lsdyna --work "$w"
+python "$g" extract-sr --work "$w"
+python3.12 -m venv build/fields-env
+build/fields-env/bin/python -m pip install lasso-python==2.0.4 numpy==2.5.5
+build/fields-env/bin/python "$g" extract-ab --work "$w"
+python "$g" compare --work "$w"
+```
+
+The OpenRadioss run builds the material library and uses four threads.
+Adjust CPU affinity to available cores. LS-DYNA runs with `memory=80m ncpu=8`.
+Each solve or extraction accepts `--mesh coarse` or `--mesh fine`.
+The comparison requires both meshes. It checks deck digests, time
+histories, diameters, mesh connectivity and five section frames per solve.
+It writes `checked/checks.json` and `checked/comparison.csv`. The
+[rerun evidence](data/reproduction/impact/) includes the numerical
+histories and the differences for all compared fields.
+
+For the six MAT_127 elements, use the same licensed solver with one thread.
+
+```sh
+e=examples/lsdyna_mat127_single_element_20261218
+mkdir -p build/mat127
+cp "$e/mat127_single_element.k" build/mat127/
+(cd build/mat127 && "$LS_DYNA_SMP" i=mat127_single_element.k ncpu=1)
+python "$e/analyze.py" --run-dir build/mat127 --output build/mat127/result.json
+python -c 'import json,sys; assert json.load(open(sys.argv[1])) == json.load(open(sys.argv[2]))' \
+    build/mat127/result.json "$e/analysis.json"
+```
 
 For the OpenRadioss accumulated-strain check, set `OPENRADIOSS_ROOT` to a
 Linux build with the user-library SDK, starter and engine. The reference
@@ -160,23 +198,90 @@ python "$s/analyze_trace.py" --case "$STRAIN_WORK/strong"
 
 ## Training and symbolic search
 
-See [training](src/nn_invariant/README.md), [the six network records](data/training_records/)
-and [the search protocol](examples/discovery/README.md). Set
-`NN_INVARIANT_OUTPUT_DIR` for both training and export. Set `PYSR_PYTHON`
-and `FFNN_PYTHON` to absolute executable paths if separating the two
-environments. The frozen-target search can run independently.
+### Neural fits
+
+Use the Linux environment above on CPU. Write each experiment to a new
+directory. The first command fits the six Figure 2 networks. The second
+repeats all 12 initializations for the Arruda–Boyce selection.
+
+```sh
+d=examples/discovery
+python "$d/train_materials.py" --output build/fits
+python "$d/train_materials.py" --case arruda_boyce --ab-starts --output build/starts
+python "$d/check_training.py" --training build/fits --ab-starts build/starts/arruda_boyce
+```
+
+Each mode is split independently with seed 42. The training set takes
+70% and the remainder is split equally between validation and test.
+Indices in `training.json` are zero-based and include the added
+reference row. `losses.csv` uses one-based outer steps. L-BFGS returns
+the loss at the start of the step. Validation follows the update and
+the earliest minimum selects the checkpoint. The 12-start comparison
+uses the final training loss for selection, the final validation loss
+for the historical `val` column and the selected checkpoint for testing.
+
+The check reconstructs the initial parameters and splits, reevaluates
+validation and test losses, and compares all four tensors to the
+[published checkpoints](data/training_records/). It then evaluates the
+neural laws and their derivatives on the original loading coordinates,
+including reference-energy subtraction. The resulting 480 states define
+the Figure 2 input CSVs for the subsequent searches.
+
+### PySR searches
+
+Install Julia 1.11.9 on PATH. Run the following in a fresh shell from
+the repository root, with the main Python environment active. The
+[Julia projects](examples/discovery/julia/) pin the search environment
+and Zygote 0.7.11. Fetch the matching SymbolicRegression.jl source tag
+in the relative location specified by the Julia manifest. The Python
+package and the two Julia projects are installed separately.
 
 ```sh
 python3.12 -m venv build/search-env
-build/search-env/bin/python -m pip install -r requirements-search.txt
-build/search-env/bin/python examples/discovery/run_silicone_search.py --group original --seed 42
+sr=build/search-env/bin/python
+"$sr" -m pip install -r requirements-search.txt
+j="$PWD/build/julia"
+cp -r examples/discovery/julia "$j"
+curl --fail -LsS https://codeload.github.com/MilesCranmer/SymbolicRegression.jl/tar.gz/refs/tags/v2.0.0-alpha.9 \
+    -o "$j/backend.tar.gz"
+mkdir "$j/SymbolicRegression.jl"
+tar -xzf "$j/backend.tar.gz" --strip-components=1 -C "$j/SymbolicRegression.jl"
+export PYTHON_JULIACALL_EXE="$(command -v julia)" PYTHON_JULIACALL_PROJECT="$j/search"
+export JULIA_LOAD_PATH="@:$j/zygote:@stdlib"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 JULIA_NUM_THREADS=1
+for project in "$j/zygote" "$j/search"
+do
+    julia --project="$project" -e 'using Pkg; Pkg.instantiate(;allow_autoprecomp=false)'
+done
 ```
 
-Julia needs access to the corresponding packages. Allow for the initial
-Julia installation and compilation. Compare new fits by stress error and
-retained support. Random initialization and search can change the result.
-Original splits, initialization and stopping logs are unavailable for the
-rubber, gel and brain fits. Their final weights and sampled outputs are
-included. In the historical JSON records, `$NN_INVARIANT_OUTPUT_DIR` and
-`$PLATE_WORK` stand for the original output directories. These strings
-describe provenance and are not required paths.
+Run each group with fresh output paths. The silicone and grid drivers
+resume completed selections if pointed at existing folders. Workers
+parallelize independent searches. Each estimator uses a serial search.
+
+```sh
+d=examples/discovery
+b="$PWD/build/search"
+"$sr" "$d/search_materials.py" --output "$b/materials"
+"$sr" "$d/run_silicone_search.py" --workers 2 --output "$b/silicone"
+"$sr" "$d/search_mr_grid.py" --workers 6 --output "$b/mr"
+python "$d/check_searches.py" --work "$b" --output "$b/searches.json.gz"
+python "$d/replay_mr_noise.py" --searches "$b/searches.json.gz"
+```
+
+Each run produces `selection.json` and `hof.csv`. The search check
+reconstructs the reference shift for the five non-silicone materials,
+compares the ten silicone frontiers, and checks every grid selection
+and candidate table. The grid uses 245 clean and 20 noisy neural
+exports in `figure3/search_inputs.json.gz`. A worker reuses the compiled
+loss on the common grid and replaces every stress target before fitting
+a new estimator. For the original grid frontiers, `frontier_sha256.json`
+hashes compact JSON arrays of the CSV strings in row order, using
+complexity, loss, equation, score and SymPy expression. The refit step
+uses 49 clean stress tables and the baseline noise data. The 6% tolerance
+reuses 25 of the fitted searches. Figure 4 likewise varies the pruning
+threshold on one gel candidate.
+
+For a quick check of the bundled results, run `python reproduce.py --verify`.
+[VERIFICATION.md](VERIFICATION.md) records the reference environment,
+comparison rules and observed differences.

@@ -1,0 +1,4 @@
+{
+  "criterion": "minimum final step training loss",
+  "initialization_seed": 8
+}

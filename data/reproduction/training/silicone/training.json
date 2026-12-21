@@ -1,0 +1,172 @@
+{
+  "case": "silicone",
+  "source_sha256": {
+    "data/experimental/Meunier_2008/UT/stress_stretch.txt": "311b0328a1aa963814604bc67405ee6b0b9f7e73f11236cc1c5f6239add8a507",
+    "data/experimental/Meunier_2008/PS/stress_stretch.txt": "d926b72184a28a074744a8646380df447e596d39d1a657c3037a164f84415c71",
+    "data/experimental/Meunier_2008/ET/stress_stretch.txt": "74703baf9a191d42a805e95bb1384b35fa241218dff04c06105667dafc83ef31"
+  },
+  "training": "new CPU rerun",
+  "split_seed": 42,
+  "split_indices": {
+    "UT": {
+      "train": [
+        8,
+        13,
+        2,
+        9,
+        16,
+        4,
+        7,
+        10,
+        12,
+        3,
+        6
+      ],
+      "val": [
+        5,
+        11,
+        15
+      ],
+      "test": [
+        0,
+        1,
+        14
+      ]
+    },
+    "PS": {
+      "train": [
+        8,
+        13,
+        2,
+        9,
+        16,
+        4,
+        7,
+        10,
+        12,
+        3,
+        6
+      ],
+      "val": [
+        5,
+        11,
+        15
+      ],
+      "test": [
+        0,
+        1,
+        14
+      ]
+    },
+    "ET": {
+      "train": [
+        5,
+        2,
+        1,
+        12,
+        4,
+        7,
+        10,
+        3,
+        6
+      ],
+      "val": [
+        11,
+        0
+      ],
+      "test": [
+        9,
+        8
+      ]
+    }
+  },
+  "initialization_seed": 42,
+  "initial_state": {
+    "hidden.weight": [
+      [
+        0.5406103730201721,
+        0.5869042277336121
+      ],
+      [
+        -0.16565565764904022,
+        0.6495562791824341
+      ],
+      [
+        -0.15492962300777435,
+        0.14268755912780762
+      ],
+      [
+        -0.34425848722457886,
+        0.4152715504169464
+      ],
+      [
+        0.6233449578285217,
+        -0.5187534093856812
+      ],
+      [
+        0.6146144866943359,
+        0.13234160840511322
+      ],
+      [
+        0.5224167704582214,
+        0.09576387703418732
+      ],
+      [
+        0.34095847606658936,
+        -0.09983711689710617
+      ]
+    ],
+    "hidden.bias": [
+      0.545098602771759,
+      0.10451667755842209,
+      -0.33010566234588623,
+      0.18024031817913055,
+      -0.3257899880409241,
+      -0.08292442560195923,
+      -0.2871972918510437,
+      0.4690741002559662
+    ],
+    "output.weight": [
+      [
+        -0.2790845036506653,
+        -0.16299176216125488,
+        -0.09983454644680023,
+        -0.21258191764354706,
+        0.03336947038769722,
+        -0.34919729828834534,
+        0.31929728388786316,
+        -0.30033236742019653
+      ]
+    ],
+    "output.bias": [
+      0.2729528844356537
+    ]
+  },
+  "width": 8,
+  "hidden_layers": 1,
+  "activation": "softplus",
+  "optimizer": "LBFGS",
+  "line_search": "strong_wolfe",
+  "learning_rate": 0.2,
+  "history_size": 50,
+  "max_iter": 30,
+  "stopping": "fixed outer-call budget",
+  "epochs": 400,
+  "selected_epoch": 14,
+  "best_validation_mse": 5.047995603035815e-05,
+  "test_mse": 0.00010028448605226004,
+  "final_step_training_loss": 0.00012559477181639522,
+  "weight_max_abs_error": {
+    "hidden.weight": 0.0,
+    "hidden.bias": 0.0,
+    "output.weight": 0.0,
+    "output.bias": 0.0
+  },
+  "exact_checkpoint_match": true,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.4.4",
+    "sklearn": "1.8.0"
+  }
+}

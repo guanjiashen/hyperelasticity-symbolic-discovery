@@ -29,12 +29,18 @@ results and a `figures/` folder. Add `--publication-fonts` with the
 [optional packages](REPRODUCING.md#publication-labels) to match the two
 final SI impact panels. A Windows figure-only profile is provided.
 
-These commands use the released weights, symbolic candidates, solver
-histories and measured timing trials. They leave the archived inputs intact.
-The [reproduction guide](REPRODUCING.md) includes the expected outputs, a
-fresh CalculiX run with failure diagnostics, OpenRadioss checks, training and
-search instructions, and the limits of each workflow. See
-[VERIFICATION.md](VERIFICATION.md) for the numerical targets.
+## Repeat the calculations
+
+The [reproduction guide](REPRODUCING.md) gives commands for each stage.
+[Verification results](VERIFICATION.md) include numerical comparisons
+with the manuscript.
+
+| Stage | Independent runs | Records |
+| --- | --- | --- |
+| [Neural training and sampling](REPRODUCING.md#training-and-symbolic-search) | Six fits, 12 Arruda–Boyce starts and 480 sampled states | [Training histories](data/reproduction/training) and [seed selection](data/reproduction/ab_starts) |
+| [Symbolic regression](REPRODUCING.md#pysr-searches) | Six primary searches, nine additional silicone runs and 265 Mooney–Rivlin runs | [Selections and candidate tables](data/reproduction/searches.json.gz) |
+| [Ball impact and element tests](REPRODUCING.md#impact-and-single-element-solvers) | OpenRadioss and LS-DYNA on both meshes, plus the six LS-DYNA MAT_127 elements | [Histories and comparisons](data/reproduction/impact) |
+| [CalculiX](REPRODUCING.md#recompute-figures-6-and-7-with-calculix) | Plate, neural and local Newton calculations | [Specimen and diagnostic results](final_manuscript) |
 
 ## Final revision
 
@@ -48,14 +54,13 @@ two-term silicone law with `G0 = 0.365160 MPa` and `K = 36.3943 MPa`
 - [examples/discovery](examples/discovery) contains the Figure 2–4 discovery
   data and plotting/refitting guide.
 - [examples/golf_ball_cross_solver](examples/golf_ball_cross_solver) contains
-  the final Figure 5 logarithmic-volume golf-ball comparison and the archived
+  the final Figure 5 logarithmic-volume golf-ball comparison and the
   LS-DYNA Arruda–Boyce reference.
 - [examples/lsdyna_mat127_single_element_20261218](examples/lsdyna_mat127_single_element_20261218)
   contains the R11.2 `*MAT_127` single-element check.
 - [data](data/README.md) contains the experimental tables and the final
-  Figure 2–4 source data. [Training records](data/training_records) link to
-  the final neural weights for all six cases and explain how to verify the
-  rubber, gel and brain models against the Figure 2 targets.
+  Figure 2–4 source data. [Training records](data/training_records) link
+  the six sets of final neural weights to their Figure 2 targets.
 - [src](src) contains the discovery, OpenRadioss, and CalculiX
   implementations. [src/calculix](src/calculix) and
   [final_manuscript/source](final_manuscript/source) carry the final

@@ -18,12 +18,65 @@ files. No original development directories were added to the import path.
 | Directional and matrix diagnostics | The last accepted state, all seven material passes and six effective Newton matrices recovered the negative counts below. The sampled directions are a finite check of the tested states. |
 | Compiled timing protocols | Validated the 39-model evaluation build and the 51-model architecture build against the frozen implementation and numerical derivatives. Plot values come from the archived trials. No new wall times were substituted. |
 | OpenRadioss single element | Rebuilt the user library, reran moderate and strong stretch–shear loading, and compared each 1,000-state trace with its reference. |
-| Training and sampling | A one-epoch Meunier smoke test exported a checkpoint and 243 load-case samples. This test checks the interface and does not reproduce the published fit. |
+| Training and sampling | Six independent CPU fits recovered every parameter exactly. The 12 Arruda–Boyce starts again selected seed 8. All 480 reference states matched. |
+| PySR | All 280 selections reproduced. The 265 grid frontiers and ten silicone frontiers also matched. The recorded tables contain 3,055 rows in total. |
+| Impact | Both mesh resolutions completed in OpenRadioss and LS-DYNA. The four time histories and all 12 signed comparisons passed. |
+| LS-DYNA MAT_127 | All six independent elements completed in one job. The extracted stresses and energies reproduce the original JSON values exactly. |
 
-The submission checks used archived histories for the full ball-impact
-comparison and the LS-DYNA single-element check. They did not rerun
-LS-DYNA, full ball impact, the original training campaigns or the PySR
-search ensemble. The guide distinguishes archive replay from fresh runs.
+## Independent reruns on 2026-12-21
+
+The [rerun collection](data/reproduction/) is separate from the published
+reference files. Its training histories come from new fits. The settings
+were reconstructed from the training code, documented settings, loss plots
+and saved parameters. Exact checkpoint recovery establishes agreement at
+selection. It does not establish the time or every intermediate step of
+the earlier fits.
+
+### Discovery
+
+The reference runs used Python 3.12.3, CPU PyTorch 2.11.0+cu130 and
+NumPy 2.4.4 for training. The selected outer steps were 4, 11, 23, 14,
+22 and 11 for Mooney–Rivlin, Arruda–Boyce, vulcanized rubber, silicone,
+gel and cortex respectively. All 12 starts matched the train, validation
+and test columns of the six-decimal seed table. The Figure 2 sampling
+check includes principal stretches, both invariants, energy, nominal
+stress and the two chain-rule factors.
+
+All searches used PySR 2.0.0a2, Julia 1.11.9, SymbolicRegression.jl
+2.0.0-alpha.9 and Zygote 0.7.11. An additional Mooney–Rivlin primary
+search in a clean Python environment using the PyPI wheel and the
+upstream Julia source tag reproduced the same candidate CSV byte for
+byte. The six primary fits use the checkpoint-verified samples.
+The 265 grid searches use the original per-run neural exports.
+
+| Group | Test performed |
+| --- | --- |
+| Five non-silicone primary searches | Exact agreement with the manuscript expressions after the reference shift. Each selected tree, loss and complexity was checked against its new candidate table. |
+| Silicone, five seeds at two budgets | Exact selected expressions, trees, complexities and losses. All ten candidate CSVs matched byte for byte. |
+| Mooney–Rivlin grid | 245 clean and 20 noisy selections matched the unshifted expressions exactly. All 265 ordered candidate lists matched the historical values in five columns. |
+| Stress refits | Starting from the new selections, 265 refits at 2% and 25 additional refits at 6% retained the same terms. RMSE tolerances were 1e-10 relative and 1e-12 absolute. Coefficient tolerances were 1e-9 and 1e-12. |
+
+### Impact
+
+Both OpenRadioss simulations ran 40,002 cycles with four threads and
+both LS-DYNA R11.2.0 double-precision SMP simulations ran 40,000 cycles
+with eight threads. The single-thread MAT_127 job ran 7,364 cycles.
+The [field comparison](data/reproduction/impact/checks.json) records
+deck hashes and maximum absolute differences. The [comparison table](data/reproduction/impact/comparison.csv)
+was recomputed from fresh outputs.
+
+| Solver | Peak force, coarse / fine (N) | Per-mesh comparison with its own reference |
+| --- | --- | --- |
+| OpenRadioss | 20058.5 / 20352.0 | Both raw CSV hashes matched. All 1,000 history rows, 41 diameters and five section frames matched exactly on each mesh. |
+| LS-DYNA | 19546.2 / 20428.2 | All 1,001 history rows matched exactly. Over both meshes the 42 diameters per mesh differed by at most 1.71e-13 mm. The largest point and von Mises differences across five frames per mesh were 2.14e-13 mm and 1.11e-11 MPa. |
+
+OpenRadioss diameter tables use a nominal 0.025 ms output interval.
+Actual VTK timestamps can differ by one 25 ns integration step. The
+comparison allows this offset only for the diameter table timestamps.
+Frame comparisons use the actual times. Histories and fields use
+absolute and relative tolerances of 1e-8 and 1e-9. The 12 comparison
+rows use 1e-9 for both. Differences between solvers in the manuscript
+are distinct from these within-solver repeatability checks.
 
 ## Reference values
 
@@ -80,8 +133,6 @@ search ensemble. The guide distinguishes archive replay from fresh runs.
   also checks every text weight and bias against the corresponding tensor.
   A separate run of `evaluate_energy_loadcases` from the archived loading
   coordinates reproduced the invariants, reference shifts and targets.
-  These checks evaluate the trained networks. The original data splits,
-  initialization and stopping records for these three fits remain unavailable.
 
 The current timing results concern complete material-point evaluation, as
 stated in the timing record. Sampled curvature and Newton diagnostics

@@ -1,0 +1,216 @@
+{
+  "case": "arruda_boyce",
+  "source_sha256": {
+    "data/figure_data/current/figure2/fig2_benchmarks.json": "956da05743eebc753c5e2b1b09cad6469873fe4b9f46fa53903b788bb6e76b55"
+  },
+  "training": "new CPU rerun",
+  "split_seed": 42,
+  "split_indices": {
+    "UT": {
+      "train": [
+        9,
+        15,
+        32,
+        16,
+        35,
+        34,
+        0,
+        27,
+        5,
+        11,
+        1,
+        30,
+        21,
+        2,
+        31,
+        37,
+        3,
+        36,
+        23,
+        33,
+        10,
+        22,
+        18,
+        20,
+        7,
+        14,
+        28,
+        38
+      ],
+      "val": [
+        17,
+        4,
+        39,
+        26,
+        25,
+        19
+      ],
+      "test": [
+        12,
+        6,
+        24,
+        29,
+        40,
+        8,
+        13
+      ]
+    },
+    "PS": {
+      "train": [
+        9,
+        15,
+        32,
+        16,
+        35,
+        34,
+        0,
+        27,
+        5,
+        11,
+        1,
+        30,
+        21,
+        2,
+        31,
+        37,
+        3,
+        36,
+        23,
+        33,
+        10,
+        22,
+        18,
+        20,
+        7,
+        14,
+        28,
+        38
+      ],
+      "val": [
+        17,
+        4,
+        39,
+        26,
+        25,
+        19
+      ],
+      "test": [
+        12,
+        6,
+        24,
+        29,
+        40,
+        8,
+        13
+      ]
+    },
+    "ET": {
+      "train": [
+        9,
+        15,
+        32,
+        16,
+        35,
+        34,
+        0,
+        27,
+        5,
+        11,
+        1,
+        30,
+        21,
+        2,
+        31,
+        37,
+        3,
+        36,
+        23,
+        33,
+        10,
+        22,
+        18,
+        20,
+        7,
+        14,
+        28,
+        38
+      ],
+      "val": [
+        17,
+        4,
+        39,
+        26,
+        25,
+        19
+      ],
+      "test": [
+        12,
+        6,
+        24,
+        29,
+        40,
+        8,
+        13
+      ]
+    }
+  },
+  "initialization_seed": 8,
+  "initial_state": {
+    "hidden.weight": [
+      [
+        0.13849008083343506,
+        0.48832249641418457
+      ],
+      [
+        0.6313194036483765,
+        -0.28774958848953247
+      ],
+      [
+        0.019518794491887093,
+        0.20413589477539062
+      ]
+    ],
+    "hidden.bias": [
+      0.5643503665924072,
+      -0.6871821880340576,
+      0.11094736307859421
+    ],
+    "output.weight": [
+      [
+        -0.43669959902763367,
+        0.48277297616004944,
+        0.20846182107925415
+      ]
+    ],
+    "output.bias": [
+      -0.3463902175426483
+    ]
+  },
+  "width": 3,
+  "hidden_layers": 1,
+  "activation": "softplus",
+  "optimizer": "LBFGS",
+  "line_search": "strong_wolfe",
+  "learning_rate": 0.2,
+  "history_size": 50,
+  "max_iter": 30,
+  "stopping": "fixed outer-call budget",
+  "epochs": 200,
+  "selected_epoch": 11,
+  "best_validation_mse": 0.003480444351832072,
+  "test_mse": 0.006628133977452914,
+  "final_step_training_loss": 0.000772652099840343,
+  "weight_max_abs_error": {
+    "hidden.weight": 0.0,
+    "hidden.bias": 0.0,
+    "output.weight": 0.0,
+    "output.bias": 0.0
+  },
+  "exact_checkpoint_match": true,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.4.4",
+    "sklearn": "1.8.0"
+  }
+}

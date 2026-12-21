@@ -52,6 +52,15 @@ python examples/golf_ball_cross_solver/postprocess_lsdyna.py \
   /tmp/golf-fine-history --no-fields
 ```
 
+## Rerun both solvers
+
+[run_impact.py](run_impact.py) builds the OpenRadioss law, runs both
+meshes, extracts the LS-DYNA and OpenRadioss histories and fields, and
+compares them with the reference. See the [commands and solver
+environments](../../REPRODUCING.md#impact-and-single-element-solvers).
+The [independent comparisons](../../data/reproduction/impact/) include
+all four time histories and the 12 entries of the comparison table.
+
 ## Rerun the reference
 
 The [coarse](inputs/coarse/main.k) and [fine](inputs/fine/main.k) LS-DYNA
@@ -60,7 +69,7 @@ a separately licensed double-precision LS-DYNA SMP executable. Set the
 environment variable below to its executable path.
 
 ```
-"$LS_DYNA_SMP" i=main.k np=8 memory=80m
+"$LS_DYNA_SMP" i=main.k memory=80m ncpu=8
 ```
 
 Run [postprocess_lsdyna.py](postprocess_lsdyna.py) on that directory. Omit the

@@ -1,12 +1,13 @@
 {
-  "description": "Final neural weights and available training records for the six cases in Figure 2.",
+  "description": "Published Figure 2 network artifacts and independent CPU reruns.",
   "cases": {
     "mooney_rivlin": {
       "hidden_neurons": 3,
       "activation": "softplus",
       "final_artifact": "data/figure_data/current/figure2/mooney_rivlin_neural.json",
       "checkpoint_preserved": true,
-      "split_initialization_stopping_preserved": "final artifact records the seed and weights; the full historical training log is not separately preserved"
+      "rerun": "data/reproduction/training/mooney_rivlin/training.json",
+      "history": "data/reproduction/training/mooney_rivlin/losses.csv"
     },
     "arruda_boyce": {
       "hidden_neurons": 3,
@@ -14,7 +15,9 @@
       "final_artifact": "data/training_records/ab_workflow/",
       "checkpoint_preserved": true,
       "selected_initialization_seed": 8,
-      "split_initialization_stopping_preserved": "final weights, selected initialization seed, loss curve, predictions and PySR records preserved; the original split/stopping log is not separately archived"
+      "rerun": "data/reproduction/training/arruda_boyce/training.json",
+      "history": "data/reproduction/training/arruda_boyce/losses.csv",
+      "starts": "data/reproduction/ab_starts/selection.json"
     },
     "rubber": {
       "hidden_neurons": 12,
@@ -22,7 +25,8 @@
       "final_artifact": "data/training_records/treloar_ffbp/ffbp_model.pt",
       "frozen_predictions": "data/figure_data/current/figure2/treloar_nn.csv",
       "checkpoint_preserved": true,
-      "split_initialization_stopping_preserved": false
+      "rerun": "data/reproduction/training/treloar/training.json",
+      "history": "data/reproduction/training/treloar/losses.csv"
     },
     "silicone": {
       "hidden_neurons": 8,
@@ -31,7 +35,8 @@
       "checkpoint_preserved": true,
       "split": "70/15/15",
       "seed": 42,
-      "split_initialization_stopping_preserved": "architecture and checkpoint preserved; original split and stopping records are summarized, not individually archived"
+      "rerun": "data/reproduction/training/silicone/training.json",
+      "history": "data/reproduction/training/silicone/losses.csv"
     },
     "gel": {
       "hidden_neurons": 8,
@@ -39,7 +44,8 @@
       "final_artifact": "data/training_records/yohsuke_ffbp/ffbp_model.pt",
       "frozen_predictions": "data/figure_data/current/figure2/yohsuke_nn.csv",
       "checkpoint_preserved": true,
-      "split_initialization_stopping_preserved": false
+      "rerun": "data/reproduction/training/yohsuke/training.json",
+      "history": "data/reproduction/training/yohsuke/losses.csv"
     },
     "brain": {
       "hidden_neurons": 8,
@@ -47,7 +53,8 @@
       "final_artifact": "data/training_records/brain_flow/ffbp_model.pt",
       "frozen_predictions": "data/figure_data/current/figure2/brain_nn.csv",
       "checkpoint_preserved": true,
-      "split_initialization_stopping_preserved": false
+      "rerun": "data/reproduction/training/brain/training.json",
+      "history": "data/reproduction/training/brain/losses.csv"
     }
   }
 }

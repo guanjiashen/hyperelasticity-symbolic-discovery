@@ -6,9 +6,10 @@ import numpy as np
 out = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description="Analyze the six archived LS-DYNA MAT_127 elements.")
 parser.add_argument("--output", type=Path, default=out.parents[1] / "build/mat127.json")
+parser.add_argument("--run-dir", type=Path, default=out, help="Folder with newly solved elout and matsum")
 args = parser.parse_args()
-elout = (out/"elout").read_text(errors="replace").splitlines()
-matsum_lines = (out/"matsum").read_text(errors="replace").splitlines()
+elout = (args.run_dir/"elout").read_text(errors="replace").splitlines()
+matsum_lines = (args.run_dir/"matsum").read_text(errors="replace").splitlines()
 
 # parse final element stresses
 final_time = None
