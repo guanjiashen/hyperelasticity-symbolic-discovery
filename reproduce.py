@@ -75,15 +75,25 @@ def verify(run, work):
             if isinstance(value, (int, float)) and not math.isclose(row[key], value, rel_tol=1e-9, abs_tol=1e-12):
                 raise ValueError(f"MAT_127 result differs for {key}")
     strain = FINAL / "nonproportional_strain"
-    for case in ("moderate", "strong"):
-        observed = json.loads(run(strain / "analyze_trace.py", "--case", strain / case, capture=True))
-        reference = load(strain / "summary.json")[case]
-        for key in ("samples", "max_abs_stress_difference_MPa", "max_abs_trace_minus_left_log_strain",
-                    "max_abs_trace_minus_right_log_strain"):
+    summary = load(strain / "summary.json")
+    for case in ("moderate", "strong", "strong10"):
+        fps = case == "strong10"
+        directory = strain / "f_based" / case if fps else strain / case
+        flags = ["--fps"] if fps else []
+        observed = json.loads(run(strain / "analyze_trace.py", "--case", directory, *flags, capture=True))
+        # The FPS control repeats the strong path, but does not use the EPS strain tensor.
+        reference = dict(summary["strong" if fps else case])
+        keys = ["samples", "max_abs_stress_difference_MPa", "max_abs_true_stress_MPa"]
+        if fps:
+            reference.update(summary["optional_F_based_switch_check"])
+        else:
+            keys.extend(["max_abs_trace_minus_left_log_strain", "max_abs_trace_minus_right_log_strain"])
+        for key in keys:
             if not math.isclose(observed[key], reference[key.replace("trace", "EPS")],
                                 rel_tol=1e-9, abs_tol=1e-12):
                 raise ValueError(f"{case} trace differs for {key}")
         (work / (case + ".json")).write_text(json.dumps(observed, indent=2) + "\n", encoding="utf8")
+    run(GOLF / "check_gradients.py", "--output", work / "golf_gradients.json")
     run(FINAL / "check_results.py", "--output", work / "plate_and_neural.json")
     material = ROOT / "src/calculix"
     run(material / "generate_material.py", "--energy", "pysr", "--output", work / "generated")

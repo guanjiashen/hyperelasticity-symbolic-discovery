@@ -41,13 +41,16 @@ The final code-generation source and final generated kernel are in
 
 - Specimen: `57.6878` mm at 20 N (`0.68%` above 57.3 mm), path RMSE
   `0.075925`; fine mesh `59.4847` mm and `0.085448`; half-step normalized
-  force-history RMSE `0.03299%` and 20 N path RMSE `6.47e-5`; doubled ramp
+  force-history RMSE `0.03299%` and 20 N path RMSE `6.4697e-5`; doubled ramp
   `57.6456` mm and `0.075589`; kinetic/strain ratio `0.02847%` to
   `0.00709%`.
 - NN8: `15.8061` N at `t = 0.1134` s, failure in the increment targeting
   `0.1143` s. The last accepted state has no negative sampled-curvature
-  points (NN8 minimum `0.1153` MPa; symbolic minimum `0.2355` MPa). Six of
-  seven material passes in the failed increment have negative-curvature
+  points (NN8 minimum `0.1153` MPa; symbolic minimum `0.2355` MPa).
+  On these 5,924 states the symbolic law gives total energy densities of
+  `3.5625e-5` to `0.7489` MPa. The [standalone scan](specimen/checks/curvature.json)
+  and the [NN8 comparison](neural_comparison/diagnostics/accepted.json) use the
+  same bulk modulus. Six of seven material passes in the failed increment have negative-curvature
   points. The effective Newton tangent has negative eigenvalues in updates
   2, 3, and 6 of six; update 6 has two. The tracked lowest-mode shares on
   element 5868 nodes are `54.1%`, `43.1%`, and `74.9%`.
@@ -56,7 +59,7 @@ The final code-generation source and final generated kernel are in
   `0.2483`–`55.40` microseconds, about `1.9`–`417` times the symbolic
   reference (`0.13285` microseconds).
 - Material check: maximum stress/tangent component differences
-  `1.47e-14` and `5.68e-14` MPa.
+  `1.4655e-14` and `5.6843e-14` MPa.
 - R11.2 MAT_127 check: the executable follows the logarithmic
   `K*(J - 1 - log(J))` response over the tested J range; the archived
   README records the comparison with the printed manual form.

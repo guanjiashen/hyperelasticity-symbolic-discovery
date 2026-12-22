@@ -14,8 +14,8 @@ starts a finite-element solver. The calculations use full-precision inputs.
 | Independent symbolic search | Separate Python 3.12 environment with [requirements-search.txt](requirements-search.txt), Julia 1.11.9, SymbolicRegression.jl 2.0.0-alpha.9 and Zygote for the stress loss. |
 
 On Ubuntu use `python3.12-venv` for virtual environments. Install
-`build-essential` and `gfortran` for the compiled material tests. The
-unit-test log reports compiler-dependent skips when tools are missing.
+`build-essential` and `gfortran` for `--verify` and `--all`. The SI S4
+gradient check compiles standalone Fortran routines without a solver SDK.
 For plots install `texlive-latex-extra`, `texlive-fonts-recommended`,
 `texlive-science`, `cm-super-minimal` and `dvipng`. Ensure `latex` and
 `dvipng` are on PATH. The Python files pin direct dependencies. The
@@ -45,7 +45,8 @@ successful outputs to `build/reproduction/` or a directory specified with
 | Figure 2 | `fig_data_to_energy.pdf` and `discovery/` | All six checkpoints and 480 neural samples match exactly on the reference CPU. The six-material refit compares RMSEs with relative tolerance 1e-9 and absolute tolerance 1e-12. |
 | Figures 3 and 4 | `fig3-mr-robustness.pdf` and `fig4-gel-pruning.pdf` | All 265 refits and the 25 additional tolerance checks reproduce the published supports. The gel models retain 4, 3 and 2 terms. |
 | Figure 5 and SI | `comparison.csv`, `fig2_ab_impact_native_ab.pdf`, `fig4_native_impact_histories.pdf` and two SI panels | Compare 12 impact metrics with relative tolerance 1e-10 and absolute tolerance 1e-12. Peak force changes by +2.62% and −0.37% on the coarse and fine meshes. |
-| Single-element checks | `mat127.json`, `moderate.json`, `strong.json` | Recompute six MAT_127 cases and both 1,000-state strain traces. Relative and absolute tolerances are 1e-9 and 1e-12. |
+| Single-element checks | `mat127.json`, `moderate.json`, `strong.json`, `strong10.json` | Recompute six MAT_127 cases, two EPS histories and the FPS control (1,000 states each). Relative and absolute tolerances are 1e-9 and 1e-12. |
+| [Golf gradients, SI S4](examples/golf_ball_cross_solver#independent-invariant-gradients-si-s4) | `golf_gradients.json` | Compile four invariant gradients and compare each at 128 states against independent 80-digit derivatives. Scaled errors must be below 3e-12. |
 | Figure 6 and SI | `fig3_calculix_*`, `fig3_newton_*` and `si_calculix_two_term_mesh.pdf` | Interpolate the first 20 N crossing, recompute stretch RMSE at 28 covered observations for each case and compare 458 shared path positions. Recalculate local convergence orders from the two sets of perturbations. |
 | Figure 7 and SI | `fig4-neural-symbolic-comparison.pdf`, `si-nn8-localization.pdf` and `plate_and_neural.json` | Check accepted steps, last force, seven curvature counts and six tangent spectra. Recompute six NN8/SR median ratios and the 16 architecture medians from raw trials. |
 | Material implementation | `generated/` and unit-test log | Compare both regenerated Fortran files line by line, allowing platform line endings. |
@@ -56,6 +57,15 @@ targets. Explicit tolerances account for rounded NN8 force and curvature
 values and eigenvalue computations. [VERIFICATION.md](VERIFICATION.md)
 lists the reference values. The two mesh plots independently project
 stretches from the selected nodal states and check every covered point.
+For the last accepted NN8 state, the check independently reconstructs total
+symbolic energy from all 5,924 rows of `accepted_points.csv` and the
+[full-precision model](final_manuscript/source/pysr_primary.json). The
+range must agree with both [the SR scan](final_manuscript/specimen/checks/curvature.json)
+and [the neural comparison](final_manuscript/neural_comparison/diagnostics/accepted.json)
+(relative tolerance 1e-9, absolute tolerance 1e-12 MPa). The bulk modulus
+in the scan must match the model. The native workflow below also checks
+fresh `curvature.json` and neural diagnostics against the archive.
+
 The archive contains summaries for the failed increment. Rebuilding its
 trial states and matrices requires the native run below.
 
@@ -195,6 +205,18 @@ bash "$s/run_case.sh" moderate strong
 python "$s/analyze_trace.py" --case "$STRAIN_WORK/moderate"
 python "$s/analyze_trace.py" --case "$STRAIN_WORK/strong"
 ```
+
+To check the archived `Ismstr=10` control in Table S5, run:
+
+```sh
+s=final_manuscript/nonproportional_strain
+python "$s/analyze_trace.py" --case "$s/f_based/strong10" --fps
+```
+
+This checks all nine FPS components against the prescribed deformation
+gradient (maximum absolute difference at most 1e-12) and compares Cauchy
+stress on the same strong loading path. EPS is not a strain reference in
+this control. The impact decks continue to use `Ismstr=4`.
 
 ## Training and symbolic search
 

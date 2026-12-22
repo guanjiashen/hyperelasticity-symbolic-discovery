@@ -19,6 +19,33 @@ matching package metadata. The final impact decks use `Ismstr=4`; the
 single-element strain audit is in
 [`final_manuscript/nonproportional_strain`](../../final_manuscript/nonproportional_strain).
 
+## Independent invariant gradients (SI S4)
+
+From the repository root, with the Linux verification environment and GFortran:
+
+```sh
+python examples/golf_ball_cross_solver/check_gradients.py --output build/golf_gradients.json
+```
+
+The script generates the two Fortran gradient routines for each of
+[AB](models/AB.json) and [SR](models/SR.json). It checks the SR routines
+against the archived impact source, then compiles just the gradient routines
+in a temporary directory. AB here is the analytical five-term series for an
+independent derivative test, **not** LS-DYNA's implementation. This check
+requires neither solver and does not test the strain interface.
+
+For each core and cover energy, the 128 invariant pairs are
+`I1 = 3 + 47*k/127`, `I2 = 3 + 623*((73*k) mod 128)/127`, `k = 0,...,127`.
+The reference evaluates the original decimal polynomials with mpmath at
+80 decimal digits and differentiates with respect to each invariant.
+At each state we divide the largest absolute component error by the larger
+of 1 MPa and the largest absolute reference component. The maximum over all
+512 evaluations was `2.2043769013851856e-16` in the original run.
+
+[Original per-law results](results/fixed_energy_validation.json) retain the
+hashes of the original full libraries. Standalone builds need not have the
+same binary hashes or bitwise errors. The scaled tolerance is `3e-12`.
+
 ## Reproduce the table and figures
 
 Run from the repository root with Python 3.10 or later, NumPy and Matplotlib.

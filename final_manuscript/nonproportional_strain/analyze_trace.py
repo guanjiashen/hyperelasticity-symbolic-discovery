@@ -1,4 +1,4 @@
-"""Compare the USER01 strain input with the prescribed total logarithmic strain."""
+"""Check USER01 stresses and the EPS or FPS input against prescribed kinematics."""
 import json
 from pathlib import Path
 import argparse
@@ -8,6 +8,7 @@ import numpy as np
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--case", type=Path, default=Path(__file__).resolve().parent)
+parser.add_argument("--fps", action="store_true", help="Check Ismstr=10 deformation gradients instead of EPS")
 args = parser.parse_args()
 CASE = args.case.resolve()
 reference = json.loads((CASE / "reference.json").read_text())
@@ -56,7 +57,11 @@ def skew_from_trace(epsxx, epsyy, epszz, epsxy, epsyz, epszx):
 
 
 trace = np.loadtxt(CASE / "run/user_eps_trace.txt")
+if trace.shape != (N - 1, 32) or not np.isfinite(trace).all():
+    raise ValueError("Incomplete or nonfinite USER01 trace")
 times = trace[:, 2]
+np.testing.assert_allclose(times, grid[:-1], rtol=1e-9, atol=1e-14)
+fps_error = 0.0
 left_errors = []
 right_errors = []
 stress_errors = []
@@ -64,7 +69,6 @@ max_strain = 0.0
 max_stress = 0.0
 for row in trace:
     t = row[2]
-    eps = skew_from_trace(row[4], row[5], row[6], row[7], row[8], row[9])
     f1 = table_values("stretch", t)
     f2 = table_values("shear", t)
     f3 = table_values("transverse", t)
@@ -75,12 +79,17 @@ for row in trace:
                   [0.0, alpha, 0.0],
                   [0.0, 0.0, alpha]])
     B = F @ F.T
-    C = F.T @ F
-    E_left = 0.5 * log_sym(B)
-    E_right = 0.5 * log_sym(C)
-    left_errors.append(np.max(np.abs(eps - E_left)))
-    right_errors.append(np.max(np.abs(eps - E_right)))
-    max_strain = max(max_strain, np.max(np.abs(E_left)))
+    if args.fps:
+        # USER01 writes xx, yy, zz, xy, yz, zx, yx, zy, xz in columns 10:19.
+        observed_f = row[[10, 13, 18, 16, 11, 14, 15, 17, 12]].reshape(3, 3)
+        fps_error = max(fps_error, np.max(np.abs(observed_f - F)))
+    else:
+        eps = skew_from_trace(*row[4:10])
+        E_left = 0.5 * log_sym(B)
+        E_right = 0.5 * log_sym(F.T @ F)
+        left_errors.append(np.max(np.abs(eps - E_left)))
+        right_errors.append(np.max(np.abs(eps - E_right)))
+        max_strain = max(max_strain, np.max(np.abs(E_left)))
     # Core model in examples/golf_ball_cross_solver/models/SR.json.
     i1 = np.trace(B)
     w1 = 7.485819903635214 + 3.0 * 0.00082131519728048078 * i1 ** 2
@@ -94,13 +103,19 @@ for row in trace:
     stress_errors.append(np.max(np.abs(sign - sig)))
     max_stress = max(max_stress, np.max(np.abs(sig)))
 
-print(json.dumps({
+report = {
     "samples": len(trace),
     "time_range_s": [float(times.min()), float(times.max())],
-    "max_abs_trace_minus_left_log_strain": max(left_errors),
-    "max_abs_trace_minus_right_log_strain": max(right_errors),
-    "max_abs_true_left_log_strain": max_strain,
     "max_abs_stress_difference_MPa": max(stress_errors),
     "max_abs_true_stress_MPa": max_stress,
     "trace_duplicate_times": int(len(times) - len(np.unique(times))),
-}, indent=2))
+}
+if args.fps:
+    if fps_error > 1e-12:
+        raise ValueError(f"FPS does not match the prescribed deformation gradient: {fps_error}")
+    report["max_abs_FPS_minus_F"] = fps_error
+else:
+    report.update(max_abs_trace_minus_left_log_strain=max(left_errors),
+                  max_abs_trace_minus_right_log_strain=max(right_errors),
+                  max_abs_true_left_log_strain=max_strain)
+print(json.dumps(report, indent=2, allow_nan=False))

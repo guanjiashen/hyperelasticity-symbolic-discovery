@@ -18,9 +18,9 @@ For each element state we compared the solver-supplied strain with the exact
 left logarithmic strain $\tfrac12\ln\bm B$ and compared the
 \texttt{USER01} Cauchy stress with the same final energy evaluated from
 $\bm B=\bm F\bm F^T$. The maximum absolute strain differences were
-$2.48\times10^{-4}$ (moderate; maximum left strain $0.104$) and
-$6.44\times10^{-3}$ (strong; maximum left strain $0.307$). The maximum stress
-differences were $0.065$ and $0.51$~MPa, against peak reference stresses of
+$2.4832\times10^{-4}$ (moderate; maximum left strain $0.104$) and
+$6.4440\times10^{-3}$ (strong; maximum left strain $0.307$). The maximum stress
+differences were $0.0647$ and $0.5102$~MPa, against peak reference stresses of
 $3.41$ and $11.7$~MPa. The public archive contains the deck generator,
 instrumented final material library, traces, and the summary in
 \texttt{summary.json}.
@@ -28,6 +28,16 @@ instrumented final material library, traces, and the summary in
 As a control, \texttt{f\_based/} records an \texttt{Ismstr=10} variant in
 which the routine reads the deformation gradient fields \texttt{FPS} and
 constructs $\bm B$ directly. That variant matches the exact stress to
-$1.6\times10^{-10}$~MPa. The reported impact results were generated with the
+$1.6459\times10^{-10}$~MPa. The reported impact results were generated with the
 final \texttt{Ismstr=4} interface and were not rerun with the optional
 \texttt{FPS} variant.
+
+From the repository root, replay the third row of Table S5 with:
+
+```sh
+s=final_manuscript/nonproportional_strain
+python "$s/analyze_trace.py" --case "$s/f_based/strong10" --fps
+```
+
+The `--fps` option checks all nine deformation-gradient components and
+reports the stress difference without interpreting EPS as logarithmic strain.

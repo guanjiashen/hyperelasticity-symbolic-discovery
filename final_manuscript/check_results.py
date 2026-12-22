@@ -69,6 +69,33 @@ def plate(work):
     return results
 
 
+def sr_energy_range(diag, curvature_path):
+    """Reconstruct total W from the last accepted NN8 state, without the compiled kernel."""
+    model = load(HERE / "source/pysr_primary.json")
+    kappa = model["bulk_modulus_MPa"]
+    c1 = float(model["coefficient_I1_squared_MPa"])
+    c2 = float(model["coefficient_I1_squared_over_I2_fourth_MPa"])
+    accepted = load(diag / "accepted.json")
+    curvature = load(curvature_path)
+    states = np.genfromtxt(diag / "accepted_points.csv", delimiter=",", names=True)
+    if not len(states) == accepted["points"] == curvature["points"] == 5924:
+        raise ValueError("Incomplete NN8 integration-point record")
+    if curvature.get("bulk_modulus_MPa") != kappa:
+        raise ValueError("Stale bulk modulus in curvature record")
+    x, y, jac = states["I1bar"], states["I2bar"], states["J"]
+    if not all(np.all(np.isfinite(v) & (v > 0)) for v in (x, y, jac)):
+        raise ValueError("Invalid invariants or volume ratio in accepted state")
+    energy = c1*(x*x - 9) + c2*(x*x/y**4 - 1/9) + kappa*(jac - 1 - np.log(jac))
+    bounds = [float(energy.min()), float(energy.max())]
+    check(bounds, accepted["models"]["SR"]["energy_MPa"], "SR energy in accepted.json", atol=1e-12)
+    check(bounds, curvature["energy_MPa"], "SR energy in curvature.json", atol=1e-12)
+    check(curvature["all"]["minimum_sampled_MPa"], accepted["models"]["SR"]["sampled_min_MPa"],
+          "SR minimum curvature")
+    check(curvature["all"]["negative_points"], 0, "SR negative curvature count")
+    check(curvature["constant_volume"]["negative_points"], 0, "isochoric SR negative curvature count")
+    return bounds
+
+
 def neural(work):
     runs = work or NEURAL / "fe"
     diag = (work or NEURAL) / "diagnostics"
@@ -138,6 +165,14 @@ if __name__ == "__main__":
     args = parser.parse_args()
     report = {"plate": plate(args.plate_work), "neural": neural(args.neural_work),
               "archived_timings": timings()}
+    archive = SPECIMEN / "checks/curvature.json"
+    bounds = sr_energy_range(NEURAL / "diagnostics", archive)
+    report["archived_SR_energy_MPa"] = bounds
+    if args.neural_work or args.plate_work:
+        diag = (args.neural_work or NEURAL) / "diagnostics"
+        fresh = args.plate_work / "curvature.json" if args.plate_work else archive
+        report["checked_SR_energy_MPa"] = sr_energy_range(diag, fresh)
+        check(report["checked_SR_energy_MPa"], bounds, "new and archived SR energy", atol=1e-12)
     text = json.dumps(report, indent=2, allow_nan=False)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

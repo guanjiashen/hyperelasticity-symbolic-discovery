@@ -31,13 +31,13 @@
     },
     {
         "path":  "REPRODUCING.md",
-        "bytes":  15017,
-        "sha256":  "4becc8c62abe381ef23d2c56c4786ac1bf43e563f26d78ea7bd379864d9fd866"
+        "bytes":  16393,
+        "sha256":  "cdc595c5890b1f5f744fa49028ae0e27d550f6c6daaa279fa2aaac58bdb72c49"
     },
     {
         "path":  "VERIFICATION.md",
-        "bytes":  9881,
-        "sha256":  "1016f9615783264f44f4c60d17c1ec6c057aca5449a528d1e8a68b7ac68c3d6f"
+        "bytes":  10814,
+        "sha256":  "68823f52a38a1bc415d7b3dc293849797126552c82d1fe4665d23ecb2df23519"
     },
     {
         "path":  "data/README.md",
@@ -1246,13 +1246,18 @@
     },
     {
         "path":  "examples/golf_ball_cross_solver/README.md",
-        "bytes":  3702,
-        "sha256":  "66d5fa8821e1756f1f5b466cc57e22dd588dc10a0252d17cddc6f2f3fb298193"
+        "bytes":  5080,
+        "sha256":  "3dc421be0d3536682aed4e236cc8df84c25763b8a7bbfbba51218f731c6696b9"
     },
     {
         "path":  "examples/golf_ball_cross_solver/build_golf_dyna.py",
         "bytes":  8127,
         "sha256":  "d7d1cc5d3b1d3f3bc831ecfe2ff7f4495d003c792ead3962e0d52b9118ddf3eb"
+    },
+    {
+        "path":  "examples/golf_ball_cross_solver/check_gradients.py",
+        "bytes":  4757,
+        "sha256":  "5aceb67d6449dcf3ecaac34f27dfaf4b1c54f359f4320cfd8fb498104ace668b"
     },
     {
         "path":  "examples/golf_ball_cross_solver/compare.py",
@@ -1480,6 +1485,11 @@
         "sha256":  "6c48f05e460d304f7df825f675c10ae4b1224cab3291d136297c9d86ee8367af"
     },
     {
+        "path":  "examples/golf_ball_cross_solver/models/AB.json",
+        "bytes":  959,
+        "sha256":  "30cf5c7dbeb195f0e1a7d80b7259234254a68b417942b5c84d809730a03752c3"
+    },
+    {
         "path":  "examples/golf_ball_cross_solver/models/SR.json",
         "bytes":  716,
         "sha256":  "bc73ae6146a373d513107e35e86e1fa2524d43f60bc7d0f90769964e84ff5520"
@@ -1600,6 +1610,11 @@
         "sha256":  "08e7cccb710f4c7b41bed7d0faa00b0adbd200271482a1008ec04f5b1ca80547"
     },
     {
+        "path":  "examples/golf_ball_cross_solver/results/fixed_energy_validation.json",
+        "bytes":  2005,
+        "sha256":  "e0856dd435fdce51b7dbbadedebfda31bef0cae62dacc39e028dfab8ba02603d"
+    },
+    {
         "path":  "examples/golf_ball_cross_solver/results/provenance.json",
         "bytes":  1182,
         "sha256":  "d4f9ed492edc1305ce44eb33ced18813a471b7db0d39c0afe1e94967b77482d5"
@@ -1686,13 +1701,13 @@
     },
     {
         "path":  "final_manuscript/README.md",
-        "bytes":  3303,
-        "sha256":  "cf399e72e22e867b170462cbc8b2a61ae2150261be68a35b53b130675b2fab50"
+        "bytes":  3566,
+        "sha256":  "2ff4a30a94bbe342524c84afcf159d9107838dfb27e86185e92922a0be63e03a"
     },
     {
         "path":  "final_manuscript/check_results.py",
-        "bytes":  6839,
-        "sha256":  "461b9be5284a5a6e424eec551a38b9797d1800676ebb77fa046fb37b050f87c9"
+        "bytes":  8994,
+        "sha256":  "8309fdb70c33568d95a7ab4d69e624f948f4eec810e030c2ab0c5d2ba4baa91b"
     },
     {
         "path":  "final_manuscript/figures/fig3_calculix_field.pdf",
@@ -1996,13 +2011,13 @@
     },
     {
         "path":  "final_manuscript/nonproportional_strain/README.md",
-        "bytes":  1820,
-        "sha256":  "4780aec68ca97549f7823bcf234fc09fa0c5699a781da242f177d934daf9c858"
+        "bytes":  2162,
+        "sha256":  "67e27dd856abd3c01bc873d443efc391b278b2d83e8c27bbf3b564675c37803d"
     },
     {
         "path":  "final_manuscript/nonproportional_strain/analyze_trace.py",
-        "bytes":  3163,
-        "sha256":  "ba83e992df4730c96a459eb622681fa1adbb951ad071a62ba43c7b6c0e5787a8"
+        "bytes":  3962,
+        "sha256":  "457ccc0bf271b94b3165a22e302618e294d932b7df6f611323e6e4ef7e86b791"
     },
     {
         "path":  "final_manuscript/nonproportional_strain/core.meta",
@@ -2386,13 +2401,13 @@
     },
     {
         "path":  "final_manuscript/specimen/checks/curvature.json",
-        "bytes":  4156,
-        "sha256":  "e5d9e7ca4981dabb04f0926f5cf732e9fadaa108fcebe74926daf0e519def8cb"
+        "bytes":  4187,
+        "sha256":  "d580f6782e7eee4a6b251cb7464e658715324b49c660a647da8e556481e58ebb"
     },
     {
         "path":  "final_manuscript/specimen/checks/curvature.py",
-        "bytes":  3603,
-        "sha256":  "dad6017880f07493c72fc911fedb6fe2bd1450df82c370846be4526155eaf84a"
+        "bytes":  3859,
+        "sha256":  "504b4a95aed39a080366511b216cc8802f09d189440e2a5e44ca36906b6f1998"
     },
     {
         "path":  "final_manuscript/specimen/checks/figures.py",
@@ -2681,8 +2696,8 @@
     },
     {
         "path":  "reproduce.py",
-        "bytes":  9142,
-        "sha256":  "f0967f63094de89d522014afec964a4a30c02c7ebe7d6726255164eeca51a736"
+        "bytes":  9677,
+        "sha256":  "0f6f1c279745cfd4f528ae7caf7f399c91e00ad78aa88b892363d0d4ba9675b2"
     },
     {
         "path":  "requirements-figures-windows.txt",

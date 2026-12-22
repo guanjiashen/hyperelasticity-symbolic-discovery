@@ -10,6 +10,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+BULK = json.loads((HERE.parents[1] / "source/pysr_primary.json").read_text(encoding="utf-8"))["bulk_modulus_MPa"]
 EXAMPLE = ROOT / "examples/calculix_perforated"
 
 
@@ -28,7 +29,7 @@ def energy(f, model):
     x = i1 / j**(mp.mpf(2)/3)
     y = (i1**2-sum(c[k, l]*c[l, k] for k in range(3) for l in range(3)))/(2*j**(mp.mpf(4)/3))
     return (mp.mpf("0.017142607")*(x*x-9) - mp.mpf("1.0762817")*(x*x/y**4-mp.mpf(1)/9)
-            + mp.mpf("36.3943223324938")*(j-1-mp.log(j)))
+            + mp.mpf(str(BULK))*(j-1-mp.log(j)))
 
 
 if __name__ == "__main__":
@@ -39,6 +40,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     post = load("plate_post", EXAMPLE / "postprocess.py")
     core = load("acoustic_scan", ROOT / "final_manuscript/neural_comparison/support/scan_material.py")
+    if core.K != BULK:
+        raise ValueError("Curvature scan and specimen model use different bulk moduli")
     core.mp_energy = energy
     mesh = post.load_mesh(EXAMPLE / "inputs/coarse")
     geo = post.gauss_geometry(mesh, rule="native2")
@@ -58,7 +61,8 @@ if __name__ == "__main__":
     i1 = np.trace(c, axis1=1, axis2=2)
     x = i1 / jac**(2/3)
     y = (i1*i1-np.einsum("pij,pji->p", c, c))/(2*jac**(4/3))
-    result = {"neural_states_sha256": core.sha(args.neural_states),
+    result = {"bulk_modulus_MPa": BULK,
+              "neural_states_sha256": core.sha(args.neural_states),
               "material_library_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
               "points": len(f), "sampled_directions": directions, "energy_MPa": [w.min(), w.max()],
               "J_range": [jac.min(), jac.max()], "I1bar_range": [x.min(), x.max()],

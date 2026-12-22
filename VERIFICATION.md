@@ -4,6 +4,22 @@ The final revision uses the logarithmic volumetric energy and the retained
 two-term law with `G0 = 0.365160 MPa` and `K = 36.3943 MPa` (assumed
 `nu = 0.495`).
 
+## SI S4 archive correction (v1.0.0)
+
+An earlier standalone curvature summary used an outdated bulk modulus.
+Re-evaluating the same 5,924 last-accepted NN8 deformation states with
+`K = 36.3943223324938 MPa` gives the symbolic law's **total** energy density
+range `3.5625e-5` to `0.7489 MPa`. The state and material-library digests
+are unchanged. Both curvature summaries agree; the minimum sampled SR
+curvature remains `0.2355 MPa` with zero negative points. This correction
+does not change the failed-increment data in Figure S5.
+
+The [four-law gradient replay](examples/golf_ball_cross_solver#independent-invariant-gradients-si-s4)
+reproduced the four archived error maxima over 512 states. The three
+single-element traces in Table S5 give peak component stress differences
+of `0.0647`, `0.5102` and `1.6459e-10 MPa` (moderate EPS, strong EPS,
+strong FPS, respectively). Both checks run in `--verify` and `--all`.
+
 ## Tested workflows
 
 The [reproduction guide](REPRODUCING.md) gives the exact commands and
@@ -98,9 +114,9 @@ are distinct from these within-solver repeatability checks.
   run reached 57.6878 mm at 20 N (`0.68%` above 57.3 mm), with path RMSE
   0.075925. The fine mesh gave 59.4847 mm and 0.085448. The normalized
   half-step force-history RMSE was 0.03299% and the 20 N path RMSE was
-  6.47e-5. The doubled-ramp check gave 57.6456 mm and 0.075589. The
+  6.4697e-5. The doubled-ramp check gave 57.6456 mm and 0.075589. The
   independent material check reproduced stress and tangent components with
-  maximum differences 1.47e-14 and 5.68e-14 MPa, and the local Newton checks
+  maximum differences 1.4655e-14 and 5.6843e-14 MPa, and the local Newton checks
   retained second-order convergence.
 - [Figure 7 and Figure S5](final_manuscript/neural_comparison). NN8 reached
   15.8061 N at 0.1134 s and failed in the increment targeting 0.1143 s. Its
@@ -120,11 +136,11 @@ are distinct from these within-solver repeatability checks.
 - [Nonproportional strain check](final_manuscript/nonproportional_strain).
   Under the final impact setting `Ismstr=4`, the solver-supplied total
   strain matches the exact left logarithmic strain to within
-  \(2.48\times10^{-4}\) at maximum left strain \(0.104\) and
-  \(6.44\times10^{-3}\) at maximum left strain \(0.307\). The corresponding
-  maximum stress differences are \(0.065\) and \(0.51\) MPa. An
+  \(2.4832\times10^{-4}\) at maximum left strain \(0.104\) and
+  \(6.4440\times10^{-3}\) at maximum left strain \(0.307\). The corresponding
+  maximum stress differences are \(0.0647\) and \(0.5102\) MPa. An
   `Ismstr=10` deformation-gradient variant matches the exact stress to
-  \(1.6\times10^{-10}\) MPa; the reported impact results use the final
+  \(1.6459\times10^{-10}\) MPa; the reported impact results use the final
   `Ismstr=4` interface.
 - [Final training records](data/training_records). The original checkpoints
   for vulcanized rubber, polymer gel and brain cortex reproduce all 288

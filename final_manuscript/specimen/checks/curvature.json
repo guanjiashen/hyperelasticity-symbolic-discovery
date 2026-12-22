@@ -1,11 +1,12 @@
 {
+  "bulk_modulus_MPa": 36.3943223324938,
   "neural_states_sha256": "4e93843e0a51db2b85251d68c156087c47e5943ae63c716f015a1e64db57e0f0",
   "material_library_sha256": "c71aaf5af8f99999ae6d76adcb003af2fd830d6d8460362861c6b65007db0954",
   "points": 5924,
   "sampled_directions": 262,
   "energy_MPa": [
-    3.555923998649822e-05,
-    0.7472612360894407
+    3.5625102085171844e-05,
+    0.7488764668903063
   ],
   "J_range": [
     0.9682230066998672,
@@ -20,120 +21,120 @@
     5.144237561076399
   ],
   "all": {
-    "minimum_sampled_MPa": 0.235473426054351,
+    "minimum_sampled_MPa": 0.2354734260543508,
     "negative_points": 0,
-    "element": 6851,
-    "ip": 2,
+    "element": 6852,
+    "ip": 1,
     "witness": {
-      "curvature_MPa": 0.23547342605434973,
-      "independent_60digit_energy_derivative_MPa": 0.23547342605435218,
-      "scaled_error": 2.4424906541753444e-15,
+      "curvature_MPa": 0.23547342605434723,
+      "independent_60digit_energy_derivative_MPa": 0.23547342605435231,
+      "scaled_error": 5.079270337660091e-15,
       "polarization_a": [
-        0.9378009455437534,
-        0.34129379640729374,
-        -0.06362335318999801
+        -0.3396707084556139,
+        0.9398884273140742,
+        -0.035121987676370675
       ],
       "reference_direction_N": [
-        -0.13856331017927745,
-        0.9897084448875403,
-        0.0357407776978636
+        0.9885816527335245,
+        0.1403831476909685,
+        0.054762101156084
       ],
       "independent_central_energy_second_finite_differences": [
         {
           "step": 0.001,
-          "curvature_MPa": 0.23547346537961356,
-          "scaled_error": 3.9325261387422167e-08
+          "curvature_MPa": 0.2354734653796137,
+          "scaled_error": 3.932526138742218e-08
         },
         {
           "step": 0.0003,
-          "curvature_MPa": 0.23547342959362588,
-          "scaled_error": 3.5392736987748924e-09
+          "curvature_MPa": 0.235473429593626,
+          "scaled_error": 3.539273698774894e-09
         },
         {
           "step": 0.0001,
-          "curvature_MPa": 0.23547342644760483,
-          "scaled_error": 3.932526348959349e-10
+          "curvature_MPa": 0.23547342644760494,
+          "scaled_error": 3.9325263489593506e-10
         },
         {
           "step": 3e-05,
-          "curvature_MPa": 0.23547342608974492,
-          "scaled_error": 3.539273715802483e-11
+          "curvature_MPa": 0.23547342608974506,
+          "scaled_error": 3.5392737158024846e-11
         },
         {
           "step": 1e-05,
-          "curvature_MPa": 0.2354734260582847,
-          "scaled_error": 3.932526351061521e-12
+          "curvature_MPa": 0.23547342605828483,
+          "scaled_error": 3.932526351061522e-12
         }
       ],
       "isochoric_rank_one": false,
-      "determinant_directional_relative_derivative": -1.294934645623691e-12,
+      "determinant_directional_relative_derivative": 7.245102955077964e-13,
       "F": [
         [
-          1.0030004391682326,
-          -0.3428270670735195,
-          -0.016567732731430855
+          1.003000439168232,
+          -0.34282706707351834,
+          0.016567732731439154
         ],
         [
-          0.1556508757550219,
-          1.3598987115191719,
-          0.020292919718514213
+          0.15565087575501924,
+          1.3598987115191772,
+          -0.020292919718528424
         ],
         [
-          -0.027107610091693456,
-          0.019823596950449024,
-          0.7313636837486155
+          0.02710761009171328,
+          -0.019823596950457833,
+          0.7313636837486158
         ]
       ]
     }
   },
   "constant_volume": {
-    "minimum_sampled_MPa": 0.23547342605435145,
+    "minimum_sampled_MPa": 0.2354734260543492,
     "negative_points": 0,
     "element": 6851,
     "ip": 2,
     "witness": {
-      "curvature_MPa": 0.23547342605435057,
-      "independent_60digit_energy_derivative_MPa": 0.23547342605435212,
-      "scaled_error": 1.5543122344752192e-15,
+      "curvature_MPa": 0.23547342605434712,
+      "independent_60digit_energy_derivative_MPa": 0.23547342605435206,
+      "scaled_error": 4.9404924595819466e-15,
       "polarization_a": [
-        -0.9378009439230932,
-        -0.3412938008917534,
-        0.06362335302242235
+        -0.3396707103603193,
+        0.9398884266208948,
+        0.03512198780557561
       ],
       "reference_direction_N": [
-        -0.13856331387532994,
-        0.9897084445631587,
-        0.03574077235119337
+        0.98858165507641,
+        0.14038314922199818,
+        -0.0547620549367908
       ],
       "independent_central_energy_second_finite_differences": [
         {
           "step": 0.001,
-          "curvature_MPa": 0.2354734653796135,
-          "scaled_error": 3.932526138742212e-08
+          "curvature_MPa": 0.23547346537961347,
+          "scaled_error": 3.9325261387422134e-08
         },
         {
           "step": 0.0003,
-          "curvature_MPa": 0.2354734295936258,
-          "scaled_error": 3.5392736987748887e-09
+          "curvature_MPa": 0.23547342959362577,
+          "scaled_error": 3.53927369877489e-09
         },
         {
           "step": 0.0001,
-          "curvature_MPa": 0.23547342644760474,
-          "scaled_error": 3.932526348959345e-10
+          "curvature_MPa": 0.23547342644760472,
+          "scaled_error": 3.932526348959346e-10
         },
         {
           "step": 3e-05,
-          "curvature_MPa": 0.23547342608974484,
-          "scaled_error": 3.5392737158024794e-11
+          "curvature_MPa": 0.2354734260897448,
+          "scaled_error": 3.539273715802481e-11
         },
         {
           "step": 1e-05,
-          "curvature_MPa": 0.23547342605828464,
-          "scaled_error": 3.932526351061517e-12
+          "curvature_MPa": 0.2354734260582846,
+          "scaled_error": 3.9325263510615174e-12
         }
       ],
       "isochoric_rank_one": true,
-      "determinant_directional_relative_derivative": -7.48099499014998e-17,
+      "determinant_directional_relative_derivative": 2.1033522146218786e-17,
       "F": [
         [
           1.0030004391682326,
